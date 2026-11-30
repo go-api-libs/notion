@@ -11283,11 +11283,11 @@ type FormulaNumberSubGroupBy struct {
 	// Sort order for groups.
 	Sort GroupSort `json:"sort"`
 	// Start of the range for number grouping buckets.
-	RangeStart *int `json:"range_start,omitzero"`
+	RangeStart *float64 `json:"range_start,omitzero"`
 	// End of the range for number grouping buckets.
-	RangeEnd *int `json:"range_end,omitzero"`
-	// Size of each bucket in number grouping.
-	RangeSize int `json:"range_size,omitzero"`
+	RangeEnd *float64 `json:"range_end,omitzero"`
+	// Size of each bucket in number grouping. Must be greater than 0.
+	RangeSize float64 `json:"range_size,omitzero"`
 }
 
 // unmarshalJSONMember decodes the value of the member name into its field, reporting whether FormulaNumberSubGroupBy declares it.
@@ -11314,12 +11314,14 @@ type FormulaNumberSubGroupByResponse struct {
 	Type string `json:"type"`
 	// Sort order for groups (ascending or descending only).
 	Sort GroupSortResponse `json:"sort"`
+	// How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size.
+	GroupBy NumberGroupByConfigGroupBy `json:"group_by,omitzero"`
 	// Start of the range for number grouping buckets.
-	RangeStart *int `json:"range_start,omitzero"`
+	RangeStart *float64 `json:"range_start,omitzero"`
 	// End of the range for number grouping buckets.
-	RangeEnd *int `json:"range_end,omitzero"`
-	// Size of each bucket in number grouping.
-	RangeSize int `json:"range_size,omitzero"`
+	RangeEnd *float64 `json:"range_end,omitzero"`
+	// Size of each bucket in number grouping. Always greater than 0.
+	RangeSize float64 `json:"range_size,omitzero"`
 }
 
 // unmarshalJSONMember decodes the value of the member name into its field, reporting whether FormulaNumberSubGroupByResponse declares it.
@@ -11329,6 +11331,8 @@ func (v *FormulaNumberSubGroupByResponse) unmarshalJSONMember(dec *jsontext.Deco
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
 	case "sort":
 		return true, json.UnmarshalDecode(dec, &v.Sort, jsonOptsOf(dec))
+	case "group_by":
+		return true, json.UnmarshalDecode(dec, &v.GroupBy, jsonOptsOf(dec))
 	case "range_start":
 		return true, json.UnmarshalDecode(dec, &v.RangeStart, jsonOptsOf(dec))
 	case "range_end":
@@ -11343,7 +11347,8 @@ func (v *FormulaNumberSubGroupByResponse) unmarshalJSONMember(dec *jsontext.Deco
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v *FormulaNumberSubGroupByResponse) unknownEnum() bool {
-	return v.Sort.unknownEnum()
+	return v.Sort.unknownEnum() ||
+		v.GroupBy != "" && !v.GroupBy.Valid()
 }
 
 // FormulaProperty defines a model
@@ -12358,7 +12363,7 @@ func (v *GroupByConfigResponse) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		if strict || matched == 0 {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"number\""}
-			if union.Fits(raw, required, nullable, pinned) {
+			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"group_by": {"\"unique\"", "\"range\""}})) {
 				var vv NumberGroupByConfigResponse
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
 					v.NumberGroupByConfigResponse = &vv
@@ -15067,11 +15072,29 @@ type NumberGroupByConfig struct {
 	// Whether to hide groups that have no items.
 	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
 	// Start of the range for number grouping buckets.
-	RangeStart *int `json:"range_start,omitzero"`
+	RangeStart *float64 `json:"range_start,omitzero"`
 	// End of the range for number grouping buckets.
-	RangeEnd *int `json:"range_end,omitzero"`
-	// Size of each bucket in number grouping.
-	RangeSize int `json:"range_size,omitzero"`
+	RangeEnd *float64 `json:"range_end,omitzero"`
+	// Size of each bucket in number grouping. Must be greater than 0.
+	RangeSize float64 `json:"range_size,omitzero"`
+}
+
+// How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size.
+type NumberGroupByConfigGroupBy string
+
+const (
+	NumberGroupByConfigGroupByUnique NumberGroupByConfigGroupBy = "unique"
+	NumberGroupByConfigGroupByRange  NumberGroupByConfigGroupBy = "range"
+)
+
+// Valid indicates whether the value is a known member of the NumberGroupByConfigGroupBy enum.
+func (e NumberGroupByConfigGroupBy) Valid() bool {
+	switch e {
+	case NumberGroupByConfigGroupByUnique, NumberGroupByConfigGroupByRange:
+		return true
+	default:
+		return false
+	}
 }
 
 // NumberGroupByConfigResponse defines a model
@@ -15086,18 +15109,21 @@ type NumberGroupByConfigResponse struct {
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
 	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	// How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size.
+	GroupBy NumberGroupByConfigGroupBy `json:"group_by,omitzero"`
 	// Start of the range for number grouping buckets.
-	RangeStart *int `json:"range_start,omitzero"`
+	RangeStart *float64 `json:"range_start,omitzero"`
 	// End of the range for number grouping buckets.
-	RangeEnd *int `json:"range_end,omitzero"`
-	// Size of each bucket in number grouping.
-	RangeSize int `json:"range_size,omitzero"`
+	RangeEnd *float64 `json:"range_end,omitzero"`
+	// Size of each bucket in number grouping. Always greater than 0.
+	RangeSize float64 `json:"range_size,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v *NumberGroupByConfigResponse) unknownEnum() bool {
-	return v.Sort.unknownEnum()
+	return v.Sort.unknownEnum() ||
+		v.GroupBy != "" && !v.GroupBy.Valid()
 }
 
 // NumberOfParts defines a model

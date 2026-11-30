@@ -905,6 +905,16 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("NotionVersion(%v): valid, though no member", "not a member")
 	}
 
+	for _, v := range []NumberGroupByConfigGroupBy{NumberGroupByConfigGroupByUnique, NumberGroupByConfigGroupByRange} {
+		if !v.Valid() {
+			t.Errorf("NumberGroupByConfigGroupBy %v: not valid", v)
+		}
+	}
+
+	if NumberGroupByConfigGroupBy("not a member").Valid() {
+		t.Errorf("NumberGroupByConfigGroupBy(%v): valid, though no member", "not a member")
+	}
+
 	for _, v := range []NumberedListFormat{NumberedListFormatNumbers, NumberedListFormatLetters, NumberedListFormatRoman} {
 		if !v.Valid() {
 			t.Errorf("NumberedListFormat %v: not valid", v)
@@ -2287,7 +2297,7 @@ func TestUnions_RoundTrip(t *testing.T) {
 	})
 
 	t.Run("FormulaSubGroupBy/FormulaNumberSubGroupByResponse", func(t *testing.T) {
-		v := FormulaNumberSubGroupByResponse{Type: "number"}
+		v := FormulaNumberSubGroupByResponse{Type: "number", GroupBy: "unique"}
 		apitest.RoundTrip(t, FormulaSubGroupBy{FormulaNumberSubGroupByResponse: &v}, func(u FormulaSubGroupBy) bool { return u.FormulaNumberSubGroupByResponse != nil }, jsonOpts)
 	})
 

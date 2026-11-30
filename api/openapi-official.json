@@ -35559,16 +35559,16 @@
           },
           "range_start": {
             "description": "Start of the range for number grouping buckets.",
-            "type": "integer"
+            "type": "number"
           },
           "range_end": {
             "description": "End of the range for number grouping buckets.",
-            "type": "integer"
+            "type": "number"
           },
           "range_size": {
-            "description": "Size of each bucket in number grouping.",
-            "type": "integer",
-            "minimum": 1
+            "description": "Size of each bucket in number grouping. Must be greater than 0.",
+            "type": "number",
+            "exclusiveMinimum": 0
           }
         },
         "required": [
@@ -35588,18 +35588,26 @@
             "description": "Sort order for groups (ascending or descending only).",
             "$ref": "#/components/schemas/groupSortResponse"
           },
+          "group_by": {
+            "description": "How numbers are grouped. \"unique\" puts each value in its own group. \"range\" puts values in buckets set by range_start, range_end, and range_size.",
+            "type": "string",
+            "enum": [
+              "unique",
+              "range"
+            ]
+          },
           "range_start": {
             "description": "Start of the range for number grouping buckets.",
-            "type": "integer"
+            "type": "number"
           },
           "range_end": {
             "description": "End of the range for number grouping buckets.",
-            "type": "integer"
+            "type": "number"
           },
           "range_size": {
-            "description": "Size of each bucket in number grouping.",
-            "type": "integer",
-            "minimum": 1
+            "description": "Size of each bucket in number grouping. Always greater than 0.",
+            "type": "number",
+            "exclusiveMinimum": 0
           }
         },
         "required": [
@@ -38802,16 +38810,16 @@
           },
           "range_start": {
             "description": "Start of the range for number grouping buckets.",
-            "type": "integer"
+            "type": "number"
           },
           "range_end": {
             "description": "End of the range for number grouping buckets.",
-            "type": "integer"
+            "type": "number"
           },
           "range_size": {
-            "description": "Size of each bucket in number grouping.",
-            "type": "integer",
-            "minimum": 1
+            "description": "Size of each bucket in number grouping. Must be greater than 0.",
+            "type": "number",
+            "exclusiveMinimum": 0
           }
         },
         "required": [
@@ -38844,18 +38852,26 @@
             "description": "Whether to hide groups that have no items.",
             "type": "boolean"
           },
+          "group_by": {
+            "description": "How numbers are grouped. \"unique\" puts each value in its own group. \"range\" puts values in buckets set by range_start, range_end, and range_size.",
+            "type": "string",
+            "enum": [
+              "unique",
+              "range"
+            ]
+          },
           "range_start": {
             "description": "Start of the range for number grouping buckets.",
-            "type": "integer"
+            "type": "number"
           },
           "range_end": {
             "description": "End of the range for number grouping buckets.",
-            "type": "integer"
+            "type": "number"
           },
           "range_size": {
-            "description": "Size of each bucket in number grouping.",
-            "type": "integer",
-            "minimum": 1
+            "description": "Size of each bucket in number grouping. Always greater than 0.",
+            "type": "number",
+            "exclusiveMinimum": 0
           }
         },
         "required": [
