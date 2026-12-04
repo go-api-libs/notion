@@ -65,7 +65,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.users.me()"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.users.me()"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-self",
@@ -131,7 +131,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.users.retrieve({\n  user_id: \"e79a0b74-3aba-4149-9f74-0bb5791a6ee6\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.users.retrieve({\n  user_id: \"e79a0b74-3aba-4149-9f74-0bb5791a6ee6\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-user",
@@ -200,7 +200,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.users.list({\n  start_cursor: undefined,\n  page_size: 10\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.users.list({\n  start_cursor: undefined,\n  page_size: 10\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-users",
@@ -272,7 +272,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.create({\n  parent: {\n    data_source_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\"\n  },\n  properties: {\n    Name: {\n      title: [{ text: { content: \"New Page Title\" } }]\n    }\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.pages.create({\n  parent: {\n    data_source_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\"\n  },\n  properties: {\n    Name: {\n      title: [{ text: { content: \"New Page Title\" } }]\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/post-page",
@@ -344,7 +344,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.retrieve({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.pages.retrieve({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-page",
@@ -411,7 +411,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.update({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  properties: {\n    Name: {\n      title: [{ text: { content: \"Updated Title\" } }]\n    }\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.pages.update({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  properties: {\n    Name: {\n      title: [{ text: { content: \"Updated Title\" } }]\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/patch-page",
@@ -480,7 +480,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.move({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  parent: {\n    page_id: \"3c357473-a281-49a4-88c0-10d2b245a589\"\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.pages.move({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  parent: {\n    page_id: \"3c357473-a281-49a4-88c0-10d2b245a589\"\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/move-page",
@@ -555,7 +555,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.properties.retrieve({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  property_id: \"aBcD\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.pages.properties.retrieve({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  property_id: \"aBcD\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-page-property",
@@ -629,7 +629,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.retrieveMarkdown({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\"\n})\n\nconsole.log(response.markdown)"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.pages.retrieveMarkdown({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\"\n})\n\nconsole.log(response.markdown)"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-page-markdown",
@@ -696,7 +696,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.updateMarkdown({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  type: \"update_content\",\n  update_content: {\n    content_updates: [\n      {\n        old_str: \"existing text to find\",\n        new_str: \"replacement text\"\n      }\n    ]\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.pages.updateMarkdown({\n  page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  type: \"update_content\",\n  update_content: {\n    content_updates: [\n      {\n        old_str: \"existing text to find\",\n        new_str: \"replacement text\"\n      }\n    ]\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-page-markdown",
@@ -763,7 +763,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.asyncTasks.retrieve({\n  task_id: \"task_abc123\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.asyncTasks.retrieve({\n  task_id: \"task_abc123\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-async-task"
@@ -828,7 +828,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.retrieve({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.blocks.retrieve({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-block",
@@ -889,7 +889,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.delete({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.blocks.delete({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/delete-a-block",
@@ -953,7 +953,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.update({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  paragraph: {\n    rich_text: [{ text: { content: \"Updated paragraph text\" } }]\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.blocks.update({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  paragraph: {\n    rich_text: [{ text: { content: \"Updated paragraph text\" } }]\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-a-block",
@@ -1027,7 +1027,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.children.list({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  start_cursor: undefined,\n  page_size: 50\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.blocks.children.list({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  start_cursor: undefined,\n  page_size: 50\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-block-children",
@@ -1091,7 +1091,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.children.append({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  children: [\n    {\n      type: \"paragraph\",\n      paragraph: {\n        rich_text: [{ text: { content: \"Hello, world!\" } }]\n      }\n    }\n  ]\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.blocks.children.append({\n  block_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  children: [\n    {\n      type: \"paragraph\",\n      paragraph: {\n        rich_text: [{ text: { content: \"Hello, world!\" } }]\n      }\n    }\n  ]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/patch-block-children",
@@ -1159,7 +1159,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.dataSources.retrieve({\n  data_source_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.dataSources.retrieve({\n  data_source_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-data-source",
@@ -1223,7 +1223,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.dataSources.update({\n  data_source_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\",\n  title: [{ text: { content: \"Updated Data Source Name\" } }]\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.dataSources.update({\n  data_source_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\",\n  title: [{ text: { content: \"Updated Data Source Name\" } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-a-data-source",
@@ -1238,7 +1238,7 @@
           "$ref": "#/components/parameters/data_source_id3"
         },
         {
-          "$ref": "#/components/parameters/filter_properties"
+          "$ref": "#/components/parameters/filter_properties4"
         },
         {
           "$ref": "#/components/parameters/notionVersion"
@@ -1295,7 +1295,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.dataSources.query({\n  data_source_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\",\n  filter: {\n    property: \"Status\",\n    select: { equals: \"Done\" }\n  },\n  sorts: [\n    {\n      property: \"Created\",\n      direction: \"descending\"\n    }\n  ]\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.dataSources.query({\n  data_source_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\",\n  filter_properties: [\"title\", \"Status\"],\n  filter: {\n    property: \"Status\",\n    select: { equals: \"Done\" }\n  },\n  sorts: [\n    {\n      property: \"Created\",\n      direction: \"descending\"\n    }\n  ]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/post-database-query",
@@ -1361,7 +1361,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.dataSources.create({\n  parent: {\n    database_id: \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\"\n  },\n  title: [{ text: { content: \"My Data Source\" } }],\n  properties: {\n    Name: { title: {} },\n    Status: {\n      select: {\n        options: [\n          { name: \"To Do\", color: \"red\" },\n          { name: \"Done\", color: \"green\" }\n        ]\n      }\n    }\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.dataSources.create({\n  parent: {\n    database_id: \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\"\n  },\n  title: [{ text: { content: \"My Data Source\" } }],\n  properties: {\n    Name: { title: {} },\n    Status: {\n      select: {\n        options: [\n          { name: \"To Do\", color: \"red\" },\n          { name: \"Done\", color: \"green\" }\n        ]\n      }\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-a-database",
@@ -1496,7 +1496,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.databases.retrieve({\n  database_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.databases.retrieve({\n  database_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-database",
@@ -1560,7 +1560,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.databases.update({\n  database_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\",\n  title: [{ text: { content: \"Updated Database Title\" } }]\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.databases.update({\n  database_id: \"d9824bdc-8445-4327-be8b-5b47500af6ce\",\n  title: [{ text: { content: \"Updated Database Title\" } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-database",
@@ -1626,7 +1626,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.databases.create({\n  parent: {\n    type: \"page_id\",\n    page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\"\n  },\n  title: [{ text: { content: \"My Database\" } }]\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.databases.create({\n  parent: {\n    type: \"page_id\",\n    page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\"\n  },\n  title: [{ text: { content: \"My Database\" } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-database",
@@ -1695,7 +1695,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.search({\n  query: \"meeting notes\",\n  filter: {\n    property: \"object\",\n    value: \"page\"\n  },\n  sort: {\n    direction: \"descending\",\n    timestamp: \"last_edited_time\"\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.search({\n  query: \"meeting notes\",\n  filter: {\n    property: \"object\",\n    value: \"page\"\n  },\n  sort: {\n    direction: \"descending\",\n    timestamp: \"last_edited_time\"\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/post-search",
@@ -1770,7 +1770,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.list({\n  block_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  start_cursor: undefined,\n  page_size: 50\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.comments.list({\n  block_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\",\n  start_cursor: undefined,\n  page_size: 50\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-comments",
@@ -1830,7 +1830,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.create({\n  parent: { page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\" },\n  rich_text: [{ text: { content: \"This is a comment\" } }]\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.comments.create({\n  parent: { page_id: \"b55c9c91-384d-452b-81db-d1ef79372b75\" },\n  rich_text: [{ text: { content: \"This is a comment\" } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-a-comment",
@@ -1898,7 +1898,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.retrieve({\n  comment_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.comments.retrieve({\n  comment_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-comment",
@@ -1959,7 +1959,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.delete({\n  comment_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.comments.delete({\n  comment_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/delete-a-comment"
@@ -2020,7 +2020,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.update({\n  comment_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  rich_text: [{ text: { content: \"Updated comment text\" } }]\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.comments.update({\n  comment_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  rich_text: [{ text: { content: \"Updated comment text\" } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-a-comment"
@@ -2091,7 +2091,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.fileUploads.list({\n  start_cursor: undefined,\n  page_size: 50\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.fileUploads.list({\n  start_cursor: undefined,\n  page_size: 50\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-file-uploads",
@@ -2150,7 +2150,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.fileUploads.create({\n  mode: \"single_part\",\n  filename: \"document.pdf\",\n  content_type: \"application/pdf\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.fileUploads.create({\n  mode: \"single_part\",\n  filename: \"document.pdf\",\n  content_type: \"application/pdf\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-file",
@@ -2220,7 +2220,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nimport { readFile } from \"fs/promises\"\nimport { basename } from \"path\"\n\nconst filePath = \"./document.pdf\"\n\nconst response = await notion.fileUploads.send({\n  file_upload_id: \"a02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  file: {\n    filename: basename(filePath),\n    data: new Blob([await readFile(filePath)], {\n      type: \"application/pdf\"\n    })\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nimport { readFile } from \"fs/promises\"\nimport { basename } from \"path\"\n\nconst filePath = \"./document.pdf\"\n\nconst response = await notion.fileUploads.send({\n  file_upload_id: \"a02fc1d3-db8b-45c5-a222-27595b15aea7\",\n  file: {\n    filename: basename(filePath),\n    data: new Blob([await readFile(filePath)], {\n      type: \"application/pdf\"\n    })\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/upload-file",
@@ -2287,7 +2287,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.fileUploads.complete({\n  file_upload_id: \"a02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.fileUploads.complete({\n  file_upload_id: \"a02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/complete-file-upload",
@@ -2354,7 +2354,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.fileUploads.retrieve({\n  file_upload_id: \"a02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.fileUploads.retrieve({\n  file_upload_id: \"a02fc1d3-db8b-45c5-a222-27595b15aea7\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-file-upload",
@@ -2427,7 +2427,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\nimport { collectPaginatedAPI } from \"@notionhq/client\"\n\nconst notion = new Client()\n\n// Single page\nconst response = await notion.customEmojis.list()\n\n// All pages with pagination helper\nconst allEmojis = await collectPaginatedAPI(\n  notion.customEmojis.list,\n  {}\n)"
+            "source": "import { Client } from \"@notionhq/client\"\nimport { collectPaginatedAPI } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\n// Single page\nconst response = await notion.customEmojis.list()\n\n// All pages with pagination helper\nconst allEmojis = await collectPaginatedAPI(\n  notion.customEmojis.list,\n  {}\n)"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-custom-emojis"
@@ -2501,7 +2501,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.list({\n  database_id: \"248104cd-477e-80fd-b757-e945d38000bd\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.views.list({\n  database_id: \"248104cd-477e-80fd-b757-e945d38000bd\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-views"
@@ -2557,7 +2557,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.create({\n  database_id: \"248104cd-477e-80fd-b757-e945d38000bd\",\n  data_source_id: \"248104cd-477e-80af-bc30-000bd28de8f9\",\n  name: \"High priority items\",\n  type: \"table\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.views.create({\n  database_id: \"248104cd-477e-80fd-b757-e945d38000bd\",\n  data_source_id: \"248104cd-477e-80af-bc30-000bd28de8f9\",\n  name: \"High priority items\",\n  type: \"table\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-view"
@@ -2622,7 +2622,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.retrieve({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.views.retrieve({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-view"
@@ -2680,7 +2680,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.delete({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.views.delete({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/delete-view"
@@ -2741,7 +2741,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.update({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\",\n  name: \"Updated view name\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.views.update({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\",\n  name: \"Updated view name\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-a-view"
@@ -2807,7 +2807,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.queries.create({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.views.queries.create({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-view-query"
@@ -2881,7 +2881,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.queries.results({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\",\n  query_id: \"b4e2c3d5-6789-4abc-def0-1234567890cd\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.views.queries.results({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\",\n  query_id: \"b4e2c3d5-6789-4abc-def0-1234567890cd\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-view-query-results"
@@ -2942,7 +2942,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.queries.delete({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\",\n  query_id: \"b4e2c3d5-6789-4abc-def0-1234567890cd\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.views.queries.delete({\n  view_id: \"a3f1b2c4-5678-4def-abcd-1234567890ab\",\n  query_id: \"b4e2c3d5-6789-4abc-def0-1234567890cd\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/delete-view-query"
@@ -3005,7 +3005,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.meetingNotes.create({\n  source: {\n    type: \"file_upload\",\n    file_upload_id: \"a02fc1d3-db8b-45c5-a222-27595b15aea7\"\n  },\n  parent: {\n    type: \"page_id\",\n    page_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n  },\n  title: \"Weekly sync\",\n  language: \"en\",\n  options: {\n    kickoff_summary: true\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.blocks.meetingNotes.create({\n  source: {\n    type: \"file_upload\",\n    file_upload_id: \"a02fc1d3-db8b-45c5-a222-27595b15aea7\"\n  },\n  parent: {\n    type: \"page_id\",\n    page_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n  },\n  title: \"Weekly sync\",\n  language: \"en\",\n  options: {\n    kickoff_summary: true\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-meeting-note"
@@ -3068,7 +3068,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.meetingNotes.query({\n  filter: {\n    operator: \"and\",\n    filters: [\n      {\n        property: \"title\",\n        filter: {\n          operator: \"string_contains\",\n          value: {\n            type: \"exact\",\n            value: \"Weekly sync\"\n          }\n        }\n      },\n      {\n        property: \"attendees\",\n        filter: {\n          operator: \"is_not_empty\"\n        }\n      }\n    ]\n  },\n  sort: [\n    {\n      property: \"created_time\",\n      direction: \"descending\"\n    }\n  ],\n  limit: 10\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.blocks.meetingNotes.query({\n  filter: {\n    operator: \"and\",\n    filters: [\n      {\n        property: \"title\",\n        filter: {\n          operator: \"string_contains\",\n          value: {\n            type: \"exact\",\n            value: \"Weekly sync\"\n          }\n        }\n      },\n      {\n        property: \"attendees\",\n        filter: {\n          operator: \"is_not_empty\"\n        }\n      }\n    ]\n  },\n  sort: [\n    {\n      property: \"created_time\",\n      direction: \"descending\"\n    }\n  ],\n  limit: 10\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/query-meeting-notes"
@@ -3131,7 +3131,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.request({\n  method: \"post\",\n  path: \"meeting_notes\",\n  body: {\n    parent: {\n      type: \"data_source_id\",\n      data_source_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n    },\n    title: \"Weekly sync\",\n    markdown: \"## Agenda\\n- Roadmap review\"\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.request({\n  method: \"post\",\n  path: \"meeting_notes\",\n  body: {\n    parent: {\n      type: \"data_source_id\",\n      data_source_id: \"c02fc1d3-db8b-45c5-a222-27595b15aea7\"\n    },\n    title: \"Weekly sync\",\n    markdown: \"## Agenda\\n- Roadmap review\"\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-meeting-note-page"
@@ -3197,7 +3197,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst meetingNoteId = \"d7b3c8f4-9e6e-4c1a-b5b8-2c0f4a0c5b8e\"\nconst response = await notion.request({\n  method: \"patch\",\n  path: \"meeting_notes/\" + encodeURIComponent(meetingNoteId),\n  body: {\n    calendar_event: {\n      calendar: {\n        account_id: \"a1b2c3d4-5678-9abc-def0-1234567890ab\",\n        calendar_id: \"team@example.com\"\n      },\n      event_id: \"5e2f8c1a9b3d4e6f\"\n    }\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst meetingNoteId = \"d7b3c8f4-9e6e-4c1a-b5b8-2c0f4a0c5b8e\"\nconst response = await notion.request({\n  method: \"patch\",\n  path: \"meeting_notes/\" + encodeURIComponent(meetingNoteId),\n  body: {\n    calendar_event: {\n      calendar: {\n        account_id: \"a1b2c3d4-5678-9abc-def0-1234567890ab\",\n        calendar_id: \"team@example.com\"\n      },\n      event_id: \"5e2f8c1a9b3d4e6f\"\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-meeting-note-page"
@@ -3261,7 +3261,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.query({\n  filter: { property: \"agent_type\", string: { equals: \"custom_agent\" } },\n  sorts: [{ property: \"created_time\", direction: \"descending\" }],\n  page_size: 10\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.agents.query({\n  filter: { property: \"agent_type\", string: { equals: \"custom_agent\" } },\n  sorts: [{ property: \"created_time\", direction: \"descending\" }],\n  page_size: 10\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/query-agents"
@@ -3330,7 +3330,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.retrieve({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.agents.retrieve({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/retrieve-agent"
@@ -3389,7 +3389,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.delete({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.agents.delete({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/delete-agent"
@@ -3450,7 +3450,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst agentId = \"1f0c7c06-781b-4987-9986-5c8dd3028013\"\nconst response = await notion.request({\n  method: \"patch\",\n  path: \"agents/\" + encodeURIComponent(agentId),\n  body: { name: \"Weekly report writer\", status: \"disabled\" }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst agentId = \"1f0c7c06-781b-4987-9986-5c8dd3028013\"\nconst response = await notion.request({\n  method: \"patch\",\n  path: \"agents/\" + encodeURIComponent(agentId),\n  body: { name: \"Weekly report writer\", status: \"disabled\" }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/update-agent"
@@ -3520,7 +3520,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.retrieveInsights({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.agents.retrieveInsights({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/retrieve-agent-insights"
@@ -3587,7 +3587,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.updateStatus({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\",\n  status: \"disabled\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.agents.updateStatus({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\",\n  status: \"disabled\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/update-agent-status"
@@ -3653,7 +3653,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.updateCreditLimit({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\",\n  credit_limit: 500\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.agents.updateCreditLimit({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\",\n  credit_limit: 500\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/update-agent-credit-limit"
@@ -3717,7 +3717,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.batch({\n  operations: [\n    {\n      action: \"update_status\",\n      agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\",\n      fields: { status: \"disabled\" }\n    }\n  ]\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.agents.batch({\n  operations: [\n    {\n      action: \"update_status\",\n      agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\",\n      fields: { status: \"disabled\" }\n    }\n  ]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/batch-manage-agent"
@@ -3784,7 +3784,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-03-11\"\n})\n\nconst response = await notion.request({\n  method: \"get\",\n  path: \"ai/plugins\",\n  query: { page_size: 100 }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.request({\n  method: \"get\",\n  path: \"ai/plugins\",\n  query: { page_size: 100 }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/agent-skills/list-skills-plugins",
@@ -3851,7 +3851,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-03-11\"\n})\n\nconst pluginId = \"b2d0a1f4-9c3e-4c07-9a1d-5f6e7c8b9a01\"\nconst response = await notion.request({\n  method: \"get\",\n  path: \"ai/plugins/\" + encodeURIComponent(pluginId)\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst pluginId = \"b2d0a1f4-9c3e-4c07-9a1d-5f6e7c8b9a01\"\nconst response = await notion.request({\n  method: \"get\",\n  path: \"ai/plugins/\" + encodeURIComponent(pluginId)\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/agent-skills/get-plugin-directory",
@@ -3918,7 +3918,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-03-11\"\n})\n\nconst skillId = \"b55c9c91-384d-452b-81db-d1ef79372b75\"\nconst response = await notion.request({\n  method: \"get\",\n  path: \"ai/skills/\" + encodeURIComponent(skillId)\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst skillId = \"b55c9c91-384d-452b-81db-d1ef79372b75\"\nconst response = await notion.request({\n  method: \"get\",\n  path: \"ai/skills/\" + encodeURIComponent(skillId)\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/agent-skills/get-skill-directory",
@@ -3985,7 +3985,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\n// Start a session by omitting session_id\nconst session = await notion.sessions.update({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\",\n  message: \"What can you help me with?\"\n})\n\n// Continue it by passing the session_id back\nconst followUp = await notion.sessions.update({\n  session_id: session.id,\n  message: \"Summarize that as bullet points.\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\n// Start a session by omitting session_id\nconst session = await notion.sessions.update({\n  agent_id: \"1f0c7c06-781b-4987-9986-5c8dd3028013\",\n  message: \"What can you help me with?\"\n})\n\n// Continue it by passing the session_id back\nconst followUp = await notion.sessions.update({\n  session_id: session.id,\n  message: \"Summarize that as bullet points.\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/update-session"
@@ -4049,7 +4049,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.sessions.retrieve({\n  session_id: \"2a1c7c06-781b-4987-9986-5c8dd3028014\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.sessions.retrieve({\n  session_id: \"2a1c7c06-781b-4987-9986-5c8dd3028014\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/retrieve-session"
@@ -4113,7 +4113,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.sessions.query({\n  filter: { property: \"agent_id\", string: { equals: \"1f0c7c06-781b-4987-9986-5c8dd3028013\" } },\n  sorts: [{ property: \"updated_at\", direction: \"descending\" }],\n  page_size: 10\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.sessions.query({\n  filter: { property: \"agent_id\", string: { equals: \"1f0c7c06-781b-4987-9986-5c8dd3028013\" } },\n  sorts: [{ property: \"updated_at\", direction: \"descending\" }],\n  page_size: 10\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/query-sessions"
@@ -4180,7 +4180,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.sessions.queryEvents({\n  session_id: \"2a1c7c06-781b-4987-9986-5c8dd3028014\",\n  filter: { property: \"type\", event_type: { equals: \"agent.message\" } }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.sessions.queryEvents({\n  session_id: \"2a1c7c06-781b-4987-9986-5c8dd3028014\",\n  filter: { property: \"type\", event_type: { equals: \"agent.message\" } }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/query-session-events"
@@ -4247,7 +4247,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.sessions.cancel({\n  session_id: \"2a1c7c06-781b-4987-9986-5c8dd3028014\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst response = await notion.sessions.cancel({\n  session_id: \"2a1c7c06-781b-4987-9986-5c8dd3028014\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/cancel-session"
@@ -4263,7 +4263,7 @@
         "tags": [
           "OAuth"
         ],
-        "summary": "Exchange an authorization code for an access and refresh token",
+        "summary": "Create a token",
         "operationId": "create-a-token",
         "requestBody": {
           "$ref": "#/components/requestBodies/CreateAToken"
@@ -4294,12 +4294,13 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client()\n\nconst response = await notion.oauth.token({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  grant_type: \"authorization_code\",\n  code: \"abc123-authorization-code\",\n  redirect_uri: \"https://example.com/callback\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ notionVersion: \"2026-12-01\" })\n\nconst response = await notion.oauth.token({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  grant_type: \"authorization_code\",\n  code: \"abc123-authorization-code\",\n  redirect_uri: \"https://example.com/callback\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-a-token",
         "x-notion-docs-guides": [
-          "https://developers.notion.com/guides/authorization/overview"
+          "https://developers.notion.com/guides/authorization/overview",
+          "https://developers.notion.com/guides/connections-and-tokens/rotate-internal-connection-tokens"
         ]
       }
     },
@@ -4344,7 +4345,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client()\n\nconst response = await notion.oauth.revoke({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  token: \"access_token_to_revoke\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ notionVersion: \"2026-12-01\" })\n\nconst response = await notion.oauth.revoke({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  token: \"access_token_to_revoke\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/revoke-token",
@@ -4394,7 +4395,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client()\n\nconst response = await notion.oauth.introspect({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  token: \"access_token_to_introspect\"\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({ notionVersion: \"2026-12-01\" })\n\nconst response = await notion.oauth.introspect({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  token: \"access_token_to_introspect\"\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/introspect-token",
@@ -4463,7 +4464,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-03-11\"\n})\n\nimport { readFile } from \"fs/promises\"\n\nconst skillId = \"b55c9c91-384d-452b-81db-d1ef79372b75\"\nconst response = await notion.request({\n  method: \"post\",\n  path: \"ai/skills/\" + encodeURIComponent(skillId) + \"/upload\",\n  formDataParams: {\n    file: {\n      filename: \"skill.tar.gz\",\n      data: new Blob([await readFile(\"./skill.tar.gz\")], {\n        type: \"application/gzip\"\n      })\n    }\n  }\n})"
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nimport { readFile } from \"fs/promises\"\n\nconst skillId = \"b55c9c91-384d-452b-81db-d1ef79372b75\"\nconst response = await notion.request({\n  method: \"post\",\n  path: \"ai/skills/\" + encodeURIComponent(skillId) + \"/upload\",\n  formDataParams: {\n    file: {\n      filename: \"skill.tar.gz\",\n      data: new Blob([await readFile(\"./skill.tar.gz\")], {\n        type: \"application/gzip\"\n      })\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/agent-skills/upload-skill",
@@ -5283,7 +5284,8 @@
         "enum": [
           "2022-06-28",
           "2025-09-03",
-          "2026-03-11"
+          "2026-03-11",
+          "2026-12-01"
         ]
       },
       "AccessibleByItem": {
@@ -7334,6 +7336,76 @@
           "name"
         ],
         "additionalProperties": false
+      },
+      "AuthorizationCodeOrRefreshToken": {
+        "title": "Authorization code or refresh token",
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "type": "string",
+            "const": "bearer"
+          },
+          "refresh_token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspace_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/CreateATokenOkOwner"
+          },
+          "duplicated_template_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "access_token",
+          "token_type",
+          "refresh_token",
+          "bot_id",
+          "workspace_icon",
+          "workspace_name",
+          "workspace_id",
+          "owner",
+          "duplicated_template_id"
+        ]
+      },
+      "CreateATokenOkOwner": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CreateATokenOkOwnerUser"
+          },
+          {
+            "$ref": "#/components/schemas/CreateATokenOwnerWorkspace"
+          }
+        ]
       },
       "AxisLabels": {
         "type": "string",
@@ -10662,102 +10734,9 @@
           },
           {
             "$ref": "#/components/schemas/CreateATokenRefreshToken"
-          }
-        ]
-      },
-      "CreateATokenAuthorizationCode": {
-        "title": "Authorization code",
-        "type": "object",
-        "properties": {
-          "grant_type": {
-            "type": "string",
-            "const": "authorization_code"
-          },
-          "code": {
-            "type": "string"
-          },
-          "redirect_uri": {
-            "type": "string"
-          },
-          "external_account": {
-            "$ref": "#/components/schemas/ExternalAccount"
-          }
-        },
-        "required": [
-          "grant_type",
-          "code"
-        ]
-      },
-      "CreateATokenOk": {
-        "type": "object",
-        "properties": {
-          "access_token": {
-            "type": "string"
-          },
-          "token_type": {
-            "type": "string",
-            "const": "bearer"
-          },
-          "refresh_token": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "bot_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "workspace_icon": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "workspace_name": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "workspace_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "owner": {
-            "$ref": "#/components/schemas/CreateATokenOkOwner"
-          },
-          "duplicated_template_id": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid"
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
-          }
-        },
-        "required": [
-          "access_token",
-          "token_type",
-          "refresh_token",
-          "bot_id",
-          "workspace_icon",
-          "workspace_name",
-          "workspace_id",
-          "owner",
-          "duplicated_template_id"
-        ]
-      },
-      "CreateATokenOkOwner": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/CreateATokenOkOwnerUser"
           },
           {
-            "$ref": "#/components/schemas/CreateATokenOwnerWorkspace"
+            "$ref": "#/components/schemas/CreateATokenTokenExchange"
           }
         ]
       },
@@ -10776,16 +10755,6 @@
         "required": [
           "type",
           "user"
-        ]
-      },
-      "TokenOwnerUser": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/CreateATokenOkOwnerUserPerson"
-          },
-          {
-            "$ref": "#/components/schemas/PartialUser"
-          }
         ]
       },
       "CreateATokenOkOwnerUserPerson": {
@@ -10828,21 +10797,6 @@
           "object"
         ]
       },
-      "PersonEmail": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
-          },
-          "email_verified": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "email"
-        ],
-        "additionalProperties": false
-      },
       "CreateATokenOwnerWorkspace": {
         "title": "Workspace",
         "type": "object",
@@ -10863,6 +10817,131 @@
           "workspace"
         ]
       },
+      "CreateATokenAuthorizationCode": {
+        "title": "Authorization code",
+        "type": "object",
+        "properties": {
+          "grant_type": {
+            "type": "string",
+            "const": "authorization_code"
+          },
+          "code": {
+            "type": "string"
+          },
+          "redirect_uri": {
+            "type": "string"
+          },
+          "external_account": {
+            "$ref": "#/components/schemas/ExternalAccount"
+          }
+        },
+        "required": [
+          "grant_type",
+          "code"
+        ]
+      },
+      "CreateATokenOk": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/AuthorizationCodeOrRefreshToken"
+          },
+          {
+            "$ref": "#/components/schemas/TokenExchange"
+          }
+        ]
+      },
+      "TokenOwnerUser": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CreateATokenOkOwnerUserPerson"
+          },
+          {
+            "$ref": "#/components/schemas/PartialUser"
+          }
+        ]
+      },
+      "PersonEmail": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "email_verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "TokenExchange": {
+        "title": "Token exchange",
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "type": "string",
+            "const": "bearer"
+          },
+          "issued_token_type": {
+            "type": "string",
+            "const": "urn:ietf:params:oauth:token-type:access_token"
+          },
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspace_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/CreateATokenOkOwner"
+          },
+          "duplicated_template_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "refresh_token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_in": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "access_token",
+          "token_type",
+          "issued_token_type",
+          "bot_id",
+          "workspace_icon",
+          "workspace_name",
+          "workspace_id",
+          "owner",
+          "duplicated_template_id"
+        ]
+      },
       "CreateATokenRefreshToken": {
         "title": "Refresh token",
         "type": "object",
@@ -10878,6 +10957,40 @@
         "required": [
           "grant_type",
           "refresh_token"
+        ]
+      },
+      "CreateATokenTokenExchange": {
+        "title": "Token exchange",
+        "type": "object",
+        "properties": {
+          "grant_type": {
+            "type": "string",
+            "const": "urn:ietf:params:oauth:grant-type:token-exchange"
+          },
+          "subject_token": {
+            "type": "string"
+          },
+          "subject_token_type": {
+            "type": "string",
+            "const": "urn:ietf:params:oauth:token-type:access_token"
+          },
+          "client_assertion_type": {
+            "type": "string",
+            "const": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
+          },
+          "client_assertion": {
+            "type": "string"
+          },
+          "client_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "grant_type",
+          "subject_token",
+          "subject_token_type",
+          "client_assertion_type",
+          "client_assertion"
         ]
       },
       "CreateDatabase": {
@@ -13416,7 +13529,7 @@
         "type": "object",
         "properties": {
           "content": {
-            "description": "The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions).",
+            "description": "The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).",
             "type": "string",
             "examples": [
               "## New Section\n\nInserted content here."
@@ -13901,7 +14014,7 @@
         ]
       },
       "MarkdownVersion": {
-        "description": "The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`.",
+        "description": "The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.",
         "type": "string",
         "enum": [
           "v1",
@@ -14968,11 +15081,22 @@
         ],
         "additionalProperties": false
       },
+      "MissingProperties": {
+        "description": "Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property.",
+        "type": "string",
+        "enum": [
+          "add",
+          "omit"
+        ]
+      },
       "MovePage": {
         "type": "object",
         "properties": {
           "parent": {
             "$ref": "#/components/schemas/MovePageParent"
+          },
+          "missing_properties": {
+            "$ref": "#/components/schemas/MissingProperties"
           }
         },
         "required": [
@@ -15894,7 +16018,7 @@
       },
       "PagePropertiesValuePeopleItems": {
         "type": "array",
-        "maxItems": 100,
+        "maxItems": 1000,
         "items": {
           "$ref": "#/components/schemas/PagePropertiesValuePeopleItem"
         },
@@ -16465,7 +16589,6 @@
       },
       "PeopleArrayBasedPropertyValuePeopleItems": {
         "type": "array",
-        "maxItems": 100,
         "items": {
           "$ref": "#/components/schemas/PeopleArrayBasedPropertyValuePeopleItem"
         },
@@ -16737,7 +16860,7 @@
             "$ref": "#/components/schemas/BlockObjects"
           },
           "markdown": {
-            "description": "Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). Mutually exclusive with content/children.",
+            "description": "Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). Mutually exclusive with content/children.",
             "type": "string"
           },
           "allow_async": {
@@ -19584,7 +19707,7 @@
         "type": "object",
         "properties": {
           "new_str": {
-            "description": "The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions).",
+            "description": "The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).",
             "type": "string",
             "examples": [
               "# Updated Page\n\nCompletely new page content."
@@ -19604,7 +19727,7 @@
         "type": "object",
         "properties": {
           "content": {
-            "description": "The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions).",
+            "description": "The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).",
             "type": "string",
             "examples": [
               "## Updated Section\n\nNew content replaces the old."
@@ -28071,6 +28194,9 @@
             "type": "integer",
             "minimum": 1,
             "example": 2
+          },
+          "merged_cells": {
+            "$ref": "#/components/schemas/tableMergedCellResponses"
           }
         },
         "required": [
@@ -32416,7 +32542,7 @@
             "$ref": "#/components/schemas/ID"
           },
           "markdown": {
-            "description": "The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions).",
+            "description": "The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).",
             "type": "string"
           },
           "truncated": {
@@ -35147,6 +35273,39 @@
           "has_children",
           "in_trash"
         ]
+      },
+      "TableMergedCell": {
+        "type": "object",
+        "properties": {
+          "row_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "column_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "row_span": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "column_span": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "row_index",
+          "column_index",
+          "row_span",
+          "column_span"
+        ]
+      },
+      "tableMergedCellResponses": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TableMergedCell"
+        }
       },
       "TableOfContentsBlock": {
         "title": "Table Of Contents",
@@ -38037,13 +38196,26 @@
           }
         }
       },
+      "filter_properties4": {
+        "name": "filter_properties",
+        "in": "query",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "description": "Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
       "filter_properties5": {
         "name": "filter_properties",
         "in": "query",
         "style": "form",
         "explode": true,
         "schema": {
-          "description": "Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. Search skips names or IDs that don't exist on a page.",
+          "description": "Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property. Search skips names or IDs that don't exist on a page.",
           "type": "array",
           "items": {
             "type": "string"
@@ -38125,7 +38297,7 @@
       "notionVersion": {
         "name": "Notion-Version",
         "in": "header",
-        "description": "The [API version](/reference/versioning) to use for this request. The latest version is `2026-03-11`.",
+        "description": "The [API version](/reference/versioning) to use for this request. The latest version is `2026-12-01`.",
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/NotionVersion"

@@ -210,12 +210,13 @@ const (
 	APIVersionTwoZeroTwoTwo0628  APIVersion = "2022-06-28"
 	APIVersionTwoZeroTwoFive0903 APIVersion = "2025-09-03"
 	APIVersionTwoZeroTwoSix0311  APIVersion = "2026-03-11"
+	APIVersionTwoZeroTwoSix1201  APIVersion = "2026-12-01"
 )
 
 // Valid indicates whether the value is a known member of the APIVersion enum.
 func (e APIVersion) Valid() bool {
 	switch e {
-	case APIVersionTwoZeroTwoTwo0628, APIVersionTwoZeroTwoFive0903, APIVersionTwoZeroTwoSix0311:
+	case APIVersionTwoZeroTwoTwo0628, APIVersionTwoZeroTwoFive0903, APIVersionTwoZeroTwoSix0311, APIVersionTwoZeroTwoSix1201:
 		return true
 	default:
 		return false
@@ -3106,6 +3107,25 @@ func (e AsyncTaskRestOperationName) Valid() bool {
 	default:
 		return false
 	}
+}
+
+// AuthorizationCodeOrRefreshToken defines a model
+type AuthorizationCodeOrRefreshToken struct {
+	AccessToken          string              `json:"access_token"`
+	TokenType            string              `json:"token_type"`
+	RefreshToken         string              `json:"refresh_token"`
+	BotID                uuid.UUID           `json:"bot_id"`
+	WorkspaceIcon        string              `json:"workspace_icon"`
+	WorkspaceName        string              `json:"workspace_name"`
+	WorkspaceID          uuid.UUID           `json:"workspace_id"`
+	Owner                CreateATokenOkOwner `json:"owner"`
+	DuplicatedTemplateID uuid.UUID           `json:"duplicated_template_id"`
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *AuthorizationCodeOrRefreshToken) unknownEnum() bool {
+	return v.Owner.unknownEnum()
 }
 
 // AxisLabels defines a model
@@ -6332,9 +6352,10 @@ type ContentWithSingleLevelOfChildren struct {
 
 // ContentWithTable defines a model
 type ContentWithTable struct {
-	HasColumnHeader bool `json:"has_column_header"`
-	HasRowHeader    bool `json:"has_row_header"`
-	TableWidth      int  `json:"table_width"`
+	HasColumnHeader bool                     `json:"has_column_header"`
+	HasRowHeader    bool                     `json:"has_row_header"`
+	TableWidth      int                      `json:"table_width"`
+	MergedCells     TableMergedCellResponses `json:"merged_cells,omitzero"`
 }
 
 // ContentWithTableRow defines a model
@@ -6457,7 +6478,7 @@ type CreateAComment struct {
 	Attachments CreateACommentAttachments `json:"attachments,omitzero"`
 	// Display name for the comment.
 	DisplayName CreateACommentDisplayName `json:"display_name,omitzero"`
-	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`.
+	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.
 	MarkdownVersion MarkdownVersion `json:"markdown_version,omitzero"`
 	NewComment      NewComment      `json:"-"`
 }
@@ -6849,6 +6870,7 @@ type CreateADatabase struct {
 type CreateAToken struct {
 	CreateATokenAuthorizationCode *CreateATokenAuthorizationCode
 	CreateATokenRefreshToken      *CreateATokenRefreshToken
+	CreateATokenTokenExchange     *CreateATokenTokenExchange
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member grant_type names the alternative, which then
@@ -6881,6 +6903,13 @@ func (v *CreateAToken) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		}
 
 		v.CreateATokenRefreshToken = &vv
+	case "urn:ietf:params:oauth:grant-type:token-exchange":
+		var vv CreateATokenTokenExchange
+		if err := union.MembersFrom(dec, "grant_type", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.CreateATokenTokenExchange = &vv
 	default:
 		return union.UnknownValue("grant_type", tag)
 	}
@@ -6901,6 +6930,8 @@ func (v *CreateAToken) MarshalJSONTo(enc *jsontext.Encoder) error {
 		variant, tag = v.CreateATokenAuthorizationCode, "authorization_code"
 	case v.CreateATokenRefreshToken != nil:
 		variant, tag = v.CreateATokenRefreshToken, "refresh_token"
+	case v.CreateATokenTokenExchange != nil:
+		variant, tag = v.CreateATokenTokenExchange, "urn:ietf:params:oauth:grant-type:token-exchange"
 	default:
 		return enc.WriteToken(jsontext.Null)
 	}
@@ -6942,23 +6973,79 @@ func (v *CreateATokenAuthorizationCode) unmarshalJSONMember(dec *jsontext.Decode
 }
 
 // CreateATokenOk defines a model
+// CreateATokenOk is an untagged anyOf union: at least one field is set after unmarshaling.
 type CreateATokenOk struct {
-	AccessToken          string              `json:"access_token"`
-	TokenType            string              `json:"token_type"`
-	RefreshToken         string              `json:"refresh_token"`
-	BotID                uuid.UUID           `json:"bot_id"`
-	WorkspaceIcon        string              `json:"workspace_icon"`
-	WorkspaceName        string              `json:"workspace_name"`
-	WorkspaceID          uuid.UUID           `json:"workspace_id"`
-	Owner                CreateATokenOkOwner `json:"owner"`
-	DuplicatedTemplateID uuid.UUID           `json:"duplicated_template_id"`
-	RequestID            uuid.UUID           `json:"request_id,omitzero"`
+	AuthorizationCodeOrRefreshToken *AuthorizationCodeOrRefreshToken
+	TokenExchange                   *TokenExchange
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *CreateATokenOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = CreateATokenOk{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	{
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"access_token", "bot_id", "duplicated_template_id", "owner", "refresh_token", "token_type", "workspace_icon", "workspace_id", "workspace_name"}, map[string]bool{"duplicated_template_id": true, "refresh_token": true, "workspace_icon": true, "workspace_name": true}, map[string]string{"token_type": "\"bearer\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv AuthorizationCodeOrRefreshToken
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.AuthorizationCodeOrRefreshToken = &vv
+				matched++
+			}
+		}
+	}
+
+	{
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"access_token", "bot_id", "duplicated_template_id", "issued_token_type", "owner", "token_type", "workspace_icon", "workspace_id", "workspace_name"}, map[string]bool{"duplicated_template_id": true, "workspace_icon": true, "workspace_name": true}, map[string]string{"token_type": "\"bearer\"", "issued_token_type": "\"urn:ietf:params:oauth:token-type:access_token\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv TokenExchange
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.TokenExchange = &vv
+				matched++
+			}
+		}
+	}
+
+	if matched == 0 {
+		return &json.SemanticError{Err: errors.New("matches none of its alternatives")}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *CreateATokenOk) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.AuthorizationCodeOrRefreshToken != nil:
+		return json.MarshalEncode(enc, v.AuthorizationCodeOrRefreshToken, jsonOptsTo(enc))
+	case v.TokenExchange != nil:
+		return json.MarshalEncode(enc, v.TokenExchange, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v *CreateATokenOk) unknownEnum() bool {
-	return v.Owner.unknownEnum()
+	return v.AuthorizationCodeOrRefreshToken != nil && v.AuthorizationCodeOrRefreshToken.unknownEnum() ||
+		v.TokenExchange != nil && v.TokenExchange.unknownEnum()
 }
 
 // CreateATokenOkOwner defines a model
@@ -7089,6 +7176,36 @@ func (v *CreateATokenRefreshToken) unmarshalJSONMember(dec *jsontext.Decoder, na
 		return true, json.UnmarshalDecode(dec, &v.GrantType, jsonOptsOf(dec))
 	case "refresh_token":
 		return true, json.UnmarshalDecode(dec, &v.RefreshToken, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// CreateATokenTokenExchange defines a model
+type CreateATokenTokenExchange struct {
+	GrantType           string `json:"grant_type"`
+	SubjectToken        string `json:"subject_token"`
+	SubjectTokenType    string `json:"subject_token_type"`
+	ClientAssertionType string `json:"client_assertion_type"`
+	ClientAssertion     string `json:"client_assertion"`
+	ClientID            string `json:"client_id,omitzero"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether CreateATokenTokenExchange declares it.
+func (v *CreateATokenTokenExchange) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "grant_type":
+		return true, json.UnmarshalDecode(dec, &v.GrantType, jsonOptsOf(dec))
+	case "subject_token":
+		return true, json.UnmarshalDecode(dec, &v.SubjectToken, jsonOptsOf(dec))
+	case "subject_token_type":
+		return true, json.UnmarshalDecode(dec, &v.SubjectTokenType, jsonOptsOf(dec))
+	case "client_assertion_type":
+		return true, json.UnmarshalDecode(dec, &v.ClientAssertionType, jsonOptsOf(dec))
+	case "client_assertion":
+		return true, json.UnmarshalDecode(dec, &v.ClientAssertion, jsonOptsOf(dec))
+	case "client_id":
+		return true, json.UnmarshalDecode(dec, &v.ClientID, jsonOptsOf(dec))
 	}
 
 	return false, nil
@@ -7585,7 +7702,7 @@ type CreateMeetingNotePage struct {
 	Markdown string `json:"markdown,omitzero"`
 	// Calendar event to get or create the meeting note for. The meeting note is filed and titled like the event's other meeting notes. Add content to it afterwards.
 	CalendarEvent CreateMeetingNotePageCalendarEvent `json:"calendar_event,omitzero"`
-	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`.
+	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.
 	MarkdownVersion MarkdownVersion `json:"markdown_version,omitzero"`
 }
 
@@ -12599,7 +12716,7 @@ type InitialDataSource struct {
 
 // Insert new content into the page.
 type InsertContent struct {
-	// The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions).
+	// The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).
 	Content string `json:"content"`
 	// Deprecated: use `position` with `{"type":"after_content","anchor":"..."}` instead. Selection of existing content to insert after, using the ellipsis format ("start text...end text"). Cannot be combined with `position`.
 	After string `json:"after,omitzero"`
@@ -13493,7 +13610,7 @@ func (v *MarkdownEditInsertContentInsertContentPositionBeforeContent) unmarshalJ
 	return false, nil
 }
 
-// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`.
+// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.
 type MarkdownVersion string
 
 const (
@@ -14556,10 +14673,30 @@ func (v *MentionRichTextItemResponseMention) unknownEnum() bool {
 		v.TemplateMention != nil && v.TemplateMention.unknownEnum()
 }
 
+// Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property.
+type MissingProperties string
+
+const (
+	MissingPropertiesAdd  MissingProperties = "add"
+	MissingPropertiesOmit MissingProperties = "omit"
+)
+
+// Valid indicates whether the value is a known member of the MissingProperties enum.
+func (e MissingProperties) Valid() bool {
+	switch e {
+	case MissingPropertiesAdd, MissingPropertiesOmit:
+		return true
+	default:
+		return false
+	}
+}
+
 // MovePage defines a model
 type MovePage struct {
 	// The new parent of the page.
 	Parent MovePageParent `json:"parent"`
+	// Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property.
+	MissingProperties MissingProperties `json:"missing_properties,omitzero"`
 }
 
 // The new parent of the page.
@@ -16045,7 +16182,7 @@ type PageMarkdown struct {
 	Object string `json:"object"`
 	// The ID of the page or block.
 	ID ID `json:"id"`
-	// The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions).
+	// The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).
 	Markdown string `json:"markdown"`
 	// Whether the content was truncated due to exceeding the record count limit.
 	Truncated bool `json:"truncated"`
@@ -18407,11 +18544,11 @@ type PostPage struct {
 	Cover      PageCover      `json:"cover,omitzero"`
 	Content    BlockObjects   `json:"content,omitzero"`
 	Children   BlockObjects   `json:"children,omitzero"`
-	// Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions). Mutually exclusive with content/children.
+	// Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). Mutually exclusive with content/children.
 	Markdown string `json:"markdown,omitzero"`
 	// Set to true to receive an async_task response for markdown page creation. Only supported when markdown is provided.
 	AllowAsync *bool `json:"allow_async,omitzero"`
-	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`.
+	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.
 	MarkdownVersion MarkdownVersion    `json:"markdown_version,omitzero"`
 	Template        PostPageTemplate   `json:"template,omitzero"`
 	Position        PagePositionSchema `json:"position,omitzero"`
@@ -23053,7 +23190,7 @@ func (e RelativeDateValue) Valid() bool {
 
 // Replace the entire page content with new markdown.
 type ReplaceContent struct {
-	// The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions).
+	// The new Markdown content to replace the entire page content, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).
 	NewStr string `json:"new_str"`
 	// Set to true to allow the operation to delete child pages or databases. Defaults to false.
 	AllowDeletingContent *bool `json:"allow_deleting_content,omitzero"`
@@ -23061,7 +23198,7 @@ type ReplaceContent struct {
 
 // Replace a range of content in the page.
 type ReplaceContentRange struct {
-	// The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on current Notion-Versions).
+	// The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).
 	Content string `json:"content"`
 	// Selection of existing content to replace, using the ellipsis format ("start text...end text").
 	ContentRange string `json:"content_range"`
@@ -28897,6 +29034,17 @@ type TabRequestWithTabItemChildren struct {
 	Children TabItemRequestWithoutChildrenList `json:"children"`
 }
 
+// TableMergedCell defines a model
+type TableMergedCell struct {
+	RowIndex    int `json:"row_index"`
+	ColumnIndex int `json:"column_index"`
+	RowSpan     int `json:"row_span"`
+	ColumnSpan  int `json:"column_span"`
+}
+
+// TableMergedCellResponses defines a model
+type TableMergedCellResponses []TableMergedCell
+
 // TableOfContents defines a model
 type TableOfContents struct {
 	// One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`, `default_background`, `gray_background`, `brown_background`, `orange_background`, `yellow_background`, `green_background`, `blue_background`, `purple_background`, `pink_background`, `red_background`
@@ -30020,6 +30168,27 @@ type ToDoUpdate struct {
 	Color APIColor `json:"color,omitzero"`
 }
 
+// TokenExchange defines a model
+type TokenExchange struct {
+	AccessToken          string              `json:"access_token"`
+	TokenType            string              `json:"token_type"`
+	IssuedTokenType      string              `json:"issued_token_type"`
+	BotID                uuid.UUID           `json:"bot_id"`
+	WorkspaceIcon        string              `json:"workspace_icon"`
+	WorkspaceName        string              `json:"workspace_name"`
+	WorkspaceID          uuid.UUID           `json:"workspace_id"`
+	Owner                CreateATokenOkOwner `json:"owner"`
+	DuplicatedTemplateID uuid.UUID           `json:"duplicated_template_id"`
+	RefreshToken         string              `json:"refresh_token,omitzero"`
+	ExpiresIn            *int                `json:"expires_in,omitzero"`
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *TokenExchange) unknownEnum() bool {
+	return v.Owner.unknownEnum()
+}
+
 // TokenOwnerUser defines a model
 // TokenOwnerUser is an untagged anyOf union: at least one field is set after unmarshaling.
 type TokenOwnerUser struct {
@@ -30943,7 +31112,7 @@ type UpdateABlockVideo struct {
 
 // UpdateAComment defines a model
 type UpdateAComment struct {
-	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`.
+	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.
 	MarkdownVersion MarkdownVersion `json:"markdown_version,omitzero"`
 	CommentUpdate   CommentUpdate   `json:"-"`
 }
@@ -31542,7 +31711,7 @@ func (v *UpdateMeetingNotePageOk) unknownEnum() bool {
 type UpdatePageMarkdown struct {
 	// Set to true to opt into receiving an async_task result when this update operation is accepted for background execution. If omitted or false, the endpoint keeps the existing synchronous response shape.
 	AllowAsync *bool `json:"allow_async,omitzero"`
-	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`.
+	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.
 	MarkdownVersion MarkdownVersion        `json:"markdown_version,omitzero"`
 	Type            UpdatePageMarkdownType `json:"type"`
 	// Insert new content into the page.
