@@ -6355,7 +6355,7 @@ type ContentWithTable struct {
 	HasColumnHeader bool                     `json:"has_column_header"`
 	HasRowHeader    bool                     `json:"has_row_header"`
 	TableWidth      int                      `json:"table_width"`
-	MergedCells     TableMergedCellResponses `json:"merged_cells,omitzero"`
+	MergedCells     TableMergedCellResponses `json:"merged_cells"`
 }
 
 // ContentWithTableRow defines a model
@@ -8556,7 +8556,7 @@ type Database struct {
 	// Whether the database is locked from editing in the Notion app UI.
 	IsLocked bool `json:"is_locked"`
 	// Whether the data source title is shown above the database's views, matching the Show data source title toggle in the Notion app. Full-page databases with one data source don't show this title even when this is `true`.
-	ShowDataSourceTitle *bool `json:"show_data_source_title,omitzero"`
+	ShowDataSourceTitle bool `json:"show_data_source_title"`
 	// The time when the database was created.
 	CreatedTime time.Time `json:"created_time"`
 	// The time when the database was last edited.
@@ -8669,7 +8669,7 @@ func (v *DatabaseOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	{
 		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"cover", "created_time", "data_sources", "database_type", "description", "icon", "id", "in_trash", "is_inline", "is_locked", "last_edited_time", "object", "parent", "public_url", "title", "url"}, map[string]bool{"cover": true, "database_type": true, "icon": true, "public_url": true}, map[string]string{"object": "\"database\""}
+		required, nullable, pinned := []string{"cover", "created_time", "data_sources", "database_type", "description", "icon", "id", "in_trash", "is_inline", "is_locked", "last_edited_time", "object", "parent", "public_url", "show_data_source_title", "title", "url"}, map[string]bool{"cover": true, "database_type": true, "icon": true, "public_url": true}, map[string]string{"object": "\"database\""}
 		if union.Fits(raw, required, nullable, pinned) {
 			var vv Database
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
@@ -8718,7 +8718,7 @@ type DatabasePropertyRelationConfig struct {
 	DatabaseID   ID `json:"database_id"`
 	DataSourceID ID `json:"data_source_id"`
 	// The maximum number of pages each page can relate to, or null when there is no limit. Read-only.
-	Limit          int                                `json:"limit,omitzero"`
+	Limit          int                                `json:"limit"`
 	Type           DatabasePropertyRelationConfigType `json:"type,omitzero"`
 	SingleProperty *EmptyObject                       `json:"single_property,omitzero"`
 	DualProperty   *DualProperty                      `json:"dual_property,omitzero"`
@@ -15173,7 +15173,7 @@ func (v *NotionAIAgentIcon) unknownEnum() bool {
 type NotionVersion string
 
 const (
-	NotionVersionCurrent NotionVersion = "2026-03-11"
+	NotionVersionCurrent NotionVersion = "2026-12-01"
 )
 
 // Valid indicates whether the value is a known member of the NotionVersion enum.
@@ -27878,7 +27878,7 @@ func (e Status) Valid() bool {
 // StatusDatabasePropertyConfigStatus defines a model
 type StatusDatabasePropertyConfigStatus struct {
 	// The name of the configured default status option, or null when no default is configured. Read-only.
-	DefaultOption string `json:"default_option,omitzero"`
+	DefaultOption string `json:"default_option"`
 	// The options for the status property.
 	Options SelectPropertyResponses `json:"options"`
 	// The groups for the status property.
@@ -29703,7 +29703,7 @@ type TextRichTextItemResponseText struct {
 // TextRichTextItemResponseTextLinkURL defines a model
 type TextRichTextItemResponseTextLinkURL struct {
 	// The URL of the link.
-	URL string `json:"url"`
+	URL string `json:"url,omitzero"`
 }
 
 // If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link.
@@ -30247,7 +30247,7 @@ func (v *TokenOwnerUser) MarshalJSONTo(enc *jsontext.Encoder) error {
 
 // TranscriptionBlock defines a model
 type TranscriptionBlock struct {
-	IsFullPage    *bool                      `json:"is_full_page,omitzero"`
+	IsFullPage    bool                       `json:"is_full_page"`
 	Title         RichTexts                  `json:"title,omitzero"`
 	Status        APITranscriptionStatus     `json:"status,omitzero"`
 	Children      *TranscriptionChildren     `json:"children,omitzero"`

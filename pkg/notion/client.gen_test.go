@@ -45768,46 +45768,6 @@ func TestClient_Interactions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("3f088fcd-daf4-81f6-a4a8-d17c715bd706"), &RetrieveAPageParams{}); err != nil {
-		t.Fatalf("RetrieveAPage: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "RetrieveAPage", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("RetrieveAPage: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.RetrieveAPageProperty(ctx, uuid.MustParse("3f088fcd-daf4-81f6-a4a8-d17c715bd706"), "title", &RetrieveAPagePropertyParams{}); err != nil {
-		t.Fatalf("RetrieveAPageProperty: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "RetrieveAPageProperty", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("RetrieveAPageProperty: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.GetBlockChildren(ctx, uuid.MustParse("3f088fcd-daf4-81f6-a4a8-d17c715bd706"), &GetBlockChildrenParams{
-		PageSize: 3,
-	}); err != nil {
-		t.Fatalf("GetBlockChildren: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "GetBlockChildren", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("GetBlockChildren: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if _, err := c.ListComments(ctx, ListCommentsParams{
-		BlockID: uuid.MustParse("3f088fcd-daf4-81f6-a4a8-d17c715bd706"),
-	}); err == nil {
-		t.Fatal("ListComments: expected error")
-	} else if _, ok := errors.AsType[*Error](err); !ok {
-		t.Fatalf("ListComments: got: %T, want: *Error", err)
-	}
-
 	if out, err := c.RetrieveAView(ctx, uuid.MustParse("cb3265bc-5d5e-488f-bd8a-69221c107915")); err != nil {
 		t.Fatalf("RetrieveAView: %v", err)
 	} else {
@@ -45932,7 +45892,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("3f188fcd-daf4-8130-9c71-f72c82d43983"), &RetrieveAPageParams{}); err != nil {
+	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"), &RetrieveAPageParams{}); err != nil {
 		t.Fatalf("RetrieveAPage: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "RetrieveAPage", out, last.Body, jsonOpts)
@@ -45942,7 +45902,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.RetrieveAPageProperty(ctx, uuid.MustParse("3f188fcd-daf4-8130-9c71-f72c82d43983"), "title", &RetrieveAPagePropertyParams{}); err != nil {
+	if out, err := c.RetrieveAPageProperty(ctx, uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"), "title", &RetrieveAPagePropertyParams{}); err != nil {
 		t.Fatalf("RetrieveAPageProperty: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "RetrieveAPageProperty", out, last.Body, jsonOpts)
@@ -45952,7 +45912,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.GetBlockChildren(ctx, uuid.MustParse("3f188fcd-daf4-8130-9c71-f72c82d43983"), &GetBlockChildrenParams{
+	if out, err := c.GetBlockChildren(ctx, uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"), &GetBlockChildrenParams{
 		PageSize: 3,
 	}); err != nil {
 		t.Fatalf("GetBlockChildren: %v", err)
@@ -45965,7 +45925,7 @@ func TestClient_Interactions(t *testing.T) {
 	}
 
 	if out, err := c.ListComments(ctx, ListCommentsParams{
-		BlockID: uuid.MustParse("3f188fcd-daf4-8130-9c71-f72c82d43983"),
+		BlockID: uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"),
 	}); err != nil {
 		t.Fatalf("ListComments: %v", err)
 	} else {
@@ -46622,6 +46582,16 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
+	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("24806928-b2f1-4174-a3f2-73efbc5245a8"), &RetrieveAPageParams{}); err != nil {
+		t.Fatalf("RetrieveAPage: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveAPage", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveAPage: holds a value of an enum the specification does not list")
+		}
+	}
+
 	if out, err := c.RetrieveAPageProperty(ctx, uuid.MustParse("24806928-b2f1-4174-a3f2-73efbc5245a8"), "CQUf", &RetrieveAPagePropertyParams{}); err != nil {
 		t.Fatalf("RetrieveAPageProperty: %v", err)
 	} else {
@@ -47228,6 +47198,16 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
+	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("8f3459fa-242e-4913-89af-e488b5496c99"), &RetrieveAPageParams{}); err != nil {
+		t.Fatalf("RetrieveAPage: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveAPage", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveAPage: holds a value of an enum the specification does not list")
+		}
+	}
+
 	if out, err := c.RetrieveAPageProperty(ctx, uuid.MustParse("8f3459fa-242e-4913-89af-e488b5496c99"), "title", &RetrieveAPagePropertyParams{}); err != nil {
 		t.Fatalf("RetrieveAPageProperty: %v", err)
 	} else {
@@ -47313,6 +47293,16 @@ func TestClient_Interactions(t *testing.T) {
 
 		if out != nil && out.unknownEnum() {
 			t.Errorf("PostDatabaseQuery: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("3f188fcd-daf4-8186-9616-e12b8edac605"), &RetrieveAPageParams{}); err != nil {
+		t.Fatalf("RetrieveAPage: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveAPage", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveAPage: holds a value of an enum the specification does not list")
 		}
 	}
 

@@ -7590,7 +7590,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4ff64c39-b429-4c4d-bae2-84d79296ff88"
+            "example": "c8b57fef-a2a5-49a5-a818-4e6242fc3af0"
           },
           "next_cursor": {
             "oneOf": [
@@ -10212,7 +10212,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "dd0b011c-2bbe-4964-853e-df0f5d26f5c3"
+            "example": "0e3487fa-a452-41e3-8763-3f09ce01a295"
           },
           "next_cursor": {
             "oneOf": [
@@ -11826,7 +11826,7 @@
             "description": "The time when the database was last edited.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-05T18:33:33.129+00:00"
+            "example": "2026-10-15T18:39:30.997+00:00"
           },
           "data_sources": {
             "$ref": "#/components/schemas/dataSourceReferenceResponses"
@@ -11873,7 +11873,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "6b19f5ad-8e9a-4db4-b1a2-2c7724b49eeb"
+            "example": "66e8dcd1-11ff-472a-ad81-af73dae5c40d"
           }
         },
         "required": [
@@ -11886,6 +11886,7 @@
           "database_type",
           "in_trash",
           "is_locked",
+          "show_data_source_title",
           "created_time",
           "last_edited_time",
           "data_sources",
@@ -12050,7 +12051,7 @@
           {
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-05T20:37:00.000+00:00"
+            "example": "2026-12-04T19:12:00.000+00:00"
           }
         ]
       },
@@ -12293,11 +12294,11 @@
         "properties": {
           "synced_property_id": {
             "type": "string",
-            "example": "VN%3AD"
+            "example": "%3CXFp"
           },
           "synced_property_name": {
             "type": "string",
-            "example": "Sub"
+            "example": "Completions"
           }
         },
         "required": [
@@ -12393,7 +12394,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "53a445bc-1604-4983-8b01-b38de9a04add"
+            "example": "08b4f331-ba0f-4aa9-a627-227cefb9d46e"
           },
           "code": {
             "$ref": "#/components/schemas/ErrorCode"
@@ -12413,7 +12414,7 @@
               504,
               529
             ],
-            "example": 403
+            "example": 404
           }
         },
         "required": [
@@ -12454,7 +12455,7 @@
           "invalid_client",
           "test_env_error"
         ],
-        "example": "restricted_resource"
+        "example": "object_not_found"
       },
       "EventType": {
         "type": "object",
@@ -13470,7 +13471,7 @@
       "ID": {
         "type": "string",
         "format": "uuid",
-        "example": "3f088fcd-daf4-81f6-a4a8-d17c715bd706"
+        "example": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
       },
       "IconPageIcon": {
         "title": "Icon",
@@ -15196,9 +15197,9 @@
       "NotionVersion": {
         "type": "string",
         "enum": [
-          "2026-03-11"
+          "2026-12-01"
         ],
-        "example": "2026-03-11",
+        "example": "2026-12-01",
         "x-enum-varnames": [
           "Current"
         ]
@@ -15406,13 +15407,13 @@
             "description": "Date and time when this page was created.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-05T16:15:00.000Z"
+            "example": "2026-11-27T04:00:00.000Z"
           },
           "last_edited_time": {
             "description": "Date and time when this page was last edited.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-05T16:15:00.000Z"
+            "example": "2026-11-27T04:00:00.000Z"
           },
           "in_trash": {
             "description": "Whether the page is in trash.",
@@ -15429,7 +15430,7 @@
           "url": {
             "description": "The URL of the Notion page.",
             "type": "string",
-            "example": "https://app.notion.com/p/Clean-Up-3f088fcddaf481f6a4a8d17c715bd706"
+            "example": "https://app.notion.com/p/Daily-Learning-42588fcddaf4813ba889eda0b05a361f"
           },
           "public_url": {
             "description": "The public URL of the Notion page, if it has been published to the web.",
@@ -15487,7 +15488,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "9dabdf7c-7a2e-4613-b09c-518341277862"
+            "example": "e4f9bdc8-e933-44aa-b019-5452b597185f"
           }
         },
         "required": [
@@ -18460,7 +18461,7 @@
       "QueryCursor": {
         "description": "Where a query of a data source goes on: \"s:\" and two UUIDs, unlike the cursor of any other list.",
         "type": "string",
-        "example": "s:eacf2f7f-1426-4eb2-a5f1-d63a0bb76f59:3a388fcd-daf4-81f1-9d95-c45c25832f17"
+        "example": "s:f323aae0-9d5b-4c03-9204-cfd90ad00266:42c88fcd-daf4-8171-8afc-ecd215602814"
       },
       "QueryList": {
         "title": "Page Or Data Source",
@@ -18499,7 +18500,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b2c57706-ce0c-4e22-af55-e69a8f8ca5ad"
+            "example": "b89d1b6e-1942-4333-985e-92ae07225e35"
           }
         },
         "required": [
@@ -20872,19 +20873,19 @@
           },
           "rollup_property_name": {
             "type": "string",
-            "example": "Name"
+            "example": "Priority"
           },
           "relation_property_name": {
             "type": "string",
-            "example": "Equal relation"
+            "example": "Recurring"
           },
           "rollup_property_id": {
             "type": "string",
-            "example": "title"
+            "example": "EV`\\"
           },
           "relation_property_id": {
             "type": "string",
-            "example": "EUgY"
+            "example": "TIII"
           }
         },
         "required": [
@@ -21329,7 +21330,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "83cf200c-83a3-43ff-97f7-aeed99495975"
+            "example": "576c7489-1698-4150-b1d6-d2514f6e0913"
           }
         },
         "required": [
@@ -22571,7 +22572,8 @@
             "description": "The name of the configured default status option, or null when no default is configured. Read-only.",
             "oneOf": [
               {
-                "type": "string"
+                "type": "string",
+                "example": "I've taken a look"
               },
               {
                 "type": "null"
@@ -22587,6 +22589,7 @@
           }
         },
         "required": [
+          "default_option",
           "options",
           "groups"
         ],
@@ -23422,7 +23425,7 @@
             "description": "The actual text content of the text.",
             "type": "string",
             "maxLength": 2000,
-            "example": "Clean Up"
+            "example": "Daily Learning"
           },
           "link": {
             "description": "An object with information about any inline link in this text, if included.",
@@ -23457,9 +23460,6 @@
             ]
           }
         },
-        "required": [
-          "url"
-        ],
         "additionalProperties": false
       },
       "TextRichTextItemText": {
@@ -25963,7 +25963,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ec54f26e-9c42-4b5d-9439-5282caeb8bbc"
+            "example": "9cd29d9b-6d0f-4735-a1ff-4ccf4a72172b"
           },
           "next_cursor": {
             "oneOf": [
@@ -26099,7 +26099,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "d7399d28-607b-466f-b6c8-1229b2d2243d"
+            "example": "404d41e7-5302-49fa-8559-d21276d12796"
           },
           "next_cursor": {
             "oneOf": [
@@ -26562,7 +26562,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "d7c1b2cf-3d13-43e0-bc1a-bd10c38ca9f4"
+            "example": "e6f2dfa5-fd7e-424b-861f-5e1a8601c748"
           }
         },
         "required": [
@@ -26837,7 +26837,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "8d7abf1d-07aa-4880-965b-66a8d33cc4bc"
+            "example": "3c3b52e2-3e03-44d8-9b88-99d5d68a76a3"
           }
         },
         "required": [
@@ -26950,7 +26950,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "55f397dd-95bc-43bd-91b2-81ee5696d5de"
+            "example": "c24e6778-47a5-48ab-93d1-ae97eefc786e"
           }
         },
         "required": [
@@ -27006,7 +27006,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "79f94581-e75b-4e44-9f54-1fa468dddd87"
+            "example": "aaa927e0-d353-4b60-a4c4-dfec723bee1b"
           }
         },
         "required": [
@@ -27071,7 +27071,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b12e4834-2001-415d-b7fe-7fbcd64042a1"
+            "example": "d384f734-3bc7-47fc-b22b-d2a86298761d"
           }
         },
         "required": [
@@ -27216,7 +27216,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "c8cc2d53-6dec-49ad-8b1b-5f8ac857e583"
+            "example": "159025a2-9553-424b-9922-81c714026d1e"
           }
         },
         "required": [
@@ -27539,7 +27539,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ac8ba929-0cc5-47d2-a833-a51ba0084392"
+            "example": "c1bdcdeb-beb0-4121-a7fd-dcb95d642663"
           }
         },
         "required": [
@@ -27602,7 +27602,7 @@
           "last_edited_time": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-05T18:33:00.000Z"
+            "example": "2026-10-15T18:39:00.000Z"
           },
           "last_edited_by": {
             "$ref": "#/components/schemas/PartialUser"
@@ -27616,7 +27616,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "5c006015-9c07-43fa-9af9-5c1927091a8d"
+            "example": "cfb64906-990f-4004-b3d6-725eb3d9ea99"
           }
         },
         "required": [
@@ -27681,7 +27681,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "056ec69b-4fcc-4c54-b4f9-9d858d798650"
+            "example": "fc58818c-1989-4bdf-937b-b195f2499c31"
           }
         },
         "required": [
@@ -27746,7 +27746,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "11e4987e-7d30-46b2-a172-403eac120110"
+            "example": "389360d0-605c-4df9-9879-7c1df934e3ff"
           }
         },
         "required": [
@@ -27811,7 +27811,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "817283f4-f441-43bb-8b83-e94467a187f1"
+            "example": "9c359e9a-e3c8-4c63-8d6e-804779afb690"
           }
         },
         "required": [
@@ -27876,7 +27876,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "edd63b56-040e-4c02-9dad-e6f21c4412bc"
+            "example": "ed20499e-6530-46f0-84a1-725655c0aac1"
           }
         },
         "required": [
@@ -28149,7 +28149,8 @@
         "required": [
           "has_column_header",
           "has_row_header",
-          "table_width"
+          "table_width",
+          "merged_cells"
         ]
       },
       "contentWithTableRowResponse": {
@@ -28219,7 +28220,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "5fc45978-216f-488d-bd4a-82995cc4a8f0"
+            "example": "34016bca-fdf5-4088-b4cc-eb0d806ee3ce"
           }
         },
         "required": [
@@ -28290,7 +28291,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "9cc81438-48ec-4e34-a5ae-406e8f9b5ae3"
+            "example": "7805bee0-6252-4bfd-a615-33033d9ba40b"
           }
         },
         "required": [
@@ -28312,7 +28313,7 @@
           "created_time": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-05T16:15:00.000Z"
+            "example": "2026-12-04T17:15:00.000Z"
           }
         },
         "required": [
@@ -28620,7 +28621,7 @@
             "description": "The time when the data source was last edited.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-05T18:33:00.000Z"
+            "example": "2026-10-15T18:39:00.000Z"
           },
           "created_by": {
             "description": "The user who created the data source.",
@@ -28683,7 +28684,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "965fe607-d7ec-44db-a8a5-2163d52a926b"
+            "example": "d923a12b-1db9-4a09-abc0-cda81f71357a"
           }
         },
         "required": [
@@ -28852,7 +28853,7 @@
             "description": "The time when the view was last edited.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-05T18:33:33.129+00:00"
+            "example": "2026-10-15T18:39:30.997+00:00"
           },
           "url": {
             "description": "Canonical deep link to the view in Notion.",
@@ -28948,7 +28949,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "030fec8e-5ed9-4910-8422-724cbcbf6218"
+            "example": "a8c2c0af-f056-4a57-9366-9cc58e4922d4"
           }
         },
         "required": [
@@ -29181,7 +29182,8 @@
             "oneOf": [
               {
                 "type": "integer",
-                "minimum": 1
+                "minimum": 1,
+                "example": 1
               },
               {
                 "type": "null"
@@ -29191,7 +29193,8 @@
         },
         "required": [
           "database_id",
-          "data_source_id"
+          "data_source_id",
+          "limit"
         ],
         "additionalProperties": false
       },
@@ -29442,7 +29445,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "7cf7bf55-0697-4838-883a-7f492e3b48c2"
+            "example": "1250e25e-f122-4b1e-a4e0-1c99fbde3cf9"
           }
         },
         "required": [
@@ -29587,7 +29590,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a95a2689-353d-478d-ad0f-41b86c78b338"
+            "example": "040ddbcf-129a-47d7-b1ce-2f424cc1b12e"
           }
         },
         "required": [
@@ -29664,7 +29667,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "d3a7aa48-176e-4d30-9a75-fb9f9edaaa3f"
+            "example": "f81a14cd-a391-4443-8f13-90e04e218223"
           }
         },
         "required": [
@@ -29748,7 +29751,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1af2a67e-45f9-4457-a8ee-24eddb68bf58"
+            "example": "8287abc6-399b-4670-a513-4f86c11a8ebf"
           }
         },
         "required": [
@@ -29844,7 +29847,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "c51d1c77-02c6-4688-b962-5f44d9d19e3b"
+            "example": "88af200e-ff75-4640-a4c4-697a7ba5e43a"
           }
         },
         "required": [
@@ -30039,7 +30042,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "3d8bbc49-bcfc-4de5-a246-5ba2b5de1c3c"
+            "example": "dfb62a09-1414-4fa9-9fef-91e3affdce17"
           }
         },
         "required": [
@@ -30383,7 +30386,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "87bab925-29e6-450c-a6c5-5290074809a6"
+            "example": "1a51ee34-779a-4af2-b1d2-68328fa8a18d"
           }
         },
         "required": [
@@ -30611,7 +30614,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "2d0ce657-eb2f-4343-8fe9-83b55fe695b4"
+            "example": "2019e480-4d8b-4df3-a519-f8c4b65e2df0"
           }
         },
         "required": [
@@ -30898,7 +30901,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "6be91df4-940f-467c-9cd5-7130de3f0423"
+            "example": "7d674bb5-13be-40e0-b6af-0e905d4c27a6"
           }
         },
         "required": [
@@ -30963,7 +30966,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "fbfc6384-3719-466a-bc86-bddb77a2a91c"
+            "example": "cd4f28c0-74b3-4bbd-a69a-e5efd52d3530"
           }
         },
         "required": [
@@ -31028,7 +31031,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e708f0fc-9082-4e99-a9f0-857c39016748"
+            "example": "baf74ef5-9fb1-4811-aaf4-743b91a997ac"
           }
         },
         "required": [
@@ -31093,7 +31096,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a75c1afb-15da-4867-939b-3b92e00cc5f1"
+            "example": "3f5d8fe5-91ff-4626-b5d2-c404c1a9670d"
           }
         },
         "required": [
@@ -31136,7 +31139,7 @@
           "id": {
             "description": "ID of a FileUpload object that has the status `uploaded`.",
             "type": "string",
-            "example": "%3ANHe"
+            "example": "title"
           }
         },
         "required": [
@@ -31198,7 +31201,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "cdb3c52e-4ca3-4160-bf26-7d9730e58609"
+            "example": "773b0dbc-1ad1-495e-889e-f483920b8f50"
           }
         },
         "required": [
@@ -31221,13 +31224,13 @@
           "url": {
             "description": "The URL of the file.",
             "type": "string",
-            "example": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4665ZLEVMQG%2F20261006%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261006T095351Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjECkaCXVzLXdlc3QtMiJHMEUCIQDbpyCe0wa3EesY5yE6UgB4ZO6R6XwlZQeaoP%2BvRildiQIgLeS8O7JaikJH1nXWfKhYhDtaZLwCduLbzsA%2FqTsmfvAqiAQI8f%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDALvTYGxLorJTKZ4fircA%2FxI25W9F5mPvy9EAGLgBvxRbKEDwDuBjimmm28wqqJVN%2BD%2Fto9pzrBT%2Bn6HD7pUtSpzxZocsFWDWpkY8czRUgqPiFgG4w5sLdGvkRrgEIU3lWYVc2d5UrFeKo%2BP6vDPi%2BH8vbmqyTgt21NqDqDYTu0IteI9plmQyCNCc8ojNRF1%2BB1A%2F9r0%2FRIIfOgyYyu7L32HO4U7JDxsBRuWaPr7H5UfEGpvJlESuY6Ch%2Bdnnr3KeDjw5fOvQ3j7BWFr1eJ54TEuBR7I1WtilHtRTIa3CTwNuCKzVi%2FqmrRw8tpIfFvs9JRL%2F0JJ0vmM%2BmtWNxeKR4W2JQgZ9Z1nZXb7fyz%2F80OeZCpjzEZMLQhlVy23%2FF8W2mhvwJYGZvO6n52ZdykAkopzJAbu7OrhKWc0S%2F4tOv3h%2BSquHcvVaLTIiFkCFDk6ut%2FBV3yHNOZXLikWXKNca1H7jNFgcwKUzl5i4q7UhJ34Uab9YW9h0s1ahbDfnw5vOLiAPuYCm02M%2BxbTdStmxPg0BwyLyihpCX0xDDlEcfot8GtMn1y5p%2BwwZiSU0cSEEvDrUp25sxmuv6e1erGXoTxoJv2flWIUglztyjwUn%2BZ3O1zmP1l5kbAcoD0hV1pTM9cjaaxXLOo0W%2Fs%2BML%2FyktYGOqUByGFjwHvaaEd0II48CxjIcg3B%2B5an8osDYkvLH3ldZLRGx6tGvwlqpr14y21hQ5IaqHlMvRW%2FRRpx30dPescfWlAwPEVHMnId%2BlnX3zkiX6YZOOnGljDJtNdNtyB80LG7UxoMe19%2FVUomixlH2BTiWSYhVv0CEg4w8bpZ39Qqo1XNBFjgkmdUgWxJn64FzRZ06XU8y01WBQWCUAVO%2B1TftTAe3qdo&X-Amz-Signature=1a6706d1a1bbea93f7913940db1d3fc95f37eb196a0f230f9b766801a8210902&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+            "example": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4666X6MP3AR%2F20261204%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T191246Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjELv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIQC0eEz6j47v6j%2Ba80p3%2FIG5mlsqBUDyKU6agBxMcgpVzAIgTBKnTUBMkKUTJInMLEtvnyzMns0I1K%2FCgpSqKh%2Fk988qiAQIg%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDHI9djYEFnQzt5wn9CrcA8LmCw0MECAVsdOZOSN5cg0zAPE1uWpfy6aPQ71%2Fet9snLzPL%2F8OIZ3Aw4vnfFY34U8hguZWiwybaOZGr0xVdWVk5DeY8kfrQfeJkaPJ6uKbaXCg86I5jvRvfjH6bzkT5rxVv6qPHNdfL76ZMvTYfuu%2F0LRSRX0sEvGkIgJEzP23BXSJsNYQ1bD2p0y2i0F6IVREXVsCnL6BGlLwb94c49ddPfJj9lpBxAJERxrVK8usDZIbpDWnaRzrQVwW25x%2BnAV6BSLld4W4es16vwei%2FHvJxZ6R94fF%2FiI4BY7dplWpWWjfKn7TPFvO0pu2F5%2FsS%2FDumdjChJSb8rhiSQnD0%2BF%2BSRBnj960KTFJBukXr4bCVosPjNczb%2FZ9zzR2950GCUxCKyFy8%2FBOkF6parMAILyr9gdl34DSytN3yXEu8o3hldrqmGKc96mmTZdNpbzZjO0MQqJ3Z23m%2BR8%2FC%2FJ3NxQ0z1UhAskyNXYhI3TNnTAjFfspm6p3uOLGVGEybH%2BO73Hrn8U7k9Fcd4ZTTHLYOlW1dgUbpo2tl4b72wKMFIPlMijwBroAaefnvsCPrM6kc4m9ZwarTrdghk8bPxQA4vIEnoIJVkhI06okcxiqmsmZUk67sUJ30XpLbO90MP2LzNgGOqUBiYSJqFJIb%2FvNbwIGgrZ%2F2vXC9jYcPKlcAG0Nd0TFECLyKCjPyAhkmZxTrZxZMx8ZGQwdxVNDXAfRnW8vwnxCP8bPf6tAPS7nFm7O5sBHnDeGLnZwwqQJZi%2Fh%2FG9q8PUsaaQ2chwlsWx45j7jSouX5LdZJckZMT%2BF4KLKzpNJCPfMTAQoE3QtYfk0xil5rTq3UUROgCwuH7VayUDL7AR4MQfh2zcG&X-Amz-Signature=dfb43b940a949046dbb67978fac92c71f5f9073bbf135ee179b009d4ad2e8f6a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
           },
           "expiry_time": {
             "description": "The time when the URL will expire.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-06T10:53:51.686Z"
+            "example": "2026-12-04T20:12:46.282Z"
           }
         },
         "required": [
@@ -31316,7 +31319,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1d25df0e-54ac-4d9a-8ec0-70e53a3d166c"
+            "example": "d55c7cb8-84cb-44ed-b18a-3322b9d7617d"
           }
         },
         "required": [
@@ -31387,7 +31390,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "0c113d5e-eecc-4f5a-b109-1fc8f9b9128b"
+            "example": "70750aed-e344-4851-ac9c-a0282fe74fd2"
           }
         },
         "required": [
@@ -31465,7 +31468,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ac60eb83-db91-4e36-bceb-bd4b51fb6908"
+            "example": "042b8c04-6157-4a0e-aaac-5ea89b9bca87"
           }
         },
         "required": [
@@ -31591,7 +31594,7 @@
           "last_edited_time": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-06T09:43:00.000Z"
+            "example": "2026-12-04T16:48:00.000Z"
           },
           "last_edited_by": {
             "$ref": "#/components/schemas/PartialUser"
@@ -31605,7 +31608,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "6d22c47b-f3f4-4e07-88a5-50a10410cf4e"
+            "example": "e847589b-7853-4bcb-8015-521d69a8105a"
           }
         },
         "required": [
@@ -31684,7 +31687,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "f0ccd0a3-272a-40e8-815d-4b6072eb732b"
+            "example": "592a012c-b6d9-4823-af19-86ed889edc22"
           }
         },
         "required": [
@@ -31848,7 +31851,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "fd20bf8f-ffc0-4f29-b86d-cc44d0b3a66e"
+            "example": "4a9fe265-2d21-40b0-a9c1-85a00908d7c5"
           }
         },
         "required": [
@@ -31960,7 +31963,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4db3b553-803f-4966-bb02-767d3f5ee846"
+            "example": "4636bcb5-5c2b-4ac4-81b9-e2e838379904"
           }
         },
         "required": [
@@ -32209,7 +32212,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "9c41796f-90a8-4133-8bd2-48a99bf3d370"
+            "example": "af24bac0-ff85-4e76-8dd7-eb96df1a8e8e"
           }
         },
         "required": [
@@ -32232,8 +32235,7 @@
             "oneOf": [
               {
                 "type": "number",
-                "format": "double",
-                "example": 31.299999
+                "example": 9
               },
               {
                 "type": "null"
@@ -32303,7 +32305,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "951fecc2-8884-44f8-959f-b11daedf5cd0"
+            "example": "c86013cd-f34b-4e77-a98f-d10ab78dbfa5"
           }
         },
         "required": [
@@ -32774,7 +32776,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "7cf8c0d3-605d-4446-9661-47a60a8bf562"
+            "example": "f4cdbec0-7fa8-4121-aae6-e51446e85c9c"
           }
         },
         "required": [
@@ -33172,7 +33174,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "18430cfa-5526-469e-8d30-62627568ec37"
+            "example": "7e2b74fd-1388-4a12-b299-196f5340fe1f"
           }
         },
         "required": [
@@ -33368,7 +33370,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "910f0047-8546-4903-be20-96cafbd6840f"
+            "example": "83fd360e-b9ba-4208-a0ed-1eab20a26976"
           }
         },
         "required": [
@@ -33443,7 +33445,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ea86c0f6-9b98-45ff-8804-c470c0d3d557"
+            "example": "69a607e4-1bdb-46e1-ae1d-24a7a083c9a9"
           }
         },
         "required": [
@@ -33457,20 +33459,15 @@
         "type": "object",
         "properties": {
           "lat": {
-            "type": "number",
-            "format": "double",
-            "example": 52.52
+            "type": "number"
           },
           "lon": {
-            "type": "number",
-            "format": "double",
-            "example": 13.405
+            "type": "number"
           },
           "name": {
             "oneOf": [
               {
-                "type": "string",
-                "example": "Berlin"
+                "type": "string"
               },
               {
                 "type": "null"
@@ -33744,7 +33741,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4931a1d0-3987-4d2f-b1f8-bd0afb985069"
+            "example": "dee55188-b130-4703-8296-aec2fa79cc74"
           }
         },
         "required": [
@@ -33796,7 +33793,7 @@
           },
           "message": {
             "type": "string",
-            "example": "Insufficient permissions for this endpoint."
+            "example": "Could not find page with ID: 00000000-0000-0000-0000-000000000000. Make sure the relevant pages and databases are shared with your integration \"Fae\"."
           },
           "additional_data": {
             "type": "object",
@@ -33862,7 +33859,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "8f3879c2-882e-4eca-a576-140b1c84c1f6"
+            "example": "255aa745-78d7-47f4-bb52-89fcc306d714"
           }
         },
         "required": [
@@ -34093,7 +34090,7 @@
           "plain_text": {
             "description": "The plain text content of the rich text object, without any styling.",
             "type": "string",
-            "example": "Clean Up"
+            "example": "Daily Learning"
           },
           "href": {
             "description": "A URL that the rich text object links to or mentions.",
@@ -34422,7 +34419,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "8c9610aa-70e9-4061-a863-b13b4623ce59"
+            "example": "9469040a-5e5b-4ee6-af8f-456877354970"
           }
         },
         "required": [
@@ -34809,7 +34806,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e87b32be-8368-4545-9b25-46fbb9e47494"
+            "example": "6fb39870-9cf4-4f60-bc02-79ad91a82db1"
           }
         },
         "required": [
@@ -34896,7 +34893,7 @@
             "oneOf": [
               {
                 "type": "string",
-                "example": "6h 53m"
+                "example": "9"
               },
               {
                 "type": "null"
@@ -34992,7 +34989,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "29240ab7-a591-40a4-81a7-a19fc5a6e873"
+            "example": "88d25e79-7999-4e8d-82a1-bb8393b1f989"
           }
         },
         "required": [
@@ -35057,7 +35054,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "80776380-c302-47b1-924a-f26fa1225204"
+            "example": "dfd05ff7-381a-4bb3-90cc-780791149baf"
           }
         },
         "required": [
@@ -35204,7 +35201,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "edcc6223-ff9e-49fe-a934-2187df21421b"
+            "example": "0382da14-5ee4-4c56-8685-d3d3e532ca47"
           }
         },
         "required": [
@@ -35302,7 +35299,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "601b320d-59a7-47b0-b705-1c8ceaeb554f"
+            "example": "a9e9eb53-0901-4acc-8948-827c50919bdf"
           }
         },
         "required": [
@@ -35390,7 +35387,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "f89b1975-1599-48c2-9230-19dd034b0a48"
+            "example": "ab07b8b5-3961-431a-a288-81ba627c468b"
           }
         },
         "required": [
@@ -35914,7 +35911,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "059af09c-a47e-4d77-ac70-cc537ee9b1c6"
+            "example": "4698a914-472b-452f-9495-65bb18ad2b6a"
           }
         },
         "required": [
@@ -35979,7 +35976,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "aa0180ff-4546-4db3-af5b-17140d25823a"
+            "example": "83c52085-1bcc-4730-9880-3e6b67d2a915"
           }
         },
         "required": [
@@ -36017,7 +36014,10 @@
           "recording": {
             "$ref": "#/components/schemas/TranscriptionRecording"
           }
-        }
+        },
+        "required": [
+          "is_full_page"
+        ]
       },
       "TranscriptionCalendarEvent": {
         "type": "object",
@@ -36109,7 +36109,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4b747e00-ae08-4ddd-8e10-60f7680c416e"
+            "example": "977ff69c-68b5-4f34-b3f2-63f069b0f6ee"
           }
         },
         "required": [
@@ -36218,7 +36218,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "73ec65cb-3789-464f-874c-db67b94e3a2d"
+            "example": "1b058821-f73b-48fc-b3d5-8d03fec5c931"
           }
         },
         "required": [
@@ -36315,7 +36315,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "549c7911-b141-4bed-82c6-abdcb0866bc2"
+            "example": "522fa115-c656-47b6-83ee-db0becdb5253"
           }
         },
         "required": [
@@ -36625,7 +36625,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1436ce54-41ea-41f8-8ed5-0363243cb4c1"
+            "example": "45697e83-ddf0-4183-8c80-1e9c595880cd"
           }
         },
         "required": [
