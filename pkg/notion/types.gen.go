@@ -12718,8 +12718,6 @@ type InitialDataSource struct {
 type InsertContent struct {
 	// The Markdown content to insert into the page, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).
 	Content string `json:"content"`
-	// Deprecated: use `position` with `{"type":"after_content","anchor":"..."}` instead. Selection of existing content to insert after, using the ellipsis format ("start text...end text"). Cannot be combined with `position`.
-	After string `json:"after,omitzero"`
 	// Where to insert the content. Use `{"type":"start"}` to prepend or `{"type":"end"}` to append. Use `{"type":"after_content","anchor":"..."}` or `{"type":"before_content","anchor":"..."}` to insert next to the block that the anchor matches; anchored positions require `markdown_version: "v2"`. Omit to append at the end of the page.
 	Position InsertContentPosition `json:"position,omitzero"`
 }
@@ -13614,14 +13612,13 @@ func (v *MarkdownEditInsertContentInsertContentPositionBeforeContent) unmarshalJ
 type MarkdownVersion string
 
 const (
-	MarkdownVersionV1 MarkdownVersion = "v1"
 	MarkdownVersionV2 MarkdownVersion = "v2"
 )
 
 // Valid indicates whether the value is a known member of the MarkdownVersion enum.
 func (e MarkdownVersion) Valid() bool {
 	switch e {
-	case MarkdownVersionV1, MarkdownVersionV2:
+	case MarkdownVersionV2:
 		return true
 	default:
 		return false
@@ -23196,16 +23193,6 @@ type ReplaceContent struct {
 	AllowDeletingContent *bool `json:"allow_deleting_content,omitzero"`
 }
 
-// Replace a range of content in the page.
-type ReplaceContentRange struct {
-	// The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).
-	Content string `json:"content"`
-	// Selection of existing content to replace, using the ellipsis format ("start text...end text").
-	ContentRange string `json:"content_range"`
-	// Set to true to allow the operation to delete child pages or databases. Defaults to false.
-	AllowDeletingContent *bool `json:"allow_deleting_content,omitzero"`
-}
-
 // RequestStatus defines a model
 type RequestStatus struct {
 	Type             StatusType       `json:"type"`
@@ -31716,8 +31703,6 @@ type UpdatePageMarkdown struct {
 	Type            UpdatePageMarkdownType `json:"type"`
 	// Insert new content into the page.
 	InsertContent *InsertContent `json:"insert_content,omitzero"`
-	// Replace a range of content in the page.
-	ReplaceContentRange *ReplaceContentRange `json:"replace_content_range,omitzero"`
 	// Update specific content using search-and-replace operations.
 	UpdateContent *UpdateContent `json:"update_content,omitzero"`
 	// Replace the entire page content with new markdown.
@@ -31728,10 +31713,9 @@ type UpdatePageMarkdown struct {
 type UpdatePageMarkdownType string
 
 const (
-	UpdatePageMarkdownTypeInsertContent       UpdatePageMarkdownType = "insert_content"
-	UpdatePageMarkdownTypeReplaceContentRange UpdatePageMarkdownType = "replace_content_range"
-	UpdatePageMarkdownTypeUpdateContent       UpdatePageMarkdownType = "update_content"
-	UpdatePageMarkdownTypeReplaceContent      UpdatePageMarkdownType = "replace_content"
+	UpdatePageMarkdownTypeInsertContent  UpdatePageMarkdownType = "insert_content"
+	UpdatePageMarkdownTypeUpdateContent  UpdatePageMarkdownType = "update_content"
+	UpdatePageMarkdownTypeReplaceContent UpdatePageMarkdownType = "replace_content"
 )
 
 // Valid indicates whether the value is a known member of the UpdatePageMarkdownType enum.
@@ -31742,10 +31726,9 @@ func (e UpdatePageMarkdownType) Valid() bool {
 
 // tagsOfUpdatePageMarkdown holds, for each value of type, the members of its alternative's own, each with how it is needed.
 var tagsOfUpdatePageMarkdown = map[string]map[string]union.TagNeed{
-	"insert_content":        {"insert_content": union.TagRequired},
-	"replace_content_range": {"replace_content_range": union.TagRequired},
-	"update_content":        {"update_content": union.TagRequired},
-	"replace_content":       {"replace_content": union.TagRequired},
+	"insert_content":  {"insert_content": union.TagRequired},
+	"update_content":  {"update_content": union.TagRequired},
+	"replace_content": {"replace_content": union.TagRequired},
 }
 
 // taggedMembers returns those of the members of an alternative's own that are set.
@@ -31753,9 +31736,6 @@ func (v *UpdatePageMarkdown) taggedMembers() []string {
 	var set []string
 	if v.InsertContent != nil {
 		set = append(set, "insert_content")
-	}
-	if v.ReplaceContentRange != nil {
-		set = append(set, "replace_content_range")
 	}
 	if v.UpdateContent != nil {
 		set = append(set, "update_content")

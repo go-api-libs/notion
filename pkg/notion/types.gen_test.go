@@ -765,7 +765,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("MapViewConfigHeight(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []MarkdownVersion{MarkdownVersionV1, MarkdownVersionV2} {
+	for _, v := range []MarkdownVersion{MarkdownVersionV2} {
 		if !v.Valid() {
 			t.Errorf("MarkdownVersion %v: not valid", v)
 		}
@@ -1635,7 +1635,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("UpdateAgentStatus(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []UpdatePageMarkdownType{UpdatePageMarkdownTypeInsertContent, UpdatePageMarkdownTypeReplaceContentRange, UpdatePageMarkdownTypeUpdateContent, UpdatePageMarkdownTypeReplaceContent} {
+	for _, v := range []UpdatePageMarkdownType{UpdatePageMarkdownTypeInsertContent, UpdatePageMarkdownTypeUpdateContent, UpdatePageMarkdownTypeReplaceContent} {
 		if !v.Valid() {
 			t.Errorf("UpdatePageMarkdownType %v: not valid", v)
 		}
@@ -5376,10 +5376,6 @@ func TestTagged_RoundTrip(t *testing.T) {
 
 	t.Run("UpdatePageMarkdown/insert_content", func(t *testing.T) {
 		apitest.RoundTrip(t, UpdatePageMarkdown{Type: "insert_content", InsertContent: new(InsertContent{})}, func(v UpdatePageMarkdown) bool { return v.Type == "insert_content" }, jsonOpts)
-	})
-
-	t.Run("UpdatePageMarkdown/replace_content_range", func(t *testing.T) {
-		apitest.RoundTrip(t, UpdatePageMarkdown{Type: "replace_content_range", ReplaceContentRange: new(ReplaceContentRange{})}, func(v UpdatePageMarkdown) bool { return v.Type == "replace_content_range" }, jsonOpts)
 	})
 
 	t.Run("UpdatePageMarkdown/update_content", func(t *testing.T) {

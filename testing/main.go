@@ -515,14 +515,15 @@ func send(ctx context.Context, c *http.Client, r cassette.Request) (int, []byte,
 }
 
 // sign gives each request the credentials and version of the API Notion asks for, before next, the recorder, sees
-// it: a recording keeps the headers a call was made with, the credentials masked.
+// it: a recording keeps the headers a call was made with, the credentials masked. The client sends the version the
+// recordings were made with, so it moves to another when they are recorded anew.
 type sign struct{ next http.RoundTripper }
 
 // RoundTrip implements [http.RoundTripper].
 func (s sign) RoundTrip(req *http.Request) (*http.Response, error) {
 	req = req.Clone(req.Context())
 	req.Header.Set("Authorization", "Bearer "+os.Getenv("NOTION_API_KEY"))
-	req.Header.Set("Notion-Version", "2026-03-11")
+	req.Header.Set("Notion-Version", "2026-12-01")
 
 	if req.Body != nil && req.Body != http.NoBody {
 		req.Header.Set("Content-Type", "application/json")

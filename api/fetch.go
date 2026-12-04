@@ -34,9 +34,6 @@ import (
 const (
 	pathOpenAPI     = "api/openapi.json"
 	schemaRefPrefix = "#/components/schemas/"
-	// notionVersion is the Notion-Version the client sends: the one the recordings were made with. A later version
-	// the specification lists changes what requests and responses mean, so moving to it takes new recordings.
-	notionVersion = "2026-03-11"
 )
 
 var isClaudeCode = os.Getenv("CLAUDECODE") != ""
@@ -631,16 +628,37 @@ func collectError(s *openapi.Schema, common string, codes, statuses *jsonSet) er
 	return nil
 }
 
-// pinVersion narrows the versions s lists to notionVersion, so the client sends it with every request instead of
-// asking for one. It fails if s no longer lists it.
+// pinVersion narrows the versions s lists to the one every recording was made with, so the client sends it with
+// every request instead of asking for one: a later version changes what requests and responses mean, so the client
+// moves to it when the recordings do, as testing records them. It fails if the recordings disagree, or if s no
+// longer lists their version.
 func pinVersion(s *openapi.Schema) error {
-	pinned, err := json.Marshal(notionVersion)
+	ias, err := cassette.InteractionsReadFile("api/interactions.json")
+	if err != nil {
+		return err
+	}
+
+	versions := map[string]bool{}
+	for _, ia := range ias {
+		if ia.Response.StatusCode != 0 { // the placeholder for the next interaction to record is yet to be made
+			versions[ia.Request.Headers.Get("Notion-Version")] = true
+		}
+	}
+
+	if len(versions) != 1 {
+		return fmt.Errorf("the recordings were made with Notion-Versions %q, want one",
+			slices.Sorted(maps.Keys(versions)))
+	}
+
+	version := slices.Collect(maps.Keys(versions))[0]
+
+	pinned, err := json.Marshal(version)
 	if err != nil {
 		return err
 	}
 
 	if !slices.ContainsFunc(s.Enum, func(v jsontext.Value) bool { return string(v) == string(pinned) }) {
-		return &errpath.ErrField{Field: "enum", Err: fmt.Errorf("%s is no longer listed", notionVersion)}
+		return &errpath.ErrField{Field: "enum", Err: fmt.Errorf("%s, of the recordings, is no longer listed", version)}
 	}
 
 	s.Enum = []jsontext.Value{pinned}
@@ -1027,6 +1045,93 @@ func resolved(s *openapi.Schema) *openapi.Schema {
 	}
 
 	return s
+}
+
+// markdownV2 leaves out of the client what Notion-Version 2026-12-01 rejects, as its upgrade guide asks of a client
+// still on 2026-03-11 too, so that it works the same on both: markdown_version is always v2, Notion-flavored
+// Markdown, instead of v1, enhanced markdown; Update page markdown has no replace_content_range, for update_content;
+// and insert_content has no after, for a position anchored at a block. It fails on a specification that no longer
+// holds what it removes. See https://developers.notion.com/guides/get-started/upgrade-guide-2026-12-01.
+func markdownV2(doc *openapi.Document) error {
+	v1, v2 := jsontext.Value(`"v1"`), jsontext.Value(`"v2"`)
+
+	onlyV2 := func(s *openapi.Schema) error {
+		if len(s.Enum) != 2 || string(s.Enum[0]) != string(v1) || string(s.Enum[1]) != string(v2) {
+			return fmt.Errorf("markdown_version: enum is %s, want v1 and v2", s.Enum)
+		}
+
+		s.Enum = []jsontext.Value{v2}
+
+		return nil
+	}
+
+	var errs []error
+
+	versions := 0
+
+	edit.WalkSchemas(doc, func(s *openapi.Schema) {
+		if v, ok := s.Properties["markdown_version"]; ok {
+			versions++
+
+			errs = append(errs, onlyV2(v))
+		}
+	})
+
+	for _, path := range doc.Paths {
+		for _, op := range path.Operations {
+			for _, p := range op.Parameters {
+				if p.Value != nil && p.Value.Name == "markdown_version" {
+					versions++
+
+					errs = append(errs, onlyV2(p.Value.Schema))
+				}
+			}
+		}
+	}
+
+	if versions == 0 {
+		errs = append(errs, errors.New("no markdown_version found"))
+	}
+
+	if err := errors.Join(errs...); err != nil {
+		return err
+	}
+
+	op := doc.Paths["/v1/pages/{page_id}/markdown"].Patch
+	if op == nil || op.RequestBody == nil || op.RequestBody.Value == nil {
+		return errors.New("PATCH /v1/pages/{page_id}/markdown: no request body")
+	}
+
+	body := op.RequestBody.Value.Content["application/json"]
+	if body == nil || body.Schema == nil || len(body.Schema.AllOf) != 2 {
+		return errors.New("PATCH /v1/pages/{page_id}/markdown: want a body of all of two schemas")
+	}
+
+	edits := &body.Schema.AllOf[1].OneOf
+	n := len(*edits)
+
+	*edits = slices.DeleteFunc(*edits, func(e *openapi.Schema) bool {
+		_, ok := e.Properties["replace_content_range"]
+		return ok
+	})
+
+	if len(*edits) != n-1 {
+		return errors.New("PATCH /v1/pages/{page_id}/markdown: no replace_content_range found")
+	}
+
+	for _, e := range *edits {
+		if insert, ok := e.Properties["insert_content"]; ok {
+			if _, ok := insert.Properties["after"]; !ok {
+				return errors.New("PATCH /v1/pages/{page_id}/markdown: insert_content has no after")
+			}
+
+			delete(insert.Properties, "after")
+
+			return nil
+		}
+	}
+
+	return errors.New("PATCH /v1/pages/{page_id}/markdown: no insert_content found")
 }
 
 // overlapAlternatives makes an anyOf of each oneOf whose alternatives are objects of the same properties, which differ
@@ -1654,6 +1759,10 @@ func fixOpenAPI() (*openapi.Document, error) {
 	}
 
 	if err := overlapAlternatives(doc); err != nil {
+		return nil, err
+	}
+
+	if err := markdownV2(doc); err != nil {
 		return nil, err
 	}
 

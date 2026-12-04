@@ -31,8 +31,9 @@ func main() {
 		log.Fatal(err)
 	}
 
-	// each time the entries are needed: pass &notion.PostDatabaseQueryParams{FilterProperties: ids} instead of nil to
-	// have Notion return only some properties
+	// each time the entries are needed. Notion returns only each entry's title, which is all this prints: pass
+	// &notion.PostDatabaseQueryParams{FilterProperties: names} instead of nil for other properties, the title among
+	// them, as a query returns only the properties it names.
 	for result, err := range c.PostDatabaseQueryAll(ctx, dataSourceID, nil, query) {
 		if err != nil {
 			log.Fatal(err)
