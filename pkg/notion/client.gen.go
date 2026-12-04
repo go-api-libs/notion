@@ -146,7 +146,7 @@ func (c *Client) GetSelf(ctx context.Context) (*User, error) {
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -235,7 +235,7 @@ func (c *Client) GetUser(ctx context.Context, userID ID) (*User, error) {
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -338,7 +338,7 @@ func (c *Client) GetUsers(ctx context.Context, params *GetUsersParams) (*UserLis
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -462,7 +462,7 @@ func (c *Client) PostPage(ctx context.Context, params *PostPageParams, body Post
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -589,7 +589,7 @@ func (c *Client) RetrieveAPage(ctx context.Context, pageID ID, params *RetrieveA
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -689,7 +689,7 @@ func (c *Client) PatchPage(ctx context.Context, pageID ID, params *PatchPagePara
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -785,7 +785,7 @@ func (c *Client) MovePage(ctx context.Context, pageID ID, body MovePage) (*PageO
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -894,7 +894,7 @@ func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyI
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -997,7 +997,7 @@ func (c *Client) RetrievePageMarkdown(ctx context.Context, pageID ID, params *Re
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1080,7 +1080,7 @@ func (c *Client) UpdatePageMarkdown(ctx context.Context, pageID ID, body UpdateP
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -1183,7 +1183,7 @@ func (c *Client) RetrieveAsyncTask(ctx context.Context, taskID string) (*Retriev
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1272,7 +1272,7 @@ func (c *Client) RetrieveABlock(ctx context.Context, blockID ID) (*BlockOrPartia
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1361,7 +1361,7 @@ func (c *Client) DeleteABlock(ctx context.Context, blockID ID) (*BlockOrPartial,
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1451,7 +1451,7 @@ func (c *Client) UpdateABlock(ctx context.Context, blockID ID, body UpdateABlock
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -1560,7 +1560,7 @@ func (c *Client) GetBlockChildren(ctx context.Context, blockID ID, params *GetBl
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1674,7 +1674,7 @@ func (c *Client) PatchBlockChildren(ctx context.Context, blockID ID, body PatchB
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -1769,7 +1769,7 @@ func (c *Client) RetrieveADataSource(ctx context.Context, dataSourceID ID) (*Dat
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -1859,7 +1859,7 @@ func (c *Client) UpdateADataSource(ctx context.Context, dataSourceID ID, body Up
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -1965,7 +1965,7 @@ func (c *Client) PostDatabaseQuery(ctx context.Context, dataSourceID ID, params 
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -2081,7 +2081,7 @@ func (c *Client) CreateADatabase(ctx context.Context, body CreateADatabase) (*Da
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -2194,7 +2194,7 @@ func (c *Client) ListDataSourceTemplates(ctx context.Context, dataSourceID ID, p
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2300,7 +2300,7 @@ func (c *Client) RetrieveDatabase(ctx context.Context, databaseID ID) (*Database
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2390,7 +2390,7 @@ func (c *Client) UpdateDatabase(ctx context.Context, databaseID ID, body UpdateD
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -2486,7 +2486,7 @@ func (c *Client) CreateDatabase(ctx context.Context, body CreateDatabase) (*Data
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -2592,7 +2592,7 @@ func (c *Client) PostSearch(ctx context.Context, params *PostSearchParams, body 
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -2722,7 +2722,7 @@ func (c *Client) ListComments(ctx context.Context, params ListCommentsParams) (*
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -2832,7 +2832,7 @@ func (c *Client) CreateAComment(ctx context.Context, body CreateAComment) (*Comm
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -2927,7 +2927,7 @@ func (c *Client) RetrieveComment(ctx context.Context, commentID ID) (*CommentOrP
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3016,7 +3016,7 @@ func (c *Client) DeleteAComment(ctx context.Context, commentID ID) (*CommentOrPa
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3106,7 +3106,7 @@ func (c *Client) UpdateAComment(ctx context.Context, commentID ID, body UpdateAC
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -3219,7 +3219,7 @@ func (c *Client) ListFileUploads(ctx context.Context, params *ListFileUploadsPar
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3333,7 +3333,7 @@ func (c *Client) CreateFile(ctx context.Context, body CreateFile) (*FileUpload, 
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -3429,7 +3429,7 @@ func (c *Client) UploadFile(ctx context.Context, fileUploadID ID, body UploadFil
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"multipart/form-data"},
 		},
@@ -3524,7 +3524,7 @@ func (c *Client) CompleteFileUpload(ctx context.Context, fileUploadID ID) (*File
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3613,7 +3613,7 @@ func (c *Client) RetrieveFileUpload(ctx context.Context, fileUploadID ID) (*File
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3720,7 +3720,7 @@ func (c *Client) ListCustomEmojis(ctx context.Context, params *ListCustomEmojisP
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3848,7 +3848,7 @@ func (c *Client) ListViews(ctx context.Context, params *ListViewsParams) (*ViewL
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -3962,7 +3962,7 @@ func (c *Client) CreateView(ctx context.Context, body CreateView) (*DataSourceVi
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -4057,7 +4057,7 @@ func (c *Client) RetrieveAView(ctx context.Context, viewID ID) (*DataSourceViewO
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4146,7 +4146,7 @@ func (c *Client) DeleteView(ctx context.Context, viewID ID) (*PartialDataSourceV
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4236,7 +4236,7 @@ func (c *Client) UpdateAView(ctx context.Context, viewID ID, body UpdateView) (*
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -4332,7 +4332,7 @@ func (c *Client) CreateViewQuery(ctx context.Context, viewID ID, body CreateView
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -4441,7 +4441,7 @@ func (c *Client) GetViewQueryResults(ctx context.Context, viewID ID, queryID ID,
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4554,7 +4554,7 @@ func (c *Client) DeleteViewQuery(ctx context.Context, viewID ID, queryID ID) (*D
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -4637,7 +4637,7 @@ func (c *Client) CreateMeetingNote(ctx context.Context, body CreateMeetingNote) 
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -4733,7 +4733,7 @@ func (c *Client) QueryMeetingNotes(ctx context.Context, body QueryMeetingNotes) 
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -4829,7 +4829,7 @@ func (c *Client) CreateMeetingNotePage(ctx context.Context, body CreateMeetingNo
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -4925,7 +4925,7 @@ func (c *Client) UpdateMeetingNotePage(ctx context.Context, meetingNoteID ID, bo
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -5021,7 +5021,7 @@ func (c *Client) QueryAgents(ctx context.Context, body QueryAgents) (*AgentList,
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -5146,7 +5146,7 @@ func (c *Client) GetAgent(ctx context.Context, agentID string, params *GetAgentP
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5235,7 +5235,7 @@ func (c *Client) DeleteAgent(ctx context.Context, agentID string) (*DeleteAgentO
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5318,7 +5318,7 @@ func (c *Client) UpdateAgent(ctx context.Context, agentID string, body UpdateAge
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -5427,7 +5427,7 @@ func (c *Client) GetAgentInsights(ctx context.Context, agentID string, params *G
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5519,7 +5519,7 @@ func (c *Client) UpdateAgentStatus(ctx context.Context, agentID string, body Age
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -5615,7 +5615,7 @@ func (c *Client) UpdateAgentCreditLimit(ctx context.Context, agentID string, bod
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -5704,7 +5704,7 @@ func (c *Client) AgentBatch(ctx context.Context, body AgentBatch) (*AgentBatchOk
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -5813,7 +5813,7 @@ func (c *Client) ListSkillsPlugins(ctx context.Context, params *ListSkillsPlugin
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -5919,7 +5919,7 @@ func (c *Client) GetPluginDirectory(ctx context.Context, id string) (*GetPluginD
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6001,7 +6001,7 @@ func (c *Client) GetSkillDirectory(ctx context.Context, id ID) (*GetSkillDirecto
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6084,7 +6084,7 @@ func (c *Client) UpdateSession(ctx context.Context, body UpdateSession) (*Cancel
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -6179,7 +6179,7 @@ func (c *Client) RetrieveSession(ctx context.Context, sessionID ID) (*Session, e
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 		},
 		Host:       u.Host,
@@ -6269,7 +6269,7 @@ func (c *Client) QuerySessions(ctx context.Context, body QuerySessions) (*Sessio
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -6385,7 +6385,7 @@ func (c *Client) QuerySessionEvents(ctx context.Context, sessionID ID, body Quer
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -6501,7 +6501,7 @@ func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSes
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -6597,7 +6597,7 @@ func (c *Client) CreateAToken(ctx context.Context, body CreateAToken) (*CreateAT
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.basic},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -6686,7 +6686,7 @@ func (c *Client) RevokeToken(ctx context.Context, body RevokeToken) (*RevokeToke
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.basic},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -6768,7 +6768,7 @@ func (c *Client) IntrospectToken(ctx context.Context, body RevokeToken) (*Intros
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.basic},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
@@ -6850,7 +6850,7 @@ func (c *Client) UploadSkill(ctx context.Context, id ID, body UploadSkill) (*Upl
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
-			"Notion-Version": []string{"2026-03-11"},
+			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"multipart/form-data"},
 		},

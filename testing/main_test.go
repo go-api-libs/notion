@@ -14,7 +14,8 @@ import (
 )
 
 // notion is a workspace as Notion answers for it, for the recorder to walk: the example page holds two paragraphs of
-// one shape, a heading, a subpage and a database, whose data source has an entry and a template. The first call of
+// one shape, a heading, a subpage and a database, whose data source has an entry and a template. A query lists an
+// entry with only its title, and a page has every property, as Notion-Version 2026-12-01 answers. The first call of
 // the bot's user is answered with a 429.
 type notion struct{ limited atomic.Bool }
 
@@ -50,8 +51,10 @@ func (n *notion) RoundTrip(req *http.Request) (*http.Response, error) {
 			`"filter":{"or":[{"or":[{"property":"Done","checkbox":{"equals":true}}]}]},"sorts":[]}`)
 	case path == "data_sources/"+dataSourceID.String()+"/query":
 		write(`{"results":[{"id":"` + boardEntry + `","properties":{"Name":{"id":"title"}}}]}`)
-	case path == "data_sources/"+childDS+"/query":
-		write(`{"results":[{"id":"` + row + `","properties":{"Name":{"id":"title"},"Done":{"id":"a%3Fb"}}}]}`)
+	case path == "data_sources/"+childDS+"/query": // only the title, as a query lists entries
+		write(`{"results":[{"id":"` + row + `","properties":{"Name":{"id":"title"}}}]}`)
+	case path == "pages/"+row:
+		write(`{"object":"page","id":"` + row + `","properties":{"Name":{"id":"title"},"Done":{"id":"a%3Fb"}}}`)
 	case path == "databases/"+childDB:
 		write(`{"object":"database","data_sources":[{"id":"` + childDS + `"}]}`)
 	case path == "data_sources/"+childDS+"/templates":
@@ -77,7 +80,7 @@ func (n *notion) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 // TestRun walks the workspace and records each call once: a block of each shape, the subpage, the database with its
-// data source, the properties of its entry and its template, and the board's view with its filter as a query takes
+// data source, its entry with each of its properties and its template, and the board's view with its filter as a query takes
 // it, unnested. The lists of blocks walked are not recorded, and a call Notion limits is made again.
 func TestRun(t *testing.T) {
 	transport := http.DefaultTransport
@@ -130,6 +133,7 @@ func TestRun(t *testing.T) {
 		"databases/" + childDB,
 		"data_sources/" + childDS,
 		"data_sources/" + childDS + "/templates",
+		"pages/" + row,
 		"pages/" + row + "/properties/title",
 		"pages/" + row + "/properties/a%3Fb",
 		"pages/" + template,
