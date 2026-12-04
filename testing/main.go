@@ -21,6 +21,7 @@ import (
 )
 
 var (
+	// TODO: don't rely on this anymore in favor of examplePageID, its databases, its views etc.
 	// https://app.notion.com/p/fae-tools/457d00dcfc3a4ddba42ffe376530bee0?v=cb3265bc5d5e488fbd8a69221c107915
 	dbID         = uuid.MustParse("457d00dcfc3a4ddba42ffe376530bee0")
 	dataSourceID = uuid.MustParse("9201f6db-2895-4450-9435-041541a181dd")
