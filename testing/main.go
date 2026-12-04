@@ -413,15 +413,13 @@ func (w *walker) templates(dataSourceID string) error {
 	return nil
 }
 
-// properties records each property of the first entry of a query, as the endpoint for one property returns it.
-// Notion gives property IDs already escaped for a URL.
+// properties records the first entry of a query, and each of its properties as the endpoint for one property returns
+// it. The entry is read again, since a query returns only the title of each entry it lists, and a page every property
+// it has. Notion gives property IDs already escaped for a URL.
 func (w *walker) properties(query []byte) error {
 	var list struct {
 		Results []struct {
-			ID         string `json:"id"`
-			Properties map[string]struct {
-				ID string `json:"id"`
-			} `json:"properties"`
+			ID string `json:"id"`
 		} `json:"results"`
 	}
 	if err := json.Unmarshal(query, &list); err != nil {
@@ -432,10 +430,24 @@ func (w *walker) properties(query []byte) error {
 		return nil
 	}
 
-	page := list.Results[0]
+	id := list.Results[0].ID
+
+	ia, err := w.record(get("pages/" + id))
+	if err != nil {
+		return err
+	}
+
+	var page struct {
+		Properties map[string]struct {
+			ID string `json:"id"`
+		} `json:"properties"`
+	}
+	if err := json.Unmarshal(ia.Response.Body, &page); err != nil {
+		return fmt.Errorf("decoding page %s: %w", id, err)
+	}
 
 	for _, name := range slices.Sorted(maps.Keys(page.Properties)) {
-		if _, err := w.record(get("pages/" + page.ID + "/properties/" + page.Properties[name].ID)); err != nil {
+		if _, err := w.record(get("pages/" + id + "/properties/" + page.Properties[name].ID)); err != nil {
 			return err
 		}
 	}
