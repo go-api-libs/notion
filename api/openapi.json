@@ -13535,11 +13535,6 @@
               "## New Section\n\nInserted content here."
             ]
           },
-          "after": {
-            "description": "Deprecated: use `position` with `{\"type\":\"after_content\",\"anchor\":\"...\"}` instead. Selection of existing content to insert after, using the ellipsis format (\"start text...end text\"). Cannot be combined with `position`.",
-            "type": "string",
-            "deprecated": true
-          },
           "position": {
             "$ref": "#/components/schemas/InsertContentPosition"
           }
@@ -14017,7 +14012,6 @@
         "description": "The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.",
         "type": "string",
         "enum": [
-          "v1",
           "v2"
         ]
       },
@@ -19720,31 +19714,6 @@
         },
         "required": [
           "new_str"
-        ]
-      },
-      "ReplaceContentRange": {
-        "description": "Replace a range of content in the page.",
-        "type": "object",
-        "properties": {
-          "content": {
-            "description": "The new Markdown content to replace the matched range, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).",
-            "type": "string",
-            "examples": [
-              "## Updated Section\n\nNew content replaces the old."
-            ]
-          },
-          "content_range": {
-            "description": "Selection of existing content to replace, using the ellipsis format (\"start text...end text\").",
-            "type": "string"
-          },
-          "allow_deleting_content": {
-            "description": "Set to true to allow the operation to delete child pages or databases. Defaults to false.",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "content",
-          "content_range"
         ]
       },
       "RequestStatus": {
@@ -25536,9 +25505,6 @@
             "$ref": "#/components/schemas/MarkdownEditInsertContent"
           },
           {
-            "$ref": "#/components/schemas/MarkdownEditReplaceContentRange"
-          },
-          {
             "$ref": "#/components/schemas/MarkdownEditUpdateContent"
           },
           {
@@ -25623,25 +25589,6 @@
           "type",
           "replace_content"
         ]
-      },
-      "MarkdownEditReplaceContentRange": {
-        "title": "Replace Content Range",
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `replace_content_range`",
-            "type": "string",
-            "const": "replace_content_range"
-          },
-          "replace_content_range": {
-            "$ref": "#/components/schemas/ReplaceContentRange"
-          }
-        },
-        "required": [
-          "type",
-          "replace_content_range"
-        ],
-        "deprecated": true
       },
       "MarkdownEditUpdateContent": {
         "title": "Update Content",
