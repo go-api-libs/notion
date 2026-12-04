@@ -6584,7 +6584,7 @@ func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSes
 	}
 }
 
-// Exchange an authorization code for an access and refresh token
+// Create a token
 //
 //	POST /oauth/token
 func (c *Client) CreateAToken(ctx context.Context, body CreateAToken) (*CreateATokenOk, error) {

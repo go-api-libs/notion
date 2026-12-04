@@ -34,6 +34,9 @@ import (
 const (
 	pathOpenAPI     = "api/openapi.json"
 	schemaRefPrefix = "#/components/schemas/"
+	// notionVersion is the Notion-Version the client sends: the one the recordings were made with. A later version
+	// the specification lists changes what requests and responses mean, so moving to it takes new recordings.
+	notionVersion = "2026-03-11"
 )
 
 var isClaudeCode = os.Getenv("CLAUDECODE") != ""
@@ -208,8 +211,8 @@ var exactNames = map[string]string{
 	"AgentListResultsItemOneOf0AgentType":                                "CustomAgentType",
 	"BotInfoResponseOwnerUserUser":                                       "BotOwnerUser",
 	"CreateACommentDisplayNameCustomCustom":                              "CustomDisplayName",
-	"CreateATokenOkOwnerUserUser":                                        "TokenOwnerUser",
-	"CreateATokenOkOwnerUserUserPersonPerson":                            "PersonEmail",
+	"CreateATokenOkAnyOf0OwnerUserUser":                                  "TokenOwnerUser",
+	"CreateATokenOkAnyOf0OwnerUserUserPersonPerson":                      "PersonEmail",
 	"IconPageIconIcon":                                                   "Noticon",
 	"MeetingNotesPropertyFilterFilter":                                   "MeetingNotesCondition",
 	"MeetingNotesPropertyFilterFilterOperatorOperator":                   "EmptyOperator", // is_empty or is_not_empty
@@ -227,6 +230,15 @@ var exactNames = map[string]string{
 	"QuerySessionEventsFilterOrItemOrItemOrItem":                         "SessionEventCondition",
 	"RelationPropertyConfigurationRelationAllOfDualPropertyDualProperty": "DualPropertyRequest",
 	"SessionEventListResultsItemSessionStatusStatus":                     "SessionEventStatus",
+
+	// the token answers, an authorization code's or refresh token's and a token exchange's, both with an owner, and
+	// the token exchange's request, named as the other grants are
+	"AuthorizationCodeOrRefreshTokenOwner":                      "CreateATokenOkOwner",
+	"CreateATokenAnyOfOwnerUser":                                "CreateATokenOkOwnerUser",
+	"CreateATokenAnyOfOwnerUserPerson":                          "CreateATokenOkOwnerUserPerson",
+	"CreateATokenAnyOfOwnerWorkspace":                           "CreateATokenOwnerWorkspace",
+	"CreateATokenOkUrn:ietf:params:oauth:tokenType:accessToken": "TokenExchange",
+	"CreateATokenUrn:ietf:params:oauth:grantType:tokenExchange": "CreateATokenTokenExchange",
 
 	// upstream's responses, whose names differ from the requests fetch builds only in case, as PageIconResponse holds
 	"contentWithRichTextColorAndIcon": "ContentWithRichTextColorAndIconResponse",
@@ -615,6 +627,23 @@ func collectError(s *openapi.Schema, common string, codes, statuses *jsonSet) er
 			}}}
 		}
 	}
+
+	return nil
+}
+
+// pinVersion narrows the versions s lists to notionVersion, so the client sends it with every request instead of
+// asking for one. It fails if s no longer lists it.
+func pinVersion(s *openapi.Schema) error {
+	pinned, err := json.Marshal(notionVersion)
+	if err != nil {
+		return err
+	}
+
+	if !slices.ContainsFunc(s.Enum, func(v jsontext.Value) bool { return string(v) == string(pinned) }) {
+		return &errpath.ErrField{Field: "enum", Err: fmt.Errorf("%s is no longer listed", notionVersion)}
+	}
+
+	s.Enum = []jsontext.Value{pinned}
 
 	return nil
 }
@@ -1696,12 +1725,18 @@ func fixOpenAPI() (*openapi.Document, error) {
 		return nil, err
 	}
 
-	notionVersion, ok := doc.Components.Parameters["notionVersion"]
+	version, ok := doc.Components.Parameters["notionVersion"]
 	if !ok {
 		return nil, errors.New("parameter notionVersion not found")
 	}
 
-	if err := nameEnum(notionVersion.Value.Schema, "Current"); err != nil {
+	if err := pinVersion(version.Value.Schema); err != nil {
+		return nil, &errpath.ErrField{Field: "components", Err: &errpath.ErrField{
+			Field: "parameters", Err: &errpath.ErrKey{Key: "notionVersion", Err: &errpath.ErrField{Field: "schema", Err: err}},
+		}}
+	}
+
+	if err := nameEnum(version.Value.Schema, "Current"); err != nil {
 		return nil, &errpath.ErrField{Field: "components", Err: &errpath.ErrField{
 			Field: "parameters", Err: &errpath.ErrKey{Key: "notionVersion", Err: &errpath.ErrField{Field: "schema", Err: err}},
 		}}

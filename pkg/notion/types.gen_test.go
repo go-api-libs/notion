@@ -35,7 +35,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("APITranscriptionStatus(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []APIVersion{APIVersionTwoZeroTwoTwo0628, APIVersionTwoZeroTwoFive0903, APIVersionTwoZeroTwoSix0311} {
+	for _, v := range []APIVersion{APIVersionTwoZeroTwoTwo0628, APIVersionTwoZeroTwoFive0903, APIVersionTwoZeroTwoSix0311, APIVersionTwoZeroTwoSix1201} {
 		if !v.Valid() {
 			t.Errorf("APIVersion %v: not valid", v)
 		}
@@ -853,6 +853,16 @@ func TestEnums_Valid(t *testing.T) {
 
 	if MentionRichTextItemResponseMentionType("not a member").Valid() {
 		t.Errorf("MentionRichTextItemResponseMentionType(%v): valid, though no member", "not a member")
+	}
+
+	for _, v := range []MissingProperties{MissingPropertiesAdd, MissingPropertiesOmit} {
+		if !v.Valid() {
+			t.Errorf("MissingProperties %v: not valid", v)
+		}
+	}
+
+	if MissingProperties("not a member").Valid() {
+		t.Errorf("MissingProperties(%v): valid, though no member", "not a member")
 	}
 
 	for _, v := range []MovePageParentType{MovePageParentTypePageID, MovePageParentTypeDataSourceID} {
@@ -2149,6 +2159,21 @@ func TestUnions_RoundTrip(t *testing.T) {
 	t.Run("CreateAToken/CreateATokenRefreshToken", func(t *testing.T) {
 		v := CreateATokenRefreshToken{GrantType: "refresh_token"}
 		apitest.RoundTrip(t, CreateAToken{CreateATokenRefreshToken: &v}, func(u CreateAToken) bool { return u.CreateATokenRefreshToken != nil }, jsonOpts)
+	})
+
+	t.Run("CreateAToken/CreateATokenTokenExchange", func(t *testing.T) {
+		v := CreateATokenTokenExchange{GrantType: "urn:ietf:params:oauth:grant-type:token-exchange", SubjectTokenType: "urn:ietf:params:oauth:token-type:access_token", ClientAssertionType: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"}
+		apitest.RoundTrip(t, CreateAToken{CreateATokenTokenExchange: &v}, func(u CreateAToken) bool { return u.CreateATokenTokenExchange != nil }, jsonOpts)
+	})
+
+	t.Run("CreateATokenOk/AuthorizationCodeOrRefreshToken", func(t *testing.T) {
+		v := AuthorizationCodeOrRefreshToken{TokenType: "bearer", Owner: CreateATokenOkOwner{Type: "user", User: new(TokenOwnerUser{PartialUser: new(PartialUser{Object: "user"})})}}
+		apitest.RoundTrip(t, CreateATokenOk{AuthorizationCodeOrRefreshToken: &v}, func(u CreateATokenOk) bool { return u.AuthorizationCodeOrRefreshToken != nil }, jsonOpts)
+	})
+
+	t.Run("CreateATokenOk/TokenExchange", func(t *testing.T) {
+		v := TokenExchange{TokenType: "bearer", IssuedTokenType: "urn:ietf:params:oauth:token-type:access_token", Owner: CreateATokenOkOwner{Type: "user", User: new(TokenOwnerUser{PartialUser: new(PartialUser{Object: "user"})})}}
+		apitest.RoundTrip(t, CreateATokenOk{TokenExchange: &v}, func(u CreateATokenOk) bool { return u.TokenExchange != nil }, jsonOpts)
 	})
 
 	t.Run("CreateMeetingNoteOk/MeetingNoteBlock", func(t *testing.T) {
@@ -3683,6 +3708,7 @@ func TestUnions_Null(t *testing.T) {
 	apitest.Null[CommentOrPartial](t, jsonOpts)
 	apitest.Null[CommentUpdate](t, jsonOpts)
 	apitest.Null[CreateAToken](t, jsonOpts)
+	apitest.Null[CreateATokenOk](t, jsonOpts)
 	apitest.Null[CreateMeetingNoteOk](t, jsonOpts)
 	apitest.Null[DataSourceOrPartial](t, jsonOpts)
 	apitest.Null[DataSourceViewOrPartial](t, jsonOpts)
