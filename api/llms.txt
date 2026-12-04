@@ -4,6 +4,8 @@
 - [Connections and tokens](https://developers.notion.com/guides/connections-and-tokens/overview.md): Compare personal access tokens, internal connections, OAuth integrations, and public integrations for your Notion app or automation.
 - [Personal access tokens](https://developers.notion.com/guides/connections-and-tokens/personal-access-tokens.md): Create and manage personal access tokens for Notion API requests, scripts, and Workers using your own permissions.
 - [Internal connections](https://developers.notion.com/guides/connections-and-tokens/internal-connections.md): Create an internal Notion connection for team automations, grant access to pages, and authenticate API requests.
+- [How token rotation works for internal connections](https://developers.notion.com/guides/connections-and-tokens/token-rotation.md): Understand token lifetimes, token exchange, and signing keys before you automate API token rotation.
+- [Rotate an internal connection's API token](https://developers.notion.com/guides/connections-and-tokens/rotate-internal-connection-tokens.md): Set up a scheduled job that replaces an internal connection's API token before it expires.
 - [OAuth integrations](https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md): Build an internal tool for your Notion workspaces where each user authorizes their own access.
 - [Set up content for users](https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/preparing-for-users.md): Create pages, databases, and views in a user’s Notion workspace after they authorize your scoped OAuth integration or public integration.
 - [Public integrations](https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview.md): Create an OAuth integration available to any Notion workspace, with the option to list it on the Marketplace.
@@ -40,6 +42,7 @@
 - [Quickstart](https://developers.notion.com/guides/notion-agent-apis/quickstart.md): Pick a Custom Agent, start a chat, and read its reply through the API.
 - [Upgrading from the alpha routes](https://developers.notion.com/guides/notion-agent-apis/upgrading-to-public-beta.md): Migrate a private alpha integration to the current Notion Agent APIs.
 - [Agent Skills API](https://developers.notion.com/guides/agent-skills/overview.md): Learn how to download and upload AI skills stored in Notion.
+- [Upgrade guide](https://developers.notion.com/guides/get-started/upgrade-guide-2026-12-01.md): Learn how to upgrade your connections to 2026-12-01.
 - [Upgrade guide](https://developers.notion.com/guides/get-started/upgrade-guide-2026-03-11.md): Learn how to upgrade your connections to 2026-03-11.
 - [Upgrade guide](https://developers.notion.com/guides/get-started/upgrade-guide-2025-09-03.md): Learn how to upgrade your connections to 2025-09-03.
 - [FAQs](https://developers.notion.com/guides/get-started/upgrade-faqs-2025-09-03.md): Commonly asked questions about migrating to 2025-09-03.
