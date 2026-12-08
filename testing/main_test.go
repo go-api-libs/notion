@@ -162,7 +162,7 @@ func TestRun(t *testing.T) {
 		t.Error("a recorded call does not say the version of the API it was made with")
 	}
 
-	if auth := me.Request.Headers.Get("Authorization"); strings.Trim(auth, "Bearer *") != "" {
+	if auth := me.Request.Headers.Get("Authorization"); strings.Trim(strings.TrimPrefix(auth, "Bearer "), "*") != "" {
 		t.Errorf("a recorded call keeps its credentials: %q", auth)
 	}
 
