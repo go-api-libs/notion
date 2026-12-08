@@ -225,6 +225,7 @@
 - [Syncs](https://developers.notion.com/workers/guides/syncs.md): Pull external data into Notion databases and keep it up to date.
 - [How to write an agent tool](https://developers.notion.com/workers/guides/tools.md): Build custom tools that Notion Custom Agents can call.
 - [Webhooks](https://developers.notion.com/workers/guides/webhooks.md): Receive HTTP events from external services in a Notion Worker.
+- [Custom blocks](https://developers.notion.com/workers/guides/custom-blocks.md): Ship a custom UI block from a Notion Worker.
 - [OAuth](https://developers.notion.com/workers/guides/oauth.md): Authenticate with third-party APIs like GitHub, Google, and Salesforce from a Notion Worker.
 - [How to manage secrets](https://developers.notion.com/workers/guides/secrets.md): Store API keys and credentials for your worker securely.
 - [Using Notion API from a worker](https://developers.notion.com/workers/guides/api-client.md): Read and write Notion pages and databases from inside a Notion Worker.
@@ -232,6 +233,25 @@
 - [SDK reference](https://developers.notion.com/workers/reference/sdk.md): Complete reference for the @notionhq/workers SDK.
 - [Schema and builders](https://developers.notion.com/workers/reference/schema.md): Define database schemas, database property values, and tool schemas.
 - [Limits](https://developers.notion.com/workers/reference/limits.md): Rate limits and other quotas that apply to workers.
+- [What are custom blocks?](https://developers.notion.com/custom-blocks/overview.md): Build your own interfaces inside Notion and connect them to workspace data.
+- [Quickstart](https://developers.notion.com/custom-blocks/quickstart.md): Scaffold a custom block, preview it locally, and add it to a Notion page.
+- [Concepts](https://developers.notion.com/custom-blocks/guides/concepts.md): Understand custom block definitions, instances, bindings, references, and subscriptions.
+- [Bind Notion data](https://developers.notion.com/custom-blocks/guides/bind-query-data.md): Connect a custom block to pages and data sources, read live rows, and update them.
+- [Preview and deploy](https://developers.notion.com/custom-blocks/guides/preview-deploy.md): Try a custom block with sample or workspace data, then deploy and add it to Notion.
+- [Security](https://developers.notion.com/custom-blocks/guides/security.md): Understand how Notion isolates custom blocks and controls data and network access.
+- [Sharing](https://developers.notion.com/custom-blocks/guides/sharing.md): Share a custom block instance, its Worker, or its source code with the people who need it.
+- [Appearance](https://developers.notion.com/custom-blocks/guides/appearance.md): Use Notion design tokens and size your custom block for different layouts.
+- [SDK reference](https://developers.notion.com/custom-blocks/reference.md): Find the SDK import for each custom block API.
+- [Initialization](https://developers.notion.com/custom-blocks/reference/initialization.md): Initialize a custom block and report readiness to Notion.
+- [Context and manifest](https://developers.notion.com/custom-blocks/reference/context.md): Read the current custom block instance, its location, and its manifest.
+- [Users and viewers](https://developers.notion.com/custom-blocks/reference/users.md): Identify the current viewer and read workspace user profiles.
+- [Pages](https://developers.notion.com/custom-blocks/reference/pages.md): Read, subscribe to, create, and update pages and database rows.
+- [Data sources](https://developers.notion.com/custom-blocks/reference/data-sources.md): Read data source bindings and get references to their rows.
+- [Data source queries](https://developers.notion.com/custom-blocks/reference/data-source-queries.md): Subscribe to data source rows and configure filters and sorts.
+- [Navigation](https://developers.notion.com/custom-blocks/reference/navigation.md): Open Notion pages and external URLs from your custom block.
+- [Preferences](https://developers.notion.com/custom-blocks/reference/preferences.md): Read and subscribe to Notion's theme and contrast preferences.
+- [Error handling](https://developers.notion.com/custom-blocks/reference/errors.md): Interpret SDK errors and decide when to retry a request.
+- [React](https://developers.notion.com/custom-blocks/reference/react.md): Use React components and hooks to initialize a block and read live data.
 - [Introduction](https://developers.notion.com/reference/admin/intro.md): Learn the conventions, authentication, and pagination patterns used for Notion's Admin API.
 - [Scopes](https://developers.notion.com/reference/admin/scopes.md): Admin API scopes control an organization bot token's access.
 - [Versioning](https://developers.notion.com/reference/admin/versioning.md): Learn about API change management and how to set the appropriate version in your connection.
