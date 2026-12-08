@@ -31557,7 +31557,7 @@ func (v *UpdateAgentModel) MarshalJSONTo(enc *jsontext.Encoder) error {
 type UpdateAgentModelPinned struct {
 	// Use the selected model for each run after publishing the agent.
 	Mode string `json:"mode"`
-	// A public model ID, such as `claude-sonnet-5`. It must currently be available to the caller in this workspace.
+	// A public model ID, such as `claude-sonnet-5-5`. It must currently be available to the caller in this workspace.
 	ID string `json:"id"`
 }
 

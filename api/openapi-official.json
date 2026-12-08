@@ -16063,7 +16063,7 @@
                             "const": "pinned"
                           },
                           "id": {
-                            "description": "A public model ID, such as `claude-sonnet-5`. It must currently be available to the caller in this workspace.",
+                            "description": "A public model ID, such as `claude-sonnet-5-5`. It must currently be available to the caller in this workspace.",
                             "type": "string"
                           }
                         },
