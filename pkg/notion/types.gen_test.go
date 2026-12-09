@@ -2585,11 +2585,6 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, PropertyItem{RichTextPropertyItem: &v}, func(u PropertyItem) bool { return u.RichTextPropertyItem != nil }, jsonOpts)
 	})
 
-	t.Run("PropertyItem/PeoplePropertyItem", func(t *testing.T) {
-		v := PeoplePropertyItem{Type: "people", People: UserOrPartial{PartialUser: new(PartialUser{Object: "user"})}, Object: "property_item"}
-		apitest.RoundTrip(t, PropertyItem{PeoplePropertyItem: &v}, func(u PropertyItem) bool { return u.PeoplePropertyItem != nil }, jsonOpts)
-	})
-
 	t.Run("PropertyItem/RelationPropertyItem", func(t *testing.T) {
 		v := RelationPropertyItem{Type: "relation", Object: "property_item"}
 		apitest.RoundTrip(t, PropertyItem{RelationPropertyItem: &v}, func(u PropertyItem) bool { return u.RelationPropertyItem != nil }, jsonOpts)
@@ -3755,6 +3750,7 @@ func TestUnions_Null(t *testing.T) {
 	apitest.Null[PagePropertiesValuePeopleItem](t, jsonOpts)
 	apitest.Null[PeopleArrayBasedPropertyValuePeopleItem](t, jsonOpts)
 	apitest.Null[PeoplePropertyFilter](t, jsonOpts)
+	apitest.Null[PeoplePropertyItemPeople](t, jsonOpts)
 	apitest.Null[PersonFilterValueItem](t, jsonOpts)
 	apitest.Null[PersonIDOrMe](t, jsonOpts)
 	apitest.Null[PostPageTemplate](t, jsonOpts)

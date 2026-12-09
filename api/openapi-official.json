@@ -42100,10 +42100,17 @@
           "people": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/partialUserObjectResponse"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/partialUserObjectResponse"
+                  },
+                  {
+                    "$ref": "#/components/schemas/userObjectResponse"
+                  }
+                ]
               },
               {
-                "$ref": "#/components/schemas/userObjectResponse"
+                "$ref": "#/components/schemas/groupObjectResponse"
               }
             ]
           },
