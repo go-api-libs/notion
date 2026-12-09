@@ -3212,6 +3212,8 @@ type Block struct {
 	Table            *ContentWithTable                           `json:"table,omitzero"`
 	TableRow         *ContentWithTableRowResponse                `json:"table_row,omitzero"`
 	MeetingNotes     *TranscriptionBlock                         `json:"meeting_notes,omitzero"`
+	CustomBlock      *CustomBlockInstance                        `json:"custom_block,omitzero"`
+	CustomPage       *CustomBlockInstance                        `json:"custom_page,omitzero"`
 	Embed            *MediaContentWithURLAndCaptionResponse      `json:"embed,omitzero"`
 	Bookmark         *MediaContentWithURLAndCaptionResponse      `json:"bookmark,omitzero"`
 	Image            *MediaContentWithFileAndCaptionResponse     `json:"image,omitzero"`
@@ -3254,6 +3256,8 @@ const (
 	BlockTypeTable            BlockType = "table"
 	BlockTypeTableRow         BlockType = "table_row"
 	BlockTypeMeetingNotes     BlockType = "meeting_notes"
+	BlockTypeCustomBlock      BlockType = "custom_block"
+	BlockTypeCustomPage       BlockType = "custom_page"
 	BlockTypeEmbed            BlockType = "embed"
 	BlockTypeBookmark         BlockType = "bookmark"
 	BlockTypeImage            BlockType = "image"
@@ -3300,6 +3304,8 @@ var tagsOfBlock = map[string]map[string]union.TagNeed{
 	"table":              {"table": union.TagRequired},
 	"table_row":          {"table_row": union.TagRequired},
 	"meeting_notes":      {"meeting_notes": union.TagRequired},
+	"custom_block":       {"custom_block": union.TagRequired},
+	"custom_page":        {"custom_page": union.TagRequired},
 	"embed":              {"embed": union.TagRequired},
 	"bookmark":           {"bookmark": union.TagRequired},
 	"image":              {"image": union.TagRequired},
@@ -3394,6 +3400,12 @@ func (v *Block) taggedMembers() []string {
 	}
 	if v.MeetingNotes != nil {
 		set = append(set, "meeting_notes")
+	}
+	if v.CustomBlock != nil {
+		set = append(set, "custom_block")
+	}
+	if v.CustomPage != nil {
+		set = append(set, "custom_page")
 	}
 	if v.Embed != nil {
 		set = append(set, "embed")
@@ -3551,6 +3563,7 @@ type BlockObject struct {
 	TableOfContents  *TableOfContentsRequest              `json:"table_of_contents,omitzero"`
 	LinkToPage       *LinkToPageRequest                   `json:"link_to_page,omitzero"`
 	TableRow         *ContentWithTableRow                 `json:"table_row,omitzero"`
+	CustomBlock      *CustomBlockConfiguration            `json:"custom_block,omitzero"`
 	Table            *TableRequestWithTableRowChildren    `json:"table,omitzero"`
 	ColumnList       *ColumnList                          `json:"column_list,omitzero"`
 	Column           *ColumnWithChildren                  `json:"column,omitzero"`
@@ -3588,6 +3601,7 @@ const (
 	BlockObjectTypeTableOfContents  BlockObjectType = "table_of_contents"
 	BlockObjectTypeLinkToPage       BlockObjectType = "link_to_page"
 	BlockObjectTypeTableRow         BlockObjectType = "table_row"
+	BlockObjectTypeCustomBlock      BlockObjectType = "custom_block"
 	BlockObjectTypeTable            BlockObjectType = "table"
 	BlockObjectTypeColumnList       BlockObjectType = "column_list"
 	BlockObjectTypeColumn           BlockObjectType = "column"
@@ -3629,6 +3643,7 @@ var tagsOfBlockObject = map[string]map[string]union.TagNeed{
 	"table_of_contents":  {"table_of_contents": union.TagRequired},
 	"link_to_page":       {"link_to_page": union.TagRequired},
 	"table_row":          {"table_row": union.TagRequired},
+	"custom_block":       {"custom_block": union.TagRequired},
 	"table":              {"table": union.TagRequired},
 	"column_list":        {"column_list": union.TagRequired},
 	"column":             {"column": union.TagRequired},
@@ -3694,6 +3709,9 @@ func (v *BlockObject) taggedMembers() []string {
 	}
 	if v.TableRow != nil {
 		set = append(set, "table_row")
+	}
+	if v.CustomBlock != nil {
+		set = append(set, "custom_block")
 	}
 	if v.Table != nil {
 		set = append(set, "table")
@@ -3837,6 +3855,13 @@ type BlockObjectColumn struct {
 	Object string             `json:"object,omitzero"`
 }
 
+// BlockObjectCustomBlock defines a model
+type BlockObjectCustomBlock struct {
+	CustomBlock CustomBlockConfiguration `json:"custom_block"`
+	Type        string                   `json:"type,omitzero"`
+	Object      string                   `json:"object,omitzero"`
+}
+
 // BlockObjectDivider defines a model
 type BlockObjectDivider struct {
 	Divider EmptyObject `json:"divider"`
@@ -3915,6 +3940,7 @@ type BlockObjectRequestWithoutChildren struct {
 	TableOfContents  *TableOfContentsRequest               `json:"table_of_contents,omitzero"`
 	LinkToPage       *LinkToPageRequest                    `json:"link_to_page,omitzero"`
 	TableRow         *ContentWithTableRow                  `json:"table_row,omitzero"`
+	CustomBlock      *CustomBlockConfiguration             `json:"custom_block,omitzero"`
 	Heading1         *HeaderContentWithRichTextAndColor    `json:"heading_1,omitzero"`
 	Heading2         *HeaderContentWithRichTextAndColor    `json:"heading_2,omitzero"`
 	Heading3         *HeaderContentWithRichTextAndColor    `json:"heading_3,omitzero"`
@@ -3949,6 +3975,7 @@ const (
 	BlockObjectRequestWithoutChildrenTypeTableOfContents  BlockObjectRequestWithoutChildrenType = "table_of_contents"
 	BlockObjectRequestWithoutChildrenTypeLinkToPage       BlockObjectRequestWithoutChildrenType = "link_to_page"
 	BlockObjectRequestWithoutChildrenTypeTableRow         BlockObjectRequestWithoutChildrenType = "table_row"
+	BlockObjectRequestWithoutChildrenTypeCustomBlock      BlockObjectRequestWithoutChildrenType = "custom_block"
 	BlockObjectRequestWithoutChildrenTypeHeading1         BlockObjectRequestWithoutChildrenType = "heading_1"
 	BlockObjectRequestWithoutChildrenTypeHeading2         BlockObjectRequestWithoutChildrenType = "heading_2"
 	BlockObjectRequestWithoutChildrenTypeHeading3         BlockObjectRequestWithoutChildrenType = "heading_3"
@@ -3987,6 +4014,7 @@ var tagsOfBlockObjectRequestWithoutChildren = map[string]map[string]union.TagNee
 	"table_of_contents":  {"table_of_contents": union.TagRequired},
 	"link_to_page":       {"link_to_page": union.TagRequired},
 	"table_row":          {"table_row": union.TagRequired},
+	"custom_block":       {"custom_block": union.TagRequired},
 	"heading_1":          {"heading_1": union.TagRequired},
 	"heading_2":          {"heading_2": union.TagRequired},
 	"heading_3":          {"heading_3": union.TagRequired},
@@ -4049,6 +4077,9 @@ func (v *BlockObjectRequestWithoutChildren) taggedMembers() []string {
 	}
 	if v.TableRow != nil {
 		set = append(set, "table_row")
+	}
+	if v.CustomBlock != nil {
+		set = append(set, "custom_block")
 	}
 	if v.Heading1 != nil {
 		set = append(set, "heading_1")
@@ -4197,6 +4228,7 @@ type BlockObjectWithSingleLevelOfChildren struct {
 	TableOfContents  *TableOfContentsRequest                  `json:"table_of_contents,omitzero"`
 	LinkToPage       *LinkToPageRequest                       `json:"link_to_page,omitzero"`
 	TableRow         *ContentWithTableRow                     `json:"table_row,omitzero"`
+	CustomBlock      *CustomBlockConfiguration                `json:"custom_block,omitzero"`
 	Heading1         *HeaderContentWithSingleLevelOfChildren  `json:"heading_1,omitzero"`
 	Heading2         *HeaderContentWithSingleLevelOfChildren  `json:"heading_2,omitzero"`
 	Heading3         *HeaderContentWithSingleLevelOfChildren  `json:"heading_3,omitzero"`
@@ -4232,6 +4264,7 @@ const (
 	BlockObjectWithSingleLevelOfChildrenTypeTableOfContents  BlockObjectWithSingleLevelOfChildrenType = "table_of_contents"
 	BlockObjectWithSingleLevelOfChildrenTypeLinkToPage       BlockObjectWithSingleLevelOfChildrenType = "link_to_page"
 	BlockObjectWithSingleLevelOfChildrenTypeTableRow         BlockObjectWithSingleLevelOfChildrenType = "table_row"
+	BlockObjectWithSingleLevelOfChildrenTypeCustomBlock      BlockObjectWithSingleLevelOfChildrenType = "custom_block"
 	BlockObjectWithSingleLevelOfChildrenTypeHeading1         BlockObjectWithSingleLevelOfChildrenType = "heading_1"
 	BlockObjectWithSingleLevelOfChildrenTypeHeading2         BlockObjectWithSingleLevelOfChildrenType = "heading_2"
 	BlockObjectWithSingleLevelOfChildrenTypeHeading3         BlockObjectWithSingleLevelOfChildrenType = "heading_3"
@@ -4271,6 +4304,7 @@ var tagsOfBlockObjectWithSingleLevelOfChildren = map[string]map[string]union.Tag
 	"table_of_contents":  {"table_of_contents": union.TagRequired},
 	"link_to_page":       {"link_to_page": union.TagRequired},
 	"table_row":          {"table_row": union.TagRequired},
+	"custom_block":       {"custom_block": union.TagRequired},
 	"heading_1":          {"heading_1": union.TagRequired},
 	"heading_2":          {"heading_2": union.TagRequired},
 	"heading_3":          {"heading_3": union.TagRequired},
@@ -4334,6 +4368,9 @@ func (v *BlockObjectWithSingleLevelOfChildren) taggedMembers() []string {
 	}
 	if v.TableRow != nil {
 		set = append(set, "table_row")
+	}
+	if v.CustomBlock != nil {
+		set = append(set, "custom_block")
 	}
 	if v.Heading1 != nil {
 		set = append(set, "heading_1")
@@ -8026,6 +8063,89 @@ func (e CustomAgentType) Valid() bool {
 	}
 }
 
+// CustomBlockConfiguration defines a model
+type CustomBlockConfiguration struct {
+	DataSources  CustomBlockDefinitionObjectDataSources `json:"data_sources,omitzero"`
+	DefinitionID ID                                     `json:"definition_id,omitzero"`
+}
+
+// CustomBlockConfigurationResponse defines a model
+type CustomBlockConfigurationResponse struct {
+	DataSources  CustomBlockDataSourceResponses `json:"data_sources"`
+	DefinitionID uuid.UUID                      `json:"definition_id,omitzero"`
+}
+
+// CustomBlockDataSource defines a model
+type CustomBlockDataSource struct {
+	// Stable key declared by the custom block's manifest. Identifies which slot in the block this binding fills.
+	Key string `json:"key"`
+	// UUID of the Notion data source (collection) bound to the key.
+	DataSourceID ID `json:"data_source_id"`
+	// Map of manifest property keys to collection property IDs.
+	PropertyIDsByKey map[string]string `json:"property_ids_by_key,omitzero"`
+}
+
+// CustomBlockDataSourceResponse defines a model
+type CustomBlockDataSourceResponse struct {
+	Key              string            `json:"key"`
+	DataSourceID     uuid.UUID         `json:"data_source_id"`
+	PropertyIDsByKey map[string]string `json:"property_ids_by_key,omitzero"`
+}
+
+// CustomBlockDataSourceResponses defines a model
+type CustomBlockDataSourceResponses []CustomBlockDataSourceResponse
+
+// CustomBlockDefinition defines a model
+type CustomBlockDefinition struct {
+	// The type of object, always 'custom_block_definition'.
+	Object string `json:"object"`
+	// UUID of the custom block definition.
+	ID ID `json:"id"`
+	// Whether the block may render for viewers outside the workspace, on Notion Sites and public pages.
+	IsPublic bool `json:"is_public"`
+	// Resources bound to the keys declared in the manifest.
+	Bindings CustomBlockDefinitionBindings `json:"bindings"`
+	// Identity of the worker that owns this definition. Absent for one-off definitions.
+	WorkerID string `json:"worker_id,omitzero"`
+	// Per-worker block key from `worker.customBlock(key)` that identifies this custom block. Absent for one-off definitions.
+	BlockDeclarationKey string `json:"block_declaration_key,omitzero"`
+	// Use `bindings.data_sources`.
+	DataSources CustomBlockDefinitionObjectDataSources `json:"data_sources,omitzero"`
+	// UUID of the custom block deploy currently served for this definition. Absent until a deploy is bound.
+	ActiveDeployID ID `json:"active_deploy_id,omitzero"`
+	// The author-declared block manifest (`{ version, dataSources }`). Absent for pre-manifest and one-off definitions, and for a definition whose worker no longer declares its block.
+	Manifest *struct{} `json:"manifest,omitzero"`
+}
+
+// Resources bound to the keys declared in the manifest.
+type CustomBlockDefinitionBindings struct {
+	// Resolved data source bindings set on the definition.
+	DataSources CustomBlockDefinitionObjectDataSources `json:"data_sources,omitzero"`
+	// Resolved page bindings set on the definition.
+	Pages CustomBlockDefinitionBindingsPages `json:"pages,omitzero"`
+}
+
+// Resolved page bindings set on the definition.
+type CustomBlockDefinitionBindingsPages []CustomBlockDefinitionBindingsPagesItem
+
+// CustomBlockDefinitionBindingsPagesItem defines a model
+type CustomBlockDefinitionBindingsPagesItem struct {
+	// Manifest page key.
+	Key string `json:"key"`
+	// UUID of the bound page.
+	PageID ID `json:"page_id"`
+}
+
+// CustomBlockDefinitionObjectDataSources defines a model
+type CustomBlockDefinitionObjectDataSources []CustomBlockDataSource
+
+// CustomBlockInstance defines a model
+type CustomBlockInstance struct {
+	DataSources  CustomBlockDataSourceResponses `json:"data_sources"`
+	Title        string                         `json:"title"`
+	DefinitionID uuid.UUID                      `json:"definition_id,omitzero"`
+}
+
 // CustomDisplayName defines a model
 type CustomDisplayName struct {
 	// The custom display name to use
@@ -8534,6 +8654,19 @@ type DataSourceViewReference struct {
 
 // DataSourceViewReferenceResponses defines a model
 type DataSourceViewReferenceResponses []DataSourceViewReference
+
+// Resolved data source bindings to set on the definition, replacing any prior bindings. Omit to preserve data source bindings.
+type DataSources []DataSourcesItem
+
+// DataSourcesItem defines a model
+type DataSourcesItem struct {
+	// Manifest data source key from `worker.customBlock(...)`.
+	Key string `json:"key"`
+	// UUID of the Notion data source to bind the key to.
+	DataSourceID ID `json:"data_source_id"`
+	// Map of manifest property keys to collection property IDs.
+	PropertyIDsByKey map[string]string `json:"property_ids_by_key,omitzero"`
+}
 
 // Database defines a model
 type Database struct {
@@ -15632,7 +15765,9 @@ type Page struct {
 	CreatedBy PartialUser `json:"created_by"`
 	// User who last edited the page.
 	LastEditedBy PartialUser `json:"last_edited_by"`
-	RequestID    uuid.UUID   `json:"request_id,omitzero"`
+	// Definition and data source bindings for a custom page.
+	CustomPage CustomBlockConfigurationResponse `json:"custom_page,omitzero"`
+	RequestID  uuid.UUID                        `json:"request_id,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -17517,6 +17652,14 @@ type PartialComment struct {
 	ID ID `json:"id"`
 }
 
+// PartialCustomBlockDefinition defines a model
+type PartialCustomBlockDefinition struct {
+	// The type of object, always 'custom_block_definition'.
+	Object string `json:"object"`
+	// UUID of the custom block definition.
+	ID ID `json:"id"`
+}
+
 // PartialDataSource defines a model
 type PartialDataSource struct {
 	// The data source object type name.
@@ -17783,9 +17926,10 @@ type PatchBlockChildren struct {
 
 // PatchPage defines a model
 type PatchPage struct {
-	Properties PageProperties `json:"properties,omitzero"`
-	Icon       PageIcon       `json:"icon,omitzero"`
-	Cover      PageCover      `json:"cover,omitzero"`
+	Properties PageProperties            `json:"properties,omitzero"`
+	CustomPage *CustomBlockConfiguration `json:"custom_page,omitzero"`
+	Icon       PageIcon                  `json:"icon,omitzero"`
+	Cover      PageCover                 `json:"cover,omitzero"`
 	// Whether the page should be locked from editing in the Notion app UI. If not provided, the locked state will not be updated.
 	IsLocked *bool             `json:"is_locked,omitzero"`
 	Template PatchPageTemplate `json:"template,omitzero"`
@@ -18535,12 +18679,13 @@ type PostDatabaseQuery struct {
 
 // PostPage defines a model
 type PostPage struct {
-	Parent     PostPageParent `json:"parent,omitzero"`
-	Properties PageProperties `json:"properties,omitzero"`
-	Icon       PageIcon       `json:"icon,omitzero"`
-	Cover      PageCover      `json:"cover,omitzero"`
-	Content    BlockObjects   `json:"content,omitzero"`
-	Children   BlockObjects   `json:"children,omitzero"`
+	Parent     PostPageParent            `json:"parent,omitzero"`
+	CustomPage *CustomBlockConfiguration `json:"custom_page,omitzero"`
+	Properties PageProperties            `json:"properties,omitzero"`
+	Icon       PageIcon                  `json:"icon,omitzero"`
+	Cover      PageCover                 `json:"cover,omitzero"`
+	Content    BlockObjects              `json:"content,omitzero"`
+	Children   BlockObjects              `json:"children,omitzero"`
 	// Page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older). Mutually exclusive with content/children.
 	Markdown string `json:"markdown,omitzero"`
 	// Set to true to receive an async_task response for markdown page creation. Only supported when markdown is provided.
@@ -30405,6 +30550,7 @@ type UpdateABlock struct {
 	UpdateABlockTableOfContents  *UpdateABlockTableOfContents
 	UpdateABlockLinkToPage       *UpdateABlockLinkToPage
 	UpdateABlockTableRow         *UpdateABlockTableRow
+	UpdateABlockCustomBlock      *UpdateABlockCustomBlock
 	UpdateABlockHeading1         *UpdateABlockHeading1
 	UpdateABlockHeading2         *UpdateABlockHeading2
 	UpdateABlockHeading3         *UpdateABlockHeading3
@@ -30616,6 +30762,18 @@ func (v *UpdateABlock) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			var vv UpdateABlockTableRow
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
 				v.UpdateABlockTableRow = &vv
+				matched++
+			}
+		}
+	}
+
+	{
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"custom_block"}, map[string]bool{}, map[string]string{"type": "\"custom_block\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv UpdateABlockCustomBlock
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.UpdateABlockCustomBlock = &vv
 				matched++
 			}
 		}
@@ -30850,6 +31008,8 @@ func (v *UpdateABlock) MarshalJSONTo(enc *jsontext.Encoder) error {
 		return json.MarshalEncode(enc, v.UpdateABlockLinkToPage, jsonOptsTo(enc))
 	case v.UpdateABlockTableRow != nil:
 		return json.MarshalEncode(enc, v.UpdateABlockTableRow, jsonOptsTo(enc))
+	case v.UpdateABlockCustomBlock != nil:
+		return json.MarshalEncode(enc, v.UpdateABlockCustomBlock, jsonOptsTo(enc))
 	case v.UpdateABlockHeading1 != nil:
 		return json.MarshalEncode(enc, v.UpdateABlockHeading1, jsonOptsTo(enc))
 	case v.UpdateABlockHeading2 != nil:
@@ -30934,6 +31094,13 @@ type UpdateABlockColumn struct {
 	Column  ColumnUpdate `json:"column"`
 	Type    string       `json:"type,omitzero"`
 	InTrash *bool        `json:"in_trash,omitzero"`
+}
+
+// UpdateABlockCustomBlock defines a model
+type UpdateABlockCustomBlock struct {
+	CustomBlock CustomBlockConfiguration `json:"custom_block"`
+	Type        string                   `json:"type,omitzero"`
+	InTrash     *bool                    `json:"in_trash,omitzero"`
 }
 
 // UpdateABlockDivider defines a model
@@ -31615,6 +31782,97 @@ type UpdateContent struct {
 	ContentUpdates ContentUpdates `json:"content_updates"`
 	// Set to true to allow the operation to delete child pages or databases. Defaults to false.
 	AllowDeletingContent *bool `json:"allow_deleting_content,omitzero"`
+}
+
+// UpdateCustomBlockDefinition defines a model
+type UpdateCustomBlockDefinition struct {
+	// Resolved data source bindings to set on the definition, replacing any prior bindings. Omit to preserve data source bindings.
+	DataSources DataSources `json:"data_sources,omitzero"`
+	// Replace page bindings with up to 100 key and page_id entries. Omit to preserve page bindings.
+	Pages UpdateCustomBlockDefinitionPages `json:"pages,omitzero"`
+	// Whether the block may render for viewers outside the workspace, on Notion Sites and public pages. Omit to preserve.
+	IsPublic *bool `json:"is_public,omitzero"`
+}
+
+// UpdateCustomBlockDefinitionOk defines a model
+// UpdateCustomBlockDefinitionOk is an untagged oneOf union: exactly one field is set after unmarshaling.
+type UpdateCustomBlockDefinitionOk struct {
+	PartialCustomBlockDefinition *PartialCustomBlockDefinition
+	CustomBlockDefinition        *CustomBlockDefinition
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *UpdateCustomBlockDefinitionOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = UpdateCustomBlockDefinitionOk{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"custom_block_definition\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv PartialCustomBlockDefinition
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.PartialCustomBlockDefinition = &vv
+				matched++
+			}
+		}
+	}
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"bindings", "id", "is_public", "object"}, map[string]bool{}, map[string]string{"object": "\"custom_block_definition\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv CustomBlockDefinition
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.CustomBlockDefinition = &vv
+				matched++
+			}
+		}
+	}
+
+	if matched != 1 {
+		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *UpdateCustomBlockDefinitionOk) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.PartialCustomBlockDefinition != nil:
+		return json.MarshalEncode(enc, v.PartialCustomBlockDefinition, jsonOptsTo(enc))
+	case v.CustomBlockDefinition != nil:
+		return json.MarshalEncode(enc, v.CustomBlockDefinition, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// Replace page bindings with up to 100 key and page_id entries. Omit to preserve page bindings.
+type UpdateCustomBlockDefinitionPages []UpdateCustomBlockDefinitionPagesItem
+
+// UpdateCustomBlockDefinitionPagesItem defines a model
+type UpdateCustomBlockDefinitionPagesItem struct {
+	Key    string `json:"key"`
+	PageID ID     `json:"page_id"`
 }
 
 // UpdateDatabase defines a model

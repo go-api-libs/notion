@@ -145,7 +145,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("AxisLabels(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []BlockType{BlockTypeParagraph, BlockTypeHeading1, BlockTypeHeading2, BlockTypeHeading3, BlockTypeHeading4, BlockTypeBulletedListItem, BlockTypeNumberedListItem, BlockTypeQuote, BlockTypeToDo, BlockTypeToggle, BlockTypeTemplate, BlockTypeSyncedBlock, BlockTypeChildPage, BlockTypeChildDatabase, BlockTypeEquation, BlockTypeCode, BlockTypeCallout, BlockTypeDivider, BlockTypeBreadcrumb, BlockTypeTableOfContents, BlockTypeTab, BlockTypeColumnList, BlockTypeColumn, BlockTypeLinkToPage, BlockTypeTable, BlockTypeTableRow, BlockTypeMeetingNotes, BlockTypeEmbed, BlockTypeBookmark, BlockTypeImage, BlockTypeVideo, BlockTypePdf, BlockTypeFile, BlockTypeAudio, BlockTypeLinkPreview, BlockTypeUnsupported} {
+	for _, v := range []BlockType{BlockTypeParagraph, BlockTypeHeading1, BlockTypeHeading2, BlockTypeHeading3, BlockTypeHeading4, BlockTypeBulletedListItem, BlockTypeNumberedListItem, BlockTypeQuote, BlockTypeToDo, BlockTypeToggle, BlockTypeTemplate, BlockTypeSyncedBlock, BlockTypeChildPage, BlockTypeChildDatabase, BlockTypeEquation, BlockTypeCode, BlockTypeCallout, BlockTypeDivider, BlockTypeBreadcrumb, BlockTypeTableOfContents, BlockTypeTab, BlockTypeColumnList, BlockTypeColumn, BlockTypeLinkToPage, BlockTypeTable, BlockTypeTableRow, BlockTypeMeetingNotes, BlockTypeCustomBlock, BlockTypeCustomPage, BlockTypeEmbed, BlockTypeBookmark, BlockTypeImage, BlockTypeVideo, BlockTypePdf, BlockTypeFile, BlockTypeAudio, BlockTypeLinkPreview, BlockTypeUnsupported} {
 		if !v.Valid() {
 			t.Errorf("BlockType %v: not valid", v)
 		}
@@ -155,7 +155,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("BlockType(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []BlockObjectType{BlockObjectTypeEmbed, BlockObjectTypeBookmark, BlockObjectTypeImage, BlockObjectTypeVideo, BlockObjectTypePdf, BlockObjectTypeFile, BlockObjectTypeAudio, BlockObjectTypeCode, BlockObjectTypeEquation, BlockObjectTypeDivider, BlockObjectTypeBreadcrumb, BlockObjectTypeTab, BlockObjectTypeTableOfContents, BlockObjectTypeLinkToPage, BlockObjectTypeTableRow, BlockObjectTypeTable, BlockObjectTypeColumnList, BlockObjectTypeColumn, BlockObjectTypeHeading1, BlockObjectTypeHeading2, BlockObjectTypeHeading3, BlockObjectTypeHeading4, BlockObjectTypeParagraph, BlockObjectTypeBulletedListItem, BlockObjectTypeNumberedListItem, BlockObjectTypeQuote, BlockObjectTypeToDo, BlockObjectTypeToggle, BlockObjectTypeTemplate, BlockObjectTypeCallout, BlockObjectTypeSyncedBlock} {
+	for _, v := range []BlockObjectType{BlockObjectTypeEmbed, BlockObjectTypeBookmark, BlockObjectTypeImage, BlockObjectTypeVideo, BlockObjectTypePdf, BlockObjectTypeFile, BlockObjectTypeAudio, BlockObjectTypeCode, BlockObjectTypeEquation, BlockObjectTypeDivider, BlockObjectTypeBreadcrumb, BlockObjectTypeTab, BlockObjectTypeTableOfContents, BlockObjectTypeLinkToPage, BlockObjectTypeTableRow, BlockObjectTypeCustomBlock, BlockObjectTypeTable, BlockObjectTypeColumnList, BlockObjectTypeColumn, BlockObjectTypeHeading1, BlockObjectTypeHeading2, BlockObjectTypeHeading3, BlockObjectTypeHeading4, BlockObjectTypeParagraph, BlockObjectTypeBulletedListItem, BlockObjectTypeNumberedListItem, BlockObjectTypeQuote, BlockObjectTypeToDo, BlockObjectTypeToggle, BlockObjectTypeTemplate, BlockObjectTypeCallout, BlockObjectTypeSyncedBlock} {
 		if !v.Valid() {
 			t.Errorf("BlockObjectType %v: not valid", v)
 		}
@@ -165,7 +165,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("BlockObjectType(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []BlockObjectRequestWithoutChildrenType{BlockObjectRequestWithoutChildrenTypeEmbed, BlockObjectRequestWithoutChildrenTypeBookmark, BlockObjectRequestWithoutChildrenTypeImage, BlockObjectRequestWithoutChildrenTypeVideo, BlockObjectRequestWithoutChildrenTypePdf, BlockObjectRequestWithoutChildrenTypeFile, BlockObjectRequestWithoutChildrenTypeAudio, BlockObjectRequestWithoutChildrenTypeCode, BlockObjectRequestWithoutChildrenTypeEquation, BlockObjectRequestWithoutChildrenTypeDivider, BlockObjectRequestWithoutChildrenTypeBreadcrumb, BlockObjectRequestWithoutChildrenTypeTab, BlockObjectRequestWithoutChildrenTypeTableOfContents, BlockObjectRequestWithoutChildrenTypeLinkToPage, BlockObjectRequestWithoutChildrenTypeTableRow, BlockObjectRequestWithoutChildrenTypeHeading1, BlockObjectRequestWithoutChildrenTypeHeading2, BlockObjectRequestWithoutChildrenTypeHeading3, BlockObjectRequestWithoutChildrenTypeHeading4, BlockObjectRequestWithoutChildrenTypeParagraph, BlockObjectRequestWithoutChildrenTypeBulletedListItem, BlockObjectRequestWithoutChildrenTypeNumberedListItem, BlockObjectRequestWithoutChildrenTypeQuote, BlockObjectRequestWithoutChildrenTypeToDo, BlockObjectRequestWithoutChildrenTypeToggle, BlockObjectRequestWithoutChildrenTypeTemplate, BlockObjectRequestWithoutChildrenTypeCallout, BlockObjectRequestWithoutChildrenTypeSyncedBlock} {
+	for _, v := range []BlockObjectRequestWithoutChildrenType{BlockObjectRequestWithoutChildrenTypeEmbed, BlockObjectRequestWithoutChildrenTypeBookmark, BlockObjectRequestWithoutChildrenTypeImage, BlockObjectRequestWithoutChildrenTypeVideo, BlockObjectRequestWithoutChildrenTypePdf, BlockObjectRequestWithoutChildrenTypeFile, BlockObjectRequestWithoutChildrenTypeAudio, BlockObjectRequestWithoutChildrenTypeCode, BlockObjectRequestWithoutChildrenTypeEquation, BlockObjectRequestWithoutChildrenTypeDivider, BlockObjectRequestWithoutChildrenTypeBreadcrumb, BlockObjectRequestWithoutChildrenTypeTab, BlockObjectRequestWithoutChildrenTypeTableOfContents, BlockObjectRequestWithoutChildrenTypeLinkToPage, BlockObjectRequestWithoutChildrenTypeTableRow, BlockObjectRequestWithoutChildrenTypeCustomBlock, BlockObjectRequestWithoutChildrenTypeHeading1, BlockObjectRequestWithoutChildrenTypeHeading2, BlockObjectRequestWithoutChildrenTypeHeading3, BlockObjectRequestWithoutChildrenTypeHeading4, BlockObjectRequestWithoutChildrenTypeParagraph, BlockObjectRequestWithoutChildrenTypeBulletedListItem, BlockObjectRequestWithoutChildrenTypeNumberedListItem, BlockObjectRequestWithoutChildrenTypeQuote, BlockObjectRequestWithoutChildrenTypeToDo, BlockObjectRequestWithoutChildrenTypeToggle, BlockObjectRequestWithoutChildrenTypeTemplate, BlockObjectRequestWithoutChildrenTypeCallout, BlockObjectRequestWithoutChildrenTypeSyncedBlock} {
 		if !v.Valid() {
 			t.Errorf("BlockObjectRequestWithoutChildrenType %v: not valid", v)
 		}
@@ -175,7 +175,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("BlockObjectRequestWithoutChildrenType(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []BlockObjectWithSingleLevelOfChildrenType{BlockObjectWithSingleLevelOfChildrenTypeEmbed, BlockObjectWithSingleLevelOfChildrenTypeBookmark, BlockObjectWithSingleLevelOfChildrenTypeImage, BlockObjectWithSingleLevelOfChildrenTypeVideo, BlockObjectWithSingleLevelOfChildrenTypePdf, BlockObjectWithSingleLevelOfChildrenTypeFile, BlockObjectWithSingleLevelOfChildrenTypeAudio, BlockObjectWithSingleLevelOfChildrenTypeCode, BlockObjectWithSingleLevelOfChildrenTypeEquation, BlockObjectWithSingleLevelOfChildrenTypeDivider, BlockObjectWithSingleLevelOfChildrenTypeBreadcrumb, BlockObjectWithSingleLevelOfChildrenTypeTab, BlockObjectWithSingleLevelOfChildrenTypeTableOfContents, BlockObjectWithSingleLevelOfChildrenTypeLinkToPage, BlockObjectWithSingleLevelOfChildrenTypeTableRow, BlockObjectWithSingleLevelOfChildrenTypeHeading1, BlockObjectWithSingleLevelOfChildrenTypeHeading2, BlockObjectWithSingleLevelOfChildrenTypeHeading3, BlockObjectWithSingleLevelOfChildrenTypeHeading4, BlockObjectWithSingleLevelOfChildrenTypeParagraph, BlockObjectWithSingleLevelOfChildrenTypeBulletedListItem, BlockObjectWithSingleLevelOfChildrenTypeNumberedListItem, BlockObjectWithSingleLevelOfChildrenTypeQuote, BlockObjectWithSingleLevelOfChildrenTypeTable, BlockObjectWithSingleLevelOfChildrenTypeToDo, BlockObjectWithSingleLevelOfChildrenTypeToggle, BlockObjectWithSingleLevelOfChildrenTypeTemplate, BlockObjectWithSingleLevelOfChildrenTypeCallout, BlockObjectWithSingleLevelOfChildrenTypeSyncedBlock} {
+	for _, v := range []BlockObjectWithSingleLevelOfChildrenType{BlockObjectWithSingleLevelOfChildrenTypeEmbed, BlockObjectWithSingleLevelOfChildrenTypeBookmark, BlockObjectWithSingleLevelOfChildrenTypeImage, BlockObjectWithSingleLevelOfChildrenTypeVideo, BlockObjectWithSingleLevelOfChildrenTypePdf, BlockObjectWithSingleLevelOfChildrenTypeFile, BlockObjectWithSingleLevelOfChildrenTypeAudio, BlockObjectWithSingleLevelOfChildrenTypeCode, BlockObjectWithSingleLevelOfChildrenTypeEquation, BlockObjectWithSingleLevelOfChildrenTypeDivider, BlockObjectWithSingleLevelOfChildrenTypeBreadcrumb, BlockObjectWithSingleLevelOfChildrenTypeTab, BlockObjectWithSingleLevelOfChildrenTypeTableOfContents, BlockObjectWithSingleLevelOfChildrenTypeLinkToPage, BlockObjectWithSingleLevelOfChildrenTypeTableRow, BlockObjectWithSingleLevelOfChildrenTypeCustomBlock, BlockObjectWithSingleLevelOfChildrenTypeHeading1, BlockObjectWithSingleLevelOfChildrenTypeHeading2, BlockObjectWithSingleLevelOfChildrenTypeHeading3, BlockObjectWithSingleLevelOfChildrenTypeHeading4, BlockObjectWithSingleLevelOfChildrenTypeParagraph, BlockObjectWithSingleLevelOfChildrenTypeBulletedListItem, BlockObjectWithSingleLevelOfChildrenTypeNumberedListItem, BlockObjectWithSingleLevelOfChildrenTypeQuote, BlockObjectWithSingleLevelOfChildrenTypeTable, BlockObjectWithSingleLevelOfChildrenTypeToDo, BlockObjectWithSingleLevelOfChildrenTypeToggle, BlockObjectWithSingleLevelOfChildrenTypeTemplate, BlockObjectWithSingleLevelOfChildrenTypeCallout, BlockObjectWithSingleLevelOfChildrenTypeSyncedBlock} {
 		if !v.Valid() {
 			t.Errorf("BlockObjectWithSingleLevelOfChildrenType %v: not valid", v)
 		}
@@ -3411,6 +3411,11 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, UpdateABlock{UpdateABlockTableRow: &v}, func(u UpdateABlock) bool { return u.UpdateABlockTableRow != nil }, jsonOpts)
 	})
 
+	t.Run("UpdateABlock/UpdateABlockCustomBlock", func(t *testing.T) {
+		v := UpdateABlockCustomBlock{Type: "custom_block"}
+		apitest.RoundTrip(t, UpdateABlock{UpdateABlockCustomBlock: &v}, func(u UpdateABlock) bool { return u.UpdateABlockCustomBlock != nil }, jsonOpts)
+	})
+
 	t.Run("UpdateABlock/UpdateABlockHeading1", func(t *testing.T) {
 		v := UpdateABlockHeading1{Type: "heading_1"}
 		apitest.RoundTrip(t, UpdateABlock{UpdateABlockHeading1: &v}, func(u UpdateABlock) bool { return u.UpdateABlockHeading1 != nil }, jsonOpts)
@@ -3504,6 +3509,16 @@ func TestUnions_RoundTrip(t *testing.T) {
 	t.Run("UpdateAgentModel/UpdateAgentModelPinned", func(t *testing.T) {
 		v := UpdateAgentModelPinned{Mode: "pinned"}
 		apitest.RoundTrip(t, UpdateAgentModel{UpdateAgentModelPinned: &v}, func(u UpdateAgentModel) bool { return u.UpdateAgentModelPinned != nil }, jsonOpts)
+	})
+
+	t.Run("UpdateCustomBlockDefinitionOk/PartialCustomBlockDefinition", func(t *testing.T) {
+		v := PartialCustomBlockDefinition{Object: "custom_block_definition"}
+		apitest.RoundTrip(t, UpdateCustomBlockDefinitionOk{PartialCustomBlockDefinition: &v}, func(u UpdateCustomBlockDefinitionOk) bool { return u.PartialCustomBlockDefinition != nil }, jsonOpts)
+	})
+
+	t.Run("UpdateCustomBlockDefinitionOk/CustomBlockDefinition", func(t *testing.T) {
+		v := CustomBlockDefinition{Object: "custom_block_definition"}
+		apitest.RoundTrip(t, UpdateCustomBlockDefinitionOk{CustomBlockDefinition: &v}, func(u UpdateCustomBlockDefinitionOk) bool { return u.CustomBlockDefinition != nil }, jsonOpts)
 	})
 
 	t.Run("UpdatePageMarkdownAcceptedOperation/UpdatePageMarkdownAcceptedOperationRest", func(t *testing.T) {
@@ -3784,6 +3799,7 @@ func TestUnions_Null(t *testing.T) {
 	apitest.Null[UpdateABlock](t, jsonOpts)
 	apitest.Null[UpdateADataSourcePropertiesValue](t, jsonOpts)
 	apitest.Null[UpdateAgentModel](t, jsonOpts)
+	apitest.Null[UpdateCustomBlockDefinitionOk](t, jsonOpts)
 	apitest.Null[UpdatePageMarkdownAcceptedOperation](t, jsonOpts)
 	apitest.Null[UpdateSession](t, jsonOpts)
 	apitest.Null[UserOrPartial](t, jsonOpts)
@@ -3914,6 +3930,14 @@ func TestTagged_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, Block{Parent: ParentForBlockBased{Type: "database_id", DatabaseID: new(ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")))}, Object: "block", CreatedBy: PartialUser{Object: "user"}, LastEditedBy: PartialUser{Object: "user"}, Type: "meeting_notes", MeetingNotes: new(TranscriptionBlock{})}, func(v Block) bool { return v.Type == "meeting_notes" }, jsonOpts)
 	})
 
+	t.Run("Block/custom_block", func(t *testing.T) {
+		apitest.RoundTrip(t, Block{Parent: ParentForBlockBased{Type: "database_id", DatabaseID: new(ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")))}, Object: "block", CreatedBy: PartialUser{Object: "user"}, LastEditedBy: PartialUser{Object: "user"}, Type: "custom_block", CustomBlock: new(CustomBlockInstance{})}, func(v Block) bool { return v.Type == "custom_block" }, jsonOpts)
+	})
+
+	t.Run("Block/custom_page", func(t *testing.T) {
+		apitest.RoundTrip(t, Block{Parent: ParentForBlockBased{Type: "database_id", DatabaseID: new(ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")))}, Object: "block", CreatedBy: PartialUser{Object: "user"}, LastEditedBy: PartialUser{Object: "user"}, Type: "custom_page", CustomPage: new(CustomBlockInstance{})}, func(v Block) bool { return v.Type == "custom_page" }, jsonOpts)
+	})
+
 	t.Run("Block/embed", func(t *testing.T) {
 		apitest.RoundTrip(t, Block{Parent: ParentForBlockBased{Type: "database_id", DatabaseID: new(ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")))}, Object: "block", CreatedBy: PartialUser{Object: "user"}, LastEditedBy: PartialUser{Object: "user"}, Type: "embed", Embed: new(MediaContentWithURLAndCaptionResponse{})}, func(v Block) bool { return v.Type == "embed" }, jsonOpts)
 	})
@@ -4008,6 +4032,10 @@ func TestTagged_RoundTrip(t *testing.T) {
 
 	t.Run("BlockObject/table_row", func(t *testing.T) {
 		apitest.RoundTrip(t, BlockObject{Type: "table_row", TableRow: new(ContentWithTableRow{})}, func(v BlockObject) bool { return v.Type == "table_row" }, jsonOpts)
+	})
+
+	t.Run("BlockObject/custom_block", func(t *testing.T) {
+		apitest.RoundTrip(t, BlockObject{Type: "custom_block", CustomBlock: new(CustomBlockConfiguration{})}, func(v BlockObject) bool { return v.Type == "custom_block" }, jsonOpts)
 	})
 
 	t.Run("BlockObject/table", func(t *testing.T) {
@@ -4134,6 +4162,10 @@ func TestTagged_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, BlockObjectRequestWithoutChildren{Type: "table_row", TableRow: new(ContentWithTableRow{})}, func(v BlockObjectRequestWithoutChildren) bool { return v.Type == "table_row" }, jsonOpts)
 	})
 
+	t.Run("BlockObjectRequestWithoutChildren/custom_block", func(t *testing.T) {
+		apitest.RoundTrip(t, BlockObjectRequestWithoutChildren{Type: "custom_block", CustomBlock: new(CustomBlockConfiguration{})}, func(v BlockObjectRequestWithoutChildren) bool { return v.Type == "custom_block" }, jsonOpts)
+	})
+
 	t.Run("BlockObjectRequestWithoutChildren/heading_1", func(t *testing.T) {
 		apitest.RoundTrip(t, BlockObjectRequestWithoutChildren{Type: "heading_1", Heading1: new(HeaderContentWithRichTextAndColor{})}, func(v BlockObjectRequestWithoutChildren) bool { return v.Type == "heading_1" }, jsonOpts)
 	})
@@ -4244,6 +4276,10 @@ func TestTagged_RoundTrip(t *testing.T) {
 
 	t.Run("BlockObjectWithSingleLevelOfChildren/table_row", func(t *testing.T) {
 		apitest.RoundTrip(t, BlockObjectWithSingleLevelOfChildren{Type: "table_row", TableRow: new(ContentWithTableRow{})}, func(v BlockObjectWithSingleLevelOfChildren) bool { return v.Type == "table_row" }, jsonOpts)
+	})
+
+	t.Run("BlockObjectWithSingleLevelOfChildren/custom_block", func(t *testing.T) {
+		apitest.RoundTrip(t, BlockObjectWithSingleLevelOfChildren{Type: "custom_block", CustomBlock: new(CustomBlockConfiguration{})}, func(v BlockObjectWithSingleLevelOfChildren) bool { return v.Type == "custom_block" }, jsonOpts)
 	})
 
 	t.Run("BlockObjectWithSingleLevelOfChildren/heading_1", func(t *testing.T) {
