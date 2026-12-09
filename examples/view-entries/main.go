@@ -15,8 +15,9 @@ import (
 	"github.com/go-api-libs/notion/pkg/notion"
 )
 
-// viewID is the board view of https://app.notion.com/p/fae-tools/457d00dcfc3a4ddba42ffe376530bee0?v=cb3265bc5d5e488fbd8a69221c107915.
-var viewID = uuid.MustParse("cb3265bc-5d5e-488f-bd8a-69221c107915")
+// viewID is the view of "My Child Database" on the example page,
+// https://app.notion.com/p/fae-tools/Example-Page-96245c8f178444a482ad1941127c3ec3.
+var viewID = uuid.MustParse("89c5d75e-05fb-4135-b038-13b2d2378fc0")
 
 func main() {
 	ctx := context.Background()

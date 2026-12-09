@@ -7722,7 +7722,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "3cc587b8-42d6-4042-8159-3342c96548b0"
+            "example": "6a57b01b-4246-4e68-80bc-e7da23d1f461"
           },
           "next_cursor": {
             "oneOf": [
@@ -10371,7 +10371,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "77dc931e-0e4c-410e-9c22-f7d259d8b8c4"
+            "example": "0dbd2ad6-b150-4246-ad54-ad580223e0ef"
           },
           "next_cursor": {
             "oneOf": [
@@ -12099,13 +12099,13 @@
             "description": "The time when the database was created.",
             "type": "string",
             "format": "date-time",
-            "example": "2024-03-19T08:28:01.083+00:00"
+            "example": "2022-07-14T18:03:29.987+00:00"
           },
           "last_edited_time": {
             "description": "The time when the database was last edited.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-15T18:39:30.997+00:00"
+            "example": "2022-10-10T22:53:44.149+00:00"
           },
           "data_sources": {
             "$ref": "#/components/schemas/dataSourceReferenceResponses"
@@ -12135,7 +12135,7 @@
           "url": {
             "description": "The URL of the database.",
             "type": "string",
-            "example": "https://app.notion.com/p/457d00dcfc3a4ddba42ffe376530bee0"
+            "example": "https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce"
           },
           "public_url": {
             "description": "The public URL of the database if it is publicly accessible.",
@@ -12152,7 +12152,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "689f8a39-3995-414a-8758-754d92f0a1d2"
+            "example": "c4ef02a0-6d82-4cb8-aed0-f67e0e9d4d81"
           }
         },
         "required": [
@@ -12330,7 +12330,7 @@
           {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-09T20:15:00.000+00:00"
+            "example": "2022-07-15T09:00:00.000+02:00"
           }
         ]
       },
@@ -12573,11 +12573,11 @@
         "properties": {
           "synced_property_id": {
             "type": "string",
-            "example": "%3CXFp"
+            "example": "VN%3AD"
           },
           "synced_property_name": {
             "type": "string",
-            "example": "Completions"
+            "example": "Sub"
           }
         },
         "required": [
@@ -12673,7 +12673,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1c38705c-199b-4a26-a475-a75559f782dd"
+            "example": "77776c93-7fc3-4358-b785-bf6e046ccb1c"
           },
           "code": {
             "$ref": "#/components/schemas/ErrorCode"
@@ -13697,8 +13697,7 @@
           "manual",
           "ascending",
           "descending"
-        ],
-        "example": "manual"
+        ]
       },
       "GroupStyle": {
         "type": "string",
@@ -13750,7 +13749,7 @@
       "ID": {
         "type": "string",
         "format": "uuid",
-        "example": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
+        "example": "3fa88fcd-daf4-8193-90df-d9bdb9dcc2c9"
       },
       "IconPageIcon": {
         "title": "Icon",
@@ -14176,8 +14175,7 @@
           },
           "name": {
             "description": "Name of the template.",
-            "type": "string",
-            "example": "German Coaching"
+            "type": "string"
           },
           "is_default": {
             "description": "Whether this template is the default template for the data source.",
@@ -15636,8 +15634,7 @@
         "type": "object",
         "properties": {
           "less_than": {
-            "type": "number",
-            "example": 24
+            "type": "number"
           }
         },
         "required": [
@@ -15687,13 +15684,13 @@
             "description": "Date and time when this page was created.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-11-27T04:00:00.000Z"
+            "example": "2024-03-19T09:38:00.000Z"
           },
           "last_edited_time": {
             "description": "Date and time when this page was last edited.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-11-27T04:00:00.000Z"
+            "example": "2026-12-09T20:53:00.000Z"
           },
           "in_trash": {
             "description": "Whether the page is in trash.",
@@ -15710,7 +15707,7 @@
           "url": {
             "description": "The URL of the Notion page.",
             "type": "string",
-            "example": "https://app.notion.com/p/Daily-Learning-42588fcddaf4813ba889eda0b05a361f"
+            "example": "https://app.notion.com/p/Inbox-Zero-29352cb50fbd4bde8389ad58ab704f6e"
           },
           "public_url": {
             "description": "The public URL of the Notion page, if it has been published to the web.",
@@ -15772,7 +15769,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1f3db713-f4de-45c4-9050-3cc2bce0dc8b"
+            "example": "b27116a6-97b8-4654-8176-526ded21134c"
           }
         },
         "required": [
@@ -17603,8 +17600,7 @@
             "$ref": "#/components/schemas/datePropertyFilter"
           },
           "property": {
-            "type": "string",
-            "example": "kF@C"
+            "type": "string"
           },
           "type": {
             "type": "string",
@@ -17625,8 +17621,7 @@
             "$ref": "#/components/schemas/datePropertyFilter"
           },
           "property": {
-            "type": "string",
-            "example": "Blch"
+            "type": "string"
           },
           "type": {
             "type": "string",
@@ -17689,8 +17684,7 @@
             "$ref": "#/components/schemas/formulaPropertyFilter"
           },
           "property": {
-            "type": "string",
-            "example": ";pl:"
+            "type": "string"
           },
           "type": {
             "type": "string",
@@ -17900,8 +17894,7 @@
             "$ref": "#/components/schemas/selectPropertyFilter"
           },
           "property": {
-            "type": "string",
-            "example": "@F<W"
+            "type": "string"
           },
           "type": {
             "type": "string",
@@ -18198,8 +18191,7 @@
         "properties": {
           "property": {
             "description": "The name or ID of the property to sort by.",
-            "type": "string",
-            "example": "mFVH"
+            "type": "string"
           },
           "direction": {
             "description": "Sort direction.",
@@ -18761,7 +18753,7 @@
       "QueryCursor": {
         "description": "Where a query of a data source goes on: \"s:\" and two UUIDs, unlike the cursor of any other list.",
         "type": "string",
-        "example": "s:e3b1a87c-2d2f-4012-89cb-7bc6cea849fc:42f88fcd-daf4-8116-a0b4-e590c450a117"
+        "example": "s:d341546c-43c0-4aea-a2f5-997c8e2749d7:ddac03cb-886e-46e2-b51e-9c36762b3137"
       },
       "QueryList": {
         "title": "Page Or Data Source",
@@ -18800,7 +18792,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ad46abd0-cef0-4a88-a405-abade86081ad"
+            "example": "983702aa-65be-4cb5-9d63-d67c896d9b47"
           }
         },
         "required": [
@@ -21173,19 +21165,19 @@
           },
           "rollup_property_name": {
             "type": "string",
-            "example": "Priority"
+            "example": "Name"
           },
           "relation_property_name": {
             "type": "string",
-            "example": "Recurring"
+            "example": "Equal relation"
           },
           "rollup_property_id": {
             "type": "string",
-            "example": "EV`\\"
+            "example": "title"
           },
           "relation_property_id": {
             "type": "string",
-            "example": "TIII"
+            "example": "EUgY"
           }
         },
         "required": [
@@ -21630,7 +21622,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "edc8716b-f2f6-4a38-9cbc-626bb2b1e33e"
+            "example": "56b0998b-2eca-4881-bccd-36714d36444a"
           }
         },
         "required": [
@@ -21673,8 +21665,7 @@
         "enum": [
           "select",
           "multi_select"
-        ],
-        "example": "select"
+        ]
       },
       "SelectPropertyConfiguration": {
         "title": "Select",
@@ -22846,8 +22837,7 @@
         "enum": [
           "ascending",
           "descending"
-        ],
-        "example": "ascending"
+        ]
       },
       "Sorts": {
         "type": "array",
@@ -23092,7 +23082,8 @@
         "enum": [
           "select",
           "checkbox"
-        ]
+        ],
+        "example": "select"
       },
       "StatusType": {
         "type": "string",
@@ -23725,7 +23716,7 @@
             "description": "The actual text content of the text.",
             "type": "string",
             "maxLength": 2000,
-            "example": "Daily Learning"
+            "example": "Inbox Zero 📥"
           },
           "link": {
             "description": "An object with information about any inline link in this text, if included.",
@@ -26356,7 +26347,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4c848e84-9ded-4f34-8e3b-4cf31429e43b"
+            "example": "23cba8c3-78f8-4c68-97b7-6a56c93e05ab"
           },
           "next_cursor": {
             "oneOf": [
@@ -26492,7 +26483,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b4a775c4-db90-4901-9bac-5df61d90e4d5"
+            "example": "af6bd011-fed3-49a7-b804-78a5a1f75da8"
           },
           "next_cursor": {
             "oneOf": [
@@ -26642,7 +26633,7 @@
           "map",
           "dashboard"
         ],
-        "example": "board"
+        "example": "table"
       },
       "ViewUpdatedWebhookPayloadData": {
         "description": "Additional event-specific data.",
@@ -26955,7 +26946,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "61d2c864-ec8a-4b2e-95f7-b69d4df9f6b1"
+            "example": "b7716337-b607-45f2-9b6a-a91837c81010"
           }
         },
         "required": [
@@ -27233,7 +27224,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e77466b9-0d3e-4629-9f7e-d999291a8d94"
+            "example": "6fa29db3-1a9e-4528-9d22-3bac7c483ce4"
           }
         },
         "required": [
@@ -27346,7 +27337,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b5365e7d-6349-443b-b47c-db2e992edcad"
+            "example": "25d21dfc-e1bc-4751-854d-41ba284fb6d0"
           }
         },
         "required": [
@@ -27402,7 +27393,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "5ea8f890-53f4-4a97-9c67-5f36ed6c8b4a"
+            "example": "63c59dc5-863d-4875-94b6-f5c1067c15de"
           }
         },
         "required": [
@@ -27467,7 +27458,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e2716d4e-ef84-4b0b-ada9-753885773661"
+            "example": "35af0b19-0bf3-455b-b886-c69e9ab5e522"
           }
         },
         "required": [
@@ -27612,7 +27603,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "2bf5ee20-293f-4c44-9ba7-55805163286a"
+            "example": "cdfef0ac-3fa5-454d-8d1c-0005ac96b456"
           }
         },
         "required": [
@@ -27935,7 +27926,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "292ead65-61d8-415a-b140-b1c604f16d21"
+            "example": "d8c46221-e618-46d6-8b63-84c90286340e"
           }
         },
         "required": [
@@ -27985,12 +27976,12 @@
           "id": {
             "type": "string",
             "format": "uuid",
-            "example": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
+            "example": "7a3c647e-4c1e-4c27-bf1d-cfb0105e55ce"
           },
           "created_time": {
             "type": "string",
             "format": "date-time",
-            "example": "2024-03-19T08:28:00.000Z"
+            "example": "2022-07-14T18:03:00.000Z"
           },
           "created_by": {
             "$ref": "#/components/schemas/PartialUser"
@@ -27998,7 +27989,7 @@
           "last_edited_time": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-15T18:39:00.000Z"
+            "example": "2022-10-10T22:53:00.000Z"
           },
           "last_edited_by": {
             "$ref": "#/components/schemas/PartialUser"
@@ -28012,7 +28003,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "aee4552c-2d53-4980-b965-a12e3f36a407"
+            "example": "e2b2170d-9760-4238-a271-6c0d8af8327d"
           }
         },
         "required": [
@@ -28077,7 +28068,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b698c0b6-f2e2-4f5c-a89a-221d9d0905cf"
+            "example": "765b1b3c-897e-480c-9c22-600eab4d0106"
           }
         },
         "required": [
@@ -28142,7 +28133,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ef3d514c-2b6f-47f1-a055-e7e97cf19ec1"
+            "example": "01aae6bd-8a7e-49c1-a808-e1f3b72e37f3"
           }
         },
         "required": [
@@ -28207,7 +28198,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "f05c1d6d-51bc-4a01-b218-ab07d60386a9"
+            "example": "ac6b2ed8-9a0f-472c-8300-c5c14fc7b242"
           }
         },
         "required": [
@@ -28272,7 +28263,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b79bed27-121d-49f3-9b2a-783babde9d61"
+            "example": "03aa60e0-1d5a-473b-b0ae-7bcac6af8736"
           }
         },
         "required": [
@@ -28616,7 +28607,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1a6cefdd-8e09-469d-8c5c-99e831da91bd"
+            "example": "6af8491f-531e-44a2-840a-00f7fcb1b759"
           }
         },
         "required": [
@@ -28687,7 +28678,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a26e0c06-6047-41a3-99f1-4162b9a039aa"
+            "example": "2533a298-f425-4139-944a-13c1b4d6b259"
           }
         },
         "required": [
@@ -28709,7 +28700,7 @@
           "created_time": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-09T20:15:00.000Z"
+            "example": "2022-07-31T10:19:00.000Z"
           }
         },
         "required": [
@@ -29243,13 +29234,13 @@
             "description": "The time when the data source was created.",
             "type": "string",
             "format": "date-time",
-            "example": "2024-03-19T08:28:00.000Z"
+            "example": "2022-07-14T18:03:00.000Z"
           },
           "last_edited_time": {
             "description": "The time when the data source was last edited.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-15T18:39:00.000Z"
+            "example": "2022-10-10T22:53:00.000Z"
           },
           "created_by": {
             "description": "The user who created the data source.",
@@ -29291,7 +29282,7 @@
           "url": {
             "description": "The URL of the data source.",
             "type": "string",
-            "example": "https://app.notion.com/p/457d00dcfc3a4ddba42ffe376530bee0"
+            "example": "https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce"
           },
           "public_url": {
             "description": "The public URL of the data source if it is publicly accessible.",
@@ -29312,7 +29303,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "0cdc6095-1c19-41c0-9cb1-bc60fe8883a4"
+            "example": "220cc8ab-31fb-4556-b32f-d2491faa9b79"
           }
         },
         "required": [
@@ -29371,7 +29362,7 @@
           "name": {
             "description": "The name of the data source.",
             "type": "string",
-            "example": "Intentions"
+            "example": "My Child Database"
           },
           "sync_metadata": {
             "description": "Sync identity and available health, included when retrieving a database.",
@@ -29465,7 +29456,7 @@
           "name": {
             "description": "The name of the view.",
             "type": "string",
-            "example": "Board"
+            "example": "Untitled"
           },
           "type": {
             "description": "The view type.",
@@ -29475,18 +29466,18 @@
             "description": "The time when the view was created.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-09-25T10:10:19.197+00:00"
+            "example": "1970-01-01T00:00:00.000+00:00"
           },
           "last_edited_time": {
             "description": "The time when the view was last edited.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-10-15T18:39:30.997+00:00"
+            "example": "1970-01-01T00:00:00.000+00:00"
           },
           "url": {
             "description": "Canonical deep link to the view in Notion.",
             "type": "string",
-            "example": "https://app.notion.com/p/457d00dcfc3a4ddba42ffe376530bee0?v=cb3265bc5d5e488fbd8a69221c107915"
+            "example": "https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce?v=89c5d75e05fb4135b03813b2d2378fc0"
           },
           "data_source_id": {
             "description": "The ID of the data source this view is scoped to, or null for dashboard views.",
@@ -29494,7 +29485,7 @@
               {
                 "type": "string",
                 "format": "uuid",
-                "example": "9201f6db-2895-4450-9435-041541a181dd"
+                "example": "d58cc2b8-177b-4ab6-af2e-26cf1c5817b4"
               },
               {
                 "type": "null"
@@ -29577,7 +29568,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a4a29af0-54a8-4bbc-ae2c-aa0d64739348"
+            "example": "84840dc9-dac2-41fa-97d5-406dd9e857e7"
           }
         },
         "required": [
@@ -29750,12 +29741,12 @@
           "id": {
             "description": "The ID of the property.",
             "type": "string",
-            "example": "%3ANHe"
+            "example": "%3DuTh"
           },
           "name": {
             "description": "The name of the property.",
             "type": "string",
-            "example": "Duration"
+            "example": "formula number"
           },
           "description": {
             "description": "The description of the property.",
@@ -29810,8 +29801,7 @@
             "oneOf": [
               {
                 "type": "integer",
-                "minimum": 1,
-                "example": 1
+                "minimum": 1
               },
               {
                 "type": "null"
@@ -29968,8 +29958,7 @@
         "anyOf": [
           {
             "type": "string",
-            "format": "date",
-            "example": "2024-04-13"
+            "format": "date"
           },
           {
             "$ref": "#/components/schemas/relativeDateValue"
@@ -30073,7 +30062,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "2e2ea445-7491-4534-accf-3df5c7ed881a"
+            "example": "17bee3ca-ed94-48af-8107-183a900afb53"
           }
         },
         "required": [
@@ -30218,7 +30207,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "29ed1a1e-8545-40f6-ad8b-477d6ff49a19"
+            "example": "468e5d64-a7b6-498c-a54d-db5470d5baef"
           }
         },
         "required": [
@@ -30295,7 +30284,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "28426003-c1d4-4906-931c-ab01c367de0c"
+            "example": "45f867a1-c4fd-43fb-841e-c12ebb03d171"
           }
         },
         "required": [
@@ -30379,7 +30368,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "2909c177-2915-44de-846b-309c434d5d7c"
+            "example": "b213b29c-ef74-48ae-9828-5b0724e250be"
           }
         },
         "required": [
@@ -30475,7 +30464,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "004be91a-c1b5-4abb-a9a4-2328530fdee5"
+            "example": "bdbd5941-7414-4f0e-8013-428475b3ccaf"
           }
         },
         "required": [
@@ -30670,7 +30659,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "24a25353-fcbd-4854-8a10-bb0059bfdfed"
+            "example": "28c62b7e-2916-458f-b707-32769a353533"
           }
         },
         "required": [
@@ -31014,7 +31003,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b2e29819-da58-4e74-b03e-6d52a057e8d2"
+            "example": "89f57fc9-cc93-4adb-9207-0a907a712e24"
           }
         },
         "required": [
@@ -31242,7 +31231,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "31846138-05b8-42ba-ab5d-3c97b713b27b"
+            "example": "aff66cf4-a40f-4883-ae48-01d5ab682ff9"
           }
         },
         "required": [
@@ -31280,7 +31269,7 @@
             "$ref": "#/components/schemas/dateSimplePropertyValue"
           },
           {
-            "$ref": "#/components/schemas/NumberFormulaPropertyValue"
+            "$ref": "#/components/schemas/numberSimplePropertyValue"
           },
           {
             "$ref": "#/components/schemas/StringFormulaPropertyValue"
@@ -31529,7 +31518,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "91754898-121e-4b24-8d32-a878fa8ef6c7"
+            "example": "216eec1a-29f0-4151-8488-c83b8073d38f"
           }
         },
         "required": [
@@ -31594,7 +31583,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a26b02ac-a004-4db2-9783-0e9ad60eadf9"
+            "example": "a1292024-a21c-4be4-9be5-7d7586fbe241"
           }
         },
         "required": [
@@ -31659,7 +31648,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "93549f2a-e5c8-4f92-bd1c-ed070f6e6020"
+            "example": "896a0c46-2c85-4738-b519-674abc5314df"
           }
         },
         "required": [
@@ -31724,7 +31713,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "7997c228-7c19-455c-893d-701c5f42f2ed"
+            "example": "4e547f66-2f67-41ee-a846-5fb333f18a39"
           }
         },
         "required": [
@@ -31829,7 +31818,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a27a7d2d-73ec-42f4-a6b6-0631fb40ced7"
+            "example": "6c586f17-61c6-4591-a23b-1b988d5ccd17"
           }
         },
         "required": [
@@ -31852,13 +31841,13 @@
           "url": {
             "description": "The URL of the file.",
             "type": "string",
-            "example": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466W2IEOIHY%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204517Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCUCRizQpXgKD2OMdn%2BkLq%2FZt7EVZ5y%2BfFau3RS3xPTkQIhAIbh3XWxjz8qCdb8T%2Ft7%2FwNUwdQRt5O%2BW4MjXr8O7RbsKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgzWg%2BNnbF3HK5hRhaUq3ANBjXav%2BCzOki%2FMtlQT1rP7lAA4hc80l0ciXVdld5C194Prdcuv6pBe7Uv9Y8qflqvFce16PcCwsP%2B1WULxyNix0G955Fu85A9lHR5SX6UKY%2F9%2B%2F8q%2F9YaCgQ5jATt3AHqmLgBp58vdX3KlGwGhJ23kl4iu926TREn7AVLuoHlitMzO2IJHIXqyqD%2FStumdvRGLMhbq5MYCuJsKm%2B1Cs3uRtoisPJ2BRtVfJlmPEYXP2lf70UVZ8qkCjOCLihVbJoh35MMBu6LtOnEqo%2FLrksDjtmP%2FMbmZ6oCEM%2FcYiQkASG7E6MuR4ZeuLAnNj6v5tQSSzPGmgG3cE7kMS9SQ3QYr%2F7i4gSiSXi2Fv8gNFhT94NOiyuejYmh5JOzYyRYFO6brat8UF%2FWUFO4puoGVewUvL4uKkYtZq9MyUdhTUO3205PKVjiHepTV5NLlcM6dhfe6jK3zReggP3gjvd8TyVNaPPgEh97SMhXyvbaSmpG3wmLEJIyfGJ4NfHqgz0sLoJ16tUQNyvJ%2B3W4lHrmPJT7jMhyd00WFDMK4Fa1inNqfUTWA3sSA62U9rBGSs7BbdNuIhIWN%2Fp1mUTtFdHcWIq2n%2Fgd9a3EDvQdkRkTqHdd%2BZAdGTErzcBCNbJUQEzCM3ObYBjqkASnAthpSneBg4KCx9kbvuRet8uw5x52m5XitR6SgTEC4elf3KBXygt2xejryLmq7mqyW1iXAL6W60J%2BehCY3qabgkGZNLZ27qMxH5AM9ruC%2FCZ%2Bu1I705iqWo6PCT0dS5ypG0c%2BOsbrSroGjH1G%2FuovbKoxyLC2qpQVhLuAS2r5Ymc7J%2Brj7j5bSAN7idmAgp8HhMNsKTOYql9%2Fiu8lLiLa14t9g&X-Amz-Signature=cfa12d94fdaa25c874232b84ca94ab1594192ed83e3cde3ad0367b2c9d62a0fa&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+            "example": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664FYEYHAX%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205620Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCEbN8Ol4fMDzUfhtJkZK%2B1RqgI5j%2F3PE%2Bh1V4xGOqS0gIhAJtGOgvBsxdCg%2Bjf6Q4er3E1mnwB0ptczf8uepJIZwi1KogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1Igxmb0KsooMxmkmGd7Mq3ANVNmq54JedkGCXRUzGL9qkwA9XF5epVHVa0XdSWHGY%2BnIp%2FNL9Av3ihw8IjDMsk0VGAJAgjfzMMKdqECaSqxeTqAi2ZaKKW2IKEp2PAunjYaBXupwJq%2FKunyBt9TcmzgzLqfFFdstuD6uphH5v6Z5W1KH6wsuC6XNe4i7Tk7yWFolRdxtkYsIqsSEyObm%2BSBFrub8ZAD64rqIPvXegqo3zU3FAeUZnUTYnsCq%2BK8vpX9q2VvIg9EbHZG5kUECtoYOVwKUTOdm2zULxWkDXT%2FnBJrk1NnKqUq2azQBGWBqeC1SnwjmnWZb4DOckDcH9x7sLfKx5qCundl7dcYU29L5xNRBhqcRZ8KxCoUElCRUxf93tUcMj0oGbtyQFxz0fuFf04PbCtRbWqP%2FoOzCl7Lg%2BE4%2F1KV01yYaKByfouRw7NHDd32d2VBB4Lw3k9F2ucSVhjpHgrFiXlHX%2B7gXtkueTyGQDmFEFbyfcd8DD6FxekwnE%2Bmfg8JTYKyIfRDYkQcXwH6Bk1kKftqLsj%2F8eg0khYCV%2FDHfHSxnDtzhaHnaVbTHMbPNMVkze0tpqsR4B0uvNHDnMHG3c3CKuUKVP8R81%2BfLcKsgaKzEIPV0XDjjNfKlD3SL9KynPJM5ZcjCH2ebYBjqkAYvnzTepAKTLNj8IjoD0qa8RNRsmvvnFCYxXxGDbR%2FG%2BeCtWG%2BdHsfsMpDcyScD4NVlU9m0X%2FcQCJW6eVLzVwxfYbs%2B%2BMl1MCvYTZKzBpex5Bq7mvvpHk1ZfLylX09lyYyGnUlIW59JMakcLfgvf58YDPaUW5xjM8ppWVMbQnrdRCBHTcOKT0zIxRj8HcezJHj8pngZXyZbwagfw6ML3q92xb8Dr&X-Amz-Signature=98f0d48e7c90bbe9cbc5d98cd00bb0d93ba4d3a838cf59cc66e5e99757a6dceb&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
           },
           "expiry_time": {
             "description": "The time when the URL will expire.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-09T21:45:17.987Z"
+            "example": "2026-12-09T21:56:20.663Z"
           }
         },
         "required": [
@@ -31947,7 +31936,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ff972253-21d9-4e93-8136-6de1d6d948bf"
+            "example": "651677f9-5e8f-4f50-bba2-39ee8ca13acd"
           }
         },
         "required": [
@@ -32018,7 +32007,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "184ce81a-5be8-4e5a-a5b0-be751f0a9362"
+            "example": "bbd5e6e6-74ab-4161-ba96-efcd9a5adbd4"
           }
         },
         "required": [
@@ -32096,7 +32085,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "6020171c-ba83-4396-896d-11241a77e5ea"
+            "example": "79100ee4-d5be-4209-afda-ac26e67682fb"
           }
         },
         "required": [
@@ -32236,7 +32225,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "fd30b41d-8dc9-4afa-b7c4-a9a8a2adcf32"
+            "example": "dd662faf-29b7-4cf3-94ef-605695b037bf"
           }
         },
         "required": [
@@ -32315,7 +32304,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "8b80a07f-4dcd-4207-9216-d8a4848877e4"
+            "example": "5b18a76f-55b7-4041-8954-c93f7cb31d87"
           }
         },
         "required": [
@@ -32479,7 +32468,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ecbb04d4-73ee-4f47-b1c4-39077a0ed025"
+            "example": "11b9d179-60d0-4c39-800e-83ce74ae5b7c"
           }
         },
         "required": [
@@ -32591,7 +32580,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "3aa963e6-6dd9-4aa3-9d1c-5fb639d8821d"
+            "example": "eedaf791-1490-473e-b924-9525fd37b372"
           }
         },
         "required": [
@@ -32715,34 +32704,6 @@
           "type",
           "number"
         ]
-      },
-      "NumberFormulaPropertyValue": {
-        "title": "Number",
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `number`",
-            "type": "string",
-            "const": "number"
-          },
-          "number": {
-            "oneOf": [
-              {
-                "type": "number",
-                "format": "double",
-                "example": 30
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "number"
-        ],
-        "additionalProperties": false
       },
       "numberGroupByConfigResponse": {
         "type": "object",
@@ -32868,7 +32829,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "3f3d432b-81d4-4de7-be35-ee41e124e37d"
+            "example": "ff8627aa-32c8-4c7a-9020-1642d140d56a"
           }
         },
         "required": [
@@ -32878,7 +32839,7 @@
           "id"
         ]
       },
-      "NumberSimplePropertyValue": {
+      "numberSimplePropertyValue": {
         "title": "Number",
         "type": "object",
         "properties": {
@@ -32891,7 +32852,7 @@
             "oneOf": [
               {
                 "type": "number",
-                "example": 5
+                "example": 0
               },
               {
                 "type": "null"
@@ -32961,7 +32922,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "377e4de0-4475-45a3-b1d0-83e56f0ca835"
+            "example": "cb102bdc-5df0-4be1-ae13-a997924dd01c"
           }
         },
         "required": [
@@ -33149,7 +33110,7 @@
           "markdown": {
             "description": "The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).",
             "type": "string",
-            "example": "<p />\n\nThis is a simple paragraph.\n\n<span color=\"red\">This is a red paragraph.</span>\n\nThis <span color=\"red\">word</span> is red.\n\n<p color=\"yellow\">\nThis is <span color=\"blue\">blue</span> but the entire paragraph is yellow.\n</p>\n\n<p color=\"yellow_bg\">\n<span color=\"red\">Red on yellow.</span>\n</p>\n\n<i><u>This</u></i><u> </u><b><u>paragraph</u></b><b> </b><i><b>has</b></i><b> </b><s><b>some</b></s><s> </s><s><code>formatting</code></s>.\n\n[This link to Google.](https://www.google.com/)\n\n<p>\nThis paragraph\n\nhas a child paragraph.\n</p>\n\n# This <i><span color=\"purple\">is</span></i><span color=\"purple\"> a big </span><b><span color=\"purple\">heading</span></b> 1\n\n<toggle heading=\"h2\">\nMedium toggle heading \n\nA heading you can toggle!\n</toggle>\n\n### Small heading\n\n<callout icon=\"🔥\" color=\"gray_bg\">\nCallout with a fire emoji.\n</callout>\n\n<callout icon=\"https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/240/apple/325/melting-face_1fae0.png\" color=\"orange\">\nOrange callout with a custom melting face.\n\n### A heading child.\n</callout>\n\n<callout icon=\"https://s3-us-west-2.amazonaws.com/secure.notion-static.com/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png\" color=\"gray_bg\">\nCallout with uploaded sparkles.\n</callout>\n\n<quote color=\"green\">\n “The problem with <code>internet</code> quotes is that you cannot always depend on their accuracy.” — Abraham Lincoln, 1864\n</quote>\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\n<p />\n\n<ol>\n<li>\nCollect underpants.\n</li>\n<li color=\"red_bg\">\n???\n</li>\n<li>\nProfit.\n</li>\n</ol>\n\n- foo\n- bar\n  - sublist\n    - subsublist one\n    - subsublist two\n      - subsubsublist\n        - even deeper\n          <ul>\n          <li>\n          yet deeper\n          </li>\n          <li>\n          two \n          </li>\n          <li>\n          three \n\n          1. yes\n          2. no\n             1. let’s see\n                1. roman numerals\n                   1. back to numbers\n\n                - unordered one\n                - unordered two\n          </li>\n          <li>\n          four\n          </li>\n          </ul>\n        - even deeper two\n        - three\n\n1. another list\n2. two\n\n- bullet\n- another bullet\n\n<ol>\n<li></li>\n</ol>\n\n- [ ] finish this document\n- [x] take a long vacation\n\n<toggle>\nToggle\n\n<toggle color=\"blue\">\n…ception!\n\n<p color=\"yellow\">\nThanks for clicking.\n</p>\n</toggle>\n</toggle>\n\n```go\nfunc main() {\n\tstartNotion()\n}\n```\n\n<page url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">\nMy child page\n</page>\n\n<database url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\">\nMy Child Database\n</database>\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#40a8cb72ab5c42f7aa4af5400ffe7178\" alt=\"tweet\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#86cd42aaade64419893d964e28e14f74\" alt=\"maps\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#f56731fc6ea14240b652cb78346260b6\" alt=\"codepen\" />\n\n<pdf source=\"https://bitcoin.org/bitcoin.pdf\">\nThis is the whitepaper introducing <span color=\"yellow\">bitcoin</span>.\n</pdf>\n\n<pdf source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/69893027-1bf7-4177-a7b8-06a53dc4d1a6/bitcoin.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=31f2b1ee7f2b6a83ddbadf79e30abab716d463170f8b1c129a6da445902913d1&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.4baa0e44-fc5a-4982-a7ee-fcfae459bdab.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\">\nSame PDF but <i>uploaded</i>.\n</pdf>\n\n<p />\n\n<columns>\n<column ratio=\"50\">\nColumn 1\n\n![An embedded picture.](https://imgs.search.brave.com/RfiTLs3-DjJ2NVwmCNL1x6UaARTeuBz05wPYZUi5Zv8/rs:fit:1200:1200:1/g:ce/aHR0cHM6Ly9pbnNw/aXJhdGlvbnNlZWsu/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDE2LzAyL0N1dGUt/RG9nLVBob3RvLmpw/Zw)\n</column>\n<column ratio=\"50\">\n<p color=\"orange\">\nColumn 2\n</p>\n\n<image source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/820b7b33-1a55-412a-b7be-8b67412d177f/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=1e983f00cf3015826cdd6a5534a9a0c5d33184d618c53583a4d5be1f7d834e68&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.90c8107f-4b37-4382-b077-807c830b1f1f.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n</column>\n</columns>\n\n<video source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/1162837c-64dd-401a-aa1d-91f795079052/small.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=013f94e8e13af361a10d38ca18e226b160c7d871c4a283b410b1e74376301a43&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.a95ecf46-05b6-4dc1-bc61-b79651767c75.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\nThe same astronomical image as above but as a file:\n\n<file source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/5960876f-0eff-473b-9e62-0714480008bd/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=a3188616081ed5e6a2f996b38d3d349b185548707b163689eced6d0ee28819b5&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.5f71213c-f1cc-4eb9-8c98-855332ca46ad.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\n<bookmark source=\"https://example.com/\">\nA bookmark object.\n</bookmark>\n\n<p />\n\nA mention:\n\n[Example Domain](https://example.com/)\n\n<p />\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\nEuler’s identity ($e^{\\pi i}+1=0$) is shown here inline. Let’s make it bigger:\n\n$$\ne^{\\pi i}+1 = 0\n$$\n\nAnd now to something completely different.\n\n---\n\n<table-of-contents color=\"gray\" />\n\n<table-of-contents color=\"red\" />\n\nThe following is a breadcrumb block.\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#adfd6f37c3b04c2dbda4be9c3cfbc682\" alt=\"breadcrumb\" />\n\n<columns>\n<column ratio=\"20\">\nColumn 1\n</column>\n<column ratio=\"20\">\nColumn 2\n\n<callout icon=\"😅\" color=\"pink\">\nI don’t have much space!\n</callout>\n</column>\n<column ratio=\"20\">\nColumn 3\n</column>\n<column ratio=\"20\">\nColumn 4\n</column>\n<column ratio=\"20\">\nColumn 5\n</column>\n</columns>\n\nA link preview to the notion API library in go:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18e88fcddaf4800c8864e9467fd4274a\" alt=\"external_object_instance\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#49d7456b013c4aec8f6d2843aff9b7dc\" alt=\"button\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#bc6b54d9b0784869ac762025d7ded188\" alt=\"alias\" />\n\nchild database as a mention:\n\n<mention url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" type=\"database\">My Child Database</mention> is mentioned.\n\nchild database embedded:\n\n<database url=\"https://app.notion.com/p/d105edb4586a4dccaaa6ea944eb8d864\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\"></database>\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block>\n\n<table header-row=\"true\" header-column=\"true\">\n<colgroup>\n<col width=\"301\" />\n<col width=\"301\" />\n</colgroup>\n<tr>\n<td>\n[Person](https://de.wiktionary.org/wiki/sein)\n</td>\n<td>\nWortform\n</td>\n</tr>\n<tr>\n<td>\nich\n</td>\n<td>\nbin\n</td>\n</tr>\n<tr>\n<td>\ndu\n</td>\n<td>\nbist\n</td>\n</tr>\n<tr>\n<td>\ner/sie/es\n</td>\n<td>\nist\n</td>\n</tr>\n</table>\n\n<table>\n<tr>\n<td>\n1\n</td>\n<td>\n2\n</td>\n<td>\n3\n</td>\n<td>\n4\n</td>\n<td>\n5\n</td>\n<td>\n6\n</td>\n</tr>\n<tr>\n<td>\n2\n</td>\n<td>\n4\n</td>\n<td>\n<u>6</u>\n</td>\n<td>\n<b>8</b>\n</td>\n<td>\n10\n</td>\n<td>\n12\n</td>\n</tr>\n<tr>\n<td>\n3\n</td>\n<td>\n6\n</td>\n<td>\n9\n</td>\n<td>\n[12](https://github.com/faetools/go-notion)\n</td>\n<td>\n15\n</td>\n<td>\n18\n</td>\n</tr>\n<tr>\n<td>\n4\n</td>\n<td>\n8\n</td>\n<td>\n<span color=\"red\">12</span>\n</td>\n<td>\n16\n</td>\n<td>\n20\n</td>\n<td>\n24\n</td>\n</tr>\n</table>\n\n<mention url=\"user://af171d5d-c36f-45bc-a0a3-6086c0dafa45/mark@faetools.com\">Fae Tools</mention> created this page.\n\n<date start=\"2022-07-14\" /> is July 14 but this will change at midnight.\n\nI need to get out of bed at <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (12 hours) or <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (24 hours).\n\n<mention url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">My child page</mention> was already mentioned.\n\nI 😍 Notion.\n\n<embed source=\"https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO\">\nApparently, you can also embed spotify.\n</embed>\n\nAudio embed via Link:\n\n<audio source=\"https://upload.wikimedia.org/wikipedia/commons/f/f7/En-us-notion.ogg\" />\n\nAudio embed via upload:\n\n<audio source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/9caa2f78-8249-4bfc-97e5-b833a486f487/En-us-notion.ogg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=60978345d1adc028a2b9a531bf853c396c15959415720e1980fb2fadd156e840&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.1550f51e-7c84-4a5f-bd10-011cab603f1b.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#b7e4026e87d04327b699ce6aec970e41\" alt=\"typeform\" />\n\nanother typeform:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18f5182ae1a84f41b602084a32daf96f\" alt=\"typeform\" />\n\n- [ ] check 1\n\n<todo checked=\"false\" color=\"red\">\ncheck 2 in red\n</todo>\n\n- [ ] check 3\n\n<todo checked=\"true\" color=\"green\">\ndone in green\n</todo>\n\n- [x] done\n- [ ] check with children\n  <p>\n  normal child\n  </p>\n\n  <todo checked=\"false\" color=\"orange\">\n  check child in orange\n\n  - [ ] another check child\n\n  <todo checked=\"false\" color=\"blue\">\n  now in blue\n  </todo>\n\n  - [ ] in orange again\n  </todo>\n\n<p />\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#6b9335c363eb47d0afb5071bb89b96d9\"></synced-block>\n\n<p />\n\n<database url=\"https://app.notion.com/p/395eb62b9b4e45a09931b0d27b2ca59b\" data-source-url=\"collection://32280d2e-f03f-4683-8338-5163d11cb847\" inline=\"true\">\nEmpty Database \n</database>\n\n<p />\n\nThis YouTube video is embedded:\n\n<video source=\"https://www.youtube.com/watch?v=RKhhCYim48g\" />\n\nThis YouTube video is a bookmark:\n\n<bookmark source=\"https://www.youtube.com/watch?v=ROcups0YaHE\" />\n\n<database url=\"https://app.notion.com/p/caa8455ecb7e4351a6e221ecb937f3e9\" data-source-url=\"collection://12786ec9-98aa-48d1-9597-ea91780085d3\" inline=\"false\">\nSimple Database\n</database>\n\n## Added for API coverage\n\n#### Heading 4\n\n<tabs>\n<tab>\nFirst tab\n</tab>\n<tab>\nSecond tab\n</tab>\n</tabs>\n\nA date with a time: <date start=\"2026-10-06\" start-time=\"09:30\" time-zone=\"Etc/GMT-2\" />\n\n<database url=\"https://app.notion.com/p/cbfdfb259bb5499ead1d64a11bfe95dd\" data-source-url=\"collection://c1df42f3-5a67-4995-b51f-7f296e6ab0eb\" inline=\"true\">\nAPI Coverage Database\n</database>\n\n<page url=\"https://app.notion.com/p/3f188fcddaf481fb8780f9b94d9fcaf4\">\nPage with a Notion icon\n</page>\n\nA button:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480ddbb07dc9687229fe1\" alt=\"button\" />\n\nCustom emoji: :old-man-yells-at-notion:\n\n<page url=\"https://app.notion.com/p/3f188fcddaf48089bf73d43c6c0d032c\">\nPage with custom emoji\n</page>\n\nGitHub mention:\n\n<link-preview url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf4805c9450ca4b227eed19\" source=\"https://github.com/go-api-libs/notion/pull/4\" />\n\n<meeting-notes view-url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480d2a980f5cdc36e2c4a\" legacy=\"true\">\nMeeting <date start=\"2026-10-06\" />\n\n<meeting-notes-section-notes>\nNothing was transcribed (yet), this is just an AI meeting notes block.\n</meeting-notes-section-notes>\n</meeting-notes>\n\n<span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-802c-9b73-c87c31982ada/3f188fcd-daf4-80da-a972-001c90593f79\">This text has a comment.</span>\n\nOnly <span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-80d3-86ae-d5a90628a60a/3f188fcd-daf4-8064-89a6-001cbbf347a4\">these three words</span> have a comment.\n\n<p />"
+            "example": "<p />\n\nThis is a simple paragraph.\n\n<span color=\"red\">This is a red paragraph.</span>\n\nThis <span color=\"red\">word</span> is red.\n\n<p color=\"yellow\">\nThis is <span color=\"blue\">blue</span> but the entire paragraph is yellow.\n</p>\n\n<p color=\"yellow_bg\">\n<span color=\"red\">Red on yellow.</span>\n</p>\n\n<i><u>This</u></i><u> </u><b><u>paragraph</u></b><b> </b><i><b>has</b></i><b> </b><s><b>some</b></s><s> </s><s><code>formatting</code></s>.\n\n[This link to Google.](https://www.google.com/)\n\n<p>\nThis paragraph\n\nhas a child paragraph.\n</p>\n\n# This <i><span color=\"purple\">is</span></i><span color=\"purple\"> a big </span><b><span color=\"purple\">heading</span></b> 1\n\n<toggle heading=\"h2\">\nMedium toggle heading \n\nA heading you can toggle!\n</toggle>\n\n### Small heading\n\n<callout icon=\"🔥\" color=\"gray_bg\">\nCallout with a fire emoji.\n</callout>\n\n<callout icon=\"https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/240/apple/325/melting-face_1fae0.png\" color=\"orange\">\nOrange callout with a custom melting face.\n\n### A heading child.\n</callout>\n\n<callout icon=\"https://s3-us-west-2.amazonaws.com/secure.notion-static.com/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png\" color=\"gray_bg\">\nCallout with uploaded sparkles.\n</callout>\n\n<quote color=\"green\">\n “The problem with <code>internet</code> quotes is that you cannot always depend on their accuracy.” — Abraham Lincoln, 1864\n</quote>\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\n<p />\n\n<ol>\n<li>\nCollect underpants.\n</li>\n<li color=\"red_bg\">\n???\n</li>\n<li>\nProfit.\n</li>\n</ol>\n\n- foo\n- bar\n  - sublist\n    - subsublist one\n    - subsublist two\n      - subsubsublist\n        - even deeper\n          <ul>\n          <li>\n          yet deeper\n          </li>\n          <li>\n          two \n          </li>\n          <li>\n          three \n\n          1. yes\n          2. no\n             1. let’s see\n                1. roman numerals\n                   1. back to numbers\n\n                - unordered one\n                - unordered two\n          </li>\n          <li>\n          four\n          </li>\n          </ul>\n        - even deeper two\n        - three\n\n1. another list\n2. two\n\n- bullet\n- another bullet\n\n<ol>\n<li></li>\n</ol>\n\n- [ ] finish this document\n- [x] take a long vacation\n\n<toggle>\nToggle\n\n<toggle color=\"blue\">\n…ception!\n\n<p color=\"yellow\">\nThanks for clicking.\n</p>\n</toggle>\n</toggle>\n\n```go\nfunc main() {\n\tstartNotion()\n}\n```\n\n<page url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">\nMy child page\n</page>\n\n<database url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\">\nMy Child Database\n</database>\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#40a8cb72ab5c42f7aa4af5400ffe7178\" alt=\"tweet\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#86cd42aaade64419893d964e28e14f74\" alt=\"maps\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#f56731fc6ea14240b652cb78346260b6\" alt=\"codepen\" />\n\n<pdf source=\"https://bitcoin.org/bitcoin.pdf\">\nThis is the whitepaper introducing <span color=\"yellow\">bitcoin</span>.\n</pdf>\n\n<pdf source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/69893027-1bf7-4177-a7b8-06a53dc4d1a6/bitcoin.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=3188cab99407fe27d06584ebfeec9203edc5f7ee7c4309569edfca0b1315637c&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.4baa0e44-fc5a-4982-a7ee-fcfae459bdab.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\">\nSame PDF but <i>uploaded</i>.\n</pdf>\n\n<p />\n\n<columns>\n<column ratio=\"50\">\nColumn 1\n\n![An embedded picture.](https://imgs.search.brave.com/RfiTLs3-DjJ2NVwmCNL1x6UaARTeuBz05wPYZUi5Zv8/rs:fit:1200:1200:1/g:ce/aHR0cHM6Ly9pbnNw/aXJhdGlvbnNlZWsu/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDE2LzAyL0N1dGUt/RG9nLVBob3RvLmpw/Zw)\n</column>\n<column ratio=\"50\">\n<p color=\"orange\">\nColumn 2\n</p>\n\n<image source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/820b7b33-1a55-412a-b7be-8b67412d177f/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=52bd1ada64d2ebe63f57620018984efd8676ce7631f9f67219a464dbc8f697d8&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.90c8107f-4b37-4382-b077-807c830b1f1f.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n</column>\n</columns>\n\n<video source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/1162837c-64dd-401a-aa1d-91f795079052/small.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=4308126b6227d70f3ed1a52ee4def0638aa491d7b9f416e5c831ee0d992700fc&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.a95ecf46-05b6-4dc1-bc61-b79651767c75.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\nThe same astronomical image as above but as a file:\n\n<file source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/5960876f-0eff-473b-9e62-0714480008bd/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=464d596ab3c0083d68452e11a097c704a038655b7633a8ebcae64e992ff10faf&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.5f71213c-f1cc-4eb9-8c98-855332ca46ad.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\n<bookmark source=\"https://example.com/\">\nA bookmark object.\n</bookmark>\n\n<p />\n\nA mention:\n\n[Example Domain](https://example.com/)\n\n<p />\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\nEuler’s identity ($e^{\\pi i}+1=0$) is shown here inline. Let’s make it bigger:\n\n$$\ne^{\\pi i}+1 = 0\n$$\n\nAnd now to something completely different.\n\n---\n\n<table-of-contents color=\"gray\" />\n\n<table-of-contents color=\"red\" />\n\nThe following is a breadcrumb block.\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#adfd6f37c3b04c2dbda4be9c3cfbc682\" alt=\"breadcrumb\" />\n\n<columns>\n<column ratio=\"20\">\nColumn 1\n</column>\n<column ratio=\"20\">\nColumn 2\n\n<callout icon=\"😅\" color=\"pink\">\nI don’t have much space!\n</callout>\n</column>\n<column ratio=\"20\">\nColumn 3\n</column>\n<column ratio=\"20\">\nColumn 4\n</column>\n<column ratio=\"20\">\nColumn 5\n</column>\n</columns>\n\nA link preview to the notion API library in go:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18e88fcddaf4800c8864e9467fd4274a\" alt=\"external_object_instance\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#49d7456b013c4aec8f6d2843aff9b7dc\" alt=\"button\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#bc6b54d9b0784869ac762025d7ded188\" alt=\"alias\" />\n\nchild database as a mention:\n\n<mention url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" type=\"database\">My Child Database</mention> is mentioned.\n\nchild database embedded:\n\n<database url=\"https://app.notion.com/p/d105edb4586a4dccaaa6ea944eb8d864\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\"></database>\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block>\n\n<table header-row=\"true\" header-column=\"true\">\n<colgroup>\n<col width=\"301\" />\n<col width=\"301\" />\n</colgroup>\n<tr>\n<td>\n[Person](https://de.wiktionary.org/wiki/sein)\n</td>\n<td>\nWortform\n</td>\n</tr>\n<tr>\n<td>\nich\n</td>\n<td>\nbin\n</td>\n</tr>\n<tr>\n<td>\ndu\n</td>\n<td>\nbist\n</td>\n</tr>\n<tr>\n<td>\ner/sie/es\n</td>\n<td>\nist\n</td>\n</tr>\n</table>\n\n<table>\n<tr>\n<td>\n1\n</td>\n<td>\n2\n</td>\n<td>\n3\n</td>\n<td>\n4\n</td>\n<td>\n5\n</td>\n<td>\n6\n</td>\n</tr>\n<tr>\n<td>\n2\n</td>\n<td>\n4\n</td>\n<td>\n<u>6</u>\n</td>\n<td>\n<b>8</b>\n</td>\n<td>\n10\n</td>\n<td>\n12\n</td>\n</tr>\n<tr>\n<td>\n3\n</td>\n<td>\n6\n</td>\n<td>\n9\n</td>\n<td>\n[12](https://github.com/faetools/go-notion)\n</td>\n<td>\n15\n</td>\n<td>\n18\n</td>\n</tr>\n<tr>\n<td>\n4\n</td>\n<td>\n8\n</td>\n<td>\n<span color=\"red\">12</span>\n</td>\n<td>\n16\n</td>\n<td>\n20\n</td>\n<td>\n24\n</td>\n</tr>\n</table>\n\n<mention url=\"user://af171d5d-c36f-45bc-a0a3-6086c0dafa45/mark@faetools.com\">Fae Tools</mention> created this page.\n\n<date start=\"2022-07-14\" /> is July 14 but this will change at midnight.\n\nI need to get out of bed at <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (12 hours) or <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (24 hours).\n\n<mention url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">My child page</mention> was already mentioned.\n\nI 😍 Notion.\n\n<embed source=\"https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO\">\nApparently, you can also embed spotify.\n</embed>\n\nAudio embed via Link:\n\n<audio source=\"https://upload.wikimedia.org/wikipedia/commons/f/f7/En-us-notion.ogg\" />\n\nAudio embed via upload:\n\n<audio source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/9caa2f78-8249-4bfc-97e5-b833a486f487/En-us-notion.ogg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=0856f5bc88b1776b8f62462a7155a88dd8f2e09653d9d26f5fc2e9b73bfd2174&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.1550f51e-7c84-4a5f-bd10-011cab603f1b.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#b7e4026e87d04327b699ce6aec970e41\" alt=\"typeform\" />\n\nanother typeform:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18f5182ae1a84f41b602084a32daf96f\" alt=\"typeform\" />\n\n- [ ] check 1\n\n<todo checked=\"false\" color=\"red\">\ncheck 2 in red\n</todo>\n\n- [ ] check 3\n\n<todo checked=\"true\" color=\"green\">\ndone in green\n</todo>\n\n- [x] done\n- [ ] check with children\n  <p>\n  normal child\n  </p>\n\n  <todo checked=\"false\" color=\"orange\">\n  check child in orange\n\n  - [ ] another check child\n\n  <todo checked=\"false\" color=\"blue\">\n  now in blue\n  </todo>\n\n  - [ ] in orange again\n  </todo>\n\n<p />\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#6b9335c363eb47d0afb5071bb89b96d9\"></synced-block>\n\n<p />\n\n<database url=\"https://app.notion.com/p/395eb62b9b4e45a09931b0d27b2ca59b\" data-source-url=\"collection://32280d2e-f03f-4683-8338-5163d11cb847\" inline=\"true\">\nEmpty Database \n</database>\n\n<p />\n\nThis YouTube video is embedded:\n\n<video source=\"https://www.youtube.com/watch?v=RKhhCYim48g\" />\n\nThis YouTube video is a bookmark:\n\n<bookmark source=\"https://www.youtube.com/watch?v=ROcups0YaHE\" />\n\n<database url=\"https://app.notion.com/p/caa8455ecb7e4351a6e221ecb937f3e9\" data-source-url=\"collection://12786ec9-98aa-48d1-9597-ea91780085d3\" inline=\"false\">\nSimple Database\n</database>\n\n## Added for API coverage\n\n#### Heading 4\n\n<tabs>\n<tab>\nFirst tab\n</tab>\n<tab>\nSecond tab\n</tab>\n</tabs>\n\nA date with a time: <date start=\"2026-10-06\" start-time=\"09:30\" time-zone=\"Etc/GMT-2\" />\n\n<database url=\"https://app.notion.com/p/cbfdfb259bb5499ead1d64a11bfe95dd\" data-source-url=\"collection://c1df42f3-5a67-4995-b51f-7f296e6ab0eb\" inline=\"true\">\nAPI Coverage Database\n</database>\n\n<page url=\"https://app.notion.com/p/3f188fcddaf481fb8780f9b94d9fcaf4\">\nPage with a Notion icon\n</page>\n\nA button:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480ddbb07dc9687229fe1\" alt=\"button\" />\n\nCustom emoji: :old-man-yells-at-notion:\n\n<page url=\"https://app.notion.com/p/3f188fcddaf48089bf73d43c6c0d032c\">\nPage with custom emoji\n</page>\n\nGitHub mention:\n\n<link-preview url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf4805c9450ca4b227eed19\" source=\"https://github.com/go-api-libs/notion/pull/4\" />\n\n<meeting-notes view-url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480d2a980f5cdc36e2c4a\" legacy=\"true\">\nMeeting <date start=\"2026-10-06\" />\n\n<meeting-notes-section-notes>\nNothing was transcribed (yet), this is just an AI meeting notes block.\n</meeting-notes-section-notes>\n</meeting-notes>\n\n<span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-802c-9b73-c87c31982ada/3f188fcd-daf4-80da-a972-001c90593f79\">This text has a comment.</span>\n\nOnly <span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-80d3-86ae-d5a90628a60a/3f188fcd-daf4-8064-89a6-001cbbf347a4\">these three words</span> have a comment.\n\n<p />"
           },
           "truncated": {
             "description": "Whether the content was truncated due to exceeding the record count limit.",
@@ -33165,7 +33126,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ea720436-1de4-49d9-989d-2985c57baaaf"
+            "example": "1069709e-7e91-45d1-8f8e-ebdf11fc459f"
           }
         },
         "required": [
@@ -33438,7 +33399,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a8c075f3-0541-4a22-ac17-832567f9e679"
+            "example": "d74676d1-44f4-4069-9030-bc3b36d3cb7d"
           }
         },
         "required": [
@@ -33702,11 +33663,11 @@
         "properties": {
           "id": {
             "type": "string",
-            "example": "7cc827cd-2b85-4f5d-abc6-a08930dc7653"
+            "example": "1b58b969-49fa-4973-b868-f0de3388f051"
           },
           "name": {
             "type": "string",
-            "example": "In Progress"
+            "example": "I've taken a look"
           },
           "color": {
             "$ref": "#/components/schemas/selectColor"
@@ -33836,7 +33797,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "aa4e473e-fd35-421d-b833-cd4db6cabf25"
+            "example": "680232e0-b7f2-40ce-aeb9-0fdcacb32b49"
           }
         },
         "required": [
@@ -34032,7 +33993,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "54abbc11-9d39-4905-8695-bcd6942055f0"
+            "example": "4b040b60-f73b-45f2-a0dd-6fa19b73d30f"
           }
         },
         "required": [
@@ -34107,7 +34068,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "8953a224-3d4f-4758-ad05-36debc124c4f"
+            "example": "f60a6866-c669-48e5-824c-79609ab37c31"
           }
         },
         "required": [
@@ -34403,7 +34364,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "3e063563-2a74-425b-ba79-694d553248e6"
+            "example": "da250dff-1703-422a-9afb-55d7f8b67382"
           }
         },
         "required": [
@@ -34521,7 +34482,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "62be952a-4c4b-4c6c-9896-36ea9247b3a4"
+            "example": "5a91cf2e-d01f-4a78-b42a-16e3df8ec596"
           }
         },
         "required": [
@@ -34679,8 +34640,7 @@
           "one_week_from_now",
           "one_month_ago",
           "one_month_from_now"
-        ],
-        "example": "today"
+        ]
       },
       "requestStatusResponse": {
         "type": "object",
@@ -34752,7 +34712,7 @@
           "plain_text": {
             "description": "The plain text content of the rich text object, without any styling.",
             "type": "string",
-            "example": "Daily Learning"
+            "example": "Inbox Zero 📥"
           },
           "href": {
             "description": "A URL that the rich text object links to or mentions.",
@@ -34853,7 +34813,7 @@
           "percent_per_group",
           "show_original"
         ],
-        "example": "show_original"
+        "example": "count"
       },
       "rollupPropertyFilter": {
         "anyOf": [
@@ -34949,7 +34909,7 @@
           "pink",
           "red"
         ],
-        "example": "gray"
+        "example": "orange"
       },
       "SelectDatabasePropertyConfig": {
         "title": "Select",
@@ -34977,8 +34937,7 @@
           },
           "property_id": {
             "description": "Property ID to group by.",
-            "type": "string",
-            "example": "@F<W"
+            "type": "string"
           },
           "sort": {
             "description": "Sort order for groups.",
@@ -34986,8 +34945,7 @@
           },
           "property_name": {
             "description": "Property name (convenience field).",
-            "type": "string",
-            "example": "Status"
+            "type": "string"
           },
           "hide_empty_groups": {
             "description": "Whether to hide groups that have no items.",
@@ -35007,12 +34965,12 @@
           "id": {
             "description": "The ID of the status option.",
             "type": "string",
-            "example": "78673949-50fe-41c5-8cdb-ce44acb4b59f"
+            "example": "5e3a1052-bbdd-4b06-a321-1a6006877d34"
           },
           "name": {
             "description": "The name of the status option.",
             "type": "string",
-            "example": "Not Started"
+            "example": "tag 1"
           },
           "color": {
             "description": "The color of the status option.",
@@ -35081,7 +35039,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "97c1a4f1-ce10-48a6-bef0-ed9ed759e8fe"
+            "example": "e53bdcd0-3f6c-48a0-9279-9e835195b94f"
           }
         },
         "required": [
@@ -35242,7 +35200,7 @@
       "SimplePropertyValue": {
         "oneOf": [
           {
-            "$ref": "#/components/schemas/NumberSimplePropertyValue"
+            "$ref": "#/components/schemas/numberSimplePropertyValue"
           },
           {
             "$ref": "#/components/schemas/URLSimplePropertyValue"
@@ -35468,7 +35426,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "13faeb4d-7719-4b6f-ac37-3d52189e6fee"
+            "example": "e970b40d-9a3a-4a33-91b8-b9c85e1e1ced"
           }
         },
         "required": [
@@ -35555,7 +35513,7 @@
             "oneOf": [
               {
                 "type": "string",
-                "example": "30m"
+                "example": "no"
               },
               {
                 "type": "null"
@@ -35572,8 +35530,7 @@
       "stringOrStringArray": {
         "anyOf": [
           {
-            "type": "string",
-            "example": "Done"
+            "type": "string"
           },
           {
             "type": "array",
@@ -35651,7 +35608,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a05dd196-e28a-4d39-ad09-c68fdaf79f19"
+            "example": "d664420c-2b11-401b-b24c-fbaa8691e932"
           }
         },
         "required": [
@@ -35716,7 +35673,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "0250dc94-4af4-4c6e-8fe1-fb125b9e0778"
+            "example": "e14a4203-72ac-4c4a-a79b-30a534f41fc6"
           }
         },
         "required": [
@@ -35863,7 +35820,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "7de72338-574a-4cc1-b8fd-a759c6bce01b"
+            "example": "c64fc10e-1a75-4a9e-bcfc-650f4f3ea35f"
           }
         },
         "required": [
@@ -35961,7 +35918,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "589fe73b-472d-4442-9588-59671911de74"
+            "example": "18a48218-b90c-42b9-88e1-a8db440f669a"
           }
         },
         "required": [
@@ -36049,7 +36006,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "5e26a852-7a1f-4ffa-83b3-eb6e31bbe775"
+            "example": "7eed3945-33da-4059-b2c4-e460fe9b62fb"
           }
         },
         "required": [
@@ -36093,7 +36050,8 @@
           "frozen_column_index": {
             "description": "Index of the last frozen column. Columns up to and including this index are frozen. -1 means no columns are frozen.",
             "type": "integer",
-            "minimum": -1
+            "minimum": -1,
+            "example": -1
           },
           "show_vertical_lines": {
             "description": "Whether to show vertical lines between columns.",
@@ -36491,7 +36449,7 @@
         "properties": {
           "title": {
             "type": "string",
-            "example": "Intentions"
+            "example": "My child page"
           }
         },
         "required": [
@@ -36573,7 +36531,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "7456aed8-ee26-4651-8538-85c38b7c5d98"
+            "example": "dd46063c-806a-427f-8e73-da288f72fcc8"
           }
         },
         "required": [
@@ -36638,7 +36596,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "0e6519e1-b618-45c3-99d3-a07e97adbce7"
+            "example": "12e2dced-a2f9-4264-a448-3bcfea192349"
           }
         },
         "required": [
@@ -36771,7 +36729,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "59ec49f7-9ce8-4320-8b19-a27e18c1eac4"
+            "example": "3a03931d-97fc-4ce3-ac64-5b55657d4745"
           }
         },
         "required": [
@@ -36880,7 +36838,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "adcd21d7-6021-4f7e-a9b9-b7a143880736"
+            "example": "54cd476a-b004-47f8-961b-9cf90481c2f9"
           }
         },
         "required": [
@@ -36977,7 +36935,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4c926c2a-3b1b-437a-9038-720735a5aae1"
+            "example": "cdd3a81f-8381-47e2-a00c-a29781e8b987"
           }
         },
         "required": [
@@ -37287,7 +37245,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "f1d19430-9f75-40c6-ba7f-748163f528a9"
+            "example": "a38ca2a4-20d2-4ed4-8de7-7c6503341962"
           }
         },
         "required": [
@@ -37413,7 +37371,8 @@
           "width": {
             "description": "Width of the property column in pixels (table view only).",
             "type": "integer",
-            "minimum": 0
+            "minimum": 0,
+            "example": 276
           },
           "wrap": {
             "description": "Whether to wrap content in this property cell/card.",

@@ -31,8 +31,8 @@ func TestPageTitle(t *testing.T) {
 	}
 }
 
-// TestPageOrDataSourcePage reads the entries of a recorded query of the board's data source: each is a page in full,
-// with its title.
+// TestPageOrDataSourcePage reads the entries of a recorded query of the data source of the example page's "My Child
+// Database": each is a page in full, with its title.
 func TestPageOrDataSourcePage(t *testing.T) {
 	ias, err := cassette.InteractionsReadFile("../../api/interactions.json")
 	if err != nil {
@@ -41,10 +41,10 @@ func TestPageOrDataSourcePage(t *testing.T) {
 
 	i := slices.IndexFunc(ias, func(ia *cassette.Interaction) bool {
 		return ia.Request.Method == http.MethodPost &&
-			ia.Request.URL.Path == "/v1/data_sources/9201f6db-2895-4450-9435-041541a181dd/query"
+			ia.Request.URL.Path == "/v1/data_sources/d58cc2b8-177b-4ab6-af2e-26cf1c5817b4/query"
 	})
 	if i < 0 {
-		t.Fatal("no query of the board's data source is recorded")
+		t.Fatal("no query of the data source of the example page's \"My Child Database\" is recorded")
 	}
 
 	var list QueryList

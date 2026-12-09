@@ -15608,6 +15608,13 @@ func (v *NumberPropertyItem) unmarshalJSONMember(dec *jsontext.Decoder, name str
 	return false, nil
 }
 
+// NumberSimplePropertyValue defines a model
+type NumberSimplePropertyValue struct {
+	// Always `number`
+	Type   string  `json:"type"`
+	Number float64 `json:"number"`
+}
+
 // NumberedListFormat defines a model
 type NumberedListFormat string
 

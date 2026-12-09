@@ -13,7 +13,7 @@ import (
 	"github.com/go-api-libs/notion/pkg/notion"
 )
 
-// TestQueryOfView reads the board's view as recorded, and queries its data source with the query it makes of the
+// TestQueryOfView reads the example page's view as recorded, and queries its data source with the query it makes of the
 // view: three entries of it are the query the recordings hold, filtered and sorted like the view, which Notion
 // answered. The client says each filter's type, which the recording leaves out: a type naming the member beside it
 // says nothing that member does not.
