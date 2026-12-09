@@ -2433,6 +2433,132 @@
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-custom-emojis"
       }
     },
+    "/custom_block_definitions/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/notionVersion"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Custom block definitions"
+        ],
+        "summary": "Get custom block definition",
+        "operationId": "get-custom-block-definition",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetCustomBlockDefinitionOk"
+          },
+          "400": {
+            "$ref": "#/components/responses/error_api_400"
+          },
+          "401": {
+            "$ref": "#/components/responses/error_api_401"
+          },
+          "403": {
+            "$ref": "#/components/responses/error_api_403"
+          },
+          "404": {
+            "$ref": "#/components/responses/error_api_404"
+          },
+          "406": {
+            "$ref": "#/components/responses/error_api_406"
+          },
+          "409": {
+            "$ref": "#/components/responses/error_api_409"
+          },
+          "429": {
+            "$ref": "#/components/responses/error_api_429"
+          },
+          "500": {
+            "$ref": "#/components/responses/error_api_500"
+          },
+          "503": {
+            "$ref": "#/components/responses/error_api_503"
+          },
+          "504": {
+            "$ref": "#/components/responses/error_api_504"
+          },
+          "529": {
+            "$ref": "#/components/responses/error_api_529"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "TypeScript SDK",
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst definitionId = \"3a4b5c6d-7e8f-4a1b-9c2d-3e4f5a6b7c8d\"\nconst response = await notion.request({\n  method: \"get\",\n  path: \"custom_block_definitions/\" + encodeURIComponent(definitionId)\n})"
+          }
+        ],
+        "x-notion-docs-ref": "https://developers.notion.com/reference/get-custom-block-definition"
+      },
+      "patch": {
+        "tags": [
+          "Custom block definitions"
+        ],
+        "summary": "Update custom block definition",
+        "operationId": "update-custom-block-definition",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id2"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateCustomBlockDefinition"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpdateCustomBlockDefinitionOk"
+          },
+          "400": {
+            "$ref": "#/components/responses/error_api_400"
+          },
+          "401": {
+            "$ref": "#/components/responses/error_api_401"
+          },
+          "403": {
+            "$ref": "#/components/responses/error_api_403"
+          },
+          "404": {
+            "$ref": "#/components/responses/error_api_404"
+          },
+          "406": {
+            "$ref": "#/components/responses/error_api_406"
+          },
+          "409": {
+            "$ref": "#/components/responses/error_api_409"
+          },
+          "429": {
+            "$ref": "#/components/responses/error_api_429"
+          },
+          "500": {
+            "$ref": "#/components/responses/error_api_500"
+          },
+          "503": {
+            "$ref": "#/components/responses/error_api_503"
+          },
+          "504": {
+            "$ref": "#/components/responses/error_api_504"
+          },
+          "529": {
+            "$ref": "#/components/responses/error_api_529"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "TypeScript SDK",
+            "source": "import { Client } from \"@notionhq/client\"\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \"2026-12-01\"\n})\n\nconst definitionId = \"3a4b5c6d-7e8f-4a1b-9c2d-3e4f5a6b7c8d\"\nconst response = await notion.request({\n  method: \"patch\",\n  path: \"custom_block_definitions/\" + encodeURIComponent(definitionId),\n  body: {\n    pages: [\n      { key: \"brief\", page_id: \"11111111-1111-4111-8111-111111111111\" }\n    ],\n    data_sources: [\n      {\n        key: \"tasks\",\n        data_source_id: \"22222222-2222-4222-8222-222222222222\",\n        property_ids_by_key: { title: \"title\" }\n      }\n    ]\n  }\n})"
+          }
+        ],
+        "x-notion-docs-ref": "https://developers.notion.com/reference/update-custom-block-definition"
+      }
+    },
     "/views": {
       "parameters": [
         {
@@ -3796,7 +3922,7 @@
     "/ai/plugins/{id}": {
       "parameters": [
         {
-          "$ref": "#/components/parameters/id"
+          "$ref": "#/components/parameters/id3"
         },
         {
           "$ref": "#/components/parameters/notionVersion"
@@ -3863,7 +3989,7 @@
     "/ai/skills/{id}": {
       "parameters": [
         {
-          "$ref": "#/components/parameters/id2"
+          "$ref": "#/components/parameters/id4"
         },
         {
           "$ref": "#/components/parameters/notionVersion"
@@ -4407,7 +4533,7 @@
     "/ai/skills/{id}/upload": {
       "parameters": [
         {
-          "$ref": "#/components/parameters/id3"
+          "$ref": "#/components/parameters/id5"
         },
         {
           "$ref": "#/components/parameters/notionVersion"
@@ -7538,6 +7664,12 @@
             "$ref": "#/components/schemas/MeetingNotesBlock"
           },
           {
+            "$ref": "#/components/schemas/CustomBlockBlock"
+          },
+          {
+            "$ref": "#/components/schemas/CustomPageBlock"
+          },
+          {
             "$ref": "#/components/schemas/EmbedBlock"
           },
           {
@@ -7658,6 +7790,9 @@
           },
           {
             "$ref": "#/components/schemas/TableRow"
+          },
+          {
+            "$ref": "#/components/schemas/BlockObjectCustomBlock"
           },
           {
             "$ref": "#/components/schemas/BlockObjectTable"
@@ -7893,6 +8028,27 @@
         },
         "required": [
           "column_list"
+        ],
+        "additionalProperties": false
+      },
+      "BlockObjectCustomBlock": {
+        "title": "Custom Block",
+        "type": "object",
+        "properties": {
+          "custom_block": {
+            "$ref": "#/components/schemas/CustomBlockConfiguration"
+          },
+          "type": {
+            "type": "string",
+            "const": "custom_block"
+          },
+          "object": {
+            "type": "string",
+            "const": "block"
+          }
+        },
+        "required": [
+          "custom_block"
         ],
         "additionalProperties": false
       },
@@ -8836,6 +8992,9 @@
           },
           {
             "$ref": "#/components/schemas/TableRow"
+          },
+          {
+            "$ref": "#/components/schemas/BlockObjectCustomBlock"
           },
           {
             "$ref": "#/components/schemas/BlockObjectWithSingleLevelOfChildrenHeading1"
@@ -11642,6 +11801,91 @@
         ],
         "additionalProperties": false
       },
+      "CustomBlockConfiguration": {
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "$ref": "#/components/schemas/CustomBlockDefinitionObjectDataSources"
+          },
+          "definition_id": {
+            "$ref": "#/components/schemas/ID"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CustomBlockDataSource": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "description": "Stable key declared by the custom block's manifest. Identifies which slot in the block this binding fills.",
+            "type": "string"
+          },
+          "data_source_id": {
+            "description": "UUID of the Notion data source (collection) bound to the key.",
+            "$ref": "#/components/schemas/ID"
+          },
+          "property_ids_by_key": {
+            "description": "Map of manifest property keys to collection property IDs.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "data_source_id"
+        ],
+        "additionalProperties": false
+      },
+      "CustomBlockDefinitionObjectDataSources": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/CustomBlockDataSource"
+        },
+        "deprecated": true
+      },
+      "CustomBlockDefinitionBindings": {
+        "description": "Resources bound to the keys declared in the manifest.",
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "description": "Resolved data source bindings set on the definition.",
+            "$ref": "#/components/schemas/CustomBlockDefinitionObjectDataSources"
+          },
+          "pages": {
+            "$ref": "#/components/schemas/CustomBlockDefinitionBindingsPages"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CustomBlockDefinitionBindingsPages": {
+        "description": "Resolved page bindings set on the definition.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/CustomBlockDefinitionBindingsPagesItem"
+        }
+      },
+      "CustomBlockDefinitionBindingsPagesItem": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "description": "Manifest page key.",
+            "type": "string"
+          },
+          "page_id": {
+            "description": "UUID of the bound page.",
+            "$ref": "#/components/schemas/ID"
+          }
+        },
+        "required": [
+          "key",
+          "page_id"
+        ],
+        "additionalProperties": false
+      },
       "CustomEmoji": {
         "type": "object",
         "properties": {
@@ -11763,6 +12007,41 @@
           {
             "$ref": "#/components/schemas/DataSourceView"
           }
+        ]
+      },
+      "DataSources": {
+        "description": "Resolved data source bindings to set on the definition, replacing any prior bindings. Omit to preserve data source bindings.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/DataSourcesItem"
+        }
+      },
+      "DataSourcesItem": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "description": "Manifest data source key from `worker.customBlock(...)`.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "data_source_id": {
+            "description": "UUID of the Notion data source to bind the key to.",
+            "$ref": "#/components/schemas/ID"
+          },
+          "property_ids_by_key": {
+            "description": "Map of manifest property keys to collection property IDs.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "data_source_id"
         ]
       },
       "Database": {
@@ -15485,6 +15764,10 @@
             "description": "User who last edited the page.",
             "$ref": "#/components/schemas/PartialUser"
           },
+          "custom_page": {
+            "description": "Definition and data source bindings for a custom page.",
+            "$ref": "#/components/schemas/customBlockConfigurationResponse"
+          },
           "request_id": {
             "type": "string",
             "format": "uuid",
@@ -16496,6 +16779,9 @@
           "properties": {
             "$ref": "#/components/schemas/PageProperties"
           },
+          "custom_page": {
+            "$ref": "#/components/schemas/CustomBlockConfiguration"
+          },
           "icon": {
             "anyOf": [
               {
@@ -16824,6 +17110,9 @@
         "properties": {
           "parent": {
             "$ref": "#/components/schemas/PostPageParent"
+          },
+          "custom_page": {
+            "$ref": "#/components/schemas/CustomBlockConfiguration"
           },
           "properties": {
             "$ref": "#/components/schemas/PageProperties"
@@ -23856,6 +24145,9 @@
             "$ref": "#/components/schemas/UpdateABlockTableRow"
           },
           {
+            "$ref": "#/components/schemas/UpdateABlockCustomBlock"
+          },
+          {
             "$ref": "#/components/schemas/UpdateABlockHeading1"
           },
           {
@@ -24082,6 +24374,26 @@
             ]
           }
         },
+        "additionalProperties": false
+      },
+      "UpdateABlockCustomBlock": {
+        "title": "Custom Block",
+        "type": "object",
+        "properties": {
+          "custom_block": {
+            "$ref": "#/components/schemas/CustomBlockConfiguration"
+          },
+          "type": {
+            "type": "string",
+            "const": "custom_block"
+          },
+          "in_trash": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "custom_block"
+        ],
         "additionalProperties": false
       },
       "UpdateABlockDivider": {
@@ -25228,6 +25540,76 @@
         "required": [
           "content_updates"
         ]
+      },
+      "UpdateCustomBlockDefinition": {
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "$ref": "#/components/schemas/DataSources"
+          },
+          "pages": {
+            "$ref": "#/components/schemas/UpdateCustomBlockDefinitionPages"
+          },
+          "is_public": {
+            "description": "Whether the block may render for viewers outside the workspace, on Notion Sites and public pages. Omit to preserve.",
+            "type": "boolean"
+          }
+        }
+      },
+      "UpdateCustomBlockDefinitionOk": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PartialCustomBlockDefinition"
+          },
+          {
+            "$ref": "#/components/schemas/CustomBlockDefinition"
+          }
+        ]
+      },
+      "PartialCustomBlockDefinition": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "description": "The type of object, always 'custom_block_definition'.",
+            "type": "string",
+            "const": "custom_block_definition"
+          },
+          "id": {
+            "description": "UUID of the custom block definition.",
+            "$ref": "#/components/schemas/ID"
+          }
+        },
+        "required": [
+          "object",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "UpdateCustomBlockDefinitionPages": {
+        "description": "Replace page bindings with up to 100 key and page_id entries. Omit to preserve page bindings.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/UpdateCustomBlockDefinitionPagesItem"
+        }
+      },
+      "UpdateCustomBlockDefinitionPagesItem": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "page_id": {
+            "$ref": "#/components/schemas/ID"
+          }
+        },
+        "required": [
+          "key",
+          "page_id"
+        ],
+        "additionalProperties": false
       },
       "UpdateDatabase": {
         "type": "object",
@@ -26698,6 +27080,9 @@
           },
           {
             "$ref": "#/components/schemas/TableRow"
+          },
+          {
+            "$ref": "#/components/schemas/BlockObjectCustomBlock"
           },
           {
             "$ref": "#/components/schemas/BlockObjectRequestWithoutChildrenHeading1"
@@ -28322,6 +28707,177 @@
         ],
         "additionalProperties": false
       },
+      "CustomBlockBlock": {
+        "title": "Custom Block",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "custom_block"
+          },
+          "custom_block": {
+            "$ref": "#/components/schemas/CustomBlockInstance"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/ParentForBlockBased"
+          },
+          "object": {
+            "type": "string",
+            "const": "block"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by": {
+            "$ref": "#/components/schemas/PartialUser"
+          },
+          "last_edited_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_edited_by": {
+            "$ref": "#/components/schemas/PartialUser"
+          },
+          "has_children": {
+            "type": "boolean"
+          },
+          "in_trash": {
+            "type": "boolean"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "type",
+          "custom_block",
+          "parent",
+          "object",
+          "id",
+          "created_time",
+          "created_by",
+          "last_edited_time",
+          "last_edited_by",
+          "has_children",
+          "in_trash"
+        ]
+      },
+      "customBlockConfigurationResponse": {
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "$ref": "#/components/schemas/customBlockDataSourceResponses"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "data_sources"
+        ]
+      },
+      "customBlockDataSourceResponse": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "data_source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "property_ids_by_key": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "data_source_id"
+        ]
+      },
+      "customBlockDataSourceResponses": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/customBlockDataSourceResponse"
+        }
+      },
+      "CustomBlockDefinition": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "description": "The type of object, always 'custom_block_definition'.",
+            "type": "string",
+            "const": "custom_block_definition"
+          },
+          "id": {
+            "description": "UUID of the custom block definition.",
+            "$ref": "#/components/schemas/ID"
+          },
+          "is_public": {
+            "description": "Whether the block may render for viewers outside the workspace, on Notion Sites and public pages.",
+            "type": "boolean"
+          },
+          "bindings": {
+            "$ref": "#/components/schemas/CustomBlockDefinitionBindings"
+          },
+          "worker_id": {
+            "description": "Identity of the worker that owns this definition. Absent for one-off definitions.",
+            "type": "string"
+          },
+          "block_declaration_key": {
+            "description": "Per-worker block key from `worker.customBlock(key)` that identifies this custom block. Absent for one-off definitions.",
+            "type": "string"
+          },
+          "data_sources": {
+            "description": "Use `bindings.data_sources`.",
+            "$ref": "#/components/schemas/CustomBlockDefinitionObjectDataSources"
+          },
+          "active_deploy_id": {
+            "description": "UUID of the custom block deploy currently served for this definition. Absent until a deploy is bound.",
+            "$ref": "#/components/schemas/ID"
+          },
+          "manifest": {
+            "description": "The author-declared block manifest (`{ version, dataSources }`). Absent for pre-manifest and one-off definitions, and for a definition whose worker no longer declares its block."
+          }
+        },
+        "required": [
+          "object",
+          "id",
+          "is_public",
+          "bindings"
+        ],
+        "additionalProperties": false
+      },
+      "CustomBlockInstance": {
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "$ref": "#/components/schemas/customBlockDataSourceResponses"
+          },
+          "title": {
+            "type": "string"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "data_sources",
+          "title"
+        ]
+      },
       "CustomEmojiPageIconResponse": {
         "title": "Custom Emoji",
         "type": "object",
@@ -28374,6 +28930,67 @@
         "items": {
           "$ref": "#/components/schemas/customEmojiResponse"
         }
+      },
+      "CustomPageBlock": {
+        "title": "Custom Page",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "custom_page"
+          },
+          "custom_page": {
+            "$ref": "#/components/schemas/CustomBlockInstance"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/ParentForBlockBased"
+          },
+          "object": {
+            "type": "string",
+            "const": "block"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by": {
+            "$ref": "#/components/schemas/PartialUser"
+          },
+          "last_edited_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_edited_by": {
+            "$ref": "#/components/schemas/PartialUser"
+          },
+          "has_children": {
+            "type": "boolean"
+          },
+          "in_trash": {
+            "type": "boolean"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "type",
+          "custom_page",
+          "parent",
+          "object",
+          "id",
+          "created_time",
+          "created_by",
+          "last_edited_time",
+          "last_edited_by",
+          "has_children",
+          "in_trash"
+        ]
       },
       "DashboardRow": {
         "type": "object",
@@ -37333,6 +37950,16 @@
           }
         }
       },
+      "GetCustomBlockDefinitionOk": {
+        "description": "OK",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CustomBlockDefinition"
+            }
+          }
+        }
+      },
       "GetPluginDirectoryOk": {
         "description": "OK",
         "content": {
@@ -37763,6 +38390,16 @@
           }
         }
       },
+      "UpdateCustomBlockDefinitionOk": {
+        "description": "OK",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateCustomBlockDefinitionOk"
+            }
+          }
+        }
+      },
       "UpdateDatabaseOk": {
         "description": "OK",
         "content": {
@@ -38174,6 +38811,24 @@
         "in": "path",
         "required": true,
         "schema": {
+          "description": "UUID of the custom block definition to retrieve.",
+          "$ref": "#/components/schemas/ID"
+        }
+      },
+      "id2": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "description": "UUID of the custom block definition to update.",
+          "$ref": "#/components/schemas/ID"
+        }
+      },
+      "id3": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
           "type": "string",
           "minLength": 1,
           "maxLength": 200,
@@ -38183,7 +38838,7 @@
           ]
         }
       },
-      "id2": {
+      "id4": {
         "name": "id",
         "in": "path",
         "required": true,
@@ -38192,7 +38847,7 @@
           "$ref": "#/components/schemas/ID"
         }
       },
-      "id3": {
+      "id5": {
         "name": "id",
         "in": "path",
         "required": true,
@@ -38806,6 +39461,16 @@
           }
         }
       },
+      "UpdateCustomBlockDefinition": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateCustomBlockDefinition"
+            }
+          }
+        }
+      },
       "UpdateDatabase": {
         "required": true,
         "content": {
@@ -38943,6 +39608,10 @@
     {
       "name": "Custom emojis",
       "description": "Custom emoji endpoints"
+    },
+    {
+      "name": "Custom block definitions",
+      "description": "Custom block definition endpoints"
     },
     {
       "name": "Meeting notes",

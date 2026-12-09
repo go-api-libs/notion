@@ -1,3 +1,5 @@
+// Command fetch rebuilds api/openapi.json from the upstream specification copied into api/, fills in types, formats
+// and examples from api/interactions.json, and generates the client in pkg/notion from it. go generate runs it.
 package main
 
 import (
@@ -183,10 +185,11 @@ var shortNames = map[string]string{
 	"RollupPropertyConfigurationRollupAllOf0OneOf2": "RollupByRollupID",
 	"RollupPropertyConfigurationRollupAllOf0OneOf3": "RollupByIDs",
 
-	"UpdateABlockAnyOf30":                    "BlockTrashUpdate",
+	"UpdateABlockAnyOf31":                    "BlockTrashUpdate",
 	"UpdateADataSourcePropertiesValueOneOf0": "PropertyUpdate",
 	"UpdateADataSourcePropertiesValueName":   "PropertyRename",
 	"UpdateAgentStatus2":                     "AgentStatusUpdate", // beside the UpdateAgentStatus it sets
+	"UpdateCustomBlockDefinitionOkOneOf0":    "PartialCustomBlockDefinition",
 	"UpdateSessionMessage":                   "SessionMessage",
 	"UpdateSessionOneOf1":                    "SessionAnswer",
 	"UpdateSessionOneOf2":                    "SessionContinuation",

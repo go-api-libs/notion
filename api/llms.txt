@@ -164,6 +164,8 @@
 - [Retrieve a user](https://developers.notion.com/reference/get-user.md): Retrieves a [User](/reference/user) using the ID specified.
 - [Retrieve your token's bot user](https://developers.notion.com/reference/get-self.md): Retrieves the [User](/reference/user) associated with the token provided in the authorization header.
 - [List custom emojis](https://developers.notion.com/reference/list-custom-emojis.md): Retrieves a list of custom emojis in the workspace.
+- [Retrieve a custom block definition](https://developers.notion.com/reference/get-custom-block-definition.md): Get a custom block definition's bindings, active deploy, and manifest.
+- [Update a custom block definition](https://developers.notion.com/reference/update-custom-block-definition.md): Set the default page and data source bindings and public visibility of a custom block definition.
 - [Query agents](https://developers.notion.com/reference/notion-agent-apis/query-agents.md): Find the Custom Agents and personal agent that an integration can access.
 - [Retrieve an agent](https://developers.notion.com/reference/notion-agent-apis/retrieve-agent.md): Retrieve metadata for one accessible Custom Agent or the personal agent.
 - [Retrieve agent insights](https://developers.notion.com/reference/notion-agent-apis/retrieve-agent-insights.md): Retrieve configuration and usage insights for a Custom Agent or the authenticated user's personal agent.
