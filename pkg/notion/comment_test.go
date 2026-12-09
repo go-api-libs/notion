@@ -12,8 +12,8 @@ import (
 // a discussion, in rich text or in Markdown, signed with a name of its own and with a file attached. The client says
 // the type of a parent and of rich text itself.
 func TestCreateAComment(t *testing.T) {
-	page := ID(uuid.MustParse("5c6a2821-6bb1-4a7e-b6e1-c50111515c3d"))
-	discussion := ID(uuid.MustParse("59e3eb41-36a9-4e3a-8ea1-1a8b3b4d0a0e"))
+	page := uuid.MustParse("5c6a2821-6bb1-4a7e-b6e1-c50111515c3d")
+	discussion := uuid.MustParse("59e3eb41-36a9-4e3a-8ea1-1a8b3b4d0a0e")
 	hello := []RichTextItem{{Text: &TextRichTextItemText{Content: "Hello world"}}}
 
 	for _, tc := range []struct {

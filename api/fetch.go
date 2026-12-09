@@ -1,3 +1,5 @@
+// Command fetch rebuilds api/openapi.json from the upstream specification copied into api/, fills in types, formats
+// and examples from api/interactions.json, and generates the client in pkg/notion from it. go generate runs it.
 package main
 
 import (

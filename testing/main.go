@@ -1,3 +1,5 @@
+// Command testing calls the Notion API on the example page, its subpages, databases, their templates and the page's
+// comments, and writes what it recorded to api/interactions.json in place of what was there.
 package main
 
 import (
@@ -569,7 +571,7 @@ func (paced) RoundTrip(req *http.Request) (*http.Response, error) {
 		}
 
 		wait, _ := strconv.Atoi(rsp.Header.Get("Retry-After"))
-		rsp.Body.Close() //nolint:errcheck // only its status was read
+		rsp.Body.Close()
 
 		if req.GetBody != nil {
 			if req.Body, err = req.GetBody(); err != nil {
