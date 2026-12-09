@@ -18,7 +18,7 @@ func TestFilterFlatten(t *testing.T) {
 		{today, today},
 		{`{"or":[` + today + `]}`, today},
 		{`{"and":[{"and":[` + today + `,` + notDone + `]}]}`, `{"and":[` + today + `,` + notDone + `]}`},
-		// the board view's filter, three levels deep
+		// a view's filter, three levels deep
 		{
 			`{"or":[{"or":[` + today + `,{"and":[` + yesterday + `,` + notDone + `]}]},{"and":[` + notDone + `]}]}`,
 			`{"or":[` + today + `,{"and":[` + yesterday + `,` + notDone + `]},` + notDone + `]}`,

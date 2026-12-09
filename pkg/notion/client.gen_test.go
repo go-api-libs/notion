@@ -47123,78 +47123,6 @@ func TestClient_Interactions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if out, err := c.RetrieveAView(ctx, uuid.MustParse("cb3265bc-5d5e-488f-bd8a-69221c107915")); err != nil {
-		t.Fatalf("RetrieveAView: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "RetrieveAView", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("RetrieveAView: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.PostDatabaseQuery(ctx, uuid.MustParse("9201f6db-2895-4450-9435-041541a181dd"), &PostDatabaseQueryParams{}, PostDatabaseQuery{
-		Sorts:    apitest.MustDecode[Sorts](t, "[{\"direction\":\"ascending\",\"property\":\"mFVH\"},{\"direction\":\"descending\",\"property\":\"Blch\"},{\"direction\":\"ascending\",\"property\":\"kF@C\"}]", jsonOpts),
-		PageSize: 3,
-		Filter:   apitest.MustDecode[Filter](t, "{\"or\":[{\"date\":{\"equals\":\"today\"},\"property\":\"Blch\"},{\"and\":[{\"date\":{\"equals\":\"yesterday\"},\"property\":\"Blch\"},{\"formula\":{\"number\":{\"less_than\":24}},\"property\":\";pl:\"}]},{\"and\":[{\"property\":\"@F<W\",\"select\":{\"does_not_equal\":\"Done\"}},{\"created_time\":{\"on_or_after\":\"2024-04-13\"},\"property\":\"kF@C\"}]}]}", jsonOpts),
-	}); err != nil {
-		t.Fatalf("PostDatabaseQuery: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "PostDatabaseQuery", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("PostDatabaseQuery: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.ListViews(ctx, &ListViewsParams{
-		DatabaseID: uuid.MustParse("457d00dc-fc3a-4ddb-a42f-fe376530bee0"),
-	}); err != nil {
-		t.Fatalf("ListViews: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "ListViews", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("ListViews: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.RetrieveDatabase(ctx, uuid.MustParse("457d00dc-fc3a-4ddb-a42f-fe376530bee0")); err != nil {
-		t.Fatalf("RetrieveDatabase: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "RetrieveDatabase", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("RetrieveDatabase: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.RetrieveADataSource(ctx, uuid.MustParse("9201f6db-2895-4450-9435-041541a181dd")); err != nil {
-		t.Fatalf("RetrieveADataSource: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "RetrieveADataSource", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("RetrieveADataSource: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.ListDataSourceTemplates(ctx, uuid.MustParse("9201f6db-2895-4450-9435-041541a181dd"), &ListDataSourceTemplatesParams{}); err != nil {
-		t.Fatalf("ListDataSourceTemplates: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "ListDataSourceTemplates", out, last.Body, jsonOpts)
-	}
-
-	if out, err := c.RetrieveABlock(ctx, uuid.MustParse("457d00dc-fc3a-4ddb-a42f-fe376530bee0")); err != nil {
-		t.Fatalf("RetrieveABlock: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "RetrieveABlock", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("RetrieveABlock: holds a value of an enum the specification does not list")
-		}
-	}
-
 	if out, err := c.GetSelf(ctx); err != nil {
 		t.Fatalf("GetSelf: %v", err)
 	} else {
@@ -47235,62 +47163,6 @@ func TestClient_Interactions(t *testing.T) {
 		t.Fatalf("RetrieveAPage: got: %T, want: *Error", err)
 	}
 
-	if out, err := c.PostDatabaseQuery(ctx, uuid.MustParse("9201f6db-2895-4450-9435-041541a181dd"), &PostDatabaseQueryParams{}, PostDatabaseQuery{
-		PageSize: 3,
-	}); err != nil {
-		t.Fatalf("PostDatabaseQuery: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "PostDatabaseQuery", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("PostDatabaseQuery: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"), &RetrieveAPageParams{}); err != nil {
-		t.Fatalf("RetrieveAPage: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "RetrieveAPage", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("RetrieveAPage: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.RetrieveAPageProperty(ctx, uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"), "title", &RetrieveAPagePropertyParams{}); err != nil {
-		t.Fatalf("RetrieveAPageProperty: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "RetrieveAPageProperty", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("RetrieveAPageProperty: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.GetBlockChildren(ctx, uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"), &GetBlockChildrenParams{
-		PageSize: 3,
-	}); err != nil {
-		t.Fatalf("GetBlockChildren: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "GetBlockChildren", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("GetBlockChildren: holds a value of an enum the specification does not list")
-		}
-	}
-
-	if out, err := c.ListComments(ctx, ListCommentsParams{
-		BlockID: uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"),
-	}); err != nil {
-		t.Fatalf("ListComments: %v", err)
-	} else {
-		apitest.DecodedAsSent(t, "ListComments", out, last.Body, jsonOpts)
-
-		if out != nil && out.unknownEnum() {
-			t.Errorf("ListComments: holds a value of an enum the specification does not list")
-		}
-	}
-
 	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("96245c8f-1784-44a4-82ad-1941127c3ec3"), &RetrieveAPageParams{}); err != nil {
 		t.Fatalf("RetrieveAPage: %v", err)
 	} else {
@@ -47309,6 +47181,14 @@ func TestClient_Interactions(t *testing.T) {
 		if out != nil && out.unknownEnum() {
 			t.Errorf("RetrieveAPageProperty: holds a value of an enum the specification does not list")
 		}
+	}
+
+	if out, err := c.RetrievePageMarkdown(ctx, uuid.MustParse("96245c8f-1784-44a4-82ad-1941127c3ec3"), &RetrievePageMarkdownParams{
+		MarkdownVersion: "v2",
+	}); err != nil {
+		t.Fatalf("RetrievePageMarkdown: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrievePageMarkdown", out, last.Body, jsonOpts)
 	}
 
 	if out, err := c.GetBlockChildren(ctx, uuid.MustParse("96245c8f-1784-44a4-82ad-1941127c3ec3"), &GetBlockChildrenParams{
@@ -47665,6 +47545,28 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
+	if out, err := c.ListViews(ctx, &ListViewsParams{
+		DatabaseID: uuid.MustParse("7a3c647e-4c1e-4c27-bf1d-cfb0105e55ce"),
+	}); err != nil {
+		t.Fatalf("ListViews: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListViews", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListViews: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.RetrieveAView(ctx, uuid.MustParse("89c5d75e-05fb-4135-b038-13b2d2378fc0")); err != nil {
+		t.Fatalf("RetrieveAView: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveAView", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveAView: holds a value of an enum the specification does not list")
+		}
+	}
+
 	if out, err := c.RetrieveABlock(ctx, uuid.MustParse("40a8cb72-ab5c-42f7-aa4a-f5400ffe7178")); err != nil {
 		t.Fatalf("RetrieveABlock: %v", err)
 	} else {
@@ -47912,6 +47814,28 @@ func TestClient_Interactions(t *testing.T) {
 
 		if out != nil && out.unknownEnum() {
 			t.Errorf("RetrieveDatabase: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListViews(ctx, &ListViewsParams{
+		DatabaseID: uuid.MustParse("d105edb4-586a-4dcc-aaa6-ea944eb8d864"),
+	}); err != nil {
+		t.Fatalf("ListViews: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListViews", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListViews: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.RetrieveAView(ctx, uuid.MustParse("ed619a9a-ed93-4475-b059-a5da99bb7bcf")); err != nil {
+		t.Fatalf("RetrieveAView: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveAView", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveAView: holds a value of an enum the specification does not list")
 		}
 	}
 
@@ -48483,6 +48407,28 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
+	if out, err := c.ListViews(ctx, &ListViewsParams{
+		DatabaseID: uuid.MustParse("395eb62b-9b4e-45a0-9931-b0d27b2ca59b"),
+	}); err != nil {
+		t.Fatalf("ListViews: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListViews", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListViews: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.RetrieveAView(ctx, uuid.MustParse("e4ed3a32-a896-41a8-bdd5-edb51423ec18")); err != nil {
+		t.Fatalf("RetrieveAView: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveAView", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveAView: holds a value of an enum the specification does not list")
+		}
+	}
+
 	if out, err := c.RetrieveADataSource(ctx, uuid.MustParse("32280d2e-f03f-4683-8338-5163d11cb847")); err != nil {
 		t.Fatalf("RetrieveADataSource: %v", err)
 	} else {
@@ -48528,6 +48474,28 @@ func TestClient_Interactions(t *testing.T) {
 
 		if out != nil && out.unknownEnum() {
 			t.Errorf("RetrieveDatabase: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListViews(ctx, &ListViewsParams{
+		DatabaseID: uuid.MustParse("caa8455e-cb7e-4351-a6e2-21ecb937f3e9"),
+	}); err != nil {
+		t.Fatalf("ListViews: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListViews", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListViews: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.RetrieveAView(ctx, uuid.MustParse("b0e7cab0-be56-4fd4-8c33-b729e60d761e")); err != nil {
+		t.Fatalf("RetrieveAView: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveAView", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveAView: holds a value of an enum the specification does not list")
 		}
 	}
 
@@ -48626,6 +48594,28 @@ func TestClient_Interactions(t *testing.T) {
 
 		if out != nil && out.unknownEnum() {
 			t.Errorf("RetrieveDatabase: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListViews(ctx, &ListViewsParams{
+		DatabaseID: uuid.MustParse("cbfdfb25-9bb5-499e-ad1d-64a11bfe95dd"),
+	}); err != nil {
+		t.Fatalf("ListViews: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListViews", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListViews: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.RetrieveAView(ctx, uuid.MustParse("bb7513a4-b56a-48df-a3ee-86909e181677")); err != nil {
+		t.Fatalf("RetrieveAView: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveAView", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveAView: holds a value of an enum the specification does not list")
 		}
 	}
 

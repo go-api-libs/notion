@@ -2,1166 +2,6 @@
 	{
 		"request": {
 			"method": "GET",
-			"url": "https://api.notion.com/v1/views/cb3265bc-5d5e-488f-bd8a-69221c107915",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "view",
-				"id": "cb3265bc-5d5e-488f-bd8a-69221c107915",
-				"parent": {
-					"type": "database_id",
-					"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
-				},
-				"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-				"name": "Board",
-				"type": "board",
-				"created_time": "2026-09-25T10:10:19.197+00:00",
-				"created_by": {
-					"object": "user",
-					"id": "af171d5d-c36f-45bc-a0a3-6086c0dafa45"
-				},
-				"last_edited_time": "2026-10-15T18:39:30.997+00:00",
-				"last_edited_by": {
-					"object": "user",
-					"id": "af171d5d-c36f-45bc-a0a3-6086c0dafa45"
-				},
-				"url": "https://app.notion.com/p/457d00dcfc3a4ddba42ffe376530bee0?v=cb3265bc5d5e488fbd8a69221c107915",
-				"filter": {
-					"or": [
-						{
-							"or": [
-								{
-									"property": "Blch",
-									"date": {
-										"equals": "today"
-									}
-								},
-								{
-									"and": [
-										{
-											"property": "Blch",
-											"date": {
-												"equals": "yesterday"
-											}
-										},
-										{
-											"property": ";pl:",
-											"formula": {
-												"number": {
-													"less_than": 24
-												}
-											}
-										}
-									]
-								}
-							]
-						},
-						{
-							"and": [
-								{
-									"property": "@F<W",
-									"select": {
-										"does_not_equal": "Done"
-									}
-								},
-								{
-									"property": "kF@C",
-									"created_time": {
-										"on_or_after": "2024-04-13"
-									}
-								}
-							]
-						}
-					]
-				},
-				"sorts": [
-					{
-						"property": "mFVH",
-						"direction": "ascending"
-					},
-					{
-						"property": "Blch",
-						"direction": "descending"
-					},
-					{
-						"property": "kF@C",
-						"direction": "ascending"
-					}
-				],
-				"quick_filters": null,
-				"configuration": {
-					"type": "board",
-					"group_by": {
-						"type": "select",
-						"property_id": "@F<W",
-						"sort": {
-							"type": "manual"
-						},
-						"property_name": "Status",
-						"hide_empty_groups": false
-					},
-					"properties": [
-						{
-							"property_id": "title",
-							"property_name": "Name",
-							"visible": true
-						},
-						{
-							"property_id": "mFVH",
-							"property_name": "Priority If Not Started",
-							"visible": true
-						},
-						{
-							"property_id": "r:=^",
-							"property_name": "Time without Date",
-							"visible": true
-						},
-						{
-							"property_id": "dAuV",
-							"property_name": "Human Duration",
-							"visible": true
-						},
-						{
-							"property_id": ":NHe",
-							"property_name": "Duration",
-							"visible": false
-						},
-						{
-							"property_id": "ePdI",
-							"property_name": "Priority",
-							"visible": false
-						},
-						{
-							"property_id": "Blch",
-							"property_name": "Start",
-							"visible": false
-						},
-						{
-							"property_id": "`G{c",
-							"property_name": "Time",
-							"visible": false
-						},
-						{
-							"property_id": "TIII",
-							"property_name": "Recurring",
-							"visible": false
-						},
-						{
-							"property_id": "_Y;I",
-							"property_name": "End",
-							"visible": false
-						},
-						{
-							"property_id": "@F<W",
-							"property_name": "Status",
-							"visible": false
-						},
-						{
-							"property_id": "kF@C",
-							"property_name": "Created time",
-							"visible": false
-						},
-						{
-							"property_id": "c:]A",
-							"property_name": "End Fallback",
-							"visible": false
-						},
-						{
-							"property_id": "?jhJ",
-							"property_name": "Start Fallback",
-							"visible": false
-						},
-						{
-							"property_id": ";pl:",
-							"property_name": "Started Hours Ago",
-							"visible": false
-						}
-					]
-				},
-				"request_id": "a8c2c0af-f056-4a57-9366-9cc58e4922d4"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "POST",
-			"url": "https://api.notion.com/v1/data_sources/9201f6db-2895-4450-9435-041541a181dd/query",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Content-Type": "application/json",
-				"Notion-Version": "2026-12-01"
-			},
-			"body": {
-				"filter": {
-					"or": [
-						{
-							"date": {
-								"equals": "today"
-							},
-							"property": "Blch"
-						},
-						{
-							"and": [
-								{
-									"date": {
-										"equals": "yesterday"
-									},
-									"property": "Blch"
-								},
-								{
-									"formula": {
-										"number": {
-											"less_than": 24
-										}
-									},
-									"property": ";pl:"
-								}
-							]
-						},
-						{
-							"and": [
-								{
-									"property": "@F<W",
-									"select": {
-										"does_not_equal": "Done"
-									}
-								},
-								{
-									"created_time": {
-										"on_or_after": "2024-04-13"
-									},
-									"property": "kF@C"
-								}
-							]
-						}
-					]
-				},
-				"sorts": [
-					{
-						"property": "mFVH",
-						"direction": "ascending"
-					},
-					{
-						"property": "Blch",
-						"direction": "descending"
-					},
-					{
-						"property": "kF@C",
-						"direction": "ascending"
-					}
-				],
-				"page_size": 3
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "list",
-				"results": [
-					{
-						"object": "page",
-						"id": "42588fcd-daf4-813b-a889-eda0b05a361f",
-						"created_time": "2026-11-27T04:00:00.000Z",
-						"last_edited_time": "2026-11-27T04:00:00.000Z",
-						"created_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"last_edited_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"cover": null,
-						"icon": {
-							"type": "emoji",
-							"emoji": "🤓"
-						},
-						"parent": {
-							"type": "data_source_id",
-							"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-							"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
-						},
-						"in_trash": false,
-						"is_archived": false,
-						"is_locked": false,
-						"properties": {
-							"Name": {
-								"id": "title",
-								"type": "title",
-								"title": [
-									{
-										"type": "text",
-										"text": {
-											"content": "Daily Learning",
-											"link": null
-										},
-										"annotations": {
-											"bold": false,
-											"italic": false,
-											"strikethrough": false,
-											"underline": false,
-											"code": false,
-											"color": "default"
-										},
-										"plain_text": "Daily Learning",
-										"href": null
-									}
-								]
-							}
-						},
-						"url": "https://app.notion.com/p/Daily-Learning-42588fcddaf4813ba889eda0b05a361f",
-						"public_url": null
-					},
-					{
-						"object": "page",
-						"id": "42588fcd-daf4-8185-98b2-d6e49299d894",
-						"created_time": "2026-11-27T04:00:00.000Z",
-						"last_edited_time": "2026-11-27T04:00:00.000Z",
-						"created_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"last_edited_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"cover": null,
-						"icon": {
-							"type": "emoji",
-							"emoji": "👨‍💻"
-						},
-						"parent": {
-							"type": "data_source_id",
-							"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-							"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
-						},
-						"in_trash": false,
-						"is_archived": false,
-						"is_locked": false,
-						"properties": {
-							"Name": {
-								"id": "title",
-								"type": "title",
-								"title": [
-									{
-										"type": "text",
-										"text": {
-											"content": "Study Programming",
-											"link": null
-										},
-										"annotations": {
-											"bold": false,
-											"italic": false,
-											"strikethrough": false,
-											"underline": false,
-											"code": false,
-											"color": "default"
-										},
-										"plain_text": "Study Programming",
-										"href": null
-									}
-								]
-							}
-						},
-						"url": "https://app.notion.com/p/Study-Programming-42588fcddaf4818598b2d6e49299d894",
-						"public_url": null
-					},
-					{
-						"object": "page",
-						"id": "3f588fcd-daf4-8160-b3e8-c67ca9146987",
-						"created_time": "2026-10-10T05:00:00.000Z",
-						"last_edited_time": "2026-11-23T13:10:00.000Z",
-						"created_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"last_edited_by": {
-							"object": "user",
-							"id": "af171d5d-c36f-45bc-a0a3-6086c0dafa45"
-						},
-						"cover": null,
-						"icon": {
-							"type": "emoji",
-							"emoji": "🤔"
-						},
-						"parent": {
-							"type": "data_source_id",
-							"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-							"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
-						},
-						"in_trash": false,
-						"is_archived": false,
-						"is_locked": false,
-						"properties": {
-							"Name": {
-								"id": "title",
-								"type": "title",
-								"title": [
-									{
-										"type": "text",
-										"text": {
-											"content": "Reflection",
-											"link": null
-										},
-										"annotations": {
-											"bold": false,
-											"italic": false,
-											"strikethrough": false,
-											"underline": false,
-											"code": false,
-											"color": "default"
-										},
-										"plain_text": "Reflection",
-										"href": null
-									}
-								]
-							}
-						},
-						"url": "https://app.notion.com/p/Reflection-3f588fcddaf48160b3e8c67ca9146987",
-						"public_url": null
-					}
-				],
-				"next_cursor": "s:f323aae0-9d5b-4c03-9204-cfd90ad00266:42c88fcd-daf4-8171-8afc-ecd215602814",
-				"has_more": true,
-				"type": "page_or_data_source",
-				"page_or_data_source": {},
-				"request_id": "b89d1b6e-1942-4333-985e-92ae07225e35"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
-			"url": "https://api.notion.com/v1/views?database_id=457d00dc-fc3a-4ddb-a42f-fe376530bee0",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "list",
-				"results": [
-					{
-						"object": "view",
-						"id": "cb3265bc-5d5e-488f-bd8a-69221c107915"
-					},
-					{
-						"object": "view",
-						"id": "2b688fcd-daf4-8083-8796-000c5e457268"
-					},
-					{
-						"object": "view",
-						"id": "f946222a-31f9-4f6b-b4bb-0dd774bbb495"
-					},
-					{
-						"object": "view",
-						"id": "27b88fcd-daf4-8045-966b-000cb24e0c62"
-					},
-					{
-						"object": "view",
-						"id": "d1d93da1-21a7-43aa-a45e-d540fc2ba9e8"
-					},
-					{
-						"object": "view",
-						"id": "404b9b46-212d-4514-a269-14386e083e34"
-					},
-					{
-						"object": "view",
-						"id": "fe7627c8-b32d-480e-9f1d-6f160729c324"
-					},
-					{
-						"object": "view",
-						"id": "12a88fcd-daf4-80ac-a655-000caaba220e"
-					},
-					{
-						"object": "view",
-						"id": "12e88fcd-daf4-8047-ba8e-000cf6d38b1a"
-					}
-				],
-				"next_cursor": null,
-				"has_more": false,
-				"type": "view",
-				"view": {},
-				"request_id": "404d41e7-5302-49fa-8559-d21276d12796"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
-			"url": "https://api.notion.com/v1/databases/457d00dc-fc3a-4ddb-a42f-fe376530bee0",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "database",
-				"id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0",
-				"title": [
-					{
-						"type": "text",
-						"text": {
-							"content": "Intentions",
-							"link": null
-						},
-						"annotations": {
-							"bold": false,
-							"italic": false,
-							"strikethrough": false,
-							"underline": false,
-							"code": false,
-							"color": "default"
-						},
-						"plain_text": "Intentions",
-						"href": null
-					}
-				],
-				"description": [
-					{
-						"type": "text",
-						"text": {
-							"content": "TODO: connect to Habitica, Toggl, Google Calendar, replace with Living Your Best Year Ever - and then this could be the master board",
-							"link": null
-						},
-						"annotations": {
-							"bold": false,
-							"italic": false,
-							"strikethrough": false,
-							"underline": false,
-							"code": false,
-							"color": "default"
-						},
-						"plain_text": "TODO: connect to Habitica, Toggl, Google Calendar, replace with Living Your Best Year Ever - and then this could be the master board",
-						"href": null
-					}
-				],
-				"parent": {
-					"type": "page_id",
-					"page_id": "11788fcd-daf4-80e7-a530-c2e25a86328e"
-				},
-				"is_inline": false,
-				"database_type": null,
-				"in_trash": false,
-				"is_locked": false,
-				"show_data_source_title": true,
-				"created_time": "2024-03-19T08:28:01.083+00:00",
-				"last_edited_time": "2026-10-15T18:39:30.997+00:00",
-				"data_sources": [
-					{
-						"id": "9201f6db-2895-4450-9435-041541a181dd",
-						"name": "Intentions"
-					}
-				],
-				"icon": {
-					"type": "emoji",
-					"emoji": "🤹"
-				},
-				"cover": {
-					"type": "external",
-					"external": {
-						"url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
-					}
-				},
-				"url": "https://app.notion.com/p/457d00dcfc3a4ddba42ffe376530bee0",
-				"public_url": null,
-				"request_id": "66e8dcd1-11ff-472a-ad81-af73dae5c40d"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
-			"url": "https://api.notion.com/v1/data_sources/9201f6db-2895-4450-9435-041541a181dd",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "data_source",
-				"id": "9201f6db-2895-4450-9435-041541a181dd",
-				"cover": {
-					"type": "external",
-					"external": {
-						"url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
-					}
-				},
-				"icon": {
-					"type": "emoji",
-					"emoji": "🤹"
-				},
-				"created_time": "2024-03-19T08:28:00.000Z",
-				"created_by": {
-					"object": "user",
-					"id": "af171d5d-c36f-45bc-a0a3-6086c0dafa45"
-				},
-				"last_edited_by": {
-					"object": "user",
-					"id": "af171d5d-c36f-45bc-a0a3-6086c0dafa45"
-				},
-				"last_edited_time": "2026-10-15T18:39:00.000Z",
-				"title": [
-					{
-						"type": "text",
-						"text": {
-							"content": "Intentions",
-							"link": null
-						},
-						"annotations": {
-							"bold": false,
-							"italic": false,
-							"strikethrough": false,
-							"underline": false,
-							"code": false,
-							"color": "default"
-						},
-						"plain_text": "Intentions",
-						"href": null
-					}
-				],
-				"description": [
-					{
-						"type": "text",
-						"text": {
-							"content": "TODO: connect to Habitica, Toggl, Google Calendar, replace with Living Your Best Year Ever - and then this could be the master board",
-							"link": null
-						},
-						"annotations": {
-							"bold": false,
-							"italic": false,
-							"strikethrough": false,
-							"underline": false,
-							"code": false,
-							"color": "default"
-						},
-						"plain_text": "TODO: connect to Habitica, Toggl, Google Calendar, replace with Living Your Best Year Ever - and then this could be the master board",
-						"href": null
-					}
-				],
-				"is_inline": false,
-				"database_type": null,
-				"properties": {
-					"Duration": {
-						"id": "%3ANHe",
-						"name": "Duration",
-						"description": null,
-						"type": "formula",
-						"formula": {
-							"expression": "dateBetween(prop(\"End Fallback\"),prop(\"Start\"),\"minutes\")"
-						}
-					},
-					"Started Hours Ago": {
-						"id": "%3Bpl%3A",
-						"name": "Started Hours Ago",
-						"description": null,
-						"type": "formula",
-						"formula": {
-							"expression": "dateBetween(now(),prop(\"Start\"), \"minutes\")/60"
-						}
-					},
-					"Start Fallback": {
-						"id": "%3FjhJ",
-						"name": "Start Fallback",
-						"description": null,
-						"type": "formula",
-						"formula": {
-							"expression": "parseDate(if(prop(\"Start\").empty(),now(),prop(\"Start\")).formatDate(\"YYYY-MM-DD HH:mm\"))"
-						}
-					},
-					"Status": {
-						"id": "%40F%3CW",
-						"name": "Status",
-						"description": null,
-						"type": "select",
-						"select": {
-							"options": [
-								{
-									"id": "78673949-50fe-41c5-8cdb-ce44acb4b59f",
-									"name": "Not Started",
-									"color": "gray",
-									"description": null
-								},
-								{
-									"id": "7cc827cd-2b85-4f5d-abc6-a08930dc7653",
-									"name": "In Progress",
-									"color": "orange",
-									"description": null
-								},
-								{
-									"id": "a41e503a-3739-419f-ac25-10ca4a1e9ced",
-									"name": "Done",
-									"color": "green",
-									"description": null
-								}
-							]
-						}
-					},
-					"Start": {
-						"id": "Blch",
-						"name": "Start",
-						"description": null,
-						"type": "date",
-						"date": {}
-					},
-					"Recurring": {
-						"id": "TIII",
-						"name": "Recurring",
-						"description": null,
-						"type": "relation",
-						"relation": {
-							"database_id": "b81676f2-0273-4990-a3b2-46de5b774122",
-							"data_source_id": "6057265e-4574-4897-857c-cb5a6ed77956",
-							"limit": 1,
-							"type": "dual_property",
-							"dual_property": {
-								"synced_property_name": "Completions",
-								"synced_property_id": "%3CXFp"
-							}
-						}
-					},
-					"End": {
-						"id": "_Y%3BI",
-						"name": "End",
-						"description": null,
-						"type": "date",
-						"date": {}
-					},
-					"Time": {
-						"id": "%60G%7Bc",
-						"name": "Time",
-						"description": null,
-						"type": "formula",
-						"formula": {
-							"expression": "dateRange(prop(\"Start Fallback\"),prop(\"End Fallback\"))"
-						}
-					},
-					"End Fallback": {
-						"id": "c%3A%5DA",
-						"name": "End Fallback",
-						"description": null,
-						"type": "formula",
-						"formula": {
-							"expression": "parseDate(if(prop(\"End\").empty(),if(dateBetween(now(),prop(\"Start Fallback\"),\"minutes\")>0,now(),prop(\"Start Fallback\").dateAdd(1, \"hours\")),prop(\"End\")).formatDate(\"YYYY-MM-DD HH:mm\"))"
-						}
-					},
-					"Human Duration": {
-						"id": "dAuV",
-						"name": "Human Duration",
-						"description": null,
-						"type": "formula",
-						"formula": {
-							"expression": "if(prop(\"Duration\")>=60,floor(prop(\"Duration\")/60)+\"h \",\"\")+prop(\"Duration\")%60+\"m\""
-						}
-					},
-					"Priority": {
-						"id": "ePdI",
-						"name": "Priority",
-						"description": null,
-						"type": "rollup",
-						"rollup": {
-							"rollup_property_name": "Priority",
-							"relation_property_name": "Recurring",
-							"rollup_property_id": "EV`\\",
-							"relation_property_id": "TIII",
-							"function": "show_original"
-						}
-					},
-					"Created time": {
-						"id": "kF%40C",
-						"name": "Created time",
-						"description": null,
-						"type": "created_time",
-						"created_time": {}
-					},
-					"Priority If Not Started": {
-						"id": "mFVH",
-						"name": "Priority If Not Started",
-						"description": null,
-						"type": "formula",
-						"formula": {
-							"expression": "if(prop(\"Status\")==\"Not Started\",prop(\"Priority\"),\"\")"
-						}
-					},
-					"Time without Date": {
-						"id": "r%3A%3D%5E",
-						"name": "Time without Date",
-						"description": null,
-						"type": "formula",
-						"formula": {
-							"expression": "formatDate(prop(\"Start\"),\"HH:mm\")+if(prop(\"End\").empty(),\"\",\"-\"+formatDate(prop(\"End\"),\"HH:mm\"))"
-						}
-					},
-					"Name": {
-						"id": "title",
-						"name": "Name",
-						"description": null,
-						"type": "title",
-						"title": {}
-					}
-				},
-				"parent": {
-					"type": "database_id",
-					"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
-				},
-				"database_parent": {
-					"type": "page_id",
-					"page_id": "11788fcd-daf4-80e7-a530-c2e25a86328e"
-				},
-				"url": "https://app.notion.com/p/457d00dcfc3a4ddba42ffe376530bee0",
-				"public_url": null,
-				"in_trash": false,
-				"request_id": "d923a12b-1db9-4a09-abc0-cda81f71357a"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
-			"url": "https://api.notion.com/v1/data_sources/9201f6db-2895-4450-9435-041541a181dd/templates",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"templates": [
-					{
-						"id": "11888fcd-daf4-8009-a1f7-ec117eeadd8e",
-						"name": "German Coaching",
-						"is_default": false
-					},
-					{
-						"id": "35488fcd-daf4-8076-8809-cab67ad467e4",
-						"name": "Miracle Morning ✨",
-						"is_default": false
-					},
-					{
-						"id": "34f88fcd-daf4-80a3-a23f-e744143c3e9d",
-						"name": "Daily Learning",
-						"is_default": false
-					},
-					{
-						"id": "22f88fcd-daf4-802b-9536-c4ab3ceecd64",
-						"name": "Study Programming",
-						"is_default": false
-					},
-					{
-						"id": "34e88fcd-daf4-805b-826f-e9f551da4084",
-						"name": "Inbox Zero",
-						"is_default": false
-					},
-					{
-						"id": "18d88fcd-daf4-800d-80d4-eec80577f4f7",
-						"name": "Vacation Planning",
-						"is_default": false
-					},
-					{
-						"id": "15588fcd-daf4-8080-baf6-e7fb23a0a445",
-						"name": "Getting Fresh Air",
-						"is_default": false
-					},
-					{
-						"id": "34c88fcd-daf4-805a-9aaf-e9c4ae4f22de",
-						"name": "Reflection",
-						"is_default": false
-					},
-					{
-						"id": "15188fcd-daf4-8072-9b0a-dd1ad92adc4e",
-						"name": "Organize Possessions",
-						"is_default": false
-					},
-					{
-						"id": "13788fcd-daf4-80aa-95f4-ff536b7f51ea",
-						"name": "Grocery Shopping",
-						"is_default": false
-					},
-					{
-						"id": "14288fcd-daf4-8075-aa61-c01b33d77ab0",
-						"name": "Job Hunting",
-						"is_default": false
-					},
-					{
-						"id": "14888fcd-daf4-80aa-b840-e6612b39121e",
-						"name": "Study LeetCode",
-						"is_default": false
-					},
-					{
-						"id": "20c88fcd-daf4-80b4-946c-fad5d304d0c9",
-						"name": "Study Anki Cards",
-						"is_default": false
-					},
-					{
-						"id": "12388fcd-daf4-8070-aac5-dacdf5a764f8",
-						"name": "Sales Call",
-						"is_default": false
-					},
-					{
-						"id": "147273ca-ef97-4e1b-8fdd-51454ff6379e",
-						"name": "New page",
-						"is_default": true
-					},
-					{
-						"id": "66f7629f-9420-41c0-88ae-b8dacf27c8c3",
-						"name": "Full Miracle Morning ✨",
-						"is_default": false
-					},
-					{
-						"id": "25088fcd-daf4-806e-84c8-c13602a8e5d9",
-						"name": "Study Course: LSO",
-						"is_default": false
-					},
-					{
-						"id": "11688fcd-daf4-801c-a3eb-cb7fcbbb1719",
-						"name": "Write Video Transcripts",
-						"is_default": false
-					},
-					{
-						"id": "be9c6e42-797e-40ff-b3f8-5ada39f8d623",
-						"name": "Record Videos",
-						"is_default": false
-					},
-					{
-						"id": "32469855-ec57-4b72-b395-f610660c0cb0",
-						"name": "Migrate Three Pages",
-						"is_default": false
-					},
-					{
-						"id": "d2aa468c-4cd7-47d2-a90d-9384614081a4",
-						"name": "Add Email to Pipeline",
-						"is_default": false
-					},
-					{
-						"id": "83fad72b-c3cb-4bb9-aad7-e6258a8032c3",
-						"name": "Write Academy Course",
-						"is_default": false
-					},
-					{
-						"id": "4428b48f-0056-48ec-bc03-c855a418a264",
-						"name": "Send Out New Autoresponder",
-						"is_default": false
-					},
-					{
-						"id": "43d45956-615d-45fd-a07f-c5807d490e0f",
-						"name": "Running",
-						"is_default": false
-					},
-					{
-						"id": "10b88fcd-daf4-8005-a6fe-c58a63007cdf",
-						"name": "Yoga",
-						"is_default": false
-					},
-					{
-						"id": "9654c9cf-4ad3-40d4-8a1f-3f6ab35475e6",
-						"name": "Weight Lifting",
-						"is_default": false
-					},
-					{
-						"id": "11b88fcd-daf4-80e2-a36c-f5c2a6fbf101",
-						"name": "Meditation",
-						"is_default": false
-					},
-					{
-						"id": "c552cc95-ee9a-47a9-8c8b-873df9c64fc4",
-						"name": "Video Creation Process",
-						"is_default": false
-					},
-					{
-						"id": "f5561673-4833-4cd1-bc32-fd01500f85fc",
-						"name": "Church",
-						"is_default": false
-					},
-					{
-						"id": "11888fcd-daf4-80b2-ba7b-f1ee01d737ff",
-						"name": "Entrepreneurship Call",
-						"is_default": false
-					},
-					{
-						"id": "14388fcd-daf4-801b-ae93-e4f59dde78d2",
-						"name": "Fitness Call",
-						"is_default": false
-					},
-					{
-						"id": "a0577745-1afc-4066-9985-746b38f9b598",
-						"name": "Weekly Review",
-						"is_default": false
-					},
-					{
-						"id": "26e88fcd-daf4-800a-aa5d-f9234634b38e",
-						"name": "Weekly Planning",
-						"is_default": false
-					},
-					{
-						"id": "36188fcd-daf4-8000-a8a4-fc16280731db",
-						"name": "Day Plan: What will we accomplish?",
-						"is_default": false
-					},
-					{
-						"id": "35688fcd-daf4-80f3-81de-e9bc7c4dc996",
-						"name": "Coding",
-						"is_default": false
-					},
-					{
-						"id": "33888fcd-daf4-806e-9177-e21fe4f8aad8",
-						"name": "OpenClaw Learning & Setup",
-						"is_default": false
-					},
-					{
-						"id": "3e6c49a6-bc88-475d-b730-48f92aaf4330",
-						"name": "Tackle Other Long-Term Task",
-						"is_default": false
-					},
-					{
-						"id": "9864fb70-6d9a-4e80-b4e9-d0d405a5d2fc",
-						"name": "Bible Study Research",
-						"is_default": false
-					},
-					{
-						"id": "14888fcd-daf4-8017-afbd-f730f78f2b22",
-						"name": "Bible Study Group Call 📞",
-						"is_default": false
-					},
-					{
-						"id": "11788fcd-daf4-8021-abaa-ffc7e047de7f",
-						"name": "Food Prep",
-						"is_default": false
-					},
-					{
-						"id": "11788fcd-daf4-8039-adf8-db701959188f",
-						"name": "Breakfast",
-						"is_default": false
-					},
-					{
-						"id": "11788fcd-daf4-807d-b330-c1c90302f67a",
-						"name": "Dinner",
-						"is_default": false
-					},
-					{
-						"id": "34c88fcd-daf4-806f-bb45-d3edf37c6cc4",
-						"name": "Clean Up",
-						"is_default": false
-					},
-					{
-						"id": "34f88fcd-daf4-804b-8a69-e01b2d97fd33",
-						"name": "Review @Today",
-						"is_default": false
-					},
-					{
-						"id": "11888fcd-daf4-8019-93d8-c22754954320",
-						"name": "Apartment Cleaning",
-						"is_default": false
-					},
-					{
-						"id": "13888fcd-daf4-80a2-9752-f18bf2997829",
-						"name": "Earnings Review",
-						"is_default": false
-					},
-					{
-						"id": "16f88fcd-daf4-805c-8a4c-c30dfdebed4b",
-						"name": "Monthly Tasks",
-						"is_default": false
-					},
-					{
-						"id": "1fc88fcd-daf4-80e0-b5d7-dd9fdf001d50",
-						"name": "Programming: Private File Vault",
-						"is_default": false
-					},
-					{
-						"id": "34e88fcd-daf4-80ff-899d-f22e2fc11594",
-						"name": "Stundenatmung",
-						"is_default": false
-					},
-					{
-						"id": "30488fcd-daf4-80e1-ac83-d460f45aa495",
-						"name": "Apply for Freelance Gigs",
-						"is_default": false
-					},
-					{
-						"id": "35c88fcd-daf4-80e1-bfbc-fb5a68d25f24",
-						"name": "Research Weekly Puts",
-						"is_default": false
-					}
-				],
-				"has_more": false,
-				"next_cursor": null
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
-			"url": "https://api.notion.com/v1/blocks/457d00dc-fc3a-4ddb-a42f-fe376530bee0",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "block",
-				"id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0",
-				"parent": {
-					"type": "page_id",
-					"page_id": "11788fcd-daf4-80e7-a530-c2e25a86328e"
-				},
-				"created_time": "2024-03-19T08:28:00.000Z",
-				"last_edited_time": "2026-10-15T18:39:00.000Z",
-				"created_by": {
-					"object": "user",
-					"id": "af171d5d-c36f-45bc-a0a3-6086c0dafa45"
-				},
-				"last_edited_by": {
-					"object": "user",
-					"id": "af171d5d-c36f-45bc-a0a3-6086c0dafa45"
-				},
-				"has_children": false,
-				"in_trash": false,
-				"type": "child_database",
-				"child_database": {
-					"title": "Intentions"
-				},
-				"request_id": "cfb64906-990f-4004-b3d6-725eb3d9ea99"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
 			"url": "https://api.notion.com/v1/users/me",
 			"header": {
 				"Authorization": "Bearer **************************************************",
@@ -1190,7 +30,7 @@
 						"max_file_upload_size_in_bytes": 5368709120
 					}
 				},
-				"request_id": "c24e6778-47a5-48ab-93d1-ae97eefc786e"
+				"request_id": "25d21dfc-e1bc-4751-854d-41ba284fb6d0"
 			}
 		}
 	},
@@ -1253,7 +93,7 @@
 				"has_more": false,
 				"type": "user",
 				"user": {},
-				"request_id": "9cd29d9b-6d0f-4735-a1ff-4ccf4a72172b"
+				"request_id": "23cba8c3-78f8-4c68-97b7-6a56c93e05ab"
 			}
 		}
 	},
@@ -1280,26 +120,23 @@
 				"results": [
 					{
 						"object": "page",
-						"id": "42c88fcd-daf4-81ae-affb-dc7b3f838227",
-						"created_time": "2026-12-04T17:00:00.000Z",
-						"last_edited_time": "2026-12-04T19:10:00.000Z",
+						"id": "29352cb5-0fbd-4bde-8389-ad58ab704f6e",
+						"created_time": "2024-03-19T09:38:00.000Z",
+						"last_edited_time": "2026-12-09T20:53:00.000Z",
 						"created_by": {
 							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
+							"id": "af171d5d-c36f-45bc-a0a3-6086c0dafa45"
 						},
 						"last_edited_by": {
 							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
+							"id": "fe1a1a0d-19f1-4393-b89f-e7ee39d666ff"
 						},
 						"cover": null,
-						"icon": {
-							"type": "emoji",
-							"emoji": "🍲"
-						},
+						"icon": null,
 						"parent": {
 							"type": "data_source_id",
-							"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-							"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
+							"data_source_id": "6057265e-4574-4897-857c-cb5a6ed77956",
+							"database_id": "b81676f2-0273-4990-a3b2-46de5b774122"
 						},
 						"in_trash": false,
 						"is_archived": false,
@@ -1312,7 +149,7 @@
 									{
 										"type": "text",
 										"text": {
-											"content": "Dinner",
+											"content": "Inbox Zero 📥",
 											"link": null
 										},
 										"annotations": {
@@ -1323,37 +160,34 @@
 											"code": false,
 											"color": "default"
 										},
-										"plain_text": "Dinner",
+										"plain_text": "Inbox Zero 📥",
 										"href": null
 									}
 								]
 							}
 						},
-						"url": "https://app.notion.com/p/Dinner-42c88fcddaf481aeaffbdc7b3f838227",
+						"url": "https://app.notion.com/p/Inbox-Zero-29352cb50fbd4bde8389ad58ab704f6e",
 						"public_url": null
 					},
 					{
 						"object": "page",
-						"id": "42c88fcd-daf4-8186-92ac-e0c648293684",
-						"created_time": "2026-12-04T07:00:00.000Z",
-						"last_edited_time": "2026-12-04T17:24:00.000Z",
+						"id": "3fa88fcd-daf4-814d-bf18-df156cf8d0bf",
+						"created_time": "2026-10-15T18:38:00.000Z",
+						"last_edited_time": "2026-12-09T20:53:00.000Z",
 						"created_by": {
 							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
+							"id": "fe1a1a0d-19f1-4393-b89f-e7ee39d666ff"
 						},
 						"last_edited_by": {
 							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
+							"id": "fe1a1a0d-19f1-4393-b89f-e7ee39d666ff"
 						},
 						"cover": null,
-						"icon": {
-							"type": "emoji",
-							"emoji": "👨‍💻"
-						},
+						"icon": null,
 						"parent": {
 							"type": "data_source_id",
-							"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-							"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
+							"data_source_id": "6057265e-4574-4897-857c-cb5a6ed77956",
+							"database_id": "b81676f2-0273-4990-a3b2-46de5b774122"
 						},
 						"in_trash": false,
 						"is_archived": false,
@@ -1366,7 +200,7 @@
 									{
 										"type": "text",
 										"text": {
-											"content": "Coding",
+											"content": "Daily Learning",
 											"link": null
 										},
 										"annotations": {
@@ -1377,37 +211,34 @@
 											"code": false,
 											"color": "default"
 										},
-										"plain_text": "Coding",
+										"plain_text": "Daily Learning",
 										"href": null
 									}
 								]
 							}
 						},
-						"url": "https://app.notion.com/p/Coding-42c88fcddaf4818692ace0c648293684",
+						"url": "https://app.notion.com/p/Daily-Learning-3fa88fcddaf4814dbf18df156cf8d0bf",
 						"public_url": null
 					},
 					{
 						"object": "page",
-						"id": "42c88fcd-daf4-8130-9c79-ee597fa4ac6b",
-						"created_time": "2026-12-04T17:15:00.000Z",
-						"last_edited_time": "2026-12-04T17:15:00.000Z",
+						"id": "3fa88fcd-daf4-8157-9734-ee1658d21435",
+						"created_time": "2026-10-15T18:38:00.000Z",
+						"last_edited_time": "2026-12-09T20:52:00.000Z",
 						"created_by": {
 							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
+							"id": "fe1a1a0d-19f1-4393-b89f-e7ee39d666ff"
 						},
 						"last_edited_by": {
 							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
+							"id": "fe1a1a0d-19f1-4393-b89f-e7ee39d666ff"
 						},
 						"cover": null,
-						"icon": {
-							"type": "emoji",
-							"emoji": "🧽"
-						},
+						"icon": null,
 						"parent": {
 							"type": "data_source_id",
-							"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-							"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
+							"data_source_id": "6057265e-4574-4897-857c-cb5a6ed77956",
+							"database_id": "b81676f2-0273-4990-a3b2-46de5b774122"
 						},
 						"in_trash": false,
 						"is_archived": false,
@@ -1420,7 +251,7 @@
 									{
 										"type": "text",
 										"text": {
-											"content": "Clean Up",
+											"content": "Study Programming",
 											"link": null
 										},
 										"annotations": {
@@ -1431,21 +262,21 @@
 											"code": false,
 											"color": "default"
 										},
-										"plain_text": "Clean Up",
+										"plain_text": "Study Programming",
 										"href": null
 									}
 								]
 							}
 						},
-						"url": "https://app.notion.com/p/Clean-Up-42c88fcddaf481309c79ee597fa4ac6b",
+						"url": "https://app.notion.com/p/Study-Programming-3fa88fcddaf481579734ee1658d21435",
 						"public_url": null
 					}
 				],
-				"next_cursor": "42c88fcd-daf4-819b-aef4-df2723c9db19",
+				"next_cursor": "3fa88fcd-daf4-8193-90df-d9bdb9dcc2c9",
 				"has_more": true,
 				"type": "page_or_data_source",
 				"page_or_data_source": {},
-				"request_id": "576c7489-1698-4150-b1d6-d2514f6e0913"
+				"request_id": "56b0998b-2eca-4881-bccd-36714d36444a"
 			}
 		}
 	},
@@ -1471,497 +302,7 @@
 				"additional_data": {
 					"integration_id": "fe1a1a0d-19f1-4393-b89f-e7ee39d666ff"
 				},
-				"request_id": "08b4f331-ba0f-4aa9-a627-227cefb9d46e"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "POST",
-			"url": "https://api.notion.com/v1/data_sources/9201f6db-2895-4450-9435-041541a181dd/query",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Content-Type": "application/json",
-				"Notion-Version": "2026-12-01"
-			},
-			"body": {
-				"page_size": 3
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "list",
-				"results": [
-					{
-						"object": "page",
-						"id": "42c88fcd-daf4-8130-9c79-ee597fa4ac6b",
-						"created_time": "2026-12-04T17:15:00.000Z",
-						"last_edited_time": "2026-12-04T17:15:00.000Z",
-						"created_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"last_edited_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"cover": null,
-						"icon": {
-							"type": "emoji",
-							"emoji": "🧽"
-						},
-						"parent": {
-							"type": "data_source_id",
-							"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-							"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
-						},
-						"in_trash": false,
-						"is_archived": false,
-						"is_locked": false,
-						"properties": {
-							"Name": {
-								"id": "title",
-								"type": "title",
-								"title": [
-									{
-										"type": "text",
-										"text": {
-											"content": "Clean Up",
-											"link": null
-										},
-										"annotations": {
-											"bold": false,
-											"italic": false,
-											"strikethrough": false,
-											"underline": false,
-											"code": false,
-											"color": "default"
-										},
-										"plain_text": "Clean Up",
-										"href": null
-									}
-								]
-							}
-						},
-						"url": "https://app.notion.com/p/Clean-Up-42c88fcddaf481309c79ee597fa4ac6b",
-						"public_url": null
-					},
-					{
-						"object": "page",
-						"id": "42c88fcd-daf4-81ae-affb-dc7b3f838227",
-						"created_time": "2026-12-04T17:00:00.000Z",
-						"last_edited_time": "2026-12-04T19:10:00.000Z",
-						"created_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"last_edited_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"cover": null,
-						"icon": {
-							"type": "emoji",
-							"emoji": "🍲"
-						},
-						"parent": {
-							"type": "data_source_id",
-							"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-							"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
-						},
-						"in_trash": false,
-						"is_archived": false,
-						"is_locked": false,
-						"properties": {
-							"Name": {
-								"id": "title",
-								"type": "title",
-								"title": [
-									{
-										"type": "text",
-										"text": {
-											"content": "Dinner",
-											"link": null
-										},
-										"annotations": {
-											"bold": false,
-											"italic": false,
-											"strikethrough": false,
-											"underline": false,
-											"code": false,
-											"color": "default"
-										},
-										"plain_text": "Dinner",
-										"href": null
-									}
-								]
-							}
-						},
-						"url": "https://app.notion.com/p/Dinner-42c88fcddaf481aeaffbdc7b3f838227",
-						"public_url": null
-					},
-					{
-						"object": "page",
-						"id": "42c88fcd-daf4-819b-aef4-df2723c9db19",
-						"created_time": "2026-12-04T16:30:00.000Z",
-						"last_edited_time": "2026-12-04T16:30:00.000Z",
-						"created_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"last_edited_by": {
-							"object": "user",
-							"id": "00000000-0000-0000-0000-000000000003"
-						},
-						"cover": null,
-						"icon": {
-							"type": "emoji",
-							"emoji": "👨‍🍳"
-						},
-						"parent": {
-							"type": "data_source_id",
-							"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-							"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
-						},
-						"in_trash": false,
-						"is_archived": false,
-						"is_locked": false,
-						"properties": {
-							"Name": {
-								"id": "title",
-								"type": "title",
-								"title": [
-									{
-										"type": "text",
-										"text": {
-											"content": "Food Prep",
-											"link": null
-										},
-										"annotations": {
-											"bold": false,
-											"italic": false,
-											"strikethrough": false,
-											"underline": false,
-											"code": false,
-											"color": "default"
-										},
-										"plain_text": "Food Prep",
-										"href": null
-									}
-								]
-							}
-						},
-						"url": "https://app.notion.com/p/Food-Prep-42c88fcddaf4819baef4df2723c9db19",
-						"public_url": null
-					}
-				],
-				"next_cursor": "s:qcb1.eyJzZXNzaW9uSWQiOiI3YThiMmVjZS04NWFhLTRiMzMtYWQyNy05ODFiMzVhNjE1YTIiLCJmaW5nZXJwcmludCI6Ijk3MGJkYmEwM2Y3YTFlZWZlMmIyNjE5NTQ5YjY3YmRiIiwibGltaXQiOjk5OSwib2Zmc2V0IjozfQ:42c88fcd-daf4-8186-92ac-e0c648293684",
-				"has_more": true,
-				"type": "page_or_data_source",
-				"page_or_data_source": {},
-				"request_id": "48dc7482-f31e-4bf2-8f40-c01a6bda7da6"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
-			"url": "https://api.notion.com/v1/pages/42c88fcd-daf4-8130-9c79-ee597fa4ac6b",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "page",
-				"id": "42c88fcd-daf4-8130-9c79-ee597fa4ac6b",
-				"created_time": "2026-12-04T17:15:00.000Z",
-				"last_edited_time": "2026-12-04T17:15:00.000Z",
-				"created_by": {
-					"object": "user",
-					"id": "00000000-0000-0000-0000-000000000003"
-				},
-				"last_edited_by": {
-					"object": "user",
-					"id": "00000000-0000-0000-0000-000000000003"
-				},
-				"cover": null,
-				"icon": {
-					"type": "emoji",
-					"emoji": "🧽"
-				},
-				"parent": {
-					"type": "data_source_id",
-					"data_source_id": "9201f6db-2895-4450-9435-041541a181dd",
-					"database_id": "457d00dc-fc3a-4ddb-a42f-fe376530bee0"
-				},
-				"in_trash": false,
-				"is_archived": false,
-				"is_locked": false,
-				"properties": {
-					"Duration": {
-						"id": "%3ANHe",
-						"type": "formula",
-						"formula": {
-							"type": "number",
-							"number": null
-						}
-					},
-					"Started Hours Ago": {
-						"id": "%3Bpl%3A",
-						"type": "formula",
-						"formula": {
-							"type": "number",
-							"number": null
-						}
-					},
-					"Start Fallback": {
-						"id": "%3FjhJ",
-						"type": "formula",
-						"formula": {
-							"type": "date",
-							"date": {
-								"start": "2026-12-04T19:12:00.000+00:00",
-								"end": null,
-								"time_zone": null
-							}
-						}
-					},
-					"Status": {
-						"id": "%40F%3CW",
-						"type": "select",
-						"select": {
-							"id": "78673949-50fe-41c5-8cdb-ce44acb4b59f",
-							"name": "Not Started",
-							"color": "gray"
-						}
-					},
-					"Start": {
-						"id": "Blch",
-						"type": "date",
-						"date": null
-					},
-					"Recurring": {
-						"id": "TIII",
-						"type": "relation",
-						"relation": [
-							{
-								"id": "3fa88fcd-daf4-81b3-913f-e883fe0ab5bc"
-							}
-						],
-						"has_more": false
-					},
-					"End": {
-						"id": "_Y%3BI",
-						"type": "date",
-						"date": null
-					},
-					"Time": {
-						"id": "%60G%7Bc",
-						"type": "formula",
-						"formula": {
-							"type": "date",
-							"date": {
-								"start": "2026-12-04T19:12:00.000+00:00",
-								"end": "2026-12-04T20:12:00.000+00:00",
-								"time_zone": null
-							}
-						}
-					},
-					"End Fallback": {
-						"id": "c%3A%5DA",
-						"type": "formula",
-						"formula": {
-							"type": "date",
-							"date": {
-								"start": "2026-12-04T20:12:00.000+00:00",
-								"end": null,
-								"time_zone": null
-							}
-						}
-					},
-					"Human Duration": {
-						"id": "dAuV",
-						"type": "formula",
-						"formula": {
-							"type": "string",
-							"string": null
-						}
-					},
-					"Priority": {
-						"id": "ePdI",
-						"type": "rollup",
-						"rollup": {
-							"type": "array",
-							"array": [
-								{
-									"type": "number",
-									"number": 9
-								}
-							],
-							"function": "show_original"
-						}
-					},
-					"Created time": {
-						"id": "kF%40C",
-						"type": "created_time",
-						"created_time": "2026-12-04T17:15:00.000Z"
-					},
-					"Priority If Not Started": {
-						"id": "mFVH",
-						"type": "formula",
-						"formula": {
-							"type": "string",
-							"string": "9"
-						}
-					},
-					"Time without Date": {
-						"id": "r%3A%3D%5E",
-						"type": "formula",
-						"formula": {
-							"type": "string",
-							"string": null
-						}
-					},
-					"Name": {
-						"id": "title",
-						"type": "title",
-						"title": [
-							{
-								"type": "text",
-								"text": {
-									"content": "Clean Up",
-									"link": null
-								},
-								"annotations": {
-									"bold": false,
-									"italic": false,
-									"strikethrough": false,
-									"underline": false,
-									"code": false,
-									"color": "default"
-								},
-								"plain_text": "Clean Up",
-								"href": null
-							}
-						]
-					}
-				},
-				"url": "https://app.notion.com/p/Clean-Up-42c88fcddaf481309c79ee597fa4ac6b",
-				"public_url": null,
-				"request_id": "e4f9bdc8-e933-44aa-b019-5452b597185f"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
-			"url": "https://api.notion.com/v1/pages/42c88fcd-daf4-8130-9c79-ee597fa4ac6b/properties/title",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "list",
-				"results": [
-					{
-						"object": "property_item",
-						"type": "title",
-						"id": "title",
-						"title": {
-							"type": "text",
-							"text": {
-								"content": "Clean Up",
-								"link": null
-							},
-							"annotations": {
-								"bold": false,
-								"italic": false,
-								"strikethrough": false,
-								"underline": false,
-								"code": false,
-								"color": "default"
-							},
-							"plain_text": "Clean Up",
-							"href": null
-						}
-					}
-				],
-				"next_cursor": null,
-				"has_more": false,
-				"type": "property_item",
-				"property_item": {
-					"id": "title",
-					"next_url": null,
-					"type": "title",
-					"title": {}
-				},
-				"request_id": "dee55188-b130-4703-8296-aec2fa79cc74"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
-			"url": "https://api.notion.com/v1/blocks/42c88fcd-daf4-8130-9c79-ee597fa4ac6b/children?page_size=3",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "list",
-				"results": [],
-				"next_cursor": null,
-				"has_more": false,
-				"type": "block",
-				"block": {},
-				"request_id": "c8b57fef-a2a5-49a5-a818-4e6242fc3af0"
-			}
-		}
-	},
-	{
-		"request": {
-			"method": "GET",
-			"url": "https://api.notion.com/v1/comments?block_id=42c88fcd-daf4-8130-9c79-ee597fa4ac6b",
-			"header": {
-				"Authorization": "Bearer **************************************************",
-				"Notion-Version": "2026-12-01"
-			}
-		},
-		"response": {
-			"statusCode": 200,
-			"header": {
-				"Content-Type": "application/json; charset=utf-8"
-			},
-			"body": {
-				"object": "list",
-				"results": [],
-				"next_cursor": null,
-				"has_more": false,
-				"type": "comment",
-				"comment": {},
-				"request_id": "0e3487fa-a452-41e3-8763-3f09ce01a295"
+				"request_id": "77776c93-7fc3-4358-b785-bf6e046ccb1c"
 			}
 		}
 	},
@@ -2036,7 +377,7 @@
 				},
 				"url": "https://app.notion.com/p/Example-Page-96245c8f178444a482ad1941127c3ec3",
 				"public_url": "https://fae-tools.notion.site/Example-Page-96245c8f178444a482ad1941127c3ec3",
-				"request_id": "274f7499-5ef9-4272-95c0-7fd74007ee69"
+				"request_id": "b27116a6-97b8-4654-8176-526ded21134c"
 			}
 		}
 	},
@@ -2089,7 +430,31 @@
 					"type": "title",
 					"title": {}
 				},
-				"request_id": "6712330c-b294-45de-91bd-670e7bc570c2"
+				"request_id": "da250dff-1703-422a-9afb-55d7f8b67382"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/pages/96245c8f-1784-44a4-82ad-1941127c3ec3/markdown?markdown_version=v2",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "page_markdown",
+				"id": "96245c8f-1784-44a4-82ad-1941127c3ec3",
+				"markdown": "<p />\n\nThis is a simple paragraph.\n\n<span color=\"red\">This is a red paragraph.</span>\n\nThis <span color=\"red\">word</span> is red.\n\n<p color=\"yellow\">\nThis is <span color=\"blue\">blue</span> but the entire paragraph is yellow.\n</p>\n\n<p color=\"yellow_bg\">\n<span color=\"red\">Red on yellow.</span>\n</p>\n\n<i><u>This</u></i><u> </u><b><u>paragraph</u></b><b> </b><i><b>has</b></i><b> </b><s><b>some</b></s><s> </s><s><code>formatting</code></s>.\n\n[This link to Google.](https://www.google.com/)\n\n<p>\nThis paragraph\n\nhas a child paragraph.\n</p>\n\n# This <i><span color=\"purple\">is</span></i><span color=\"purple\"> a big </span><b><span color=\"purple\">heading</span></b> 1\n\n<toggle heading=\"h2\">\nMedium toggle heading \n\nA heading you can toggle!\n</toggle>\n\n### Small heading\n\n<callout icon=\"🔥\" color=\"gray_bg\">\nCallout with a fire emoji.\n</callout>\n\n<callout icon=\"https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/240/apple/325/melting-face_1fae0.png\" color=\"orange\">\nOrange callout with a custom melting face.\n\n### A heading child.\n</callout>\n\n<callout icon=\"https://s3-us-west-2.amazonaws.com/secure.notion-static.com/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png\" color=\"gray_bg\">\nCallout with uploaded sparkles.\n</callout>\n\n<quote color=\"green\">\n “The problem with <code>internet</code> quotes is that you cannot always depend on their accuracy.” — Abraham Lincoln, 1864\n</quote>\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\n<p />\n\n<ol>\n<li>\nCollect underpants.\n</li>\n<li color=\"red_bg\">\n???\n</li>\n<li>\nProfit.\n</li>\n</ol>\n\n- foo\n- bar\n  - sublist\n    - subsublist one\n    - subsublist two\n      - subsubsublist\n        - even deeper\n          <ul>\n          <li>\n          yet deeper\n          </li>\n          <li>\n          two \n          </li>\n          <li>\n          three \n\n          1. yes\n          2. no\n             1. let’s see\n                1. roman numerals\n                   1. back to numbers\n\n                - unordered one\n                - unordered two\n          </li>\n          <li>\n          four\n          </li>\n          </ul>\n        - even deeper two\n        - three\n\n1. another list\n2. two\n\n- bullet\n- another bullet\n\n<ol>\n<li></li>\n</ol>\n\n- [ ] finish this document\n- [x] take a long vacation\n\n<toggle>\nToggle\n\n<toggle color=\"blue\">\n…ception!\n\n<p color=\"yellow\">\nThanks for clicking.\n</p>\n</toggle>\n</toggle>\n\n```go\nfunc main() {\n\tstartNotion()\n}\n```\n\n<page url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">\nMy child page\n</page>\n\n<database url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\">\nMy Child Database\n</database>\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#40a8cb72ab5c42f7aa4af5400ffe7178\" alt=\"tweet\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#86cd42aaade64419893d964e28e14f74\" alt=\"maps\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#f56731fc6ea14240b652cb78346260b6\" alt=\"codepen\" />\n\n<pdf source=\"https://bitcoin.org/bitcoin.pdf\">\nThis is the whitepaper introducing <span color=\"yellow\">bitcoin</span>.\n</pdf>\n\n<pdf source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/69893027-1bf7-4177-a7b8-06a53dc4d1a6/bitcoin.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=3188cab99407fe27d06584ebfeec9203edc5f7ee7c4309569edfca0b1315637c&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.4baa0e44-fc5a-4982-a7ee-fcfae459bdab.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\">\nSame PDF but <i>uploaded</i>.\n</pdf>\n\n<p />\n\n<columns>\n<column ratio=\"50\">\nColumn 1\n\n![An embedded picture.](https://imgs.search.brave.com/RfiTLs3-DjJ2NVwmCNL1x6UaARTeuBz05wPYZUi5Zv8/rs:fit:1200:1200:1/g:ce/aHR0cHM6Ly9pbnNw/aXJhdGlvbnNlZWsu/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDE2LzAyL0N1dGUt/RG9nLVBob3RvLmpw/Zw)\n</column>\n<column ratio=\"50\">\n<p color=\"orange\">\nColumn 2\n</p>\n\n<image source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/820b7b33-1a55-412a-b7be-8b67412d177f/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=52bd1ada64d2ebe63f57620018984efd8676ce7631f9f67219a464dbc8f697d8&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.90c8107f-4b37-4382-b077-807c830b1f1f.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n</column>\n</columns>\n\n<video source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/1162837c-64dd-401a-aa1d-91f795079052/small.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=4308126b6227d70f3ed1a52ee4def0638aa491d7b9f416e5c831ee0d992700fc&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.a95ecf46-05b6-4dc1-bc61-b79651767c75.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\nThe same astronomical image as above but as a file:\n\n<file source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/5960876f-0eff-473b-9e62-0714480008bd/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=464d596ab3c0083d68452e11a097c704a038655b7633a8ebcae64e992ff10faf&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.5f71213c-f1cc-4eb9-8c98-855332ca46ad.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\n<bookmark source=\"https://example.com/\">\nA bookmark object.\n</bookmark>\n\n<p />\n\nA mention:\n\n[Example Domain](https://example.com/)\n\n<p />\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\nEuler’s identity ($e^{\\pi i}+1=0$) is shown here inline. Let’s make it bigger:\n\n$$\ne^{\\pi i}+1 = 0\n$$\n\nAnd now to something completely different.\n\n---\n\n<table-of-contents color=\"gray\" />\n\n<table-of-contents color=\"red\" />\n\nThe following is a breadcrumb block.\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#adfd6f37c3b04c2dbda4be9c3cfbc682\" alt=\"breadcrumb\" />\n\n<columns>\n<column ratio=\"20\">\nColumn 1\n</column>\n<column ratio=\"20\">\nColumn 2\n\n<callout icon=\"😅\" color=\"pink\">\nI don’t have much space!\n</callout>\n</column>\n<column ratio=\"20\">\nColumn 3\n</column>\n<column ratio=\"20\">\nColumn 4\n</column>\n<column ratio=\"20\">\nColumn 5\n</column>\n</columns>\n\nA link preview to the notion API library in go:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18e88fcddaf4800c8864e9467fd4274a\" alt=\"external_object_instance\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#49d7456b013c4aec8f6d2843aff9b7dc\" alt=\"button\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#bc6b54d9b0784869ac762025d7ded188\" alt=\"alias\" />\n\nchild database as a mention:\n\n<mention url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" type=\"database\">My Child Database</mention> is mentioned.\n\nchild database embedded:\n\n<database url=\"https://app.notion.com/p/d105edb4586a4dccaaa6ea944eb8d864\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\"></database>\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block>\n\n<table header-row=\"true\" header-column=\"true\">\n<colgroup>\n<col width=\"301\" />\n<col width=\"301\" />\n</colgroup>\n<tr>\n<td>\n[Person](https://de.wiktionary.org/wiki/sein)\n</td>\n<td>\nWortform\n</td>\n</tr>\n<tr>\n<td>\nich\n</td>\n<td>\nbin\n</td>\n</tr>\n<tr>\n<td>\ndu\n</td>\n<td>\nbist\n</td>\n</tr>\n<tr>\n<td>\ner/sie/es\n</td>\n<td>\nist\n</td>\n</tr>\n</table>\n\n<table>\n<tr>\n<td>\n1\n</td>\n<td>\n2\n</td>\n<td>\n3\n</td>\n<td>\n4\n</td>\n<td>\n5\n</td>\n<td>\n6\n</td>\n</tr>\n<tr>\n<td>\n2\n</td>\n<td>\n4\n</td>\n<td>\n<u>6</u>\n</td>\n<td>\n<b>8</b>\n</td>\n<td>\n10\n</td>\n<td>\n12\n</td>\n</tr>\n<tr>\n<td>\n3\n</td>\n<td>\n6\n</td>\n<td>\n9\n</td>\n<td>\n[12](https://github.com/faetools/go-notion)\n</td>\n<td>\n15\n</td>\n<td>\n18\n</td>\n</tr>\n<tr>\n<td>\n4\n</td>\n<td>\n8\n</td>\n<td>\n<span color=\"red\">12</span>\n</td>\n<td>\n16\n</td>\n<td>\n20\n</td>\n<td>\n24\n</td>\n</tr>\n</table>\n\n<mention url=\"user://af171d5d-c36f-45bc-a0a3-6086c0dafa45/mark@faetools.com\">Fae Tools</mention> created this page.\n\n<date start=\"2022-07-14\" /> is July 14 but this will change at midnight.\n\nI need to get out of bed at <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (12 hours) or <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (24 hours).\n\n<mention url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">My child page</mention> was already mentioned.\n\nI 😍 Notion.\n\n<embed source=\"https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO\">\nApparently, you can also embed spotify.\n</embed>\n\nAudio embed via Link:\n\n<audio source=\"https://upload.wikimedia.org/wikipedia/commons/f/f7/En-us-notion.ogg\" />\n\nAudio embed via upload:\n\n<audio source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/9caa2f78-8249-4bfc-97e5-b833a486f487/En-us-notion.ogg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466XHEFKAV7%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205613Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIDBndD2%2BHyLzWOWsRuyj9B9CgujDQ4JeHk6uQA4Z41MAAiEA5UkuBoLrXCjrccF6RoIejKQ%2Ffyh3g8NHVHQ%2BlICn260qiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDDUH94QV%2FgMLIIAwiCrcA7uhxq2iiGqw4fBTD3oN49VdVgNOAs3a8NHrcxHTbvxB5yNS3Wwkncu9NMtbhkPLj8n3OlYW8KkwPQQmCYE7lSMc33%2ByExYeO%2BkRNMpZinBruZY7pKdenF5vB%2B8Pr2CWHRlEeDYw1AkV3SnCQF3apeCEb7selnt1ejgLJ2vt2mNQahXM9xlvD%2BMbvZmX6oVdMohYHnsJRBJJAEQNl%2F6Y6jEtINSB0AED4hxa6MnKF8Za5MyP3a0GIJleMVngn%2Bo0A4HIGdUPbV2lmE%2B4CkblEcMeHxJnpWJJzd9bsAmJiZ5oj2UIgkaSO7aEQ3SrZXri8JmR09bkAkUfOXSFSzdtafC10wd94O8a50PWRzFixN%2BUbWi67OPaV1K9wKPHe0WHdpP6PBfq7yDwz%2FCED3W4Qa9eTx4UPgR2ycb%2FAKZuOUCp%2B4DVNj2Oi26FEu%2BOQcPLexf%2F%2BqWGyX2%2Bj1ZSOrwDjn6PqooP5g38RInpr4eY1sMtjarOs1S%2FtfKcL3Cp%2FImW2ZoLSz6VH%2BGRTd6d3L8fIBzLY11o9TwS3l4PlTqWgE8wtR2qpEWKibXKw2SG1ogLLxgMLHtFM%2F8H9BO9CryrnVp8xpo4ZZVVLA5%2BgcI9GnrUt6Od2ubhgjMaU7YYMPva5tgGOqUBdCGWovwRO8XB9k96oYjeA1kqlxFLKy28%2FsmPO8itGoHmBHPq3TZc0IGOAs6KFnfqGsaOI6FuXiRZAYwK%2B6EHP5sFXsfAlfl5MzCjR0DFLYJ1S0jTIAmuaoi1nXjv6gu%2FMygNRvVPJc6bfA6rZPz%2BvyDFbkZS8Awd7hBQqmsVnEmn7nyEm9ZVsGIL88lr0FNA5PNZRqoYGS9ge5RbsbVXgTEIMRuR&X-Amz-Signature=0856f5bc88b1776b8f62462a7155a88dd8f2e09653d9d26f5fc2e9b73bfd2174&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.1550f51e-7c84-4a5f-bd10-011cab603f1b.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#b7e4026e87d04327b699ce6aec970e41\" alt=\"typeform\" />\n\nanother typeform:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18f5182ae1a84f41b602084a32daf96f\" alt=\"typeform\" />\n\n- [ ] check 1\n\n<todo checked=\"false\" color=\"red\">\ncheck 2 in red\n</todo>\n\n- [ ] check 3\n\n<todo checked=\"true\" color=\"green\">\ndone in green\n</todo>\n\n- [x] done\n- [ ] check with children\n  <p>\n  normal child\n  </p>\n\n  <todo checked=\"false\" color=\"orange\">\n  check child in orange\n\n  - [ ] another check child\n\n  <todo checked=\"false\" color=\"blue\">\n  now in blue\n  </todo>\n\n  - [ ] in orange again\n  </todo>\n\n<p />\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#6b9335c363eb47d0afb5071bb89b96d9\"></synced-block>\n\n<p />\n\n<database url=\"https://app.notion.com/p/395eb62b9b4e45a09931b0d27b2ca59b\" data-source-url=\"collection://32280d2e-f03f-4683-8338-5163d11cb847\" inline=\"true\">\nEmpty Database \n</database>\n\n<p />\n\nThis YouTube video is embedded:\n\n<video source=\"https://www.youtube.com/watch?v=RKhhCYim48g\" />\n\nThis YouTube video is a bookmark:\n\n<bookmark source=\"https://www.youtube.com/watch?v=ROcups0YaHE\" />\n\n<database url=\"https://app.notion.com/p/caa8455ecb7e4351a6e221ecb937f3e9\" data-source-url=\"collection://12786ec9-98aa-48d1-9597-ea91780085d3\" inline=\"false\">\nSimple Database\n</database>\n\n## Added for API coverage\n\n#### Heading 4\n\n<tabs>\n<tab>\nFirst tab\n</tab>\n<tab>\nSecond tab\n</tab>\n</tabs>\n\nA date with a time: <date start=\"2026-10-06\" start-time=\"09:30\" time-zone=\"Etc/GMT-2\" />\n\n<database url=\"https://app.notion.com/p/cbfdfb259bb5499ead1d64a11bfe95dd\" data-source-url=\"collection://c1df42f3-5a67-4995-b51f-7f296e6ab0eb\" inline=\"true\">\nAPI Coverage Database\n</database>\n\n<page url=\"https://app.notion.com/p/3f188fcddaf481fb8780f9b94d9fcaf4\">\nPage with a Notion icon\n</page>\n\nA button:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480ddbb07dc9687229fe1\" alt=\"button\" />\n\nCustom emoji: :old-man-yells-at-notion:\n\n<page url=\"https://app.notion.com/p/3f188fcddaf48089bf73d43c6c0d032c\">\nPage with custom emoji\n</page>\n\nGitHub mention:\n\n<link-preview url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf4805c9450ca4b227eed19\" source=\"https://github.com/go-api-libs/notion/pull/4\" />\n\n<meeting-notes view-url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480d2a980f5cdc36e2c4a\" legacy=\"true\">\nMeeting <date start=\"2026-10-06\" />\n\n<meeting-notes-section-notes>\nNothing was transcribed (yet), this is just an AI meeting notes block.\n</meeting-notes-section-notes>\n</meeting-notes>\n\n<span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-802c-9b73-c87c31982ada/3f188fcd-daf4-80da-a972-001c90593f79\">This text has a comment.</span>\n\nOnly <span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-80d3-86ae-d5a90628a60a/3f188fcd-daf4-8064-89a6-001cbbf347a4\">these three words</span> have a comment.\n\n<p />",
+				"truncated": false,
+				"unknown_block_ids": [],
+				"request_id": "1069709e-7e91-45d1-8f8e-ebdf11fc459f"
 			}
 		}
 	},
@@ -2229,7 +594,7 @@
 				"has_more": true,
 				"type": "block",
 				"block": {},
-				"request_id": "dcf209a0-bd47-421f-9005-f8a493f6c7d5"
+				"request_id": "6a57b01b-4246-4e68-80bc-e7da23d1f461"
 			}
 		}
 	},
@@ -2295,7 +660,7 @@
 				"has_more": false,
 				"type": "comment",
 				"comment": {},
-				"request_id": "b3e433b4-c3b6-4ffd-aac9-96dc7f2fc7e9"
+				"request_id": "0dbd2ad6-b150-4246-ad54-ad580223e0ef"
 			}
 		}
 	},
@@ -2338,7 +703,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "f4cdbec0-7fa8-4121-aae6-e51446e85c9c"
+				"request_id": "d74676d1-44f4-4069-9030-bc3b36d3cb7d"
 			}
 		}
 	},
@@ -2399,7 +764,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "f626816a-b5f7-4dca-a24d-3424ec3c5592"
+				"request_id": "a5374331-ee9d-4abf-8d44-58ba5580f110"
 			}
 		}
 	},
@@ -2460,7 +825,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "ec64993c-4599-473c-bc0e-cc0a96e6ec01"
+				"request_id": "40c5f307-50ad-4ae6-98e9-4b2bc9553335"
 			}
 		}
 	},
@@ -2555,7 +920,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "2f81924b-3fe8-45c3-b656-ca1337f8a618"
+				"request_id": "51fce133-d5b3-4164-ac46-3fe72ee3b573"
 			}
 		}
 	},
@@ -2650,7 +1015,7 @@
 					"icon": null,
 					"color": "yellow"
 				},
-				"request_id": "018e1ddb-314c-4a8a-907f-8af59cd58505"
+				"request_id": "542d24e2-ec76-4556-982a-7a1c0e5e785b"
 			}
 		}
 	},
@@ -2711,7 +1076,7 @@
 					"icon": null,
 					"color": "yellow_background"
 				},
-				"request_id": "cc951770-bd78-4d62-8de3-e30b05287e9c"
+				"request_id": "ff529653-119a-4cd8-b5bd-52abe666f810"
 			}
 		}
 	},
@@ -2925,7 +1290,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "aad42bd0-5cb5-4b4e-aa45-afc76b7e6ef5"
+				"request_id": "f99e3861-295b-4ed8-bc36-f4c2f70724d7"
 			}
 		}
 	},
@@ -2988,7 +1353,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "15b15474-e4cc-49cc-b8fe-9896745e96a2"
+				"request_id": "b603697e-0b59-415c-a604-d139955f297c"
 			}
 		}
 	},
@@ -3049,7 +1414,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "30b7d196-fff3-4bee-b1f4-eab2b396c0ef"
+				"request_id": "01148f4b-d117-4b1f-97ad-8309a429e368"
 			}
 		}
 	},
@@ -3178,7 +1543,7 @@
 					"is_toggleable": false,
 					"color": "default"
 				},
-				"request_id": "7d674bb5-13be-40e0-b6af-0e905d4c27a6"
+				"request_id": "216eec1a-29f0-4151-8488-c83b8073d38f"
 			}
 		}
 	},
@@ -3239,7 +1604,7 @@
 					"is_toggleable": true,
 					"color": "default"
 				},
-				"request_id": "cd4f28c0-74b3-4bbd-a69a-e5efd52d3530"
+				"request_id": "a1292024-a21c-4be4-9be5-7d7586fbe241"
 			}
 		}
 	},
@@ -3300,7 +1665,7 @@
 					"is_toggleable": false,
 					"color": "default"
 				},
-				"request_id": "baf74ef5-9fb1-4811-aaf4-743b91a997ac"
+				"request_id": "896a0c46-2c85-4738-b519-674abc5314df"
 			}
 		}
 	},
@@ -3364,7 +1729,7 @@
 					},
 					"color": "gray_background"
 				},
-				"request_id": "159025a2-9553-424b-9922-81c714026d1e"
+				"request_id": "cdfef0ac-3fa5-454d-8d1c-0005ac96b456"
 			}
 		}
 	},
@@ -3430,7 +1795,7 @@
 					},
 					"color": "orange"
 				},
-				"request_id": "bb7a63b5-d6d1-4c1a-bba7-6f2106866668"
+				"request_id": "c49c6df8-6c21-45c7-8826-2472004fe040"
 			}
 		}
 	},
@@ -3491,13 +1856,13 @@
 					"icon": {
 						"type": "file",
 						"file": {
-							"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4666X6MP3AR%2F20261204%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T191246Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjELv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIQC0eEz6j47v6j%2Ba80p3%2FIG5mlsqBUDyKU6agBxMcgpVzAIgTBKnTUBMkKUTJInMLEtvnyzMns0I1K%2FCgpSqKh%2Fk988qiAQIg%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDHI9djYEFnQzt5wn9CrcA8LmCw0MECAVsdOZOSN5cg0zAPE1uWpfy6aPQ71%2Fet9snLzPL%2F8OIZ3Aw4vnfFY34U8hguZWiwybaOZGr0xVdWVk5DeY8kfrQfeJkaPJ6uKbaXCg86I5jvRvfjH6bzkT5rxVv6qPHNdfL76ZMvTYfuu%2F0LRSRX0sEvGkIgJEzP23BXSJsNYQ1bD2p0y2i0F6IVREXVsCnL6BGlLwb94c49ddPfJj9lpBxAJERxrVK8usDZIbpDWnaRzrQVwW25x%2BnAV6BSLld4W4es16vwei%2FHvJxZ6R94fF%2FiI4BY7dplWpWWjfKn7TPFvO0pu2F5%2FsS%2FDumdjChJSb8rhiSQnD0%2BF%2BSRBnj960KTFJBukXr4bCVosPjNczb%2FZ9zzR2950GCUxCKyFy8%2FBOkF6parMAILyr9gdl34DSytN3yXEu8o3hldrqmGKc96mmTZdNpbzZjO0MQqJ3Z23m%2BR8%2FC%2FJ3NxQ0z1UhAskyNXYhI3TNnTAjFfspm6p3uOLGVGEybH%2BO73Hrn8U7k9Fcd4ZTTHLYOlW1dgUbpo2tl4b72wKMFIPlMijwBroAaefnvsCPrM6kc4m9ZwarTrdghk8bPxQA4vIEnoIJVkhI06okcxiqmsmZUk67sUJ30XpLbO90MP2LzNgGOqUBiYSJqFJIb%2FvNbwIGgrZ%2F2vXC9jYcPKlcAG0Nd0TFECLyKCjPyAhkmZxTrZxZMx8ZGQwdxVNDXAfRnW8vwnxCP8bPf6tAPS7nFm7O5sBHnDeGLnZwwqQJZi%2Fh%2FG9q8PUsaaQ2chwlsWx45j7jSouX5LdZJckZMT%2BF4KLKzpNJCPfMTAQoE3QtYfk0xil5rTq3UUROgCwuH7VayUDL7AR4MQfh2zcG&X-Amz-Signature=dfb43b940a949046dbb67978fac92c71f5f9073bbf135ee179b009d4ad2e8f6a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-							"expiry_time": "2026-12-04T20:12:46.282Z"
+							"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664FYEYHAX%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205620Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCEbN8Ol4fMDzUfhtJkZK%2B1RqgI5j%2F3PE%2Bh1V4xGOqS0gIhAJtGOgvBsxdCg%2Bjf6Q4er3E1mnwB0ptczf8uepJIZwi1KogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1Igxmb0KsooMxmkmGd7Mq3ANVNmq54JedkGCXRUzGL9qkwA9XF5epVHVa0XdSWHGY%2BnIp%2FNL9Av3ihw8IjDMsk0VGAJAgjfzMMKdqECaSqxeTqAi2ZaKKW2IKEp2PAunjYaBXupwJq%2FKunyBt9TcmzgzLqfFFdstuD6uphH5v6Z5W1KH6wsuC6XNe4i7Tk7yWFolRdxtkYsIqsSEyObm%2BSBFrub8ZAD64rqIPvXegqo3zU3FAeUZnUTYnsCq%2BK8vpX9q2VvIg9EbHZG5kUECtoYOVwKUTOdm2zULxWkDXT%2FnBJrk1NnKqUq2azQBGWBqeC1SnwjmnWZb4DOckDcH9x7sLfKx5qCundl7dcYU29L5xNRBhqcRZ8KxCoUElCRUxf93tUcMj0oGbtyQFxz0fuFf04PbCtRbWqP%2FoOzCl7Lg%2BE4%2F1KV01yYaKByfouRw7NHDd32d2VBB4Lw3k9F2ucSVhjpHgrFiXlHX%2B7gXtkueTyGQDmFEFbyfcd8DD6FxekwnE%2Bmfg8JTYKyIfRDYkQcXwH6Bk1kKftqLsj%2F8eg0khYCV%2FDHfHSxnDtzhaHnaVbTHMbPNMVkze0tpqsR4B0uvNHDnMHG3c3CKuUKVP8R81%2BfLcKsgaKzEIPV0XDjjNfKlD3SL9KynPJM5ZcjCH2ebYBjqkAYvnzTepAKTLNj8IjoD0qa8RNRsmvvnFCYxXxGDbR%2FG%2BeCtWG%2BdHsfsMpDcyScD4NVlU9m0X%2FcQCJW6eVLzVwxfYbs%2B%2BMl1MCvYTZKzBpex5Bq7mvvpHk1ZfLylX09lyYyGnUlIW59JMakcLfgvf58YDPaUW5xjM8ppWVMbQnrdRCBHTcOKT0zIxRj8HcezJHj8pngZXyZbwagfw6ML3q92xb8Dr&X-Amz-Signature=98f0d48e7c90bbe9cbc5d98cd00bb0d93ba4d3a838cf59cc66e5e99757a6dceb&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+							"expiry_time": "2026-12-09T21:56:20.663Z"
 						}
 					},
 					"color": "gray_background"
 				},
-				"request_id": "8a22794d-3676-4f0a-8f5d-30f59a7b60f2"
+				"request_id": "2c7e103f-0023-46dc-b39a-02fa3cf320f8"
 			}
 		}
 	},
@@ -3591,7 +1956,7 @@
 					],
 					"color": "green"
 				},
-				"request_id": "255aa745-78d7-47f4-bb52-89fcc306d714"
+				"request_id": "5a91cf2e-d01f-4a78-b42a-16e3df8ec596"
 			}
 		}
 	},
@@ -3635,7 +2000,7 @@
 						"block_id": "0960b64c-81c9-4f19-a873-e8072b083a40"
 					}
 				},
-				"request_id": "88d25e79-7999-4e8d-82a1-bb8393b1f989"
+				"request_id": "d664420c-2b11-401b-b24c-fbaa8691e932"
 			}
 		}
 	},
@@ -3696,7 +2061,7 @@
 					"checked": true,
 					"color": "default"
 				},
-				"request_id": "4698a914-472b-452f-9495-65bb18ad2b6a"
+				"request_id": "dd46063c-806a-427f-8e73-da288f72fcc8"
 			}
 		}
 	},
@@ -3756,7 +2121,7 @@
 					],
 					"color": "default"
 				},
-				"request_id": "c86013cd-f34b-4e77-a98f-d10ab78dbfa5"
+				"request_id": "cb102bdc-5df0-4be1-ae13-a997924dd01c"
 			}
 		}
 	},
@@ -3816,7 +2181,7 @@
 					],
 					"color": "red_background"
 				},
-				"request_id": "a6fdd2c8-d317-4402-b164-72be825948ce"
+				"request_id": "a4c4ac38-2ce5-499b-92b9-a4e48e44cf51"
 			}
 		}
 	},
@@ -3876,7 +2241,7 @@
 					],
 					"color": "default"
 				},
-				"request_id": "d384f734-3bc7-47fc-b22b-d2a86298761d"
+				"request_id": "35af0b19-0bf3-455b-b886-c69e9ab5e522"
 			}
 		}
 	},
@@ -3936,7 +2301,7 @@
 					],
 					"color": "default"
 				},
-				"request_id": "6b2c92e1-6de8-4d55-bd0c-6243321d7f3e"
+				"request_id": "159e6dee-ef19-4dc2-a52e-e12a932aac94"
 			}
 		}
 	},
@@ -3996,7 +2361,7 @@
 					],
 					"color": "default"
 				},
-				"request_id": "fe28827a-1f2f-48c4-9f66-fe5e23be061e"
+				"request_id": "6fe20dc5-655b-4faf-ad79-1662c1162560"
 			}
 		}
 	},
@@ -4038,7 +2403,7 @@
 					"rich_text": [],
 					"color": "default"
 				},
-				"request_id": "31027650-a6a2-472c-b340-8ab90c7d0fbf"
+				"request_id": "9932679f-7ec4-4854-94be-a66740a2df93"
 			}
 		}
 	},
@@ -4099,7 +2464,7 @@
 					"checked": false,
 					"color": "default"
 				},
-				"request_id": "54a6141c-d529-4d63-be9f-bd056d534abb"
+				"request_id": "de76a61f-be59-434f-ba17-0226517fa54a"
 			}
 		}
 	},
@@ -4159,7 +2524,7 @@
 					],
 					"color": "default"
 				},
-				"request_id": "83c52085-1bcc-4730-9880-3e6b67d2a915"
+				"request_id": "12e2dced-a2f9-4264-a448-3bcfea192349"
 			}
 		}
 	},
@@ -4219,7 +2584,7 @@
 					],
 					"color": "blue"
 				},
-				"request_id": "19baad4e-b206-4681-b8e2-d89e07108c31"
+				"request_id": "e4c55441-462a-43ee-aca7-747f13dfd783"
 			}
 		}
 	},
@@ -4280,7 +2645,7 @@
 					"icon": null,
 					"color": "yellow"
 				},
-				"request_id": "5c8709d4-39b7-4083-9ea9-3c210d9417a2"
+				"request_id": "c83ca4a1-b4b4-48c4-b1f8-aef1de95f7ac"
 			}
 		}
 	},
@@ -4395,7 +2760,7 @@
 					],
 					"language": "go"
 				},
-				"request_id": "389360d0-605c-4df9-9879-7c1df934e3ff"
+				"request_id": "01aae6bd-8a7e-49c1-a808-e1f3b72e37f3"
 			}
 		}
 	},
@@ -4436,7 +2801,7 @@
 				"child_page": {
 					"title": "My child page"
 				},
-				"request_id": "fc58818c-1989-4bdf-937b-b195f2499c31"
+				"request_id": "765b1b3c-897e-480c-9c22-600eab4d0106"
 			}
 		}
 	},
@@ -4503,7 +2868,7 @@
 				},
 				"url": "https://app.notion.com/p/My-child-page-2633808e7e364f4e972accd2d3c49004",
 				"public_url": "https://fae-tools.notion.site/My-child-page-2633808e7e364f4e972accd2d3c49004",
-				"request_id": "97ba32e7-85c6-443e-8bef-0484fbd6e8b3"
+				"request_id": "d1774ea6-acb3-4cc4-aea7-6c584eeb2e1d"
 			}
 		}
 	},
@@ -4544,7 +2909,7 @@
 				"child_database": {
 					"title": "My Child Database"
 				},
-				"request_id": "969cd979-5cae-41ed-9c99-4531b7f0f565"
+				"request_id": "e2b2170d-9760-4238-a271-6c0d8af8327d"
 			}
 		}
 	},
@@ -4606,7 +2971,89 @@
 				"cover": null,
 				"url": "https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce",
 				"public_url": "https://fae-tools.notion.site/7a3c647e4c1e4c27bf1dcfb0105e55ce",
-				"request_id": "1459e77e-cfb6-4732-b1d3-5dfae927f05a"
+				"request_id": "c4ef02a0-6d82-4cb8-aed0-f67e0e9d4d81"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views?database_id=7a3c647e-4c1e-4c27-bf1d-cfb0105e55ce",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "list",
+				"results": [
+					{
+						"object": "view",
+						"id": "89c5d75e-05fb-4135-b038-13b2d2378fc0"
+					}
+				],
+				"next_cursor": null,
+				"has_more": false,
+				"type": "view",
+				"view": {},
+				"request_id": "af6bd011-fed3-49a7-b804-78a5a1f75da8"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views/89c5d75e-05fb-4135-b038-13b2d2378fc0",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "view",
+				"id": "89c5d75e-05fb-4135-b038-13b2d2378fc0",
+				"parent": {
+					"type": "database_id",
+					"database_id": "7a3c647e-4c1e-4c27-bf1d-cfb0105e55ce"
+				},
+				"data_source_id": "d58cc2b8-177b-4ab6-af2e-26cf1c5817b4",
+				"name": "Untitled",
+				"type": "table",
+				"created_time": "1970-01-01T00:00:00.000+00:00",
+				"created_by": null,
+				"last_edited_time": "1970-01-01T00:00:00.000+00:00",
+				"last_edited_by": null,
+				"url": "https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce?v=89c5d75e05fb4135b03813b2d2378fc0",
+				"filter": null,
+				"sorts": null,
+				"quick_filters": null,
+				"configuration": {
+					"type": "table",
+					"properties": [
+						{
+							"property_id": "title",
+							"property_name": "Name",
+							"visible": true,
+							"width": 276
+						},
+						{
+							"property_id": "C>Z\\",
+							"visible": true
+						}
+					],
+					"wrap_cells": true
+				},
+				"request_id": "84840dc9-dac2-41fa-97d5-406dd9e857e7"
 			}
 		}
 	},
@@ -4648,7 +3095,7 @@
 					"caption": [],
 					"url": "https://twitter.com/elonmusk/status/1519480761749016577"
 				},
-				"request_id": "8287abc6-399b-4670-a513-4f86c11a8ebf"
+				"request_id": "b213b29c-ef74-48ae-9828-5b0724e250be"
 			}
 		}
 	},
@@ -4745,7 +3192,7 @@
 						"url": "https://bitcoin.org/bitcoin.pdf"
 					}
 				},
-				"request_id": "7e2b74fd-1388-4a12-b299-196f5340fe1f"
+				"request_id": "680232e0-b7f2-40ce-aeb9-0fdcacb32b49"
 			}
 		}
 	},
@@ -4839,11 +3286,11 @@
 					],
 					"type": "file",
 					"file": {
-						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/69893027-1bf7-4177-a7b8-06a53dc4d1a6/bitcoin.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466WYMLQ4PP%2F20261204%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T191317Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjELv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJIMEYCIQDszXtKLZFgwZwuALI0GCbG%2BO%2FXRJGvpB2%2F%2BrTttFkVgwIhAI4oFOt9VKc%2BjGT4fzcXEuRRmf%2BAjSB%2FRfRn66MujUBaKogECIP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwBbvBunFdbYIWCQ8sq3AOY46y%2FkJbTzMK2AQTAnr6KnFrL%2FTFSdyiMNNRoUswgGn675m7cWDeTyTvvmh4vSfVeS6mcnSL1kzJLFEcsCSV90u7Tr%2FG6SlPJQb7XYCOjSzsprknkw69GqV7ki%2FmzyPVWEYQiqgy7m67JrrUu0atE4E7bXMnZMyaYh%2FHy1yl16CG6UQSlxp7mOGDLsW7rORlIu4lm0Hf8Ag%2BR1rSyOfyIgRn8VtJC%2FLqEVQeVrn%2FppU8wCTXLIYf71c5xN7asMVE2b89wA%2Fbb8dExomrj95bCKBLrylx12GfEW0iuYzU8G16w2WroNRejc0cxk%2B8WVbyth9yYVCQjjuqQFXHZtt%2BXsUsjT319ikxXbvGtaOsdkX9MMmScaDj32hbrBSbZ1PI1K32KdeQOekG0%2Frhk6o%2BPAVxs58cZqOIojk62r%2FGqOYeF1ltjdSZY9BLobfhMowEAwrPTsE%2FmINwcIP%2FijdDUtRwm%2BdGLInm7oa0H5oz%2B6ooVDVWYOsXpX3tx3ssULiZfoJzVsdq4h0u17%2BC7qy3JF%2FNrzpyKmjSzl%2F9nNNWnXTYSYiF95AtC8Z2IeWNWqVsYvbx%2FZ4I7VXitpSjQF2F4ExWGGGe3w96JYJ0516ri6lnP%2F9Ev4ApymmCMbTDEjczYBjqkAS6ECWx0R17%2BS4xKM5saVFwMTNGKZbbuHSzLWjrqS6tKmNhGJMUmxQ5igf2ZDwXBLVx5BKIJ8ndvHhaFTYMCY9R96imfUXICzpIA8AZRicyG6QCh%2FJSluxoRthRsFMNoS%2FYRZjWn9vxemfyKZO3bdV%2BPotkDYJkzNfEWrGS%2BYM8ieAvOD%2F2S7MqbCZ6I0SK1aT6kbI3ANIMtYOhZjuHtAIm1atcX&X-Amz-Signature=df3d37887d0a1b3fb17ffe377f96cd87180cce5be640aea24e997dde7fa10221&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-						"expiry_time": "2026-12-04T20:13:17.556Z"
+						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/69893027-1bf7-4177-a7b8-06a53dc4d1a6/bitcoin.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664XDNC4LY%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205645Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIQCNyDAqHWhoGH2PWUmHDfoYQsvlj%2BDhulDOIz6tDeR5YQIgeGFHea7qwjsR5zkQpbjoCsYJOl%2BEB4W1To9C1zSuYEoqiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOhFDJuhanTzxYRaEyrcAynpJ9zqxLHUUDVW4zw%2F907qLPevGzF6AdbAEEs24HO8xiF2PBW8BQup6P%2FkdPf0ioT0zWdf7AfwlJhAhlnuQfG1ZmSOxajI%2FbtidKRco3taT%2FULE3qJR6lVORrcNj52xpp1giJqaQBfSYVG4Pioyq%2FKhw%2BI9JTeRrqyjDQhTm0AX%2BYTZMhlOO1giOtvzzA71N2jv17%2FUaa7%2B6oYSnup7ZVUcIjmrE9OcLg2ho5pRCNeU4A45Iz%2FQeKKKnrGBZ6kkyBoULWQeGBY2ejF%2FUTbhNlbnbofxLuCY6vIPiIWDYAtt3R2L6H5N0rZHNDanWAyHHIlhbca9v%2FR7JC7XtZyntazVtZOxzpekc3it9tYybBxGSybOuoH1xwhRhFYjUy1rktEI79UXcxTNGChUB2ZqX3aAIkDFGfXDDaY6fcDb9QtpfDOijJ%2B02T8uMAPhJS4opSBgTsFm7Cl5XrfU85q3Flo2R94TyUMvQ9ZPBfWi%2BLJMdPIB28AA%2FOmpjruzxLikNJGvu5vxu0KSS95EixHZiFmcAkAlFssZwgUxpOuPx0%2FzGg6SsUU4klFL3Vpdq1gbZl2MiJGjHTohBtytBocBPMhLEkXvSbNorSN9EWVQDM58omEPfW0slERLhLUMOPZ5tgGOqUBkh5E0m2RwxQ1S30yoE5gtjzQccV6jfoltLuaqSUDaLJLEqq83BK4M%2Bn4bc8KQ9g89Hrdg9fJP9K8KOGWR3Qo9%2FeFyT3HC4b2NSnfQCQUnFW6fqGnerBYvKQT6Y6X%2BE3xE8q%2F%2F2E%2BqIcj7kKMEkXbXiONfFJqLM8vVfkT7FLA0%2FQoAYIijpIF5b%2BOZu0mqGxyEWcLBDncdtfrlpNHUloljMNpJZo0&X-Amz-Signature=2ad81df908fc9e017336acf7b7d5eb21676dabcaca96b5e98416ab8a67cc1149&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+						"expiry_time": "2026-12-09T21:56:45.106Z"
 					}
 				},
-				"request_id": "cbef746b-311d-4c09-847e-28bc770b11b1"
+				"request_id": "3d72e4c9-6ac2-42ba-82c5-efee832cdc18"
 			}
 		}
 	},
@@ -4882,7 +3329,7 @@
 				"in_trash": false,
 				"type": "column_list",
 				"column_list": {},
-				"request_id": "ed20499e-6530-46f0-84a1-725655c0aac1"
+				"request_id": "03aa60e0-1d5a-473b-b0ae-7bcac6af8736"
 			}
 		}
 	},
@@ -4923,7 +3370,7 @@
 				"column": {
 					"width_ratio": 0.5
 				},
-				"request_id": "9c359e9a-e3c8-4c63-8d6e-804779afb690"
+				"request_id": "ac6b2ed8-9a0f-472c-8300-c5c14fc7b242"
 			}
 		}
 	},
@@ -4986,7 +3433,7 @@
 						"url": "https://imgs.search.brave.com/RfiTLs3-DjJ2NVwmCNL1x6UaARTeuBz05wPYZUi5Zv8/rs:fit:1200:1200:1/g:ce/aHR0cHM6Ly9pbnNw/aXJhdGlvbnNlZWsu/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDE2LzAyL0N1dGUt/RG9nLVBob3RvLmpw/Zw"
 					}
 				},
-				"request_id": "773b0dbc-1ad1-495e-889e-f483920b8f50"
+				"request_id": "6c586f17-61c6-4591-a23b-1b988d5ccd17"
 			}
 		}
 	},
@@ -5047,7 +3494,7 @@
 					"icon": null,
 					"color": "orange"
 				},
-				"request_id": "cfb68835-dafe-4215-a942-f9e556fea102"
+				"request_id": "8834a83e-58ba-4bc7-b13e-d8da8327cef0"
 			}
 		}
 	},
@@ -5089,11 +3536,11 @@
 					"caption": [],
 					"type": "file",
 					"file": {
-						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/820b7b33-1a55-412a-b7be-8b67412d177f/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466QYOKBCWK%2F20261204%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T191320Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjELv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIQDw9w9aR47MXEcfQlWbdVIl%2FgofJoAfXKjlTJMezIo55wIgSzbDmSQHsiUqkxyp5FdPBNjTp2lymi4ywwaoq4VbOQ8qiAQIg%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDLtEFLjJ%2BMfRFSzkfyrcA%2Bnn3t%2FishZRzybbZ7UILuQMFKpJJVJiuGdLktPUPBZFEa%2F0hyiAeyqM4qaXnDHW0cvs7AgWl7YRnKP2fHndpqE8LLwrrbBUxt%2FGgoy3OzOTh73kaJO3bGU14mWRHwn01oMU47cgqWwHNd9%2B4RCbyxlN6wAwbX3%2BmskYI2gVWzeNsFJiCVOCMSzSzXmXXqequ%2F9sM2A7IefBz0tfuBOwrdYmh%2Bv2DXziGMJ%2BBjQ8ttOt83ZWsEg6pORnFbCvljHjImil7FTOnKVk%2Bz2yx8po5WKIdfunIdrGL%2FojIB2BZIqXR%2B%2FCCN3uE9pf0VbTMHShVQ0XvYYRYoIIQrmX1U2%2Bcbbw7ABwP9%2F6HqDGaB6%2BkZqnoVSc8oE3L%2FCJEwV82JsdHV%2BUH1uOVhHPHOTEyID6n%2BSip1ZVrQ9BK6p4%2FaObVI3wVXeYEesEq%2BAIaAAr1gYAiz10mrWYncPUld4%2BKIR4%2BlzlQkXOoLdSDnOWbX3Po%2BrDTvKhMFqdUyemsa95afaAuI8%2FnoDTptbZmU%2F0bPMisS%2BN8krgh9ZGgA4fmDLSdGLEQ13XLwwMZE2aSTyRvedgMfvNN2%2B9eLajPD2IMPZmQP4hcCNpLE8xslf4HEmuVfMbICmDwrrcTO2OCZf3MKCMzNgGOqUBTEMIeNjRLaOGCg4fnp3Vm5Z2DCFFOilqHMU2QepGQGsGxSZuznQtrfTr2DpSKG0LUmF5xeXW9yDSGHWt2Sr5wusiG6NbrsxyjPexEIeyYjNXVhyNwgqlH5TrtRLOWMoK3QFYPtu7uVyx1h11I9YvuWP5GSy6ba6%2BqkzQS2iWOivbcvMk1U9Q1zGSTPYQ%2FfOhPYYUCDewKQ6OLHsnlBylRRGVcjWN&X-Amz-Signature=114eeed43141f51324bf1e2a38fcf1b0cc9b55b066d1fa14895192e7db685b71&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-						"expiry_time": "2026-12-04T20:13:20.210Z"
+						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/820b7b33-1a55-412a-b7be-8b67412d177f/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466YOPDSL27%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205647Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIQCBApKR4AnQFGEWw6w3B%2FTzggoq2QA%2B00Ir6RFhDSGVegIgSajLDrCJ9XErelcvz8GuowWJGE7azfqrYht6ddFgBGIqiAQI%2Ff%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDHUPaPTZrg1v2kYEICrcAxxgFhRCAs61Uf6gQNX6wQx8QY3HHRfQG0ZByhPjyU9c4TirhoH15hhphc1ZqlZv0AMJi3IP53WAE4XH6zVcqmxymXTjw1S%2F0Qa1hjj9WbbQBQBLPCNp%2F4KYddcQwUkJ9SOac9Qflc%2Bk8j92duo%2BQIPydRYTA7ZqWXyUH1Lb%2BkY6Sxxx%2B21IHBVY0muSctYBs%2BOSdpVY4bDC1OjtbtPrQXn05vJcTebmesXD584ygdIH43PmYyBbWOpKtMZTm7Fk0ukD4COePhxqTSUqZgU97dVJ3HAU%2BjDNjawHXgboRLHF17cPIrliijT3Pl8lQaaXlpslgJkXFlKu52OA4vBEgSHqIzcKMdaEfGqXxPazri5Y4y36%2BHXxxl8ifoUiOE0J4SJIhSIznXX1YL3yq5jutR8LBUJhb7ADYgWjEvWKyZzJDWLdp4QBktdfj3nBMgV6n2uqC%2F7c3PGCDVVMy2bkY5%2FoliVGXY0fBRTZYgDCvZPpxPWM2BSqV65OxoS1UAHCx0RrmDCFTc9cUj1zQL5zzuYGScutSglPd6ouUH7SDaC6zqoKFZmnUaL46MiOmWmFxK5gEHcM38OilmdZhA6GyCDNnv6Rz9vB1VNfHXzhRn%2FJk%2BwHaoUMTKEhaJ1VMKPZ5tgGOqUBNgIt7lHS2kxp65GZOp%2FsHq3EQsU2AZ2QReBOnd%2FTLPcNYUrywDm%2FiovrgFkR67t6EpAZWhxfDoZ%2F%2FDoE4fqcnUgMo3n%2B7NtKGWImm%2Bjl%2FAkg8RmgmLfDVUh2L3ppe%2FepDv8OD9f0%2FyI8w7KJsuF6x7KwCqU87psIwty79wqYIb6QDAmG%2BhvbVJNscnays5CwiDUt5hZxTTD6vcfic0bWL4fpDkXR&X-Amz-Signature=cdee4ed9576532e27b7ada09343afbda8f4334e3ac966d36dc31373ad9e8c9b5&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+						"expiry_time": "2026-12-09T21:56:47.623Z"
 					}
 				},
-				"request_id": "d33e913d-2d13-4d0f-924a-27129d7b357b"
+				"request_id": "63ceff3f-4e85-4478-aea6-77e64358e61c"
 			}
 		}
 	},
@@ -5135,11 +3582,11 @@
 					"caption": [],
 					"type": "file",
 					"file": {
-						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/1162837c-64dd-401a-aa1d-91f795079052/small.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466WQRCY4WB%2F20261204%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T191320Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjELv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIBbkUTiQQTWlxxrzp75Cz1Zq4e1n476dsmUax2xn7djcAiEAzQ6QwqlVXdIdLyFgjoiYOmq8sZ6WNIJ9F3LMcYKOl2wqiAQIg%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDFEkImswn73klIbpoSrcA9EfjrmcwsLDxzPTUwkd%2FzoWXVQWIWk2lesZk8NQh9O97oCe76ugodrnNdjAT27sN87qGaysCtbsOLvVrFs%2BZLoZlpfv%2Bwu4yUq4S2fheU%2FU9dsxsj%2Fqs2Lo8BX8AL0l1ZoGefxQqtOcLZ3RCOnrboKdS3%2B7mVpixxC%2FHmCtbBPgqwxWkbVM5XqOvd2JvihcStYCn%2FHOqareqCJPXC4XcPEnUKGfS%2FYWLa63XuxyCvdrKDeRGGnHQHfuBmJTk1m0M6vG0RS6XUVpZ8YEfJFsXwgmB5nrsmP4s3uXY1la2TFuFvjlEH28yiZ8c63%2BdXcLNFzp8yzZAAgZ9dcX%2F1yqg%2BdkxvTdJ2OOJdsgd3hb9dPgR%2F%2BBg9XzXAyWu1oP0u3NnGbzIrdf%2BKe4RN5sG8HULI4TPhk5gde%2Bv2FrxfqZ77BoBZtgqqsr7F%2FCMH11GgerdHwfXXVEnDkyayrfg8C5Fnyzt1SZVpV1Nl4x%2Bh8sKTGYSFkfN3S9%2F%2FQZZefexzcr3o7VsV0C%2FrGxFxv2h%2BbecQMtGqjJEVtBOAg0D7UouBpiuNcIYzQ4KAML9QBsIhYhgKPeRlSr6MA75fU%2Fo6XJ%2FTiJ%2BNqwSKfDIj8QHqBzVxTSG8x%2BNLbWgoYsgrWiMPSNzNgGOqUByVZPnSGuGLZ9Cgiq50iDtJ3x5%2BkQdlFH13526GE7twVWme55oB%2BWAN%2F8Q1%2BeHqkQu%2BkYQ7ek%2FDEnPGucmF7beIaaEUOUqqaD2qK814xhmQjyon598Xwr4gj59j2uCCRdZGqT7GMXG%2B1VRNYa34xp40puLPwQZpFyP67IPHSK71SjkjoTJ5xZbg8N%2Bo%2FunlH61Rt5aRvLifuWMWJRVD1aejbbEpLM&X-Amz-Signature=31a0420eafc7b4335a2fd690fccb644091bd1bfc7b4f506a56d5faac29f5a466&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-						"expiry_time": "2026-12-04T20:13:20.538Z"
+						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/1162837c-64dd-401a-aa1d-91f795079052/small.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466ROGVQNGP%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205647Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJHMEUCIEAEgVjV%2FU%2F1fEWxRpL%2BLoe7iPMkWXGjcj9qXaNuvWbtAiEA5mj6vX4HOsnxJ64kzWJdFYeho8aFh1oRueeb8k1b3VgqiAQI%2FP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDBCMrdxfpK4yWGC04yrcAxoyV%2BYYIqb3TW5LO2XNOdhjifRWPHtD3okR%2FSGqp89NdVgN5CNvnyuveF7fduEO8OXPZpLets4BAuhaYTUf2%2FI1OJkxeucrfe8qFjn4VFpT9rZwC7ZFnULPo9AbGY0bajTd%2FgbtXQtBEhgwFJu6jvVbqMea9W8XY6HVFU%2BgW%2BxcOrayrnFI8FeirufpjqfWLQp4lwUITghG4YZQd4R3r26rdUCgB27OWcSteMk3%2BDU06xASikt4QpQ9z%2Fg4M7i7yjHD7eT68xBvAWvOa3bTuXqBZ%2FaQ5jJEr0ygSwY07SM6SwuPT8GH6nRboQCWlgZJFsobKBmC2vUdYp%2FMML3pQ0IoHqoq0kJncgJIXpGon8h3e8JZ6ab9dySegZ1%2FFG988FtWT42XuZIY1Q2kpsoMZoQ1p88EkzpkL12RASHSsYfm05Q86DGDQnc46Nks5fHkjHIiL3tNns0Q%2F9a8jIsdTTSFvDBuCDNUWAwhLKFn6uHenD%2FKHk0IPTx6khvOeg9YrVqETQbBRc9yYGUtx6M9F%2B7I0QvIZlknwn72v0VOtdeCn03Y7SN6BkvHXi%2F3lz91H57xAlMtRNWLVS9ENXmlU5HM4AGTP%2BFz%2F9wcMfCqMrRSQyN9XaaWt%2F%2BvLUylMPHY5tgGOqUBr9s%2FYxoQveWsxKcfxmcvxJTypTCgcfcS%2BKZ9N1pxiMwm%2Fg2oLmrk3L6yAfDYzXM%2FeT3sY1V048rwtN9oKgX68OMQyvvpTUiXbj7dmo0x7P%2FymSJjAV2Xjy31pPQ0xLmUuut83X%2B8GaFCAdADjzuA%2FFomRWg93023gmcvpbu0HgD80BEMMGotF0TQYlTWD73Db0b5IJIGyas93AxUAgrvV1Kz9mW4&X-Amz-Signature=af7be1472b2aade0ee2d3d8be0e998cba7f2e8ec55622bf31b6c59cdcb1f3241&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+						"expiry_time": "2026-12-09T21:56:47.990Z"
 					}
 				},
-				"request_id": "45697e83-ddf0-4183-8c80-1e9c595880cd"
+				"request_id": "a38ca2a4-20d2-4ed4-8de7-7c6503341962"
 			}
 		}
 	},
@@ -5181,12 +3628,12 @@
 					"caption": [],
 					"type": "file",
 					"file": {
-						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/5960876f-0eff-473b-9e62-0714480008bd/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662VVTPZW4%2F20261204%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T191320Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjELv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJIMEYCIQDLVHGPf6e3sF6d6BbtCSoYrQxBDx4XFwJrbKhQuaBtWQIhAJpzojZxYM3S1PViaw9W%2BXZ2M7SKhTxrRJXQ7kHQiolZKogECIP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgywBmAw6Fs52CSEXb4q3ANnmm5NkX83C4nAc77E775x38nZGm%2FL%2F1wPAAwyJoLTLWe03JfTifghccxTivNBUXPkFq76r2URFp3FUcpLoyAUPKvVxuLzxXtmbAyvTWz6U1n8vZXiQCEXGrCVpgIx7Q1EN9BsGOJdWsJ0V1M3%2F6TBy%2FD2B5cqPdMvs0rw3n87ZUDWzAcbQ8QkBOukV0U8otYBM827jGLfClEt%2Fr9JpCuXVjTeFhP1k5SolQgMDYt6II3CxCsj%2BzUyAZzaiXZkQCJ8HSZeBGsOnNXave57fipTebgMrPhNidwxdf%2BF71j1NJpfyKwbou%2F%2FzVId9CcJfRofrOe%2Fx22IXWUM%2Bkkef%2Fb0heIzGDLoGXr94YJq2%2BTl3sUaR9xHwhRLrPIdbc%2FghCfgfjh%2F5L%2B7sedE0QzZIoA7WbSumApyNjAZeINTRenOZMzlvfpENQSqnyhxEOhVPgfY%2FgaOjs4FS05VqObM5n5N1NfSCCMSFo5sYzyt7WJO%2BB09liVdVx6b9Tv5iEy6V2Av117MAcjKhexjBEI3yqfNA6as6dD%2BbtL%2Byj0ADR3QNJgXHEZc%2Fb8NgIiGD3dvcGzMYr9LCDldHDqHOm8B5b1O2LYqz2JH7L8wnBiHkL%2FDqy8rUvrNZctxfW1yWzDDjczYBjqkAb8s7JbJVaWmDhw6uVFZIwscbi%2BPhdbdSjnK7FH0A0yEnJWCw%2Fj87TRTFBp9ZxfUOnPnXwoSwfZ1Kt7z5oiduV7Merv%2BL6W2%2BWw%2B9UgT8Fj3UHJRx9g4QOqrsPPqk16kmBUYr%2FWov7i9U5HVL74iAKOaKAh7FNt22Ulz5tSeZWTdNkVMsQG9MdBvY%2FHTVK8nstVz%2BNRwzKq7mh6YRVscaX8eGz1c&X-Amz-Signature=9d46bb79fa3fb955f03b12e7ea11347bc979dc6065f6cc446fd6573c2e357dce&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-						"expiry_time": "2026-12-04T20:13:20.875Z"
+						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/5960876f-0eff-473b-9e62-0714480008bd/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664FYEYHAX%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205648Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCEbN8Ol4fMDzUfhtJkZK%2B1RqgI5j%2F3PE%2Bh1V4xGOqS0gIhAJtGOgvBsxdCg%2Bjf6Q4er3E1mnwB0ptczf8uepJIZwi1KogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1Igxmb0KsooMxmkmGd7Mq3ANVNmq54JedkGCXRUzGL9qkwA9XF5epVHVa0XdSWHGY%2BnIp%2FNL9Av3ihw8IjDMsk0VGAJAgjfzMMKdqECaSqxeTqAi2ZaKKW2IKEp2PAunjYaBXupwJq%2FKunyBt9TcmzgzLqfFFdstuD6uphH5v6Z5W1KH6wsuC6XNe4i7Tk7yWFolRdxtkYsIqsSEyObm%2BSBFrub8ZAD64rqIPvXegqo3zU3FAeUZnUTYnsCq%2BK8vpX9q2VvIg9EbHZG5kUECtoYOVwKUTOdm2zULxWkDXT%2FnBJrk1NnKqUq2azQBGWBqeC1SnwjmnWZb4DOckDcH9x7sLfKx5qCundl7dcYU29L5xNRBhqcRZ8KxCoUElCRUxf93tUcMj0oGbtyQFxz0fuFf04PbCtRbWqP%2FoOzCl7Lg%2BE4%2F1KV01yYaKByfouRw7NHDd32d2VBB4Lw3k9F2ucSVhjpHgrFiXlHX%2B7gXtkueTyGQDmFEFbyfcd8DD6FxekwnE%2Bmfg8JTYKyIfRDYkQcXwH6Bk1kKftqLsj%2F8eg0khYCV%2FDHfHSxnDtzhaHnaVbTHMbPNMVkze0tpqsR4B0uvNHDnMHG3c3CKuUKVP8R81%2BfLcKsgaKzEIPV0XDjjNfKlD3SL9KynPJM5ZcjCH2ebYBjqkAYvnzTepAKTLNj8IjoD0qa8RNRsmvvnFCYxXxGDbR%2FG%2BeCtWG%2BdHsfsMpDcyScD4NVlU9m0X%2FcQCJW6eVLzVwxfYbs%2B%2BMl1MCvYTZKzBpex5Bq7mvvpHk1ZfLylX09lyYyGnUlIW59JMakcLfgvf58YDPaUW5xjM8ppWVMbQnrdRCBHTcOKT0zIxRj8HcezJHj8pngZXyZbwagfw6ML3q92xb8Dr&X-Amz-Signature=18c0406cab51dbd72583240e98fe67f046d2db85f1d28f7c80258292a83645c8&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+						"expiry_time": "2026-12-09T21:56:48.558Z"
 					},
 					"name": "hd-wallpaper-g6e0a7c1ce_1920.jpeg"
 				},
-				"request_id": "dfb62a09-1414-4fa9-9fef-91e3affdce17"
+				"request_id": "28c62b7e-2916-458f-b707-32769a353533"
 			}
 		}
 	},
@@ -5246,7 +3693,7 @@
 					],
 					"url": "https://example.com/"
 				},
-				"request_id": "3c3b52e2-3e03-44d8-9b88-99d5d68a76a3"
+				"request_id": "6fa29db3-1a9e-4528-9d22-3bac7c483ce4"
 			}
 		}
 	},
@@ -5311,7 +3758,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "bbfe8200-f2da-4b18-be2c-382f8fa362b2"
+				"request_id": "956965e3-af73-4e0b-a3ed-9a92389b0e26"
 			}
 		}
 	},
@@ -5405,7 +3852,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "b8cbb555-54f3-45da-aeb0-8a7fb36a500a"
+				"request_id": "65d75a7f-0165-4a1e-83b1-6ae2084dcfe5"
 			}
 		}
 	},
@@ -5446,7 +3893,7 @@
 				"equation": {
 					"expression": "e^{\\pi i}+1 = 0"
 				},
-				"request_id": "88af200e-ff75-4640-a4c4-697a7ba5e43a"
+				"request_id": "bdbd5941-7414-4f0e-8013-428475b3ccaf"
 			}
 		}
 	},
@@ -5485,7 +3932,7 @@
 				"in_trash": false,
 				"type": "divider",
 				"divider": {},
-				"request_id": "040ddbcf-129a-47d7-b1ce-2f424cc1b12e"
+				"request_id": "468e5d64-a7b6-498c-a54d-db5470d5baef"
 			}
 		}
 	},
@@ -5526,7 +3973,7 @@
 				"table_of_contents": {
 					"color": "gray"
 				},
-				"request_id": "a9e9eb53-0901-4acc-8948-827c50919bdf"
+				"request_id": "18a48218-b90c-42b9-88e1-a8db440f669a"
 			}
 		}
 	},
@@ -5567,7 +4014,7 @@
 				"table_of_contents": {
 					"color": "red"
 				},
-				"request_id": "10d5d448-e073-4e2b-af5d-7ebdeac5eab0"
+				"request_id": "083cdf37-6e4a-48f5-b7db-c33b59235e8c"
 			}
 		}
 	},
@@ -5606,7 +4053,7 @@
 				"in_trash": false,
 				"type": "breadcrumb",
 				"breadcrumb": {},
-				"request_id": "aaa927e0-d353-4b60-a4c4-dfec723bee1b"
+				"request_id": "63c59dc5-863d-4875-94b6-f5c1067c15de"
 			}
 		}
 	},
@@ -5647,7 +4094,7 @@
 				"column": {
 					"width_ratio": 0.2
 				},
-				"request_id": "dbaab6ad-e999-4888-af52-27292ee37c27"
+				"request_id": "a939d147-3114-4776-8180-7f079511302c"
 			}
 		}
 	},
@@ -5711,7 +4158,7 @@
 					},
 					"color": "pink"
 				},
-				"request_id": "ab4341e4-e81a-4b39-8027-4284aaba7026"
+				"request_id": "d2339a04-f7c0-450a-ac1e-9697be9bc8d8"
 			}
 		}
 	},
@@ -5737,7 +4184,7 @@
 					"page_id": "96245c8f-1784-44a4-82ad-1941127c3ec3"
 				},
 				"created_time": "2025-02-02T19:53:00.000Z",
-				"last_edited_time": "2026-12-04T16:48:00.000Z",
+				"last_edited_time": "2026-12-09T15:11:00.000Z",
 				"created_by": {
 					"object": "user",
 					"id": "af171d5d-c36f-45bc-a0a3-6086c0dafa45"
@@ -5752,7 +4199,7 @@
 				"link_preview": {
 					"url": "https://github.com/go-api-libs/notion"
 				},
-				"request_id": "e847589b-7853-4bcb-8015-521d69a8105a"
+				"request_id": "dd662faf-29b7-4cf3-94ef-605695b037bf"
 			}
 		}
 	},
@@ -5793,7 +4240,7 @@
 				"unsupported": {
 					"block_type": "button"
 				},
-				"request_id": "1b058821-f73b-48fc-b3d5-8d03fec5c931"
+				"request_id": "54cd476a-b004-47f8-961b-9cf90481c2f9"
 			}
 		}
 	},
@@ -5835,7 +4282,7 @@
 					"type": "page_id",
 					"page_id": "96245c8f-1784-44a4-82ad-1941127c3ec3"
 				},
-				"request_id": "592a012c-b6d9-4823-af19-86ed889edc22"
+				"request_id": "5b18a76f-55b7-4041-8954-c93f7cb31d87"
 			}
 		}
 	},
@@ -5915,7 +4362,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "7b4a0c5d-d2fe-4319-b6c9-6072a8812dc7"
+				"request_id": "9397942d-1512-4421-b64b-0d9f6cb5290b"
 			}
 		}
 	},
@@ -5977,7 +4424,270 @@
 				"cover": null,
 				"url": "https://app.notion.com/p/d105edb4586a4dccaaa6ea944eb8d864",
 				"public_url": "https://fae-tools.notion.site/d105edb4586a4dccaaa6ea944eb8d864",
-				"request_id": "0eb6da5e-d00b-4533-9f42-e665485a5d12"
+				"request_id": "24f561b1-d17d-4191-9d07-d97a5b3f7fe8"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views?database_id=d105edb4-586a-4dcc-aaa6-ea944eb8d864",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "list",
+				"results": [
+					{
+						"object": "view",
+						"id": "ed619a9a-ed93-4475-b059-a5da99bb7bcf"
+					}
+				],
+				"next_cursor": null,
+				"has_more": false,
+				"type": "view",
+				"view": {},
+				"request_id": "90777e4a-28fc-4c07-9282-5bf9836e3582"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views/ed619a9a-ed93-4475-b059-a5da99bb7bcf",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "view",
+				"id": "ed619a9a-ed93-4475-b059-a5da99bb7bcf",
+				"parent": {
+					"type": "database_id",
+					"database_id": "d105edb4-586a-4dcc-aaa6-ea944eb8d864"
+				},
+				"data_source_id": "d58cc2b8-177b-4ab6-af2e-26cf1c5817b4",
+				"name": "Untitled",
+				"type": "table",
+				"created_time": "1970-01-01T00:00:00.000+00:00",
+				"created_by": null,
+				"last_edited_time": "1970-01-01T00:00:00.000+00:00",
+				"last_edited_by": null,
+				"url": "https://app.notion.com/p/d105edb4586a4dccaaa6ea944eb8d864?v=ed619a9aed934475b059a5da99bb7bcf",
+				"filter": null,
+				"sorts": null,
+				"quick_filters": null,
+				"configuration": {
+					"type": "table",
+					"properties": [
+						{
+							"property_id": "~FiP",
+							"property_name": "Some text",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "title",
+							"property_name": "Name",
+							"visible": true,
+							"width": 276
+						},
+						{
+							"property_id": "JuTz",
+							"property_name": "My checkbox",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "CQUf",
+							"property_name": "A number",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "yUX;",
+							"property_name": "number with commas",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "wtdu",
+							"property_name": "Money",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "hiMX",
+							"property_name": "select",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "UuqS",
+							"property_name": "tags",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "~|tN",
+							"property_name": "Status",
+							"visible": true,
+							"width": 200,
+							"status_show_as": "select"
+						},
+						{
+							"property_id": "uK`G",
+							"property_name": "some date",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "`cG^",
+							"property_name": "people",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "KXdF",
+							"property_name": "files",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "pt?]",
+							"property_name": "yes or no?",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "XJ=c",
+							"property_name": "formula",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "z;Wh",
+							"property_name": "meme links",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "TWA;",
+							"property_name": "contact",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "RYYU",
+							"property_name": "Property",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "EUgY",
+							"property_name": "Equal relation",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "@ft?",
+							"property_name": "count of relations",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "UtGj",
+							"property_name": "Top",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "VN:D",
+							"property_name": "Sub",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "NeE`",
+							"property_name": "when it was created",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "~esH",
+							"property_name": "who created it",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "eszR",
+							"property_name": "who last edited it",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "czmt",
+							"property_name": "rollup date",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "kSwR",
+							"property_name": "rollup string",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "=uTh",
+							"property_name": "formula number",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "C^C:",
+							"property_name": "Property checkbox",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "ASTz",
+							"property_name": "equal relations",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "jWgQ",
+							"property_name": "date formula",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "]MIW",
+							"property_name": "text property",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": ";Slt",
+							"visible": true
+						}
+					],
+					"wrap_cells": true
+				},
+				"request_id": "e4d00c54-65f1-4f7e-8145-38af92a15ef9"
 			}
 		}
 	},
@@ -6438,7 +5148,7 @@
 				"url": "https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce",
 				"public_url": "https://fae-tools.notion.site/7a3c647e4c1e4c27bf1dcfb0105e55ce",
 				"in_trash": false,
-				"request_id": "af1395c0-256a-4f1b-a8dc-21a987d6e801"
+				"request_id": "220cc8ab-31fb-4556-b32f-d2491faa9b79"
 			}
 		}
 	},
@@ -6617,11 +5327,11 @@
 						"public_url": "https://fae-tools.notion.site/ZZZ-cea419bbd94b498cbf52ad339b232003"
 					}
 				],
-				"next_cursor": "s:b6cc4f96-1528-450b-999b-d4396d4d4b31:ddac03cb-886e-46e2-b51e-9c36762b3137",
+				"next_cursor": "s:d341546c-43c0-4aea-a2f5-997c8e2749d7:ddac03cb-886e-46e2-b51e-9c36762b3137",
 				"has_more": true,
 				"type": "page_or_data_source",
 				"page_or_data_source": {},
-				"request_id": "70319d37-d6a8-469f-a33a-d0568a31f7aa"
+				"request_id": "983702aa-65be-4cb5-9d63-d67c896d9b47"
 			}
 		}
 	},
@@ -6899,7 +5609,7 @@
 				},
 				"url": "https://app.notion.com/p/zzz-24806928b2f14174a3f273efbc5245a8",
 				"public_url": "https://fae-tools.notion.site/zzz-24806928b2f14174a3f273efbc5245a8",
-				"request_id": "82b06d7b-90a7-4033-b863-78717f78d655"
+				"request_id": "0a5f8b52-134b-41a8-a556-08af1749e48a"
 			}
 		}
 	},
@@ -6922,7 +5632,7 @@
 				"type": "number",
 				"id": "CQUf",
 				"number": null,
-				"request_id": "af24bac0-ff85-4e76-8dd7-eb96df1a8e8e"
+				"request_id": "ff8627aa-32c8-4c7a-9020-1642d140d56a"
 			}
 		}
 	},
@@ -6952,7 +5662,7 @@
 					"type": "relation",
 					"relation": {}
 				},
-				"request_id": "a7bf8476-c497-48e7-9f97-c16f82bb8e16"
+				"request_id": "9a372ba3-71a4-4c56-bab7-a37796480c36"
 			}
 		}
 	},
@@ -6975,7 +5685,7 @@
 				"type": "number",
 				"id": "wtdu",
 				"number": null,
-				"request_id": "19546870-5b28-447d-a9dc-0e2dc0f83edc"
+				"request_id": "6bb8b582-0851-49e1-8eb9-0eda36fbdd57"
 			}
 		}
 	},
@@ -6998,7 +5708,7 @@
 				"type": "checkbox",
 				"id": "JuTz",
 				"checkbox": true,
-				"request_id": "c1bdcdeb-beb0-4121-a7fd-dcb95d642663"
+				"request_id": "d8c46221-e618-46d6-8b63-84c90286340e"
 			}
 		}
 	},
@@ -7051,7 +5761,7 @@
 					"type": "title",
 					"title": {}
 				},
-				"request_id": "41a9221c-29e0-4a85-ac3e-6c7660ad3288"
+				"request_id": "6e720ac7-8e21-45b6-bca4-715bac1b7de1"
 			}
 		}
 	},
@@ -7074,7 +5784,7 @@
 				"type": "phone_number",
 				"id": "RYYU",
 				"phone_number": null,
-				"request_id": "83fd360e-b9ba-4208-a0ed-1eab20a26976"
+				"request_id": "4b040b60-f73b-45f2-a0dd-6fa19b73d30f"
 			}
 		}
 	},
@@ -7100,7 +5810,7 @@
 					"type": "boolean",
 					"boolean": true
 				},
-				"request_id": "2019e480-4d8b-4df3-a519-f8c4b65e2df0"
+				"request_id": "aff66cf4-a40f-4883-ae48-01d5ab682ff9"
 			}
 		}
 	},
@@ -7130,7 +5840,7 @@
 					"type": "relation",
 					"relation": {}
 				},
-				"request_id": "aa4464a6-d0ea-491a-a01f-385ffab91d68"
+				"request_id": "a15ad1e3-ff5a-4b78-a131-5f9589e44eb1"
 			}
 		}
 	},
@@ -7160,7 +5870,7 @@
 					"type": "rich_text",
 					"rich_text": {}
 				},
-				"request_id": "b317756f-b31d-4083-9aa5-a3af75931b8c"
+				"request_id": "a27f0a1d-bcfc-4c3e-a2aa-235c89864d17"
 			}
 		}
 	},
@@ -7187,7 +5897,7 @@
 					"name": "I've taken a look",
 					"color": "blue"
 				},
-				"request_id": "6fb39870-9cf4-4f60-bc02-79ad91a82db1"
+				"request_id": "e970b40d-9a3a-4a33-91b8-b9c85e1e1ced"
 			}
 		}
 	},
@@ -7217,7 +5927,7 @@
 					"type": "relation",
 					"relation": {}
 				},
-				"request_id": "878da99b-4d3d-4e2e-8fd6-0598d15d304f"
+				"request_id": "e7ef9dfd-e892-4baf-9089-eac32e5c2c2f"
 			}
 		}
 	},
@@ -7247,7 +5957,7 @@
 					"type": "relation",
 					"relation": {}
 				},
-				"request_id": "cdadc100-4e42-482d-b591-6d91b34c68c5"
+				"request_id": "905a4ad3-3cd8-463d-a4da-ea69b9b9c12e"
 			}
 		}
 	},
@@ -7270,7 +5980,7 @@
 				"type": "email",
 				"id": "TWA%3B",
 				"email": null,
-				"request_id": "f81a14cd-a391-4443-8f13-90e04e218223"
+				"request_id": "45f867a1-c4fd-43fb-841e-c12ebb03d171"
 			}
 		}
 	},
@@ -7304,7 +6014,7 @@
 						"function": "count"
 					}
 				},
-				"request_id": "0af4c407-650d-41d8-832b-64b511bb6878"
+				"request_id": "ea2aec51-c0fa-43ab-93a6-f3e2a5e9ed68"
 			}
 		}
 	},
@@ -7330,7 +6040,7 @@
 					"type": "date",
 					"date": null
 				},
-				"request_id": "86d74ee1-66cb-43dd-847f-7fdfd5729824"
+				"request_id": "ee514d9b-0979-4d76-aa5c-c01daca1eb25"
 			}
 		}
 	},
@@ -7356,7 +6066,7 @@
 					"type": "number",
 					"number": 0
 				},
-				"request_id": "c85935d7-3059-4b33-8de6-ed59795bed1b"
+				"request_id": "cb4f98ef-02f8-449a-8236-0f82803c39b0"
 			}
 		}
 	},
@@ -7379,7 +6089,7 @@
 				"type": "files",
 				"id": "KXdF",
 				"files": [],
-				"request_id": "1a51ee34-779a-4af2-b1d2-68328fa8a18d"
+				"request_id": "89f57fc9-cc93-4adb-9207-0a907a712e24"
 			}
 		}
 	},
@@ -7405,7 +6115,7 @@
 					"type": "string",
 					"string": "no"
 				},
-				"request_id": "3e187941-d239-47d4-a2d2-d8a2ab052947"
+				"request_id": "3f1dee9c-9d76-42a5-93cc-7c343629b1e6"
 			}
 		}
 	},
@@ -7431,7 +6141,7 @@
 					"type": "number",
 					"number": null
 				},
-				"request_id": "f5a1b737-aa89-4700-a831-22eff2fe6eda"
+				"request_id": "61f34f87-5366-4c86-92ee-af2862e46917"
 			}
 		}
 	},
@@ -7454,7 +6164,7 @@
 				"type": "url",
 				"id": "z%3BWh",
 				"url": null,
-				"request_id": "522fa115-c656-47b6-83ee-db0becdb5253"
+				"request_id": "cdd3a81f-8381-47e2-a00c-a29781e8b987"
 			}
 		}
 	},
@@ -7477,7 +6187,7 @@
 				"type": "number",
 				"id": "yUX%3B",
 				"number": null,
-				"request_id": "3c49f435-0879-4653-8df9-f8835ee2cea2"
+				"request_id": "d0edd068-247c-4b72-88ce-c6a4a2c5eeb4"
 			}
 		}
 	},
@@ -7507,7 +6217,7 @@
 					"type": "people",
 					"people": {}
 				},
-				"request_id": "8cee4aaa-e157-4fc8-b566-1da0017c5668"
+				"request_id": "fc3a9250-187c-4fbf-aff2-ed8b4deed68f"
 			}
 		}
 	},
@@ -7541,7 +6251,7 @@
 						"function": "show_unique"
 					}
 				},
-				"request_id": "4b1de44d-09d7-4bde-8468-da613f144f13"
+				"request_id": "56f4e00f-6d69-4d9f-a01b-9c6fd6bff0d0"
 			}
 		}
 	},
@@ -7575,7 +6285,7 @@
 						"function": "show_unique"
 					}
 				},
-				"request_id": "bfe72240-b4bb-4643-ab91-fb0361f09daf"
+				"request_id": "dd10a39b-283a-4ebd-9e27-5ae6d1a35d8a"
 			}
 		}
 	},
@@ -7598,7 +6308,7 @@
 				"type": "select",
 				"id": "hiMX",
 				"select": null,
-				"request_id": "9469040a-5e5b-4ee6-af8f-456877354970"
+				"request_id": "e53bdcd0-3f6c-48a0-9279-9e835195b94f"
 			}
 		}
 	},
@@ -7621,7 +6331,7 @@
 				"type": "date",
 				"id": "uK%60G",
 				"date": null,
-				"request_id": "1250e25e-f122-4b1e-a4e0-1c99fbde3cf9"
+				"request_id": "17bee3ca-ed94-48af-8107-183a900afb53"
 			}
 		}
 	},
@@ -7644,7 +6354,7 @@
 				"type": "multi_select",
 				"id": "UuqS",
 				"multi_select": [],
-				"request_id": "4636bcb5-5c2b-4ac4-81b9-e2e838379904"
+				"request_id": "eedaf791-1490-473e-b924-9525fd37b372"
 			}
 		}
 	},
@@ -7674,7 +6384,7 @@
 					"type": "rich_text",
 					"rich_text": {}
 				},
-				"request_id": "e95e4ca9-2eb2-49b3-ab3c-97af7a8d40a3"
+				"request_id": "bc9c089c-5b13-4fe9-b894-3c7ce162bae2"
 			}
 		}
 	},
@@ -7697,7 +6407,7 @@
 				"type": "created_time",
 				"id": "NeE%60",
 				"created_time": "2022-07-31T10:19:00.000Z",
-				"request_id": "7805bee0-6252-4bfd-a615-33033d9ba40b"
+				"request_id": "2533a298-f425-4139-944a-13c1b4d6b259"
 			}
 		}
 	},
@@ -7730,7 +6440,7 @@
 						"email_verified": true
 					}
 				},
-				"request_id": "34016bca-fdf5-4088-b4cc-eb0d806ee3ce"
+				"request_id": "6af8491f-531e-44a2-840a-00f7fcb1b759"
 			}
 		}
 	},
@@ -7763,7 +6473,7 @@
 						"email_verified": true
 					}
 				},
-				"request_id": "d55c7cb8-84cb-44ed-b18a-3322b9d7617d"
+				"request_id": "651677f9-5e8f-4f50-bba2-39ee8ca13acd"
 			}
 		}
 	},
@@ -7786,7 +6496,7 @@
 				"type": "checkbox",
 				"id": "pt%3F%5D",
 				"checkbox": false,
-				"request_id": "8f8b81e4-b3ae-4a98-82ca-1f406244c339"
+				"request_id": "7625d6c5-b54a-465b-b851-f48c5ea034d4"
 			}
 		}
 	},
@@ -7848,7 +6558,7 @@
 				"synced_block": {
 					"synced_from": null
 				},
-				"request_id": "74d3e587-c746-4a5c-b9a9-7bd3bc932f1d"
+				"request_id": "11335e58-cd6e-47da-82ff-8cb821af0896"
 			}
 		}
 	},
@@ -7892,7 +6602,7 @@
 					"has_row_header": true,
 					"merged_cells": []
 				},
-				"request_id": "0382da14-5ee4-4c56-8685-d3d3e532ca47"
+				"request_id": "c64fc10e-1a75-4a9e-bcfc-650f4f3ea35f"
 			}
 		}
 	},
@@ -7974,7 +6684,7 @@
 						]
 					]
 				},
-				"request_id": "ab07b8b5-3961-431a-a288-81ba627c468b"
+				"request_id": "7eed3945-33da-4059-b2c4-e460fe9b62fb"
 			}
 		}
 	},
@@ -8054,7 +6764,7 @@
 						]
 					]
 				},
-				"request_id": "3f7a8b32-5b06-4494-98b0-814241e04524"
+				"request_id": "cd8c4d82-8e23-4786-99ca-67fa9a1301d7"
 			}
 		}
 	},
@@ -8098,7 +6808,7 @@
 					"has_row_header": false,
 					"merged_cells": []
 				},
-				"request_id": "794e70d5-9987-4bea-a3fc-9badc43379f6"
+				"request_id": "459acf2b-3b76-4e7b-8fc1-7e7c2b1739e4"
 			}
 		}
 	},
@@ -8254,7 +6964,7 @@
 						]
 					]
 				},
-				"request_id": "a7210bd8-3e49-45e4-8bf6-aaecdda3a307"
+				"request_id": "d1900143-5297-49a0-acae-bb25ef165a02"
 			}
 		}
 	},
@@ -8412,7 +7122,7 @@
 						]
 					]
 				},
-				"request_id": "e6802dea-041a-4c32-839e-784ab7e55378"
+				"request_id": "7ff035dc-a074-476e-b738-c3a25a24e28b"
 			}
 		}
 	},
@@ -8568,7 +7278,7 @@
 						]
 					]
 				},
-				"request_id": "2d85c2a3-a509-4df1-94a1-d00ce3bcde9a"
+				"request_id": "cadc073b-69d3-479f-82ad-bb3264d14046"
 			}
 		}
 	},
@@ -8656,7 +7366,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "85eb4fe7-b8af-4332-b0d2-c75d73ef2cfe"
+				"request_id": "be897cc8-0818-47c8-8f6b-78681f8447ce"
 			}
 		}
 	},
@@ -8738,7 +7448,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "7b821a87-3e53-4cbd-aa0b-23a99a78cc71"
+				"request_id": "f714d77b-78ba-46e4-b1ff-ca97095d1537"
 			}
 		}
 	},
@@ -8875,7 +7585,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "462b75a1-d74d-4c2b-83fd-7c8ec6c4cc01"
+				"request_id": "96a3d3e9-a765-4d4d-a559-6f740730daee"
 			}
 		}
 	},
@@ -8955,7 +7665,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "ccc09b43-f9a5-4e41-83ec-bd8901a50ede"
+				"request_id": "6f6e41f9-7e2e-4abe-a07b-fa7d8e9ef8ad"
 			}
 		}
 	},
@@ -9000,7 +7710,7 @@
 						"url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/En-us-notion.ogg"
 					}
 				},
-				"request_id": "e6f2dfa5-fd7e-424b-861f-5e1a8601c748"
+				"request_id": "b7716337-b607-45f2-9b6a-a91837c81010"
 			}
 		}
 	},
@@ -9042,11 +7752,11 @@
 					"caption": [],
 					"type": "file",
 					"file": {
-						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/9caa2f78-8249-4bfc-97e5-b833a486f487/En-us-notion.ogg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664FCFEZER%2F20261204%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T191352Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjELv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJIMEYCIQDO5Fr%2FWOfoNXT3a5%2BBsvIku9Nfa%2Bu12XSM9M8B%2BPiLzgIhALu%2B7a0Rnd8bblV3DHe4VfObyYOgLyF1DDHLrC%2BK%2BYhJKogECIT%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgyqzmTEHyn58ctEypgq3AOnA1hFSIPXk3k9CCcyOIWGAVVOorPVzjLGGSSWgy7g6KqNrWrHGwjf0pyUFw3uQu1nv79SJj0%2Fiobb2aT0nqj%2FatiAAgd35JamXdKdliTchk2PgyLAfG2ccgkFghlgyIwRUaqqGwO8Qz8vQlg%2BrVDi8blbkvlBb%2FBpuM3yphC6B8KgHROUPMfeYbeALj3WEez%2BT6G6BulRM2hORJIcPMp29qau3cDjEJT8WfylwS0ZkyfUuw2sdWq5stcAY5XyUcNMPsu6faNbQmrlgtzUOlSF3AbODkHvEHyFiEzqFBryqfWTDIzAtDLN%2BL9auGPpUPGHu1IMvEhyhyvWkWyXxdDgIzgJeMbXl3FN96e73lWmh6AElxKHpy8rkTR3YVdLwnOiEylrbzwMWUJ1V5Sztpih9%2B3ESfbfDc2NhKdWj4VdahfzBL96YIkxZFMlADg3h%2BVXDrU5qjBFDCuSsEZDtscQg3%2FxO4DE5Nv7HjLJIe7w4jUyk12NLzLUG9VTyCF%2BSrDlZnpf9E0cgFlNXJ8Y3OIdEvaYMYvW%2FX4CW3%2BqZHPw%2Fh4yLoRi%2FffhNZstJBzx32I3t7ZFsGV7Tc5PH1mITM4qeBJ%2FOsBvPCzzSuISw%2Bgl7uw0gUeXyPg3FfzMfDC0jMzYBjqkAcU6Pqg%2BJlf0jrjMzbr8gVVJ%2F4ynvmXNnDkvA1hwXYvGIu%2Fa05Mxn0rpV%2BZPapgK%2B74hos8ZSgdSkDEtoLqjXNgHqYbmeqhNgArqPW5VCaqGpAkhyD2EoZ3ycdRRNRxlIdjNJaJx3D4Wh8TFPeT%2B2C8CxcPIJ8evyiZPdwAoE0LjzZ89YJtOk16Ulv9QbN%2BF2O8LeLFDgxtyU4y4T8s5MudN1gRh&X-Amz-Signature=3bced444b15c0b333f1efcda8fe6b58a263bcfd509af3288bc0f55a825f17483&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-						"expiry_time": "2026-12-04T20:13:52.751Z"
+						"url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/9caa2f78-8249-4bfc-97e5-b833a486f487/En-us-notion.ogg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466SQUJXXCN%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205714Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDBSTs10bCvYZNjJhC9rzXHOo%2FrPCrH5GXK1VFMYHDinQIhAMcjvih20UrmgV3A2UaYAOWyFDfTYsa5rw6HKcqqrnR3KogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgzIt1UYMwgY7PmJGLIq3AMHpdYOIiFqoxc1cazRvPwwQohYMuBHidLZGvG8XZx%2FviBsLA%2BsuJCyIvqUxOagi7jkMG0NFIFWMfFN3Da7LAML9PkIWEjom1PNVE7NckqekLeJz5MGYO09xYkljdCaxgjUU4A5vAjT0QuwCHTjqQ4Qct67hv4vOEDDgzKpmcDZ408AvGWXT00hXkDtGxOS%2FzdB5J5MFk8nSOBpI%2FMB7cIh%2F3URVur7jQjNpW%2BYzgprEr%2FCpb5AOooXBsWc8Djp3BNf3BgefoQkqi8wKTL%2FJORqQM8ZT4eB%2FqcBAzsCuBp%2Bl57QvTbWapaF4ASnaxSLzglA5ZgpiqBF05fuFSb5u2R4BXMcQuG9Ectp2X2lv0mMZnNfV7S7GRQ3VDFqa9gkDS13NfF4dIUwY5evaBOHeuonLrBYIYGEpdSyYicrw%2FZDXuCvPvoAi9M35IHpkjLyd3z5VsmnAUPIcL4vdcf6l2v0gG8T%2FJ0tHs6ZhE%2FG5C0r09G5WoBduvl2jaXxx4Re0Di0pRKffvrAcSO%2FYPiPcu97Za4NJQJLmF3Hzaetvj5rQDSoXx%2BTZvZMmj8KouN3Cky3EfrKOKiQF1vc3pQIg0809K8574BrEKJFb9axU0oYrAwR%2B3aGD67oJjQlFTDV2%2BbYBjqkAcyepoyL5NWCj5g%2Fcw0iRHJb9SK27n%2BzYfVFnK2hW6XZnb5MlS%2FS%2BQm1gW5z2fp5yUSMjo13n8TMk%2FeXPAVSg1THeBl%2FJLJg39G%2BdA5E8KK5dIHP2pYhoq%2BLJJgdseHKaNEvk1rL1uSqisOhLknjosRvbR0ct%2BWYK%2BG3AxI%2BzAa8u2jM6LcSQVtYOIpsx%2BfVtakhnuajUe8oVzaiF5zQC61IV9hl&X-Amz-Signature=c6d3f08dd5d79eb4799d93dee026411549f3c37ce7a60a9924ca30895f25c8f9&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+						"expiry_time": "2026-12-09T21:57:14.334Z"
 					}
 				},
-				"request_id": "44d989e0-e9f9-4bab-9747-478e7cc86aeb"
+				"request_id": "498a3bf9-3f13-4483-b414-54a3d4f3830e"
 			}
 		}
 	},
@@ -9107,7 +7817,7 @@
 					"checked": false,
 					"color": "red"
 				},
-				"request_id": "08018120-8509-4f61-b74d-4dc4ed5717d5"
+				"request_id": "e79725da-de38-4bba-a9aa-72d451773eca"
 			}
 		}
 	},
@@ -9168,7 +7878,7 @@
 					"checked": true,
 					"color": "green"
 				},
-				"request_id": "db3669c0-369c-477c-833b-693fc982a8c7"
+				"request_id": "0c40c019-ecfa-4318-87f3-6bcd4b95cc0c"
 			}
 		}
 	},
@@ -9229,7 +7939,7 @@
 					"checked": false,
 					"color": "default"
 				},
-				"request_id": "ccdc06eb-2497-4885-b0dd-2bcf9b3ce780"
+				"request_id": "995cb6b7-679e-404e-ac9f-269d875725d4"
 			}
 		}
 	},
@@ -9290,7 +8000,7 @@
 					"checked": false,
 					"color": "orange"
 				},
-				"request_id": "68a71851-c0e8-4589-b9cc-12e68e9ad169"
+				"request_id": "3cfc40ea-e2ab-4dee-87e3-606081bb966e"
 			}
 		}
 	},
@@ -9351,7 +8061,7 @@
 					"checked": false,
 					"color": "blue"
 				},
-				"request_id": "8e341896-0924-45e4-a80e-dbde5eeae6b4"
+				"request_id": "68192a1f-35f6-452b-b068-05d39e050133"
 			}
 		}
 	},
@@ -9392,7 +8102,7 @@
 				"synced_block": {
 					"synced_from": null
 				},
-				"request_id": "9551b737-5dde-460e-97fa-2aa961702b05"
+				"request_id": "b5d66393-fbaf-484b-8cc8-71929813ae06"
 			}
 		}
 	},
@@ -9454,7 +8164,96 @@
 				"cover": null,
 				"url": "https://app.notion.com/p/395eb62b9b4e45a09931b0d27b2ca59b",
 				"public_url": "https://fae-tools.notion.site/395eb62b9b4e45a09931b0d27b2ca59b",
-				"request_id": "63dc826c-e1ac-4b98-8304-b78ee1a1f788"
+				"request_id": "970ce502-7d7f-4990-8255-dee74baebe04"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views?database_id=395eb62b-9b4e-45a0-9931-b0d27b2ca59b",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "list",
+				"results": [
+					{
+						"object": "view",
+						"id": "e4ed3a32-a896-41a8-bdd5-edb51423ec18"
+					}
+				],
+				"next_cursor": null,
+				"has_more": false,
+				"type": "view",
+				"view": {},
+				"request_id": "58408ab2-2446-4c42-b3ee-eab74ac23402"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views/e4ed3a32-a896-41a8-bdd5-edb51423ec18",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "view",
+				"id": "e4ed3a32-a896-41a8-bdd5-edb51423ec18",
+				"parent": {
+					"type": "database_id",
+					"database_id": "395eb62b-9b4e-45a0-9931-b0d27b2ca59b"
+				},
+				"data_source_id": "32280d2e-f03f-4683-8338-5163d11cb847",
+				"name": "Untitled",
+				"type": "table",
+				"created_time": "1970-01-01T00:00:00.000+00:00",
+				"created_by": null,
+				"last_edited_time": "1970-01-01T00:00:00.000+00:00",
+				"last_edited_by": null,
+				"url": "https://app.notion.com/p/395eb62b9b4e45a09931b0d27b2ca59b?v=e4ed3a32a89641a8bdd5edb51423ec18",
+				"filter": null,
+				"sorts": null,
+				"quick_filters": null,
+				"configuration": {
+					"type": "table",
+					"properties": [
+						{
+							"property_id": "title",
+							"property_name": "Name",
+							"visible": true,
+							"width": 276
+						},
+						{
+							"property_id": "P<v;",
+							"property_name": "Tags",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "aFDj",
+							"property_name": "some property",
+							"visible": true
+						}
+					],
+					"wrap_cells": true
+				},
+				"request_id": "92a4b850-6538-4a87-8fa7-7d1184a33584"
 			}
 		}
 	},
@@ -9545,7 +8344,7 @@
 				"url": "https://app.notion.com/p/395eb62b9b4e45a09931b0d27b2ca59b",
 				"public_url": "https://fae-tools.notion.site/395eb62b9b4e45a09931b0d27b2ca59b",
 				"in_trash": false,
-				"request_id": "365c755b-74a8-4bad-b724-883e2f085a46"
+				"request_id": "97afb0e1-c8e4-4cc7-bedd-df3d54e916c6"
 			}
 		}
 	},
@@ -9574,7 +8373,7 @@
 				"has_more": false,
 				"type": "page_or_data_source",
 				"page_or_data_source": {},
-				"request_id": "c3a804cf-0d82-4b91-915b-9bd9b1b47d75"
+				"request_id": "82f2b40e-f96b-4339-bd4e-42df82d7a42e"
 			}
 		}
 	},
@@ -9640,7 +8439,7 @@
 						"url": "https://www.youtube.com/watch?v=RKhhCYim48g"
 					}
 				},
-				"request_id": "ab008ec0-4826-4549-b234-b137adbb7229"
+				"request_id": "04f2a002-7e8b-4760-be8f-62f9e12cf2ba"
 			}
 		}
 	},
@@ -9702,7 +8501,102 @@
 				"cover": null,
 				"url": "https://app.notion.com/p/caa8455ecb7e4351a6e221ecb937f3e9",
 				"public_url": "https://fae-tools.notion.site/caa8455ecb7e4351a6e221ecb937f3e9",
-				"request_id": "14dd6b31-5429-46fd-be39-628c3086d976"
+				"request_id": "8eb72450-6b14-4271-8925-a448c4368337"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views?database_id=caa8455e-cb7e-4351-a6e2-21ecb937f3e9",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "list",
+				"results": [
+					{
+						"object": "view",
+						"id": "b0e7cab0-be56-4fd4-8c33-b729e60d761e"
+					}
+				],
+				"next_cursor": null,
+				"has_more": false,
+				"type": "view",
+				"view": {},
+				"request_id": "843ec962-3582-4db1-9737-b88ff4520108"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views/b0e7cab0-be56-4fd4-8c33-b729e60d761e",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "view",
+				"id": "b0e7cab0-be56-4fd4-8c33-b729e60d761e",
+				"parent": {
+					"type": "database_id",
+					"database_id": "caa8455e-cb7e-4351-a6e2-21ecb937f3e9"
+				},
+				"data_source_id": "12786ec9-98aa-48d1-9597-ea91780085d3",
+				"name": "Untitled",
+				"type": "table",
+				"created_time": "1970-01-01T00:00:00.000+00:00",
+				"created_by": null,
+				"last_edited_time": "1970-01-01T00:00:00.000+00:00",
+				"last_edited_by": null,
+				"url": "https://app.notion.com/p/caa8455ecb7e4351a6e221ecb937f3e9?v=b0e7cab0be564fd48c33b729e60d761e",
+				"filter": null,
+				"sorts": null,
+				"quick_filters": null,
+				"configuration": {
+					"type": "table",
+					"properties": [
+						{
+							"property_id": "title",
+							"property_name": "Name",
+							"visible": true,
+							"width": 276
+						},
+						{
+							"property_id": "}<_C",
+							"property_name": "Tags",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": "{skM",
+							"visible": true,
+							"width": 200
+						},
+						{
+							"property_id": ";\\A@",
+							"visible": true,
+							"width": 200
+						}
+					],
+					"wrap_cells": true,
+					"frozen_column_index": -1
+				},
+				"request_id": "199778f3-ad78-4ce6-ab43-f8912c9007c4"
 			}
 		}
 	},
@@ -9799,7 +8693,7 @@
 				"url": "https://app.notion.com/p/caa8455ecb7e4351a6e221ecb937f3e9",
 				"public_url": "https://fae-tools.notion.site/caa8455ecb7e4351a6e221ecb937f3e9",
 				"in_trash": false,
-				"request_id": "df9e326c-3ea8-4ac5-b141-34a4bcb7d766"
+				"request_id": "f95c4654-6573-4389-a79a-4590d7b6371c"
 			}
 		}
 	},
@@ -9982,7 +8876,7 @@
 				"has_more": false,
 				"type": "page_or_data_source",
 				"page_or_data_source": {},
-				"request_id": "88bdc644-af9f-4349-bbff-8312b71135ef"
+				"request_id": "34c5bb71-df5b-4dea-bbd8-cc9424c5c9b2"
 			}
 		}
 	},
@@ -10066,7 +8960,7 @@
 				},
 				"url": "https://app.notion.com/p/First-Entry-8f3459fa242e491389afe488b5496c99",
 				"public_url": "https://fae-tools.notion.site/First-Entry-8f3459fa242e491389afe488b5496c99",
-				"request_id": "512de76d-309c-4c78-8190-7d2dec6ce07d"
+				"request_id": "143c2459-599c-4872-9fa7-3d8e49660d9c"
 			}
 		}
 	},
@@ -10119,7 +9013,7 @@
 					"type": "title",
 					"title": {}
 				},
-				"request_id": "e95d84f4-1721-493a-a90f-5629e6de989a"
+				"request_id": "ac11737f-77ef-4c7b-9488-fc61d3237b04"
 			}
 		}
 	},
@@ -10153,7 +9047,7 @@
 						"color": "pink"
 					}
 				],
-				"request_id": "ab4846fd-3142-41c9-b948-1c8f6861c8e9"
+				"request_id": "bffed3ac-ed57-488a-9e29-5beebf2b1c8e"
 			}
 		}
 	},
@@ -10235,7 +9129,7 @@
 					"is_toggleable": false,
 					"color": "default"
 				},
-				"request_id": "46688394-9ae8-4ee4-acc8-6323552f2202"
+				"request_id": "b3dda973-065c-430a-b326-332b94606466"
 			}
 		}
 	},
@@ -10296,7 +9190,7 @@
 					"is_toggleable": false,
 					"color": "default"
 				},
-				"request_id": "3f5d8fe5-91ff-4626-b5d2-c404c1a9670d"
+				"request_id": "4e547f66-2f67-41ee-a846-5fb333f18a39"
 			}
 		}
 	},
@@ -10335,7 +9229,7 @@
 				"in_trash": false,
 				"type": "tab",
 				"tab": {},
-				"request_id": "dfd05ff7-381a-4bb3-90cc-780791149baf"
+				"request_id": "e14a4203-72ac-4c4a-a79b-30a534f41fc6"
 			}
 		}
 	},
@@ -10397,7 +9291,76 @@
 				"cover": null,
 				"url": "https://app.notion.com/p/cbfdfb259bb5499ead1d64a11bfe95dd",
 				"public_url": "https://fae-tools.notion.site/cbfdfb259bb5499ead1d64a11bfe95dd",
-				"request_id": "bd09d942-b7a2-4e22-b619-2dc428256267"
+				"request_id": "a5b32ba2-cf65-453f-bb96-1788da0e977a"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views?database_id=cbfdfb25-9bb5-499e-ad1d-64a11bfe95dd",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "list",
+				"results": [
+					{
+						"object": "view",
+						"id": "bb7513a4-b56a-48df-a3ee-86909e181677"
+					}
+				],
+				"next_cursor": null,
+				"has_more": false,
+				"type": "view",
+				"view": {},
+				"request_id": "7aa18b06-add9-47a3-912d-370e341d8c89"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.notion.com/v1/views/bb7513a4-b56a-48df-a3ee-86909e181677",
+			"header": {
+				"Authorization": "Bearer **************************************************",
+				"Notion-Version": "2026-12-01"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json; charset=utf-8"
+			},
+			"body": {
+				"object": "view",
+				"id": "bb7513a4-b56a-48df-a3ee-86909e181677",
+				"parent": {
+					"type": "database_id",
+					"database_id": "cbfdfb25-9bb5-499e-ad1d-64a11bfe95dd"
+				},
+				"data_source_id": "c1df42f3-5a67-4995-b51f-7f296e6ab0eb",
+				"name": "Default view",
+				"type": "table",
+				"created_time": "2026-10-06T08:29:30.331+00:00",
+				"created_by": null,
+				"last_edited_time": "2026-10-06T08:29:30.331+00:00",
+				"last_edited_by": null,
+				"url": "https://app.notion.com/p/cbfdfb259bb5499ead1d64a11bfe95dd?v=bb7513a4b56a48dfa3ee86909e181677",
+				"filter": null,
+				"sorts": null,
+				"quick_filters": null,
+				"configuration": {
+					"type": "table"
+				},
+				"request_id": "d781e760-17ba-4f65-9b5b-6daaade504cd"
 			}
 		}
 	},
@@ -10535,7 +9498,7 @@
 				"url": "https://app.notion.com/p/cbfdfb259bb5499ead1d64a11bfe95dd",
 				"public_url": "https://fae-tools.notion.site/cbfdfb259bb5499ead1d64a11bfe95dd",
 				"in_trash": false,
-				"request_id": "364308bc-e374-40ab-ba13-4666102d44ae"
+				"request_id": "a59409af-2066-48f1-8870-5f090a4eae3c"
 			}
 		}
 	},
@@ -10667,7 +9630,7 @@
 				"has_more": false,
 				"type": "page_or_data_source",
 				"page_or_data_source": {},
-				"request_id": "dbc15c9e-5eff-4251-81fc-0359b405dd5b"
+				"request_id": "af4ab0b4-f9a6-4b60-85ee-42d1b7941231"
 			}
 		}
 	},
@@ -10790,7 +9753,7 @@
 				},
 				"url": "https://app.notion.com/p/With-a-date-and-a-relation-3f188fcddaf481869616e12b8edac605",
 				"public_url": "https://fae-tools.notion.site/With-a-date-and-a-relation-3f188fcddaf481869616e12b8edac605",
-				"request_id": "76c5c84b-e391-42f6-9a10-84e5682f613f"
+				"request_id": "c7cb02bf-7914-4a34-8acb-cfca456a681b"
 			}
 		}
 	},
@@ -10816,7 +9779,7 @@
 					"prefix": "COV",
 					"number": 2
 				},
-				"request_id": "977ff69c-68b5-4f34-b3f2-63f069b0f6ee"
+				"request_id": "3a03931d-97fc-4ce3-ac64-5b55657d4745"
 			}
 		}
 	},
@@ -10839,7 +9802,7 @@
 				"type": "last_edited_time",
 				"id": "x%3D~k",
 				"last_edited_time": "2026-10-06T08:30:00.000Z",
-				"request_id": "70750aed-e344-4851-ac9c-a0282fe74fd2"
+				"request_id": "bbd5e6e6-74ab-4161-ba96-efcd9a5adbd4"
 			}
 		}
 	},
@@ -10862,7 +9825,7 @@
 				"type": "last_visited_time",
 				"id": "klZz",
 				"last_visited_time": null,
-				"request_id": "042b8c04-6157-4a0e-aaac-5ea89b9bca87"
+				"request_id": "79100ee4-d5be-4209-afda-ac26e67682fb"
 			}
 		}
 	},
@@ -10909,7 +9872,7 @@
 						"function": "latest_date"
 					}
 				},
-				"request_id": "9e8d6d4c-5b38-4778-bfb3-d4af15abbbdc"
+				"request_id": "4f683eeb-0618-45a7-9b86-62b953bbd0c2"
 			}
 		}
 	},
@@ -10962,7 +9925,7 @@
 					"type": "title",
 					"title": {}
 				},
-				"request_id": "5da24ec3-11db-4537-ae3b-cd51a193f252"
+				"request_id": "ccc8a9ea-6c3c-4a94-b6ec-a6f906e9a7d2"
 			}
 		}
 	},
@@ -10985,7 +9948,7 @@
 				"type": "place",
 				"id": "kuJP",
 				"place": null,
-				"request_id": "69a607e4-1bdb-46e1-ae1d-24a7a083c9a9"
+				"request_id": "f60a6866-c669-48e5-824c-79609ab37c31"
 			}
 		}
 	},
@@ -11024,7 +9987,7 @@
 					"type": "relation",
 					"relation": {}
 				},
-				"request_id": "a068c84b-06dd-442b-9031-a15f6c4166d0"
+				"request_id": "d46f2076-55c2-47e3-9ff5-ada648468796"
 			}
 		}
 	},
@@ -11051,7 +10014,7 @@
 					"end": null,
 					"time_zone": null
 				},
-				"request_id": "583a2955-fc26-4cdf-8c6f-3359c38bd13f"
+				"request_id": "9ab06b1b-6b1a-4a98-9b9e-da0f9e125494"
 			}
 		}
 	},
@@ -11113,7 +10076,7 @@
 				"child_page": {
 					"title": "Page with a Notion icon"
 				},
-				"request_id": "7aa5ce5b-354b-49fb-9807-144d85683e28"
+				"request_id": "3c053917-ff7e-493c-9538-19f2c664a524"
 			}
 		}
 	},
@@ -11186,7 +10149,7 @@
 				},
 				"url": "https://app.notion.com/p/Page-with-a-Notion-icon-3f188fcddaf481fb8780f9b94d9fcaf4",
 				"public_url": "https://fae-tools.notion.site/Page-with-a-Notion-icon-3f188fcddaf481fb8780f9b94d9fcaf4",
-				"request_id": "e872afbb-1f1c-4a8a-8903-e48aa91b3509"
+				"request_id": "6cd56885-3518-49fa-9665-576d142b181b"
 			}
 		}
 	},
@@ -11268,7 +10231,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "76546573-02ba-482c-a323-53c5886ab623"
+				"request_id": "1086d17c-d40f-4ee4-9e54-b27296867853"
 			}
 		}
 	},
@@ -11342,7 +10305,7 @@
 				},
 				"url": "https://app.notion.com/p/Page-with-custom-emoji-3f188fcddaf48089bf73d43c6c0d032c",
 				"public_url": "https://fae-tools.notion.site/Page-with-custom-emoji-3f188fcddaf48089bf73d43c6c0d032c",
-				"request_id": "75c36eb7-2ebc-468d-9090-a892b66ede2e"
+				"request_id": "168759b2-fdfe-4838-8b29-c1c16645f89c"
 			}
 		}
 	},
@@ -11405,7 +10368,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "f65a2d12-3424-4a31-bfe6-d41a175c5118"
+				"request_id": "05a9d53e-5f63-4161-9a3e-f8976afe56fc"
 			}
 		}
 	},
@@ -11490,7 +10453,7 @@
 						"notes_block_id": "3f188fcd-daf4-80a9-bf66-ebb7455bc622"
 					}
 				},
-				"request_id": "4a9fe265-2d21-40b0-a9c1-85a00908d7c5"
+				"request_id": "11b9d179-60d0-4c39-800e-83ce74ae5b7c"
 			}
 		}
 	},
@@ -11533,7 +10496,7 @@
 					"icon": null,
 					"color": "default"
 				},
-				"request_id": "ee7b8867-5e23-492b-a2f6-a5620a80ad2d"
+				"request_id": "0ed7b13d-cc08-4446-addf-9714f467bc10"
 			}
 		}
 	}

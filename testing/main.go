@@ -6,7 +6,6 @@ import (
 	"context"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
-	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -22,16 +21,8 @@ import (
 	"github.com/MarkRosemaker/cassette"
 )
 
-var (
-	// TODO: don't rely on this anymore in favor of examplePageID, its databases, its views etc.
-	// https://app.notion.com/p/fae-tools/457d00dcfc3a4ddba42ffe376530bee0?v=cb3265bc5d5e488fbd8a69221c107915
-	dbID         = uuid.MustParse("457d00dcfc3a4ddba42ffe376530bee0")
-	dataSourceID = uuid.MustParse("9201f6db-2895-4450-9435-041541a181dd")
-	viewID       = uuid.MustParse("cb3265bc5d5e488fbd8a69221c107915")
-
-	// https://app.notion.com/p/fae-tools/Example-Page-96245c8f178444a482ad1941127c3ec3, a page of every kind of block
-	examplePageID = uuid.MustParse("96245c8f178444a482ad1941127c3ec3")
-)
+// https://app.notion.com/p/fae-tools/Example-Page-96245c8f178444a482ad1941127c3ec3, a page of every kind of block
+var examplePageID = uuid.MustParse("96245c8f178444a482ad1941127c3ec3")
 
 const (
 	pathInteractions = "api/interactions.json"
@@ -62,71 +53,12 @@ func run(ctx context.Context) error {
 		return ias[len(ias)-1], nil
 	}
 
-	view, err := record(cassette.Request{
-		Method: http.MethodGet,
-		URL:    mustParseURL("https://api.notion.com/v1/views/" + viewID.String()),
-	})
-	if err != nil {
-		return err
-	}
-
-	// the entries of the view, as its filter and sorts select and order them
-	viewQuery, err := queryOfView(view.Response.Body)
-	if err != nil {
-		return err
-	}
-
-	if _, err := record(viewQuery); err != nil {
-		return err
-	}
-
 	for _, r := range []cassette.Request{
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/views?database_id=" + dbID.String())},
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/databases/" + dbID.String())},
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/data_sources/" + dataSourceID.String())},
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/data_sources/" + dataSourceID.String() + "/templates")},
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/blocks/" + dbID.String())},
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/users/me")},
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/users?page_size=3")},
-		{Method: http.MethodPost, URL: mustParseURL("https://api.notion.com/v1/search"), Body: []byte(`{"page_size":3}`)},
+		get("users/me"),
+		get("users?page_size=3"),
+		{Method: http.MethodPost, URL: mustParseURL(baseURL + "search"), Body: []byte(`{"page_size":3}`)},
 		// an error, for the order of its members
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/pages/" + uuid.Nil().String())},
-	} {
-		if _, err := record(r); err != nil {
-			return err
-		}
-	}
-
-	query, err := record(cassette.Request{
-		Method: http.MethodPost,
-		URL:    mustParseURL("https://api.notion.com/v1/data_sources/" + dataSourceID.String() + "/query"),
-		Body:   []byte(`{"page_size":3}`),
-	})
-	if err != nil {
-		return err
-	}
-
-	// the first page of the data source, to record a page with its properties and blocks
-	var list struct {
-		Results []struct {
-			ID string `json:"id"`
-		} `json:"results"`
-	}
-	if err := json.Unmarshal(query.Response.Body, &list); err != nil {
-		return fmt.Errorf("decoding query: %w", err)
-	}
-
-	if len(list.Results) == 0 {
-		return errors.New("data source has no pages")
-	}
-
-	pageID := list.Results[0].ID
-
-	for _, r := range []cassette.Request{
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/pages/" + pageID)},
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/pages/" + pageID + "/properties/title")},
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/blocks/" + pageID + "/children?page_size=3")},
-		{Method: http.MethodGet, URL: mustParseURL("https://api.notion.com/v1/comments?block_id=" + pageID)},
+		get("pages/" + uuid.Nil().String()),
 	} {
 		if _, err := record(r); err != nil {
 			return err
@@ -186,6 +118,10 @@ func queryOfView(view []byte) (cassette.Request, error) {
 	}
 	if err := json.Unmarshal(view, &v); err != nil {
 		return cassette.Request{}, fmt.Errorf("decoding view: %w", err)
+	}
+
+	if string(v.Sorts) == "null" {
+		v.Sorts = nil // a view without sorts
 	}
 
 	var filter any
@@ -253,6 +189,7 @@ func recordExample(ctx context.Context, record func(cassette.Request) (*cassette
 	for _, r := range []cassette.Request{
 		get("pages/" + page),
 		get("pages/" + page + "/properties/title"),
+		get("pages/" + page + "/markdown?markdown_version=v2"),
 		get("blocks/" + page + "/children?page_size=3"),
 		get("comments?block_id=" + page),
 	} {
@@ -345,10 +282,15 @@ func (w *walker) block(b map[string]any) error {
 	return nil
 }
 
-// database records the database id, and each of its data sources with a few of its entries.
+// database records the database id, its views with the query of each, and each of its data sources with a few of
+// its entries.
 func (w *walker) database(id string) error {
 	ia, err := w.record(get("databases/" + id))
 	if err != nil {
+		return err
+	}
+
+	if err := w.views(id); err != nil {
 		return err
 	}
 
@@ -380,6 +322,42 @@ func (w *walker) database(id string) error {
 		}
 
 		if err := w.templates(ds.ID); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// views records the views of the database id, each view, and its data source queried as the view filters and sorts
+// it.
+func (w *walker) views(id string) error {
+	ia, err := w.record(get("views?database_id=" + id))
+	if err != nil {
+		return err
+	}
+
+	var list struct {
+		Results []struct {
+			ID string `json:"id"`
+		} `json:"results"`
+	}
+	if err := json.Unmarshal(ia.Response.Body, &list); err != nil {
+		return fmt.Errorf("decoding views of %s: %w", id, err)
+	}
+
+	for _, v := range list.Results {
+		view, err := w.record(get("views/" + v.ID))
+		if err != nil {
+			return err
+		}
+
+		query, err := queryOfView(view.Response.Body)
+		if err != nil {
+			return err
+		}
+
+		if _, err := w.record(query); err != nil {
 			return err
 		}
 	}

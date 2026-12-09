@@ -14,18 +14,18 @@ import (
 )
 
 // notion is a workspace as Notion answers for it, for the recorder to walk: the example page holds two paragraphs of
-// one shape, a heading, a subpage and a database, whose data source has an entry and a template. A query lists an
-// entry with only its title, and a page has every property, as Notion-Version 2026-12-01 answers. The first call of
-// the bot's user is answered with a 429.
+// one shape, a heading, a subpage and a database, whose data source has an entry and a template, and whose view
+// nests its filter deeper than a query may. A query lists an entry with only its title, and a page has every
+// property, as Notion-Version 2026-12-01 answers. The first call of the bot's user is answered with a 429.
 type notion struct{ limited atomic.Bool }
 
 const (
-	childDB    = "11111111-1111-1111-1111-111111111111"
-	childDS    = "22222222-2222-2222-2222-222222222222"
-	row        = "33333333-3333-3333-3333-333333333333"
-	template   = "44444444-4444-4444-4444-444444444444"
-	subpage    = "55555555-5555-5555-5555-555555555555"
-	boardEntry = "66666666-6666-6666-6666-666666666666"
+	childDB  = "11111111-1111-1111-1111-111111111111"
+	childDS  = "22222222-2222-2222-2222-222222222222"
+	row      = "33333333-3333-3333-3333-333333333333"
+	template = "44444444-4444-4444-4444-444444444444"
+	subpage  = "55555555-5555-5555-5555-555555555555"
+	view     = "77777777-7777-7777-7777-777777777777"
 )
 
 func (n *notion) RoundTrip(req *http.Request) (*http.Response, error) {
@@ -46,11 +46,11 @@ func (n *notion) RoundTrip(req *http.Request) (*http.Response, error) {
 		rec.Header().Set("Retry-After", "0")
 		rec.WriteHeader(http.StatusTooManyRequests)
 		write(`{"object":"error","status":429,"code":"rate_limited"}`)
-	case path == "views/"+viewID.String():
-		write(`{"object":"view","data_source_id":"` + dataSourceID.String() + `",` +
+	case path == "views" && req.URL.Query().Get("database_id") == childDB:
+		write(`{"object":"list","results":[{"object":"view","id":"` + view + `"}]}`)
+	case path == "views/"+view:
+		write(`{"object":"view","data_source_id":"` + childDS + `",` +
 			`"filter":{"or":[{"or":[{"property":"Done","checkbox":{"equals":true}}]}]},"sorts":[]}`)
-	case path == "data_sources/"+dataSourceID.String()+"/query":
-		write(`{"results":[{"id":"` + boardEntry + `","properties":{"Name":{"id":"title"}}}]}`)
 	case path == "data_sources/"+childDS+"/query": // only the title, as a query lists entries
 		write(`{"results":[{"id":"` + row + `","properties":{"Name":{"id":"title"}}}]}`)
 	case path == "pages/"+row:
@@ -80,8 +80,8 @@ func (n *notion) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 // TestRun walks the workspace and records each call once: a block of each shape, the subpage, the database with its
-// data source, its entry with each of its properties and its template, and the board's view with its filter as a query takes
-// it, unnested. The lists of blocks walked are not recorded, and a call Notion limits is made again.
+// data source, its entry with each of its properties and its template, and the database's view with its filter as a
+// query takes it, unnested. The lists of blocks walked are not recorded, and a call Notion limits is made again.
 func TestRun(t *testing.T) {
 	transport := http.DefaultTransport
 	http.DefaultTransport = &notion{}
@@ -131,6 +131,8 @@ func TestRun(t *testing.T) {
 		"blocks/aaaaaaaa-0000-0000-0000-000000000003",
 		"pages/" + subpage,
 		"databases/" + childDB,
+		"views?database_id=" + childDB,
+		"views/" + view,
 		"data_sources/" + childDS,
 		"data_sources/" + childDS + "/templates",
 		"pages/" + row,
@@ -166,17 +168,17 @@ func TestRun(t *testing.T) {
 		t.Errorf("a recorded call keeps its credentials: %q", auth)
 	}
 
-	// the board's data source is queried as its view shows it, and for a few of its entries
+	// the database's data source is queried as its view shows it, and for a few of its entries
 	var query *cassette.Interaction
 
 	for call, ia := range calls {
-		if strings.HasPrefix(call, http.MethodPost+" data_sources/"+dataSourceID.String()+"/query ") && strings.Contains(call, "filter") {
+		if strings.HasPrefix(call, http.MethodPost+" data_sources/"+childDS+"/query ") && strings.Contains(call, "filter") {
 			query = ia
 		}
 	}
 
 	if query == nil {
-		t.Fatal("the board's view's query is not recorded")
+		t.Fatal("the view's query is not recorded")
 	}
 
 	var body, want any
