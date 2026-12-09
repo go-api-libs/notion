@@ -7722,7 +7722,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "c8b57fef-a2a5-49a5-a818-4e6242fc3af0"
+            "example": "3cc587b8-42d6-4042-8159-3342c96548b0"
           },
           "next_cursor": {
             "oneOf": [
@@ -10371,7 +10371,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "0e3487fa-a452-41e3-8763-3f09ce01a295"
+            "example": "77dc931e-0e4c-410e-9c22-f7d259d8b8c4"
           },
           "next_cursor": {
             "oneOf": [
@@ -12152,7 +12152,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "66e8dcd1-11ff-472a-ad81-af73dae5c40d"
+            "example": "689f8a39-3995-414a-8758-754d92f0a1d2"
           }
         },
         "required": [
@@ -12330,7 +12330,7 @@
           {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-04T19:12:00.000+00:00"
+            "example": "2026-12-09T20:15:00.000+00:00"
           }
         ]
       },
@@ -12673,7 +12673,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "08b4f331-ba0f-4aa9-a627-227cefb9d46e"
+            "example": "1c38705c-199b-4a26-a475-a75559f782dd"
           },
           "code": {
             "$ref": "#/components/schemas/ErrorCode"
@@ -14293,7 +14293,8 @@
         "type": "string",
         "enum": [
           "v2"
-        ]
+        ],
+        "example": "v2"
       },
       "McpServer": {
         "type": "object",
@@ -15771,7 +15772,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e4f9bdc8-e933-44aa-b019-5452b597185f"
+            "example": "1f3db713-f4de-45c4-9050-3cc2bce0dc8b"
           }
         },
         "required": [
@@ -18760,7 +18761,7 @@
       "QueryCursor": {
         "description": "Where a query of a data source goes on: \"s:\" and two UUIDs, unlike the cursor of any other list.",
         "type": "string",
-        "example": "s:f323aae0-9d5b-4c03-9204-cfd90ad00266:42c88fcd-daf4-8171-8afc-ecd215602814"
+        "example": "s:e3b1a87c-2d2f-4012-89cb-7bc6cea849fc:42f88fcd-daf4-8116-a0b4-e590c450a117"
       },
       "QueryList": {
         "title": "Page Or Data Source",
@@ -18799,7 +18800,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b89d1b6e-1942-4333-985e-92ae07225e35"
+            "example": "ad46abd0-cef0-4a88-a405-abade86081ad"
           }
         },
         "required": [
@@ -21629,7 +21630,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "576c7489-1698-4150-b1d6-d2514f6e0913"
+            "example": "edc8716b-f2f6-4a38-9cbc-626bb2b1e33e"
           }
         },
         "required": [
@@ -26355,7 +26356,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "9cd29d9b-6d0f-4735-a1ff-4ccf4a72172b"
+            "example": "4c848e84-9ded-4f34-8e3b-4cf31429e43b"
           },
           "next_cursor": {
             "oneOf": [
@@ -26491,7 +26492,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "404d41e7-5302-49fa-8559-d21276d12796"
+            "example": "b4a775c4-db90-4901-9bac-5df61d90e4d5"
           },
           "next_cursor": {
             "oneOf": [
@@ -26954,7 +26955,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e6f2dfa5-fd7e-424b-861f-5e1a8601c748"
+            "example": "61d2c864-ec8a-4b2e-95f7-b69d4df9f6b1"
           }
         },
         "required": [
@@ -27232,7 +27233,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "3c3b52e2-3e03-44d8-9b88-99d5d68a76a3"
+            "example": "e77466b9-0d3e-4629-9f7e-d999291a8d94"
           }
         },
         "required": [
@@ -27345,7 +27346,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "c24e6778-47a5-48ab-93d1-ae97eefc786e"
+            "example": "b5365e7d-6349-443b-b47c-db2e992edcad"
           }
         },
         "required": [
@@ -27401,7 +27402,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "aaa927e0-d353-4b60-a4c4-dfec723bee1b"
+            "example": "5ea8f890-53f4-4a97-9c67-5f36ed6c8b4a"
           }
         },
         "required": [
@@ -27466,7 +27467,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "d384f734-3bc7-47fc-b22b-d2a86298761d"
+            "example": "e2716d4e-ef84-4b0b-ada9-753885773661"
           }
         },
         "required": [
@@ -27611,7 +27612,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "159025a2-9553-424b-9922-81c714026d1e"
+            "example": "2bf5ee20-293f-4c44-9ba7-55805163286a"
           }
         },
         "required": [
@@ -27934,7 +27935,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "c1bdcdeb-beb0-4121-a7fd-dcb95d642663"
+            "example": "292ead65-61d8-415a-b140-b1c604f16d21"
           }
         },
         "required": [
@@ -28011,7 +28012,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "cfb64906-990f-4004-b3d6-725eb3d9ea99"
+            "example": "aee4552c-2d53-4980-b965-a12e3f36a407"
           }
         },
         "required": [
@@ -28076,7 +28077,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "fc58818c-1989-4bdf-937b-b195f2499c31"
+            "example": "b698c0b6-f2e2-4f5c-a89a-221d9d0905cf"
           }
         },
         "required": [
@@ -28141,7 +28142,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "389360d0-605c-4df9-9879-7c1df934e3ff"
+            "example": "ef3d514c-2b6f-47f1-a055-e7e97cf19ec1"
           }
         },
         "required": [
@@ -28206,7 +28207,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "9c359e9a-e3c8-4c63-8d6e-804779afb690"
+            "example": "f05c1d6d-51bc-4a01-b218-ab07d60386a9"
           }
         },
         "required": [
@@ -28271,7 +28272,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ed20499e-6530-46f0-84a1-725655c0aac1"
+            "example": "b79bed27-121d-49f3-9b2a-783babde9d61"
           }
         },
         "required": [
@@ -28615,7 +28616,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "34016bca-fdf5-4088-b4cc-eb0d806ee3ce"
+            "example": "1a6cefdd-8e09-469d-8c5c-99e831da91bd"
           }
         },
         "required": [
@@ -28686,7 +28687,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "7805bee0-6252-4bfd-a615-33033d9ba40b"
+            "example": "a26e0c06-6047-41a3-99f1-4162b9a039aa"
           }
         },
         "required": [
@@ -28708,7 +28709,7 @@
           "created_time": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-04T17:15:00.000Z"
+            "example": "2026-12-09T20:15:00.000Z"
           }
         },
         "required": [
@@ -29311,7 +29312,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "d923a12b-1db9-4a09-abc0-cda81f71357a"
+            "example": "0cdc6095-1c19-41c0-9cb1-bc60fe8883a4"
           }
         },
         "required": [
@@ -29576,7 +29577,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a8c2c0af-f056-4a57-9366-9cc58e4922d4"
+            "example": "a4a29af0-54a8-4bbc-ae2c-aa0d64739348"
           }
         },
         "required": [
@@ -30072,7 +30073,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1250e25e-f122-4b1e-a4e0-1c99fbde3cf9"
+            "example": "2e2ea445-7491-4534-accf-3df5c7ed881a"
           }
         },
         "required": [
@@ -30217,7 +30218,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "040ddbcf-129a-47d7-b1ce-2f424cc1b12e"
+            "example": "29ed1a1e-8545-40f6-ad8b-477d6ff49a19"
           }
         },
         "required": [
@@ -30294,7 +30295,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "f81a14cd-a391-4443-8f13-90e04e218223"
+            "example": "28426003-c1d4-4906-931c-ab01c367de0c"
           }
         },
         "required": [
@@ -30378,7 +30379,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "8287abc6-399b-4670-a513-4f86c11a8ebf"
+            "example": "2909c177-2915-44de-846b-309c434d5d7c"
           }
         },
         "required": [
@@ -30474,7 +30475,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "88af200e-ff75-4640-a4c4-697a7ba5e43a"
+            "example": "004be91a-c1b5-4abb-a9a4-2328530fdee5"
           }
         },
         "required": [
@@ -30669,7 +30670,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "dfb62a09-1414-4fa9-9fef-91e3affdce17"
+            "example": "24a25353-fcbd-4854-8a10-bb0059bfdfed"
           }
         },
         "required": [
@@ -31013,7 +31014,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1a51ee34-779a-4af2-b1d2-68328fa8a18d"
+            "example": "b2e29819-da58-4e74-b03e-6d52a057e8d2"
           }
         },
         "required": [
@@ -31241,7 +31242,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "2019e480-4d8b-4df3-a519-f8c4b65e2df0"
+            "example": "31846138-05b8-42ba-ab5d-3c97b713b27b"
           }
         },
         "required": [
@@ -31279,7 +31280,7 @@
             "$ref": "#/components/schemas/dateSimplePropertyValue"
           },
           {
-            "$ref": "#/components/schemas/numberSimplePropertyValue"
+            "$ref": "#/components/schemas/NumberFormulaPropertyValue"
           },
           {
             "$ref": "#/components/schemas/StringFormulaPropertyValue"
@@ -31528,7 +31529,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "7d674bb5-13be-40e0-b6af-0e905d4c27a6"
+            "example": "91754898-121e-4b24-8d32-a878fa8ef6c7"
           }
         },
         "required": [
@@ -31593,7 +31594,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "cd4f28c0-74b3-4bbd-a69a-e5efd52d3530"
+            "example": "a26b02ac-a004-4db2-9783-0e9ad60eadf9"
           }
         },
         "required": [
@@ -31658,7 +31659,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "baf74ef5-9fb1-4811-aaf4-743b91a997ac"
+            "example": "93549f2a-e5c8-4f92-bd1c-ed070f6e6020"
           }
         },
         "required": [
@@ -31723,7 +31724,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "3f5d8fe5-91ff-4626-b5d2-c404c1a9670d"
+            "example": "7997c228-7c19-455c-893d-701c5f42f2ed"
           }
         },
         "required": [
@@ -31828,7 +31829,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "773b0dbc-1ad1-495e-889e-f483920b8f50"
+            "example": "a27a7d2d-73ec-42f4-a6b6-0631fb40ced7"
           }
         },
         "required": [
@@ -31851,13 +31852,13 @@
           "url": {
             "description": "The URL of the file.",
             "type": "string",
-            "example": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4666X6MP3AR%2F20261204%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261204T191246Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjELv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIQC0eEz6j47v6j%2Ba80p3%2FIG5mlsqBUDyKU6agBxMcgpVzAIgTBKnTUBMkKUTJInMLEtvnyzMns0I1K%2FCgpSqKh%2Fk988qiAQIg%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDHI9djYEFnQzt5wn9CrcA8LmCw0MECAVsdOZOSN5cg0zAPE1uWpfy6aPQ71%2Fet9snLzPL%2F8OIZ3Aw4vnfFY34U8hguZWiwybaOZGr0xVdWVk5DeY8kfrQfeJkaPJ6uKbaXCg86I5jvRvfjH6bzkT5rxVv6qPHNdfL76ZMvTYfuu%2F0LRSRX0sEvGkIgJEzP23BXSJsNYQ1bD2p0y2i0F6IVREXVsCnL6BGlLwb94c49ddPfJj9lpBxAJERxrVK8usDZIbpDWnaRzrQVwW25x%2BnAV6BSLld4W4es16vwei%2FHvJxZ6R94fF%2FiI4BY7dplWpWWjfKn7TPFvO0pu2F5%2FsS%2FDumdjChJSb8rhiSQnD0%2BF%2BSRBnj960KTFJBukXr4bCVosPjNczb%2FZ9zzR2950GCUxCKyFy8%2FBOkF6parMAILyr9gdl34DSytN3yXEu8o3hldrqmGKc96mmTZdNpbzZjO0MQqJ3Z23m%2BR8%2FC%2FJ3NxQ0z1UhAskyNXYhI3TNnTAjFfspm6p3uOLGVGEybH%2BO73Hrn8U7k9Fcd4ZTTHLYOlW1dgUbpo2tl4b72wKMFIPlMijwBroAaefnvsCPrM6kc4m9ZwarTrdghk8bPxQA4vIEnoIJVkhI06okcxiqmsmZUk67sUJ30XpLbO90MP2LzNgGOqUBiYSJqFJIb%2FvNbwIGgrZ%2F2vXC9jYcPKlcAG0Nd0TFECLyKCjPyAhkmZxTrZxZMx8ZGQwdxVNDXAfRnW8vwnxCP8bPf6tAPS7nFm7O5sBHnDeGLnZwwqQJZi%2Fh%2FG9q8PUsaaQ2chwlsWx45j7jSouX5LdZJckZMT%2BF4KLKzpNJCPfMTAQoE3QtYfk0xil5rTq3UUROgCwuH7VayUDL7AR4MQfh2zcG&X-Amz-Signature=dfb43b940a949046dbb67978fac92c71f5f9073bbf135ee179b009d4ad2e8f6a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+            "example": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466W2IEOIHY%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204517Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCUCRizQpXgKD2OMdn%2BkLq%2FZt7EVZ5y%2BfFau3RS3xPTkQIhAIbh3XWxjz8qCdb8T%2Ft7%2FwNUwdQRt5O%2BW4MjXr8O7RbsKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgzWg%2BNnbF3HK5hRhaUq3ANBjXav%2BCzOki%2FMtlQT1rP7lAA4hc80l0ciXVdld5C194Prdcuv6pBe7Uv9Y8qflqvFce16PcCwsP%2B1WULxyNix0G955Fu85A9lHR5SX6UKY%2F9%2B%2F8q%2F9YaCgQ5jATt3AHqmLgBp58vdX3KlGwGhJ23kl4iu926TREn7AVLuoHlitMzO2IJHIXqyqD%2FStumdvRGLMhbq5MYCuJsKm%2B1Cs3uRtoisPJ2BRtVfJlmPEYXP2lf70UVZ8qkCjOCLihVbJoh35MMBu6LtOnEqo%2FLrksDjtmP%2FMbmZ6oCEM%2FcYiQkASG7E6MuR4ZeuLAnNj6v5tQSSzPGmgG3cE7kMS9SQ3QYr%2F7i4gSiSXi2Fv8gNFhT94NOiyuejYmh5JOzYyRYFO6brat8UF%2FWUFO4puoGVewUvL4uKkYtZq9MyUdhTUO3205PKVjiHepTV5NLlcM6dhfe6jK3zReggP3gjvd8TyVNaPPgEh97SMhXyvbaSmpG3wmLEJIyfGJ4NfHqgz0sLoJ16tUQNyvJ%2B3W4lHrmPJT7jMhyd00WFDMK4Fa1inNqfUTWA3sSA62U9rBGSs7BbdNuIhIWN%2Fp1mUTtFdHcWIq2n%2Fgd9a3EDvQdkRkTqHdd%2BZAdGTErzcBCNbJUQEzCM3ObYBjqkASnAthpSneBg4KCx9kbvuRet8uw5x52m5XitR6SgTEC4elf3KBXygt2xejryLmq7mqyW1iXAL6W60J%2BehCY3qabgkGZNLZ27qMxH5AM9ruC%2FCZ%2Bu1I705iqWo6PCT0dS5ypG0c%2BOsbrSroGjH1G%2FuovbKoxyLC2qpQVhLuAS2r5Ymc7J%2Brj7j5bSAN7idmAgp8HhMNsKTOYql9%2Fiu8lLiLa14t9g&X-Amz-Signature=cfa12d94fdaa25c874232b84ca94ab1594192ed83e3cde3ad0367b2c9d62a0fa&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
           },
           "expiry_time": {
             "description": "The time when the URL will expire.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-04T20:12:46.282Z"
+            "example": "2026-12-09T21:45:17.987Z"
           }
         },
         "required": [
@@ -31946,7 +31947,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "d55c7cb8-84cb-44ed-b18a-3322b9d7617d"
+            "example": "ff972253-21d9-4e93-8136-6de1d6d948bf"
           }
         },
         "required": [
@@ -32017,7 +32018,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "70750aed-e344-4851-ac9c-a0282fe74fd2"
+            "example": "184ce81a-5be8-4e5a-a5b0-be751f0a9362"
           }
         },
         "required": [
@@ -32095,7 +32096,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "042b8c04-6157-4a0e-aaac-5ea89b9bca87"
+            "example": "6020171c-ba83-4396-896d-11241a77e5ea"
           }
         },
         "required": [
@@ -32221,7 +32222,7 @@
           "last_edited_time": {
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-04T16:48:00.000Z"
+            "example": "2026-12-09T15:11:00.000Z"
           },
           "last_edited_by": {
             "$ref": "#/components/schemas/PartialUser"
@@ -32235,7 +32236,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e847589b-7853-4bcb-8015-521d69a8105a"
+            "example": "fd30b41d-8dc9-4afa-b7c4-a9a8a2adcf32"
           }
         },
         "required": [
@@ -32314,7 +32315,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "592a012c-b6d9-4823-af19-86ed889edc22"
+            "example": "8b80a07f-4dcd-4207-9216-d8a4848877e4"
           }
         },
         "required": [
@@ -32478,7 +32479,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4a9fe265-2d21-40b0-a9c1-85a00908d7c5"
+            "example": "ecbb04d4-73ee-4f47-b1c4-39077a0ed025"
           }
         },
         "required": [
@@ -32590,7 +32591,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4636bcb5-5c2b-4ac4-81b9-e2e838379904"
+            "example": "3aa963e6-6dd9-4aa3-9d1c-5fb639d8821d"
           }
         },
         "required": [
@@ -32714,6 +32715,34 @@
           "type",
           "number"
         ]
+      },
+      "NumberFormulaPropertyValue": {
+        "title": "Number",
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `number`",
+            "type": "string",
+            "const": "number"
+          },
+          "number": {
+            "oneOf": [
+              {
+                "type": "number",
+                "format": "double",
+                "example": 30
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "number"
+        ],
+        "additionalProperties": false
       },
       "numberGroupByConfigResponse": {
         "type": "object",
@@ -32839,7 +32868,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "af24bac0-ff85-4e76-8dd7-eb96df1a8e8e"
+            "example": "3f3d432b-81d4-4de7-be35-ee41e124e37d"
           }
         },
         "required": [
@@ -32849,7 +32878,7 @@
           "id"
         ]
       },
-      "numberSimplePropertyValue": {
+      "NumberSimplePropertyValue": {
         "title": "Number",
         "type": "object",
         "properties": {
@@ -32862,7 +32891,7 @@
             "oneOf": [
               {
                 "type": "number",
-                "example": 9
+                "example": 5
               },
               {
                 "type": "null"
@@ -32932,7 +32961,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "c86013cd-f34b-4e77-a98f-d10ab78dbfa5"
+            "example": "377e4de0-4475-45a3-b1d0-83e56f0ca835"
           }
         },
         "required": [
@@ -33119,7 +33148,8 @@
           },
           "markdown": {
             "description": "The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).",
-            "type": "string"
+            "type": "string",
+            "example": "<p />\n\nThis is a simple paragraph.\n\n<span color=\"red\">This is a red paragraph.</span>\n\nThis <span color=\"red\">word</span> is red.\n\n<p color=\"yellow\">\nThis is <span color=\"blue\">blue</span> but the entire paragraph is yellow.\n</p>\n\n<p color=\"yellow_bg\">\n<span color=\"red\">Red on yellow.</span>\n</p>\n\n<i><u>This</u></i><u> </u><b><u>paragraph</u></b><b> </b><i><b>has</b></i><b> </b><s><b>some</b></s><s> </s><s><code>formatting</code></s>.\n\n[This link to Google.](https://www.google.com/)\n\n<p>\nThis paragraph\n\nhas a child paragraph.\n</p>\n\n# This <i><span color=\"purple\">is</span></i><span color=\"purple\"> a big </span><b><span color=\"purple\">heading</span></b> 1\n\n<toggle heading=\"h2\">\nMedium toggle heading \n\nA heading you can toggle!\n</toggle>\n\n### Small heading\n\n<callout icon=\"🔥\" color=\"gray_bg\">\nCallout with a fire emoji.\n</callout>\n\n<callout icon=\"https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/240/apple/325/melting-face_1fae0.png\" color=\"orange\">\nOrange callout with a custom melting face.\n\n### A heading child.\n</callout>\n\n<callout icon=\"https://s3-us-west-2.amazonaws.com/secure.notion-static.com/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png\" color=\"gray_bg\">\nCallout with uploaded sparkles.\n</callout>\n\n<quote color=\"green\">\n “The problem with <code>internet</code> quotes is that you cannot always depend on their accuracy.” — Abraham Lincoln, 1864\n</quote>\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\n<p />\n\n<ol>\n<li>\nCollect underpants.\n</li>\n<li color=\"red_bg\">\n???\n</li>\n<li>\nProfit.\n</li>\n</ol>\n\n- foo\n- bar\n  - sublist\n    - subsublist one\n    - subsublist two\n      - subsubsublist\n        - even deeper\n          <ul>\n          <li>\n          yet deeper\n          </li>\n          <li>\n          two \n          </li>\n          <li>\n          three \n\n          1. yes\n          2. no\n             1. let’s see\n                1. roman numerals\n                   1. back to numbers\n\n                - unordered one\n                - unordered two\n          </li>\n          <li>\n          four\n          </li>\n          </ul>\n        - even deeper two\n        - three\n\n1. another list\n2. two\n\n- bullet\n- another bullet\n\n<ol>\n<li></li>\n</ol>\n\n- [ ] finish this document\n- [x] take a long vacation\n\n<toggle>\nToggle\n\n<toggle color=\"blue\">\n…ception!\n\n<p color=\"yellow\">\nThanks for clicking.\n</p>\n</toggle>\n</toggle>\n\n```go\nfunc main() {\n\tstartNotion()\n}\n```\n\n<page url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">\nMy child page\n</page>\n\n<database url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\">\nMy Child Database\n</database>\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#40a8cb72ab5c42f7aa4af5400ffe7178\" alt=\"tweet\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#86cd42aaade64419893d964e28e14f74\" alt=\"maps\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#f56731fc6ea14240b652cb78346260b6\" alt=\"codepen\" />\n\n<pdf source=\"https://bitcoin.org/bitcoin.pdf\">\nThis is the whitepaper introducing <span color=\"yellow\">bitcoin</span>.\n</pdf>\n\n<pdf source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/69893027-1bf7-4177-a7b8-06a53dc4d1a6/bitcoin.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=31f2b1ee7f2b6a83ddbadf79e30abab716d463170f8b1c129a6da445902913d1&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.4baa0e44-fc5a-4982-a7ee-fcfae459bdab.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\">\nSame PDF but <i>uploaded</i>.\n</pdf>\n\n<p />\n\n<columns>\n<column ratio=\"50\">\nColumn 1\n\n![An embedded picture.](https://imgs.search.brave.com/RfiTLs3-DjJ2NVwmCNL1x6UaARTeuBz05wPYZUi5Zv8/rs:fit:1200:1200:1/g:ce/aHR0cHM6Ly9pbnNw/aXJhdGlvbnNlZWsu/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDE2LzAyL0N1dGUt/RG9nLVBob3RvLmpw/Zw)\n</column>\n<column ratio=\"50\">\n<p color=\"orange\">\nColumn 2\n</p>\n\n<image source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/820b7b33-1a55-412a-b7be-8b67412d177f/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=1e983f00cf3015826cdd6a5534a9a0c5d33184d618c53583a4d5be1f7d834e68&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.90c8107f-4b37-4382-b077-807c830b1f1f.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n</column>\n</columns>\n\n<video source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/1162837c-64dd-401a-aa1d-91f795079052/small.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=013f94e8e13af361a10d38ca18e226b160c7d871c4a283b410b1e74376301a43&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.a95ecf46-05b6-4dc1-bc61-b79651767c75.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\nThe same astronomical image as above but as a file:\n\n<file source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/5960876f-0eff-473b-9e62-0714480008bd/hd-wallpaper-g6e0a7c1ce_1920.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=a3188616081ed5e6a2f996b38d3d349b185548707b163689eced6d0ee28819b5&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.5f71213c-f1cc-4eb9-8c98-855332ca46ad.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\n<bookmark source=\"https://example.com/\">\nA bookmark object.\n</bookmark>\n\n<p />\n\nA mention:\n\n[Example Domain](https://example.com/)\n\n<p />\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\nEuler’s identity ($e^{\\pi i}+1=0$) is shown here inline. Let’s make it bigger:\n\n$$\ne^{\\pi i}+1 = 0\n$$\n\nAnd now to something completely different.\n\n---\n\n<table-of-contents color=\"gray\" />\n\n<table-of-contents color=\"red\" />\n\nThe following is a breadcrumb block.\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#adfd6f37c3b04c2dbda4be9c3cfbc682\" alt=\"breadcrumb\" />\n\n<columns>\n<column ratio=\"20\">\nColumn 1\n</column>\n<column ratio=\"20\">\nColumn 2\n\n<callout icon=\"😅\" color=\"pink\">\nI don’t have much space!\n</callout>\n</column>\n<column ratio=\"20\">\nColumn 3\n</column>\n<column ratio=\"20\">\nColumn 4\n</column>\n<column ratio=\"20\">\nColumn 5\n</column>\n</columns>\n\nA link preview to the notion API library in go:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18e88fcddaf4800c8864e9467fd4274a\" alt=\"external_object_instance\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#49d7456b013c4aec8f6d2843aff9b7dc\" alt=\"button\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#bc6b54d9b0784869ac762025d7ded188\" alt=\"alias\" />\n\nchild database as a mention:\n\n<mention url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" type=\"database\">My Child Database</mention> is mentioned.\n\nchild database embedded:\n\n<database url=\"https://app.notion.com/p/d105edb4586a4dccaaa6ea944eb8d864\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\"></database>\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block>\n\n<table header-row=\"true\" header-column=\"true\">\n<colgroup>\n<col width=\"301\" />\n<col width=\"301\" />\n</colgroup>\n<tr>\n<td>\n[Person](https://de.wiktionary.org/wiki/sein)\n</td>\n<td>\nWortform\n</td>\n</tr>\n<tr>\n<td>\nich\n</td>\n<td>\nbin\n</td>\n</tr>\n<tr>\n<td>\ndu\n</td>\n<td>\nbist\n</td>\n</tr>\n<tr>\n<td>\ner/sie/es\n</td>\n<td>\nist\n</td>\n</tr>\n</table>\n\n<table>\n<tr>\n<td>\n1\n</td>\n<td>\n2\n</td>\n<td>\n3\n</td>\n<td>\n4\n</td>\n<td>\n5\n</td>\n<td>\n6\n</td>\n</tr>\n<tr>\n<td>\n2\n</td>\n<td>\n4\n</td>\n<td>\n<u>6</u>\n</td>\n<td>\n<b>8</b>\n</td>\n<td>\n10\n</td>\n<td>\n12\n</td>\n</tr>\n<tr>\n<td>\n3\n</td>\n<td>\n6\n</td>\n<td>\n9\n</td>\n<td>\n[12](https://github.com/faetools/go-notion)\n</td>\n<td>\n15\n</td>\n<td>\n18\n</td>\n</tr>\n<tr>\n<td>\n4\n</td>\n<td>\n8\n</td>\n<td>\n<span color=\"red\">12</span>\n</td>\n<td>\n16\n</td>\n<td>\n20\n</td>\n<td>\n24\n</td>\n</tr>\n</table>\n\n<mention url=\"user://af171d5d-c36f-45bc-a0a3-6086c0dafa45/mark@faetools.com\">Fae Tools</mention> created this page.\n\n<date start=\"2022-07-14\" /> is July 14 but this will change at midnight.\n\nI need to get out of bed at <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (12 hours) or <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (24 hours).\n\n<mention url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">My child page</mention> was already mentioned.\n\nI 😍 Notion.\n\n<embed source=\"https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO\">\nApparently, you can also embed spotify.\n</embed>\n\nAudio embed via Link:\n\n<audio source=\"https://upload.wikimedia.org/wikipedia/commons/f/f7/En-us-notion.ogg\" />\n\nAudio embed via upload:\n\n<audio source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/9caa2f78-8249-4bfc-97e5-b833a486f487/En-us-notion.ogg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664LTYZB2F%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T204510Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQDrz7rGplxl6ks0FMRXXObQfazYcYCx%2BCqm4x%2B35Bt0uAIhAINR3UYQMWrybNm6g8gxXrhKzRWaopt0qHEHKsQ3et5QKogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgwLnnMpZ5KY4ggbYawq3AM1G%2BkW%2B3G2sLByEuGdo5C4O4KzDT%2F8yuQ4T52uYuuAx1%2BfEAd1LVDPniUP0l770mNimUqyJ2wve%2FSuJc8VEABFGrdC56NcZ6FsG2BzU%2FYVCSC0sv1My%2FFw8CfMWespGFTDFsU7ebpU4h9SD8NTNfKs7BPJwJsYLFN2PAtsg03njBnWp%2BZffh4wDWJbBDCzyxqmQDPSTxvztsAsWeg%2BQDhjxK%2Bdy4AlsUYBE0YGVp8NwA06MdmT%2FQ0IHwdb%2FU2fHQ%2FtVYgmZxNtn9GR9xpkFfNJlRrb9pqPRxuks%2FEjoVuqCWlXNWUt4AR1RiouVA1iFq0zPqF0rHT6AL86gGg95IWqI8ioN8Ul5aNM5DAZUIrbT33dEHggeJnNLT9re79G8sWmL2AC8rKUfg6jVvBoKDhVDqq57X1IuBfomVwGIcjx1Seue9G3RCEoYu7836eVj792NYeHpcTD%2F%2BR1uYVy%2FVmZlIpfkN9fY3mB4LYqsG1vkZRpfr%2BMMbmCCvDwVVnVgQrQKvXfqEhX9oXNGPaTGsmED6hYqmxgwV3lWfP%2BFmParsDBn%2F53Er%2FYUcjSIF5fKooPfLoWzkA3KE2GodiEaRLBiBciPd7VXL%2BRZbh12YVZIj%2Fm1%2BddFiVQ8qt%2BxzC%2F2%2BbYBjqkAcvhEuyqvom46XYrTKTjzX2vD%2FPb6OT%2BHgt6XXGeFr%2FqQcRbXZM0edrRjkHZRXSq1ZY8MCB7eSCgaqJSe6cki1LzGFwwwT2%2BJoHiBr4Wfax9bQL2OQAGkoL%2FW3bevjbgn5bcHh%2BTJo64NioPmQBRp8cYGJTM8%2BJ14VbgNC9fUui6fzOAOygYlCUZK3xku5q%2FugCXQVmhu0L7QJPYzk%2FeD1rfrFcw&X-Amz-Signature=60978345d1adc028a2b9a531bf853c396c15959415720e1980fb2fadd156e840&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject#notion_record=block.1550f51e-7c84-4a5f-bd10-011cab603f1b.0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#b7e4026e87d04327b699ce6aec970e41\" alt=\"typeform\" />\n\nanother typeform:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18f5182ae1a84f41b602084a32daf96f\" alt=\"typeform\" />\n\n- [ ] check 1\n\n<todo checked=\"false\" color=\"red\">\ncheck 2 in red\n</todo>\n\n- [ ] check 3\n\n<todo checked=\"true\" color=\"green\">\ndone in green\n</todo>\n\n- [x] done\n- [ ] check with children\n  <p>\n  normal child\n  </p>\n\n  <todo checked=\"false\" color=\"orange\">\n  check child in orange\n\n  - [ ] another check child\n\n  <todo checked=\"false\" color=\"blue\">\n  now in blue\n  </todo>\n\n  - [ ] in orange again\n  </todo>\n\n<p />\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#6b9335c363eb47d0afb5071bb89b96d9\"></synced-block>\n\n<p />\n\n<database url=\"https://app.notion.com/p/395eb62b9b4e45a09931b0d27b2ca59b\" data-source-url=\"collection://32280d2e-f03f-4683-8338-5163d11cb847\" inline=\"true\">\nEmpty Database \n</database>\n\n<p />\n\nThis YouTube video is embedded:\n\n<video source=\"https://www.youtube.com/watch?v=RKhhCYim48g\" />\n\nThis YouTube video is a bookmark:\n\n<bookmark source=\"https://www.youtube.com/watch?v=ROcups0YaHE\" />\n\n<database url=\"https://app.notion.com/p/caa8455ecb7e4351a6e221ecb937f3e9\" data-source-url=\"collection://12786ec9-98aa-48d1-9597-ea91780085d3\" inline=\"false\">\nSimple Database\n</database>\n\n## Added for API coverage\n\n#### Heading 4\n\n<tabs>\n<tab>\nFirst tab\n</tab>\n<tab>\nSecond tab\n</tab>\n</tabs>\n\nA date with a time: <date start=\"2026-10-06\" start-time=\"09:30\" time-zone=\"Etc/GMT-2\" />\n\n<database url=\"https://app.notion.com/p/cbfdfb259bb5499ead1d64a11bfe95dd\" data-source-url=\"collection://c1df42f3-5a67-4995-b51f-7f296e6ab0eb\" inline=\"true\">\nAPI Coverage Database\n</database>\n\n<page url=\"https://app.notion.com/p/3f188fcddaf481fb8780f9b94d9fcaf4\">\nPage with a Notion icon\n</page>\n\nA button:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480ddbb07dc9687229fe1\" alt=\"button\" />\n\nCustom emoji: :old-man-yells-at-notion:\n\n<page url=\"https://app.notion.com/p/3f188fcddaf48089bf73d43c6c0d032c\">\nPage with custom emoji\n</page>\n\nGitHub mention:\n\n<link-preview url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf4805c9450ca4b227eed19\" source=\"https://github.com/go-api-libs/notion/pull/4\" />\n\n<meeting-notes view-url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480d2a980f5cdc36e2c4a\" legacy=\"true\">\nMeeting <date start=\"2026-10-06\" />\n\n<meeting-notes-section-notes>\nNothing was transcribed (yet), this is just an AI meeting notes block.\n</meeting-notes-section-notes>\n</meeting-notes>\n\n<span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-802c-9b73-c87c31982ada/3f188fcd-daf4-80da-a972-001c90593f79\">This text has a comment.</span>\n\nOnly <span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-80d3-86ae-d5a90628a60a/3f188fcd-daf4-8064-89a6-001cbbf347a4\">these three words</span> have a comment.\n\n<p />"
           },
           "truncated": {
             "description": "Whether the content was truncated due to exceeding the record count limit.",
@@ -33131,6 +33161,11 @@
           },
           "warnings": {
             "$ref": "#/components/schemas/PageMarkdownWarnings"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "ea720436-1de4-49d9-989d-2985c57baaaf"
           }
         },
         "required": [
@@ -33403,7 +33438,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "f4cdbec0-7fa8-4121-aae6-e51446e85c9c"
+            "example": "a8c075f3-0541-4a22-ac17-832567f9e679"
           }
         },
         "required": [
@@ -33667,11 +33702,11 @@
         "properties": {
           "id": {
             "type": "string",
-            "example": "78673949-50fe-41c5-8cdb-ce44acb4b59f"
+            "example": "7cc827cd-2b85-4f5d-abc6-a08930dc7653"
           },
           "name": {
             "type": "string",
-            "example": "Not Started"
+            "example": "In Progress"
           },
           "color": {
             "$ref": "#/components/schemas/selectColor"
@@ -33801,7 +33836,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "7e2b74fd-1388-4a12-b299-196f5340fe1f"
+            "example": "aa4e473e-fd35-421d-b833-cd4db6cabf25"
           }
         },
         "required": [
@@ -33997,7 +34032,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "83fd360e-b9ba-4208-a0ed-1eab20a26976"
+            "example": "54abbc11-9d39-4905-8695-bcd6942055f0"
           }
         },
         "required": [
@@ -34072,7 +34107,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "69a607e4-1bdb-46e1-ae1d-24a7a083c9a9"
+            "example": "8953a224-3d4f-4758-ad05-36debc124c4f"
           }
         },
         "required": [
@@ -34368,7 +34403,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "dee55188-b130-4703-8296-aec2fa79cc74"
+            "example": "3e063563-2a74-425b-ba79-694d553248e6"
           }
         },
         "required": [
@@ -34486,7 +34521,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "255aa745-78d7-47f4-bb52-89fcc306d714"
+            "example": "62be952a-4c4b-4c6c-9896-36ea9247b3a4"
           }
         },
         "required": [
@@ -35046,7 +35081,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "9469040a-5e5b-4ee6-af8f-456877354970"
+            "example": "97c1a4f1-ce10-48a6-bef0-ed9ed759e8fe"
           }
         },
         "required": [
@@ -35207,7 +35242,7 @@
       "SimplePropertyValue": {
         "oneOf": [
           {
-            "$ref": "#/components/schemas/numberSimplePropertyValue"
+            "$ref": "#/components/schemas/NumberSimplePropertyValue"
           },
           {
             "$ref": "#/components/schemas/URLSimplePropertyValue"
@@ -35433,7 +35468,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "6fb39870-9cf4-4f60-bc02-79ad91a82db1"
+            "example": "13faeb4d-7719-4b6f-ac37-3d52189e6fee"
           }
         },
         "required": [
@@ -35520,7 +35555,7 @@
             "oneOf": [
               {
                 "type": "string",
-                "example": "9"
+                "example": "30m"
               },
               {
                 "type": "null"
@@ -35616,7 +35651,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "88d25e79-7999-4e8d-82a1-bb8393b1f989"
+            "example": "a05dd196-e28a-4d39-ad09-c68fdaf79f19"
           }
         },
         "required": [
@@ -35681,7 +35716,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "dfd05ff7-381a-4bb3-90cc-780791149baf"
+            "example": "0250dc94-4af4-4c6e-8fe1-fb125b9e0778"
           }
         },
         "required": [
@@ -35828,7 +35863,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "0382da14-5ee4-4c56-8685-d3d3e532ca47"
+            "example": "7de72338-574a-4cc1-b8fd-a759c6bce01b"
           }
         },
         "required": [
@@ -35926,7 +35961,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a9e9eb53-0901-4acc-8948-827c50919bdf"
+            "example": "589fe73b-472d-4442-9588-59671911de74"
           }
         },
         "required": [
@@ -36014,7 +36049,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ab07b8b5-3961-431a-a288-81ba627c468b"
+            "example": "5e26a852-7a1f-4ffa-83b3-eb6e31bbe775"
           }
         },
         "required": [
@@ -36538,7 +36573,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4698a914-472b-452f-9495-65bb18ad2b6a"
+            "example": "7456aed8-ee26-4651-8538-85c38b7c5d98"
           }
         },
         "required": [
@@ -36603,7 +36638,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "83c52085-1bcc-4730-9880-3e6b67d2a915"
+            "example": "0e6519e1-b618-45c3-99d3-a07e97adbce7"
           }
         },
         "required": [
@@ -36736,7 +36771,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "977ff69c-68b5-4f34-b3f2-63f069b0f6ee"
+            "example": "59ec49f7-9ce8-4320-8b19-a27e18c1eac4"
           }
         },
         "required": [
@@ -36845,7 +36880,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1b058821-f73b-48fc-b3d5-8d03fec5c931"
+            "example": "adcd21d7-6021-4f7e-a9b9-b7a143880736"
           }
         },
         "required": [
@@ -36942,7 +36977,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "522fa115-c656-47b6-83ee-db0becdb5253"
+            "example": "4c926c2a-3b1b-437a-9038-720735a5aae1"
           }
         },
         "required": [
@@ -37252,7 +37287,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "45697e83-ddf0-4183-8c80-1e9c595880cd"
+            "example": "f1d19430-9f75-40c6-ba7f-748163f528a9"
           }
         },
         "required": [

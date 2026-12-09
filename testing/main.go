@@ -253,6 +253,7 @@ func recordExample(ctx context.Context, record func(cassette.Request) (*cassette
 	for _, r := range []cassette.Request{
 		get("pages/" + page),
 		get("pages/" + page + "/properties/title"),
+		get("pages/" + page + "/markdown?markdown_version=v2"),
 		get("blocks/" + page + "/children?page_size=3"),
 		get("comments?block_id=" + page),
 	} {

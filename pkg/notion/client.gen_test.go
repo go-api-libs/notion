@@ -47247,7 +47247,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"), &RetrieveAPageParams{}); err != nil {
+	if out, err := c.RetrieveAPage(ctx, uuid.MustParse("43188fcd-daf4-816e-aeae-cd8b05425206"), &RetrieveAPageParams{}); err != nil {
 		t.Fatalf("RetrieveAPage: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "RetrieveAPage", out, last.Body, jsonOpts)
@@ -47257,7 +47257,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.RetrieveAPageProperty(ctx, uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"), "title", &RetrieveAPagePropertyParams{}); err != nil {
+	if out, err := c.RetrieveAPageProperty(ctx, uuid.MustParse("43188fcd-daf4-816e-aeae-cd8b05425206"), "title", &RetrieveAPagePropertyParams{}); err != nil {
 		t.Fatalf("RetrieveAPageProperty: %v", err)
 	} else {
 		apitest.DecodedAsSent(t, "RetrieveAPageProperty", out, last.Body, jsonOpts)
@@ -47267,7 +47267,7 @@ func TestClient_Interactions(t *testing.T) {
 		}
 	}
 
-	if out, err := c.GetBlockChildren(ctx, uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"), &GetBlockChildrenParams{
+	if out, err := c.GetBlockChildren(ctx, uuid.MustParse("43188fcd-daf4-816e-aeae-cd8b05425206"), &GetBlockChildrenParams{
 		PageSize: 3,
 	}); err != nil {
 		t.Fatalf("GetBlockChildren: %v", err)
@@ -47280,7 +47280,7 @@ func TestClient_Interactions(t *testing.T) {
 	}
 
 	if out, err := c.ListComments(ctx, ListCommentsParams{
-		BlockID: uuid.MustParse("42c88fcd-daf4-8130-9c79-ee597fa4ac6b"),
+		BlockID: uuid.MustParse("43188fcd-daf4-816e-aeae-cd8b05425206"),
 	}); err != nil {
 		t.Fatalf("ListComments: %v", err)
 	} else {
@@ -47309,6 +47309,14 @@ func TestClient_Interactions(t *testing.T) {
 		if out != nil && out.unknownEnum() {
 			t.Errorf("RetrieveAPageProperty: holds a value of an enum the specification does not list")
 		}
+	}
+
+	if out, err := c.RetrievePageMarkdown(ctx, uuid.MustParse("96245c8f-1784-44a4-82ad-1941127c3ec3"), &RetrievePageMarkdownParams{
+		MarkdownVersion: "v2",
+	}); err != nil {
+		t.Fatalf("RetrievePageMarkdown: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrievePageMarkdown", out, last.Body, jsonOpts)
 	}
 
 	if out, err := c.GetBlockChildren(ctx, uuid.MustParse("96245c8f-1784-44a4-82ad-1941127c3ec3"), &GetBlockChildrenParams{

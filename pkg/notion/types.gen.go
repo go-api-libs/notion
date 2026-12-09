@@ -15608,13 +15608,6 @@ func (v *NumberPropertyItem) unmarshalJSONMember(dec *jsontext.Decoder, name str
 	return false, nil
 }
 
-// NumberSimplePropertyValue defines a model
-type NumberSimplePropertyValue struct {
-	// Always `number`
-	Type   string  `json:"type"`
-	Number float64 `json:"number"`
-}
-
 // NumberedListFormat defines a model
 type NumberedListFormat string
 
@@ -16321,7 +16314,8 @@ type PageMarkdown struct {
 	// Block IDs that could not be loaded (appeared as <unknown> tags in the markdown). Pass these IDs back to this endpoint to fetch their content separately.
 	UnknownBlockIDs IDResponses `json:"unknown_block_ids"`
 	// Content warnings from a synchronous update. Returned only when there is at least one warning.
-	Warnings PageMarkdownWarnings `json:"warnings,omitzero"`
+	Warnings  PageMarkdownWarnings `json:"warnings,omitzero"`
+	RequestID uuid.UUID            `json:"request_id,omitzero"`
 }
 
 // PageMarkdownComment defines a model
