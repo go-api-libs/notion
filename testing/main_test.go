@@ -188,7 +188,7 @@ func TestRun(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if got, _ := json.Marshal(body, json.Deterministic(true)); string(got) != string(must(json.Marshal(want, json.Deterministic(true)))) {
+	if got := must(json.Marshal(body, json.Deterministic(true))); string(got) != string(must(json.Marshal(want, json.Deterministic(true)))) {
 		t.Errorf("the view's query is %s, want its filter unnested: %s", query.Request.Body, must(json.Marshal(want)))
 	}
 }

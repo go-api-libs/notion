@@ -16914,6 +16914,16 @@
           "does_not_contain"
         ]
       },
+      "PeoplePropertyItemPeople": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/UserOrPartial"
+          },
+          {
+            "$ref": "#/components/schemas/Group"
+          }
+        ]
+      },
       "PersonGroupByConfig": {
         "type": "object",
         "properties": {
@@ -33867,7 +33877,7 @@
             "const": "people"
           },
           "people": {
-            "$ref": "#/components/schemas/UserOrPartial"
+            "$ref": "#/components/schemas/PeoplePropertyItemPeople"
           },
           "object": {
             "type": "string",

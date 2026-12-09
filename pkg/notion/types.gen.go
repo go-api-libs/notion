@@ -18244,10 +18244,10 @@ type PeoplePropertyFilterDoesNotContain struct {
 
 // PeoplePropertyItem defines a model
 type PeoplePropertyItem struct {
-	Type   string        `json:"type"`
-	People UserOrPartial `json:"people"`
-	Object string        `json:"object"`
-	ID     string        `json:"id"`
+	Type   string                   `json:"type"`
+	People PeoplePropertyItemPeople `json:"people"`
+	Object string                   `json:"object"`
+	ID     string                   `json:"id"`
 }
 
 // unmarshalJSONMember decodes the value of the member name into its field, reporting whether PeoplePropertyItem declares it.
@@ -18270,6 +18270,77 @@ func (v *PeoplePropertyItem) unmarshalJSONMember(dec *jsontext.Decoder, name str
 // records.
 func (v *PeoplePropertyItem) unknownEnum() bool {
 	return v.People.unknownEnum()
+}
+
+// PeoplePropertyItemPeople defines a model
+// PeoplePropertyItemPeople is an untagged anyOf union: at least one field is set after unmarshaling.
+type PeoplePropertyItemPeople struct {
+	UserOrPartial *UserOrPartial
+	Group         *Group
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *PeoplePropertyItemPeople) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = PeoplePropertyItemPeople{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	{
+		var vv UserOrPartial
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.UserOrPartial = &vv
+			matched++
+		}
+	}
+
+	{
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"id", "name", "object"}, map[string]bool{"name": true}, map[string]string{"object": "\"group\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv Group
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Group = &vv
+				matched++
+			}
+		}
+	}
+
+	if matched == 0 {
+		return &json.SemanticError{Err: errors.New("matches none of its alternatives")}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *PeoplePropertyItemPeople) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.UserOrPartial != nil:
+		return json.MarshalEncode(enc, v.UserOrPartial, jsonOptsTo(enc))
+	case v.Group != nil:
+		return json.MarshalEncode(enc, v.Group, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *PeoplePropertyItemPeople) unknownEnum() bool {
+	return v.UserOrPartial != nil && v.UserOrPartial.unknownEnum()
 }
 
 // PersonEmail defines a model
