@@ -12,7 +12,7 @@ require (
 	github.com/MarkRosemaker/openapi-compress v0.0.0-20261210051220-ef1f41f25afd
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261209230706-21b16db3edbd
 	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261210050932-29d4622f675d
-	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261210050709-b83916ead1a8
+	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261210094024-2dea60bc4454
 	github.com/ettle/strcase v0.2.0
 	github.com/go-api-libs/api v0.0.0-20261209230545-3a29172011cb
 	github.com/go-api-libs/types v0.0.0-20261209150618-07fd588e9b89

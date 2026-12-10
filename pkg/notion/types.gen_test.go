@@ -3689,7 +3689,6 @@ func TestUnions_RoundTrip(t *testing.T) {
 // TestUnions_Null checks that each union holding no alternative encodes as null, and that null decodes as one holding
 // none, as for a member an API sends as null.
 func TestUnions_Null(t *testing.T) {
-	apitest.Null[APageProperty](t, jsonOpts)
 	apitest.Null[AdditionalDataValue](t, jsonOpts)
 	apitest.Null[AgentBatchOperation](t, jsonOpts)
 	apitest.Null[AgentCondition](t, jsonOpts)
@@ -3749,6 +3748,7 @@ func TestUnions_Null(t *testing.T) {
 	apitest.Null[PageOrPartial](t, jsonOpts)
 	apitest.Null[PagePropertiesValueMultiSelectItem](t, jsonOpts)
 	apitest.Null[PagePropertiesValuePeopleItem](t, jsonOpts)
+	apitest.Null[PageProperty](t, jsonOpts)
 	apitest.Null[PeopleArrayBasedPropertyValuePeopleItem](t, jsonOpts)
 	apitest.Null[PeoplePropertyFilter](t, jsonOpts)
 	apitest.Null[PeoplePropertyItemPeople](t, jsonOpts)

@@ -871,7 +871,7 @@ func (c *Client) MovePage(ctx context.Context, pageID ID, body MovePage) (*PageO
 // Retrieve a page property item
 //
 //	GET /pages/{page_id}/properties/{property_id}
-func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyID string, params *RetrieveAPagePropertyParams) (*APageProperty, error) {
+func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyID string, params *RetrieveAPagePropertyParams) (*PageProperty, error) {
 	if c.bearer == "" {
 		return nil, errors.New("bearer token NOTION_API_TOKEN not provided")
 	}
@@ -916,7 +916,7 @@ func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyI
 		// OK
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
-			var out APageProperty
+			var out PageProperty
 			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err

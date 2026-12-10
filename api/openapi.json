@@ -5414,16 +5414,6 @@
           "2026-12-01"
         ]
       },
-      "APageProperty": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/PropertyItem"
-          },
-          {
-            "$ref": "#/components/schemas/propertyItemListResponse"
-          }
-        ]
-      },
       "AccessibleByItem": {
         "oneOf": [
           {
@@ -16572,6 +16562,16 @@
         },
         "required": [
           "state"
+        ]
+      },
+      "PageProperty": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PropertyItem"
+          },
+          {
+            "$ref": "#/components/schemas/propertyItemListResponse"
+          }
         ]
       },
       "PageTemplateDefault": {
@@ -38239,7 +38239,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/APageProperty"
+              "$ref": "#/components/schemas/PageProperty"
             }
           }
         }

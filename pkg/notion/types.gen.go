@@ -223,74 +223,6 @@ func (e APIVersion) Valid() bool {
 	}
 }
 
-// APageProperty defines a model
-// APageProperty is an untagged anyOf union: at least one field is set after unmarshaling.
-type APageProperty struct {
-	PropertyItem     *PropertyItem
-	PropertyItemList *PropertyItemList
-}
-
-// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *APageProperty) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = APageProperty{}
-
-	if dec.PeekKind() == 'n' {
-		_, err := dec.ReadToken()
-		return err
-	}
-
-	opts := jsonOptsOf(dec)
-
-	raw, err := dec.ReadValue()
-	if err != nil {
-		return err
-	}
-
-	var matched int
-
-	{
-		var vv PropertyItem
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.PropertyItem = &vv
-			matched++
-		}
-	}
-
-	{
-		var vv PropertyItemList
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.PropertyItemList = &vv
-			matched++
-		}
-	}
-
-	if matched == 0 {
-		return &json.SemanticError{Err: errors.New("matches none of its alternatives")}
-	}
-
-	return nil
-}
-
-// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
-// where none is set.
-func (v *APageProperty) MarshalJSONTo(enc *jsontext.Encoder) error {
-	switch {
-	case v.PropertyItem != nil:
-		return json.MarshalEncode(enc, v.PropertyItem, jsonOptsTo(enc))
-	case v.PropertyItemList != nil:
-		return json.MarshalEncode(enc, v.PropertyItemList, jsonOptsTo(enc))
-	}
-
-	return enc.WriteToken(jsontext.Null)
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *APageProperty) unknownEnum() bool {
-	return v.PropertyItem != nil && v.PropertyItem.unknownEnum() ||
-		v.PropertyItemList != nil && v.PropertyItemList.unknownEnum()
-}
-
 // AccessibleByItem defines a model
 type AccessibleByItem struct {
 	// The ID of the user.
@@ -17193,6 +17125,74 @@ func (v *PagePropertiesValueVerificationVerified) unmarshalJSONMember(dec *jsont
 	}
 
 	return false, nil
+}
+
+// PageProperty defines a model
+// PageProperty is an untagged anyOf union: at least one field is set after unmarshaling.
+type PageProperty struct {
+	PropertyItem     *PropertyItem
+	PropertyItemList *PropertyItemList
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *PageProperty) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = PageProperty{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	{
+		var vv PropertyItem
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.PropertyItem = &vv
+			matched++
+		}
+	}
+
+	{
+		var vv PropertyItemList
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.PropertyItemList = &vv
+			matched++
+		}
+	}
+
+	if matched == 0 {
+		return &json.SemanticError{Err: errors.New("matches none of its alternatives")}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *PageProperty) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.PropertyItem != nil:
+		return json.MarshalEncode(enc, v.PropertyItem, jsonOptsTo(enc))
+	case v.PropertyItemList != nil:
+		return json.MarshalEncode(enc, v.PropertyItemList, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *PageProperty) unknownEnum() bool {
+	return v.PropertyItem != nil && v.PropertyItem.unknownEnum() ||
+		v.PropertyItemList != nil && v.PropertyItemList.unknownEnum()
 }
 
 // PageReference defines a model
