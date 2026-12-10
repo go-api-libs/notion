@@ -4,33 +4,32 @@ go 1.27
 
 require (
 	cloud.google.com/go v0.123.0
-	github.com/MarkRosemaker/cassette v0.0.0-20261208230654-9a7d4e59dea7
-	github.com/MarkRosemaker/errpath v0.0.0-20261208230323-480d928a95e5
-	github.com/MarkRosemaker/jsonutil v0.0.0-20261208230331-2f513cafe4e7
-	github.com/MarkRosemaker/openapi v0.0.0-20261208231151-2c286d863049
-	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261208232232-cf5748a06721
-	github.com/MarkRosemaker/openapi-compress v0.0.0-20261208231928-998edc04cefd
-	github.com/MarkRosemaker/openapi-edit v0.0.0-20261208231246-e4330259f993
-	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261208231836-d7646e6b29b0
-	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261208231553-c24f4e766bed
+	github.com/MarkRosemaker/cassette v0.0.0-20261209150912-4d659c6f2546
+	github.com/MarkRosemaker/errpath v0.0.0-20261209150618-2dd485f52353
+	github.com/MarkRosemaker/jsonutil v0.0.0-20261209150631-6517a100f848
+	github.com/MarkRosemaker/openapi v0.0.0-20261209230456-ca9f5a0a1d66
+	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261210051456-29ad65cf0318
+	github.com/MarkRosemaker/openapi-compress v0.0.0-20261210051220-ef1f41f25afd
+	github.com/MarkRosemaker/openapi-edit v0.0.0-20261209230706-21b16db3edbd
+	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261210050932-29d4622f675d
+	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261210050709-b83916ead1a8
 	github.com/ettle/strcase v0.2.0
-	github.com/go-api-libs/api v0.0.0-20261208231319-8ed7fe703866
-	github.com/go-api-libs/types v0.0.0-20261208230323-39440010570e
+	github.com/go-api-libs/api v0.0.0-20261209230545-3a29172011cb
+	github.com/go-api-libs/types v0.0.0-20261209150618-07fd588e9b89
 	golang.org/x/sync v0.25.0
 )
 
 require (
-	github.com/MarkRosemaker/json2yaml v0.0.0-20261208230330-a7df0e008175 // indirect
-	github.com/MarkRosemaker/openapi-compare v0.0.0-20261208231241-4d6a6266818e // indirect
-	github.com/MarkRosemaker/openapi-merge v0.0.0-20261208231242-718d213b68f8 // indirect
-	github.com/MarkRosemaker/ordmap v0.0.0-20261208230457-688dbc130e87 // indirect
-	github.com/MarkRosemaker/yaml v0.0.0-20261208230557-0fbef2093577 // indirect
-	github.com/MarkRosemaker/yaml2json v0.0.0-20261208230330-4cf6faaa1cd0 // indirect
+	github.com/MarkRosemaker/json2yaml v0.0.0-20261209150629-3709140f2747 // indirect
+	github.com/MarkRosemaker/openapi-compare v0.0.0-20261209230704-36af8e572611 // indirect
+	github.com/MarkRosemaker/openapi-merge v0.0.0-20261210050708-478db1c23cf3 // indirect
+	github.com/MarkRosemaker/ordmap v0.0.0-20261209150725-560194fd7e9d // indirect
+	github.com/MarkRosemaker/yaml v0.0.0-20261209150852-4080d06f4b6b // indirect
+	github.com/MarkRosemaker/yaml2json v0.0.0-20261209150629-9ab7272a6968 // indirect
 	github.com/spf13/afero v1.16.1 // indirect
-	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf // indirect
-	golang.org/x/net v0.64.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
-	golang.org/x/tools v0.53.1-0.20261126161324-9b1bd87ef490 // indirect
+	golang.org/x/net v0.65.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
+	golang.org/x/tools v0.54.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	mvdan.cc/gofumpt v0.12.0 // indirect
 )
