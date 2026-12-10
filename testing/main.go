@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"regexp"
 	"slices"
 	"strconv"
 	"time"
@@ -74,10 +75,18 @@ func run(ctx context.Context) error {
 		return err
 	}
 
+	for _, ia := range ias {
+		ia.Response.Body = signedQuery.ReplaceAll(ia.Response.Body, []byte("$1"))
+	}
+
 	ias.TrimResponseHeaders()
 
 	return ias.WriteFile(pathInteractions)
 }
+
+// signedQuery is the query of a link to a file Notion hosts, which signs it with a temporary AWS key. It stops at a
+// quote or a backslash, which ends the link in a recorded JSON string.
+var signedQuery = regexp.MustCompile(`(https://[^"?\\]*\.amazonaws\.com/[^"?\\]*)\?[^"\\]*`)
 
 // once is the interactions without those a later one records the same call of, as cassette matches a call to a
 // recording: the last of each call is kept, where it was.
