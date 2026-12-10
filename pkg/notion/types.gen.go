@@ -388,7 +388,7 @@ type Agent struct {
 	// The model the agent runs on: auto (Notion selects) or a pinned model.
 	Model AgentModel `json:"model"`
 	// Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.
-	Connections UpdateAgentConnectionsItems `json:"connections"`
+	Connections UpdateAgentConnections `json:"connections"`
 	// "active" when the agent can run; "disabled" when it is paused (see pause_reason); "deleted" when it has been removed.
 	Status AgentStatus `json:"status"`
 	// Why the agent is paused when status is "disabled" (e.g. "credit_limit", "disabled_from_workspace_settings"); null when active.
@@ -429,7 +429,7 @@ func (v *Agent) unknownEnum() bool {
 // AgentBatch defines a model
 type AgentBatch struct {
 	// The operations to apply, at least one and at most 100. Operations are applied in the order given, and the batch is not atomic: each operation succeeds or fails on its own, and per-operation outcomes are reported in the async task's result.
-	Operations AgentBatchOperationsItems `json:"operations"`
+	Operations AgentBatchOperations `json:"operations"`
 }
 
 // AgentBatchOk defines a model
@@ -438,7 +438,7 @@ type AgentBatchOk struct {
 	ID               string                     `json:"id"`
 	StatusURL        string                     `json:"status_url"`
 	CreatedTime      time.Time                  `json:"created_time"`
-	Operation        AgentBatchOperation        `json:"operation"`
+	Operation        AgentBatchOkOperation      `json:"operation"`
 	Status           NonTerminalAsyncTaskStatus `json:"status"`
 	PollAfterSeconds int                        `json:"poll_after_seconds"`
 }
@@ -450,39 +450,21 @@ func (v *AgentBatchOk) unknownEnum() bool {
 		v.Status != "" && !v.Status.Valid()
 }
 
-// AgentBatchOperation defines a model
-type AgentBatchOperation struct {
+// AgentBatchOkOperation defines a model
+type AgentBatchOkOperation struct {
 	Surface AgentBatchOperationSurface `json:"surface"`
 	Name    string                     `json:"name"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v *AgentBatchOperation) unknownEnum() bool {
+func (v *AgentBatchOkOperation) unknownEnum() bool {
 	return v.Surface != "" && !v.Surface.Valid()
 }
 
-// AgentBatchOperationSurface defines a model
-type AgentBatchOperationSurface string
-
-const (
-	AgentBatchOperationSurfaceRest AgentBatchOperationSurface = "rest"
-	AgentBatchOperationSurfaceMcp  AgentBatchOperationSurface = "mcp"
-)
-
-// Valid indicates whether the value is a known member of the AgentBatchOperationSurface enum.
-func (e AgentBatchOperationSurface) Valid() bool {
-	switch e {
-	case AgentBatchOperationSurfaceRest, AgentBatchOperationSurfaceMcp:
-		return true
-	default:
-		return false
-	}
-}
-
 // One action to apply to one agent. Each operation is authorized and applied on its own.
-// AgentBatchOperationsItem is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentBatchOperationsItem struct {
+// AgentBatchOperation is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentBatchOperation struct {
 	AgentBatchOperationsItemUpdateStatus      *AgentBatchOperationsItemUpdateStatus
 	AgentBatchOperationsItemUpdateCreditLimit *AgentBatchOperationsItemUpdateCreditLimit
 	AgentBatchOperationsItemDelete            *AgentBatchOperationsItemDelete
@@ -490,8 +472,8 @@ type AgentBatchOperationsItem struct {
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member action names the alternative, which then
 // decodes each further member as it is read. With action first, nothing is read twice. Null sets no alternative.
-func (v *AgentBatchOperationsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentBatchOperationsItem{}
+func (v *AgentBatchOperation) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentBatchOperation{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -534,7 +516,7 @@ func (v *AgentBatchOperationsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with action first, as decoding wants it, and set to the variant's value, or null
 // where none is set.
-func (v *AgentBatchOperationsItem) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentBatchOperation) MarshalJSONTo(enc *jsontext.Encoder) error {
 	var (
 		variant any
 		tag     string
@@ -562,6 +544,27 @@ func (v *AgentBatchOperationsItem) MarshalJSONTo(enc *jsontext.Encoder) error {
 
 	return enc.WriteValue(out)
 }
+
+// AgentBatchOperationSurface defines a model
+type AgentBatchOperationSurface string
+
+const (
+	AgentBatchOperationSurfaceRest AgentBatchOperationSurface = "rest"
+	AgentBatchOperationSurfaceMcp  AgentBatchOperationSurface = "mcp"
+)
+
+// Valid indicates whether the value is a known member of the AgentBatchOperationSurface enum.
+func (e AgentBatchOperationSurface) Valid() bool {
+	switch e {
+	case AgentBatchOperationSurfaceRest, AgentBatchOperationSurfaceMcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// The operations to apply, at least one and at most 100. Operations are applied in the order given, and the batch is not atomic: each operation succeeds or fails on its own, and per-operation outcomes are reported in the async task's result.
+type AgentBatchOperations []AgentBatchOperation
 
 // AgentBatchOperationsItemDelete defines a model
 type AgentBatchOperationsItemDelete struct {
@@ -630,9 +633,6 @@ func (v *AgentBatchOperationsItemUpdateStatus) unmarshalJSONMember(dec *jsontext
 
 	return false, nil
 }
-
-// The operations to apply, at least one and at most 100. Operations are applied in the order given, and the batch is not atomic: each operation succeeds or fails on its own, and per-operation outcomes are reported in the async task's result.
-type AgentBatchOperationsItems []AgentBatchOperationsItem
 
 // AgentCondition defines a model
 // AgentCondition is an untagged oneOf union: exactly one field is set after unmarshaling.
@@ -787,20 +787,20 @@ func (v *AgentCondition) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return enc.WriteValue(out)
 }
 
-// AgentConnectionsItem defines a model
-// AgentConnectionsItem is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItem struct {
+// AgentConnection defines a model
+// AgentConnection is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnection struct {
 	AgentConnectionsItemNotion          *AgentConnectionsItemNotion
 	AgentConnectionsItemSlack           *AgentConnectionsItemSlack
 	AgentConnectionsItemDiscord         *AgentConnectionsItemDiscord
 	AgentConnectionsItemMcpServer       *AgentConnectionsItemMcpServer
 	AgentConnectionsItemCustomMcpServer *AgentConnectionsItemCustomMcpServer
-	AgentConnectionsItemOneOf           *AgentConnectionsItemOneOf
+	AgentConnectionOneOf                *AgentConnectionOneOf
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *AgentConnectionsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItem{}
+func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnection{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -890,9 +890,9 @@ func (v *AgentConnectionsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{}
 			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"asana\"", "\"box\"", "\"calendar\"", "\"computer\"", "\"confluence\"", "\"cursor\"", "\"feedback\"", "\"files\"", "\"fs\"", "\"github\"", "\"gmail\"", "\"google_calendar\"", "\"google_drive\"", "\"google_drive_oauth\"", "\"gtm\"", "\"helpdocs\"", "\"images\"", "\"jira\"", "\"linear\"", "\"mail\"", "\"marketplace\"", "\"memory\"", "\"microsoft_teams\"", "\"microsoft_teams_oauth\"", "\"outlook\"", "\"salesforce\"", "\"search\"", "\"security\"", "\"sharepoint\"", "\"sharepoint_oauth\"", "\"shopify\"", "\"skills\"", "\"system\"", "\"test\"", "\"web\"", "\"webhooks\"", "\"worker\"", "\"workers\""}})) {
-				var vv AgentConnectionsItemOneOf
+				var vv AgentConnectionOneOf
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionsItemOneOf = &vv
+					v.AgentConnectionOneOf = &vv
 					matched++
 				}
 			}
@@ -912,7 +912,7 @@ func (v *AgentConnectionsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
 // where none is set.
-func (v *AgentConnectionsItem) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnection) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
 	case v.AgentConnectionsItemNotion != nil:
 		return json.MarshalEncode(enc, v.AgentConnectionsItemNotion, jsonOptsTo(enc))
@@ -924,8 +924,8 @@ func (v *AgentConnectionsItem) MarshalJSONTo(enc *jsontext.Encoder) error {
 		return json.MarshalEncode(enc, v.AgentConnectionsItemMcpServer, jsonOptsTo(enc))
 	case v.AgentConnectionsItemCustomMcpServer != nil:
 		return json.MarshalEncode(enc, v.AgentConnectionsItemCustomMcpServer, jsonOptsTo(enc))
-	case v.AgentConnectionsItemOneOf != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemOneOf, jsonOptsTo(enc))
+	case v.AgentConnectionOneOf != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionOneOf, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
@@ -933,8 +933,94 @@ func (v *AgentConnectionsItem) MarshalJSONTo(enc *jsontext.Encoder) error {
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v *AgentConnectionsItem) unknownEnum() bool {
-	return v.AgentConnectionsItemOneOf != nil && v.AgentConnectionsItemOneOf.unknownEnum()
+func (v *AgentConnection) unknownEnum() bool {
+	return v.AgentConnectionOneOf != nil && v.AgentConnectionOneOf.unknownEnum()
+}
+
+// AgentConnectionOneOf defines a model
+type AgentConnectionOneOf struct {
+	// The connector's machine name (e.g. "github", "google_drive").
+	Type AgentConnectionOneOfType `json:"type"`
+	Name string                   `json:"name"`
+	// The provider-side account identifier, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
+	Account     string                          `json:"account"`
+	Permissions AgentConnectionOneOfPermissions `json:"permissions"`
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *AgentConnectionOneOf) unknownEnum() bool {
+	return v.Type != "" && !v.Type.Valid()
+}
+
+// AgentConnectionOneOfPermission defines a model
+type AgentConnectionOneOfPermission struct {
+	Target AgentConnectionOneOfPermissionTarget `json:"target"`
+	// The scopes granted on this target.
+	Scopes []string `json:"scopes"`
+}
+
+// AgentConnectionOneOfPermissionTarget defines a model
+type AgentConnectionOneOfPermissionTarget struct {
+	Type string `json:"type"`
+	ID   string `json:"id"`
+}
+
+// AgentConnectionOneOfPermissions defines a model
+type AgentConnectionOneOfPermissions []AgentConnectionOneOfPermission
+
+// The connector's machine name (e.g. "github", "google_drive").
+type AgentConnectionOneOfType string
+
+const (
+	AgentConnectionOneOfTypeAsana               AgentConnectionOneOfType = "asana"
+	AgentConnectionOneOfTypeBox                 AgentConnectionOneOfType = "box"
+	AgentConnectionOneOfTypeCalendar            AgentConnectionOneOfType = "calendar"
+	AgentConnectionOneOfTypeComputer            AgentConnectionOneOfType = "computer"
+	AgentConnectionOneOfTypeConfluence          AgentConnectionOneOfType = "confluence"
+	AgentConnectionOneOfTypeCursor              AgentConnectionOneOfType = "cursor"
+	AgentConnectionOneOfTypeFeedback            AgentConnectionOneOfType = "feedback"
+	AgentConnectionOneOfTypeFiles               AgentConnectionOneOfType = "files"
+	AgentConnectionOneOfTypeFs                  AgentConnectionOneOfType = "fs"
+	AgentConnectionOneOfTypeGithub              AgentConnectionOneOfType = "github"
+	AgentConnectionOneOfTypeGmail               AgentConnectionOneOfType = "gmail"
+	AgentConnectionOneOfTypeGoogleCalendar      AgentConnectionOneOfType = "google_calendar"
+	AgentConnectionOneOfTypeGoogleDrive         AgentConnectionOneOfType = "google_drive"
+	AgentConnectionOneOfTypeGoogleDriveOauth    AgentConnectionOneOfType = "google_drive_oauth"
+	AgentConnectionOneOfTypeGtm                 AgentConnectionOneOfType = "gtm"
+	AgentConnectionOneOfTypeHelpdocs            AgentConnectionOneOfType = "helpdocs"
+	AgentConnectionOneOfTypeImages              AgentConnectionOneOfType = "images"
+	AgentConnectionOneOfTypeJira                AgentConnectionOneOfType = "jira"
+	AgentConnectionOneOfTypeLinear              AgentConnectionOneOfType = "linear"
+	AgentConnectionOneOfTypeMail                AgentConnectionOneOfType = "mail"
+	AgentConnectionOneOfTypeMarketplace         AgentConnectionOneOfType = "marketplace"
+	AgentConnectionOneOfTypeMemory              AgentConnectionOneOfType = "memory"
+	AgentConnectionOneOfTypeMicrosoftTeams      AgentConnectionOneOfType = "microsoft_teams"
+	AgentConnectionOneOfTypeMicrosoftTeamsOauth AgentConnectionOneOfType = "microsoft_teams_oauth"
+	AgentConnectionOneOfTypeOutlook             AgentConnectionOneOfType = "outlook"
+	AgentConnectionOneOfTypeSalesforce          AgentConnectionOneOfType = "salesforce"
+	AgentConnectionOneOfTypeSearch              AgentConnectionOneOfType = "search"
+	AgentConnectionOneOfTypeSecurity            AgentConnectionOneOfType = "security"
+	AgentConnectionOneOfTypeSharepoint          AgentConnectionOneOfType = "sharepoint"
+	AgentConnectionOneOfTypeSharepointOauth     AgentConnectionOneOfType = "sharepoint_oauth"
+	AgentConnectionOneOfTypeShopify             AgentConnectionOneOfType = "shopify"
+	AgentConnectionOneOfTypeSkills              AgentConnectionOneOfType = "skills"
+	AgentConnectionOneOfTypeSystem              AgentConnectionOneOfType = "system"
+	AgentConnectionOneOfTypeTest                AgentConnectionOneOfType = "test"
+	AgentConnectionOneOfTypeWeb                 AgentConnectionOneOfType = "web"
+	AgentConnectionOneOfTypeWebhooks            AgentConnectionOneOfType = "webhooks"
+	AgentConnectionOneOfTypeWorker              AgentConnectionOneOfType = "worker"
+	AgentConnectionOneOfTypeWorkers             AgentConnectionOneOfType = "workers"
+)
+
+// Valid indicates whether the value is a known member of the AgentConnectionOneOfType enum.
+func (e AgentConnectionOneOfType) Valid() bool {
+	switch e {
+	case AgentConnectionOneOfTypeAsana, AgentConnectionOneOfTypeBox, AgentConnectionOneOfTypeCalendar, AgentConnectionOneOfTypeComputer, AgentConnectionOneOfTypeConfluence, AgentConnectionOneOfTypeCursor, AgentConnectionOneOfTypeFeedback, AgentConnectionOneOfTypeFiles, AgentConnectionOneOfTypeFs, AgentConnectionOneOfTypeGithub, AgentConnectionOneOfTypeGmail, AgentConnectionOneOfTypeGoogleCalendar, AgentConnectionOneOfTypeGoogleDrive, AgentConnectionOneOfTypeGoogleDriveOauth, AgentConnectionOneOfTypeGtm, AgentConnectionOneOfTypeHelpdocs, AgentConnectionOneOfTypeImages, AgentConnectionOneOfTypeJira, AgentConnectionOneOfTypeLinear, AgentConnectionOneOfTypeMail, AgentConnectionOneOfTypeMarketplace, AgentConnectionOneOfTypeMemory, AgentConnectionOneOfTypeMicrosoftTeams, AgentConnectionOneOfTypeMicrosoftTeamsOauth, AgentConnectionOneOfTypeOutlook, AgentConnectionOneOfTypeSalesforce, AgentConnectionOneOfTypeSearch, AgentConnectionOneOfTypeSecurity, AgentConnectionOneOfTypeSharepoint, AgentConnectionOneOfTypeSharepointOauth, AgentConnectionOneOfTypeShopify, AgentConnectionOneOfTypeSkills, AgentConnectionOneOfTypeSystem, AgentConnectionOneOfTypeTest, AgentConnectionOneOfTypeWeb, AgentConnectionOneOfTypeWebhooks, AgentConnectionOneOfTypeWorker, AgentConnectionOneOfTypeWorkers:
+		return true
+	default:
+		return false
+	}
 }
 
 // AgentConnectionsItemCustomMcpServer defines a model
@@ -1035,27 +1121,24 @@ type AgentConnectionsItemDiscordAccountDiscordServer struct {
 	ID   string `json:"id"`
 }
 
-// AgentConnectionsItemDiscordPermissions defines a model
-type AgentConnectionsItemDiscordPermissions []AgentConnectionsItemDiscordPermissionsItem
-
-// AgentConnectionsItemDiscordPermissionsItem defines a model
-type AgentConnectionsItemDiscordPermissionsItem struct {
-	Target AgentConnectionsItemDiscordPermissionsItemTarget `json:"target"`
+// AgentConnectionsItemDiscordPermission defines a model
+type AgentConnectionsItemDiscordPermission struct {
+	Target AgentConnectionsItemDiscordPermissionTarget `json:"target"`
 	// Discord verbs granted on this target ("read" | "write" | "reply_in_thread" | "react").
 	Scopes []string `json:"scopes"`
 }
 
-// AgentConnectionsItemDiscordPermissionsItemTarget defines a model
-// AgentConnectionsItemDiscordPermissionsItemTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemDiscordPermissionsItemTarget struct {
+// AgentConnectionsItemDiscordPermissionTarget defines a model
+// AgentConnectionsItemDiscordPermissionTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionsItemDiscordPermissionTarget struct {
 	AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel     *AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel
 	AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels *AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member type names the alternative, which then
 // decodes each further member as it is read. With type first, nothing is read twice. Null sets no alternative.
-func (v *AgentConnectionsItemDiscordPermissionsItemTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemDiscordPermissionsItemTarget{}
+func (v *AgentConnectionsItemDiscordPermissionTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionsItemDiscordPermissionTarget{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1091,7 +1174,7 @@ func (v *AgentConnectionsItemDiscordPermissionsItemTarget) UnmarshalJSONFrom(dec
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with type first, as decoding wants it, and set to the variant's value, or null
 // where none is set.
-func (v *AgentConnectionsItemDiscordPermissionsItemTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionsItemDiscordPermissionTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
 	var (
 		variant any
 		tag     string
@@ -1117,6 +1200,9 @@ func (v *AgentConnectionsItemDiscordPermissionsItemTarget) MarshalJSONTo(enc *js
 
 	return enc.WriteValue(out)
 }
+
+// AgentConnectionsItemDiscordPermissions defines a model
+type AgentConnectionsItemDiscordPermissions []AgentConnectionsItemDiscordPermission
 
 // AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels defines a model
 type AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels struct {
@@ -1324,19 +1410,16 @@ type AgentConnectionsItemNotion struct {
 	Permissions AgentConnectionsItemNotionPermissions `json:"permissions"`
 }
 
-// AgentConnectionsItemNotionPermissions defines a model
-type AgentConnectionsItemNotionPermissions []AgentConnectionsItemNotionPermissionsItem
-
-// AgentConnectionsItemNotionPermissionsItem defines a model
-type AgentConnectionsItemNotionPermissionsItem struct {
-	Target AgentConnectionsItemNotionPermissionsItemTarget `json:"target"`
+// AgentConnectionsItemNotionPermission defines a model
+type AgentConnectionsItemNotionPermission struct {
+	Target AgentConnectionsItemNotionPermissionTarget `json:"target"`
 	// Content roles ("reader" | "comment_only" | "read_and_write" | "editor") for scoped targets, or search verbs ("allow" | "disallow") for the search targets.
 	Scopes []string `json:"scopes"`
 }
 
-// AgentConnectionsItemNotionPermissionsItemTarget defines a model
-// AgentConnectionsItemNotionPermissionsItemTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemNotionPermissionsItemTarget struct {
+// AgentConnectionsItemNotionPermissionTarget defines a model
+// AgentConnectionsItemNotionPermissionTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionsItemNotionPermissionTarget struct {
 	AgentConnectionsItemNotionPermissionsItemTargetPage                 *AgentConnectionsItemNotionPermissionsItemTargetPage
 	AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty     *AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty
 	AgentConnectionsItemNotionPermissionsItemTargetAgent                *AgentConnectionsItemNotionPermissionsItemTargetAgent
@@ -1348,8 +1431,8 @@ type AgentConnectionsItemNotionPermissionsItemTarget struct {
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member type names the alternative, which then
 // decodes each further member as it is read. With type first, nothing is read twice. Null sets no alternative.
-func (v *AgentConnectionsItemNotionPermissionsItemTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemNotionPermissionsItemTarget{}
+func (v *AgentConnectionsItemNotionPermissionTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionsItemNotionPermissionTarget{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1420,7 +1503,7 @@ func (v *AgentConnectionsItemNotionPermissionsItemTarget) UnmarshalJSONFrom(dec 
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with type first, as decoding wants it, and set to the variant's value, or null
 // where none is set.
-func (v *AgentConnectionsItemNotionPermissionsItemTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionsItemNotionPermissionTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
 	var (
 		variant any
 		tag     string
@@ -1456,6 +1539,9 @@ func (v *AgentConnectionsItemNotionPermissionsItemTarget) MarshalJSONTo(enc *jso
 
 	return enc.WriteValue(out)
 }
+
+// AgentConnectionsItemNotionPermissions defines a model
+type AgentConnectionsItemNotionPermissions []AgentConnectionsItemNotionPermission
 
 // AgentConnectionsItemNotionPermissionsItemTargetAgent defines a model
 type AgentConnectionsItemNotionPermissionsItemTargetAgent struct {
@@ -1585,92 +1671,6 @@ func (v *AgentConnectionsItemNotionPermissionsItemTargetWorkspace) unmarshalJSON
 	return false, nil
 }
 
-// AgentConnectionsItemOneOf defines a model
-type AgentConnectionsItemOneOf struct {
-	// The connector's machine name (e.g. "github", "google_drive").
-	Type AgentConnectionsItemOneOfType `json:"type"`
-	Name string                        `json:"name"`
-	// The provider-side account identifier, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
-	Account     string                               `json:"account"`
-	Permissions AgentConnectionsItemOneOfPermissions `json:"permissions"`
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *AgentConnectionsItemOneOf) unknownEnum() bool {
-	return v.Type != "" && !v.Type.Valid()
-}
-
-// AgentConnectionsItemOneOfPermissions defines a model
-type AgentConnectionsItemOneOfPermissions []AgentConnectionsItemOneOfPermissionsItem
-
-// AgentConnectionsItemOneOfPermissionsItem defines a model
-type AgentConnectionsItemOneOfPermissionsItem struct {
-	Target AgentConnectionsItemOneOfPermissionsItemTarget `json:"target"`
-	// The scopes granted on this target.
-	Scopes []string `json:"scopes"`
-}
-
-// AgentConnectionsItemOneOfPermissionsItemTarget defines a model
-type AgentConnectionsItemOneOfPermissionsItemTarget struct {
-	Type string `json:"type"`
-	ID   string `json:"id"`
-}
-
-// The connector's machine name (e.g. "github", "google_drive").
-type AgentConnectionsItemOneOfType string
-
-const (
-	AgentConnectionsItemOneOfTypeAsana               AgentConnectionsItemOneOfType = "asana"
-	AgentConnectionsItemOneOfTypeBox                 AgentConnectionsItemOneOfType = "box"
-	AgentConnectionsItemOneOfTypeCalendar            AgentConnectionsItemOneOfType = "calendar"
-	AgentConnectionsItemOneOfTypeComputer            AgentConnectionsItemOneOfType = "computer"
-	AgentConnectionsItemOneOfTypeConfluence          AgentConnectionsItemOneOfType = "confluence"
-	AgentConnectionsItemOneOfTypeCursor              AgentConnectionsItemOneOfType = "cursor"
-	AgentConnectionsItemOneOfTypeFeedback            AgentConnectionsItemOneOfType = "feedback"
-	AgentConnectionsItemOneOfTypeFiles               AgentConnectionsItemOneOfType = "files"
-	AgentConnectionsItemOneOfTypeFs                  AgentConnectionsItemOneOfType = "fs"
-	AgentConnectionsItemOneOfTypeGithub              AgentConnectionsItemOneOfType = "github"
-	AgentConnectionsItemOneOfTypeGmail               AgentConnectionsItemOneOfType = "gmail"
-	AgentConnectionsItemOneOfTypeGoogleCalendar      AgentConnectionsItemOneOfType = "google_calendar"
-	AgentConnectionsItemOneOfTypeGoogleDrive         AgentConnectionsItemOneOfType = "google_drive"
-	AgentConnectionsItemOneOfTypeGoogleDriveOauth    AgentConnectionsItemOneOfType = "google_drive_oauth"
-	AgentConnectionsItemOneOfTypeGtm                 AgentConnectionsItemOneOfType = "gtm"
-	AgentConnectionsItemOneOfTypeHelpdocs            AgentConnectionsItemOneOfType = "helpdocs"
-	AgentConnectionsItemOneOfTypeImages              AgentConnectionsItemOneOfType = "images"
-	AgentConnectionsItemOneOfTypeJira                AgentConnectionsItemOneOfType = "jira"
-	AgentConnectionsItemOneOfTypeLinear              AgentConnectionsItemOneOfType = "linear"
-	AgentConnectionsItemOneOfTypeMail                AgentConnectionsItemOneOfType = "mail"
-	AgentConnectionsItemOneOfTypeMarketplace         AgentConnectionsItemOneOfType = "marketplace"
-	AgentConnectionsItemOneOfTypeMemory              AgentConnectionsItemOneOfType = "memory"
-	AgentConnectionsItemOneOfTypeMicrosoftTeams      AgentConnectionsItemOneOfType = "microsoft_teams"
-	AgentConnectionsItemOneOfTypeMicrosoftTeamsOauth AgentConnectionsItemOneOfType = "microsoft_teams_oauth"
-	AgentConnectionsItemOneOfTypeOutlook             AgentConnectionsItemOneOfType = "outlook"
-	AgentConnectionsItemOneOfTypeSalesforce          AgentConnectionsItemOneOfType = "salesforce"
-	AgentConnectionsItemOneOfTypeSearch              AgentConnectionsItemOneOfType = "search"
-	AgentConnectionsItemOneOfTypeSecurity            AgentConnectionsItemOneOfType = "security"
-	AgentConnectionsItemOneOfTypeSharepoint          AgentConnectionsItemOneOfType = "sharepoint"
-	AgentConnectionsItemOneOfTypeSharepointOauth     AgentConnectionsItemOneOfType = "sharepoint_oauth"
-	AgentConnectionsItemOneOfTypeShopify             AgentConnectionsItemOneOfType = "shopify"
-	AgentConnectionsItemOneOfTypeSkills              AgentConnectionsItemOneOfType = "skills"
-	AgentConnectionsItemOneOfTypeSystem              AgentConnectionsItemOneOfType = "system"
-	AgentConnectionsItemOneOfTypeTest                AgentConnectionsItemOneOfType = "test"
-	AgentConnectionsItemOneOfTypeWeb                 AgentConnectionsItemOneOfType = "web"
-	AgentConnectionsItemOneOfTypeWebhooks            AgentConnectionsItemOneOfType = "webhooks"
-	AgentConnectionsItemOneOfTypeWorker              AgentConnectionsItemOneOfType = "worker"
-	AgentConnectionsItemOneOfTypeWorkers             AgentConnectionsItemOneOfType = "workers"
-)
-
-// Valid indicates whether the value is a known member of the AgentConnectionsItemOneOfType enum.
-func (e AgentConnectionsItemOneOfType) Valid() bool {
-	switch e {
-	case AgentConnectionsItemOneOfTypeAsana, AgentConnectionsItemOneOfTypeBox, AgentConnectionsItemOneOfTypeCalendar, AgentConnectionsItemOneOfTypeComputer, AgentConnectionsItemOneOfTypeConfluence, AgentConnectionsItemOneOfTypeCursor, AgentConnectionsItemOneOfTypeFeedback, AgentConnectionsItemOneOfTypeFiles, AgentConnectionsItemOneOfTypeFs, AgentConnectionsItemOneOfTypeGithub, AgentConnectionsItemOneOfTypeGmail, AgentConnectionsItemOneOfTypeGoogleCalendar, AgentConnectionsItemOneOfTypeGoogleDrive, AgentConnectionsItemOneOfTypeGoogleDriveOauth, AgentConnectionsItemOneOfTypeGtm, AgentConnectionsItemOneOfTypeHelpdocs, AgentConnectionsItemOneOfTypeImages, AgentConnectionsItemOneOfTypeJira, AgentConnectionsItemOneOfTypeLinear, AgentConnectionsItemOneOfTypeMail, AgentConnectionsItemOneOfTypeMarketplace, AgentConnectionsItemOneOfTypeMemory, AgentConnectionsItemOneOfTypeMicrosoftTeams, AgentConnectionsItemOneOfTypeMicrosoftTeamsOauth, AgentConnectionsItemOneOfTypeOutlook, AgentConnectionsItemOneOfTypeSalesforce, AgentConnectionsItemOneOfTypeSearch, AgentConnectionsItemOneOfTypeSecurity, AgentConnectionsItemOneOfTypeSharepoint, AgentConnectionsItemOneOfTypeSharepointOauth, AgentConnectionsItemOneOfTypeShopify, AgentConnectionsItemOneOfTypeSkills, AgentConnectionsItemOneOfTypeSystem, AgentConnectionsItemOneOfTypeTest, AgentConnectionsItemOneOfTypeWeb, AgentConnectionsItemOneOfTypeWebhooks, AgentConnectionsItemOneOfTypeWorker, AgentConnectionsItemOneOfTypeWorkers:
-		return true
-	default:
-		return false
-	}
-}
-
 // AgentConnectionsItemSlack defines a model
 type AgentConnectionsItemSlack struct {
 	// Always `slack`
@@ -1756,19 +1756,16 @@ type AgentConnectionsItemSlackAccountSlackWorkspace struct {
 	TeamID string `json:"team_id"`
 }
 
-// AgentConnectionsItemSlackPermissions defines a model
-type AgentConnectionsItemSlackPermissions []AgentConnectionsItemSlackPermissionsItem
-
-// AgentConnectionsItemSlackPermissionsItem defines a model
-type AgentConnectionsItemSlackPermissionsItem struct {
-	Target AgentConnectionsItemSlackPermissionsItemTarget `json:"target"`
+// AgentConnectionsItemSlackPermission defines a model
+type AgentConnectionsItemSlackPermission struct {
+	Target AgentConnectionsItemSlackPermissionTarget `json:"target"`
 	// Slack verbs granted on this target ("read" | "write" | "reply_in_thread" | "react").
 	Scopes []string `json:"scopes"`
 }
 
-// AgentConnectionsItemSlackPermissionsItemTarget defines a model
-// AgentConnectionsItemSlackPermissionsItemTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemSlackPermissionsItemTarget struct {
+// AgentConnectionsItemSlackPermissionTarget defines a model
+// AgentConnectionsItemSlackPermissionTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionsItemSlackPermissionTarget struct {
 	AgentConnectionsItemSlackPermissionsItemTargetSlackChannel           *AgentConnectionsItemSlackPermissionsItemTargetSlackChannel
 	AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels *AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels
 	AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels       *AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels
@@ -1776,8 +1773,8 @@ type AgentConnectionsItemSlackPermissionsItemTarget struct {
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member type names the alternative, which then
 // decodes each further member as it is read. With type first, nothing is read twice. Null sets no alternative.
-func (v *AgentConnectionsItemSlackPermissionsItemTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemSlackPermissionsItemTarget{}
+func (v *AgentConnectionsItemSlackPermissionTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionsItemSlackPermissionTarget{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1820,7 +1817,7 @@ func (v *AgentConnectionsItemSlackPermissionsItemTarget) UnmarshalJSONFrom(dec *
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with type first, as decoding wants it, and set to the variant's value, or null
 // where none is set.
-func (v *AgentConnectionsItemSlackPermissionsItemTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionsItemSlackPermissionTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
 	var (
 		variant any
 		tag     string
@@ -1848,6 +1845,9 @@ func (v *AgentConnectionsItemSlackPermissionsItemTarget) MarshalJSONTo(enc *json
 
 	return enc.WriteValue(out)
 }
+
+// AgentConnectionsItemSlackPermissions defines a model
+type AgentConnectionsItemSlackPermissions []AgentConnectionsItemSlackPermission
 
 // AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels defines a model
 type AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels struct {
@@ -2445,11 +2445,11 @@ type AgentList struct {
 	// Always `list`
 	Object string `json:"object"`
 	// Always `agent`
-	Type       string                `json:"type"`
-	Results    AgentListResultsItems `json:"results"`
-	HasMore    bool                  `json:"has_more"`
-	NextCursor string                `json:"next_cursor"`
-	RequestID  uuid.UUID             `json:"request_id,omitzero"`
+	Type       string           `json:"type"`
+	Results    AgentListResults `json:"results"`
+	HasMore    bool             `json:"has_more"`
+	NextCursor string           `json:"next_cursor"`
+	RequestID  uuid.UUID        `json:"request_id,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -2458,16 +2458,16 @@ func (v *AgentList) unknownEnum() bool {
 	return v.Results.unknownEnum()
 }
 
-// AgentListResultsItem defines a model
-// AgentListResultsItem is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentListResultsItem struct {
+// AgentListResult defines a model
+// AgentListResult is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentListResult struct {
 	CustomAgent   *CustomAgent
 	NotionAIAgent *NotionAIAgent
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *AgentListResultsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentListResultsItem{}
+func (v *AgentListResult) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentListResult{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -2527,7 +2527,7 @@ func (v *AgentListResultsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
 // where none is set.
-func (v *AgentListResultsItem) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentListResult) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
 	case v.CustomAgent != nil:
 		return json.MarshalEncode(enc, v.CustomAgent, jsonOptsTo(enc))
@@ -2540,18 +2540,18 @@ func (v *AgentListResultsItem) MarshalJSONTo(enc *jsontext.Encoder) error {
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v *AgentListResultsItem) unknownEnum() bool {
+func (v *AgentListResult) unknownEnum() bool {
 	return v.CustomAgent != nil && v.CustomAgent.unknownEnum() ||
 		v.NotionAIAgent != nil && v.NotionAIAgent.unknownEnum()
 }
 
-// AgentListResultsItems defines a model
-type AgentListResultsItems []AgentListResultsItem
+// AgentListResults defines a model
+type AgentListResults []AgentListResult
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v AgentListResultsItems) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x AgentListResultsItem) bool { return x.unknownEnum() })
+func (v AgentListResults) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x AgentListResult) bool { return x.unknownEnum() })
 }
 
 // AgentModel defines a model
@@ -2693,23 +2693,20 @@ type AgentStatusUpdate struct {
 	Status UpdateAgentStatus `json:"status"`
 }
 
-// AgentTriggers defines a model
-type AgentTriggers []AgentTriggersItem
-
-// AgentTriggersItem defines a model
-type AgentTriggersItem struct {
+// AgentTrigger defines a model
+type AgentTrigger struct {
 	// Machine trigger type (e.g. "notion.agent.mentioned", "recurrence", "slack.reaction.added").
 	Type string `json:"type"`
 	// Whether this trigger is currently enabled.
 	Enabled bool `json:"enabled"`
 	// Structured recurrence cadence. Present only for recurrence triggers.
-	Schedule AgentTriggersItemSchedule `json:"schedule,omitzero"`
+	Schedule AgentTriggerSchedule `json:"schedule,omitzero"`
 	// Remaining per-type trigger configuration (e.g. watched channel ids, reaction config), keys in snake_case. Present only when the trigger carries such state.
 	Config *struct{} `json:"config,omitzero"`
 }
 
 // Structured recurrence cadence. Present only for recurrence triggers.
-type AgentTriggersItemSchedule struct {
+type AgentTriggerSchedule struct {
 	// Base cadence unit ("hour" | "day" | "week" | "month" | "year").
 	Frequency string `json:"frequency"`
 	// Multiplier on the frequency (e.g. every 2 weeks).
@@ -2729,20 +2726,20 @@ type AgentTriggersItemSchedule struct {
 	// ISO 8601 timestamp the schedule starts from.
 	StartDate string `json:"start_date,omitzero"`
 	// When the schedule stops, when it is bounded.
-	End AgentTriggersItemScheduleEnd `json:"end,omitzero"`
+	End AgentTriggerScheduleEnd `json:"end,omitzero"`
 }
 
 // When the schedule stops, when it is bounded.
-// AgentTriggersItemScheduleEnd is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentTriggersItemScheduleEnd struct {
+// AgentTriggerScheduleEnd is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentTriggerScheduleEnd struct {
 	AgentTriggersItemScheduleEndDate  *AgentTriggersItemScheduleEndDate
 	AgentTriggersItemScheduleEndCount *AgentTriggersItemScheduleEndCount
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member type names the alternative, which then
 // decodes each further member as it is read. With type first, nothing is read twice. Null sets no alternative.
-func (v *AgentTriggersItemScheduleEnd) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentTriggersItemScheduleEnd{}
+func (v *AgentTriggerScheduleEnd) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentTriggerScheduleEnd{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -2778,7 +2775,7 @@ func (v *AgentTriggersItemScheduleEnd) UnmarshalJSONFrom(dec *jsontext.Decoder) 
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with type first, as decoding wants it, and set to the variant's value, or null
 // where none is set.
-func (v *AgentTriggersItemScheduleEnd) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentTriggerScheduleEnd) MarshalJSONTo(enc *jsontext.Encoder) error {
 	var (
 		variant any
 		tag     string
@@ -2804,6 +2801,9 @@ func (v *AgentTriggersItemScheduleEnd) MarshalJSONTo(enc *jsontext.Encoder) erro
 
 	return enc.WriteValue(out)
 }
+
+// AgentTriggers defines a model
+type AgentTriggers []AgentTrigger
 
 // AgentTriggersItemScheduleEndCount defines a model
 type AgentTriggersItemScheduleEndCount struct {
@@ -5833,47 +5833,47 @@ func (v *Comment) unknownEnum() bool {
 		v.Attachments.unknownEnum()
 }
 
-// Any file attachments associated with the comment.
-type CommentAttachments []CommentAttachmentsItem
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v CommentAttachments) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x CommentAttachmentsItem) bool { return x.unknownEnum() })
-}
-
-// CommentAttachmentsItem defines a model
-type CommentAttachmentsItem struct {
+// CommentAttachment defines a model
+type CommentAttachment struct {
 	// One of: `audio`, `image`, `pdf`, `productivity`, `video`
-	Category CommentAttachmentsItemCategory `json:"category"`
-	File     InternalFileResponse           `json:"file"`
+	Category CommentAttachmentCategory `json:"category"`
+	File     InternalFileResponse      `json:"file"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v *CommentAttachmentsItem) unknownEnum() bool {
+func (v *CommentAttachment) unknownEnum() bool {
 	return v.Category != "" && !v.Category.Valid()
 }
 
 // One of: `audio`, `image`, `pdf`, `productivity`, `video`
-type CommentAttachmentsItemCategory string
+type CommentAttachmentCategory string
 
 const (
-	CommentAttachmentsItemCategoryAudio        CommentAttachmentsItemCategory = "audio"
-	CommentAttachmentsItemCategoryImage        CommentAttachmentsItemCategory = "image"
-	CommentAttachmentsItemCategoryPdf          CommentAttachmentsItemCategory = "pdf"
-	CommentAttachmentsItemCategoryProductivity CommentAttachmentsItemCategory = "productivity"
-	CommentAttachmentsItemCategoryVideo        CommentAttachmentsItemCategory = "video"
+	CommentAttachmentCategoryAudio        CommentAttachmentCategory = "audio"
+	CommentAttachmentCategoryImage        CommentAttachmentCategory = "image"
+	CommentAttachmentCategoryPdf          CommentAttachmentCategory = "pdf"
+	CommentAttachmentCategoryProductivity CommentAttachmentCategory = "productivity"
+	CommentAttachmentCategoryVideo        CommentAttachmentCategory = "video"
 )
 
-// Valid indicates whether the value is a known member of the CommentAttachmentsItemCategory enum.
-func (e CommentAttachmentsItemCategory) Valid() bool {
+// Valid indicates whether the value is a known member of the CommentAttachmentCategory enum.
+func (e CommentAttachmentCategory) Valid() bool {
 	switch e {
-	case CommentAttachmentsItemCategoryAudio, CommentAttachmentsItemCategoryImage, CommentAttachmentsItemCategoryPdf, CommentAttachmentsItemCategoryProductivity, CommentAttachmentsItemCategoryVideo:
+	case CommentAttachmentCategoryAudio, CommentAttachmentCategoryImage, CommentAttachmentCategoryPdf, CommentAttachmentCategoryProductivity, CommentAttachmentCategoryVideo:
 		return true
 	default:
 		return false
 	}
+}
+
+// Any file attachments associated with the comment.
+type CommentAttachments []CommentAttachment
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v CommentAttachments) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x CommentAttachment) bool { return x.unknownEnum() })
 }
 
 // CommentCreatedWebhookPayload defines a model
@@ -6296,11 +6296,8 @@ func (v *ContentPositionSchema) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return json.MarshalEncode(enc, (*plain)(&out), jsonOptsTo(enc))
 }
 
-// An array of search-and-replace operations, each with old_str (content to find) and new_str (replacement content). Operations that match are applied, and each one that matches nothing is reported in "warnings". The call fails only when no operation that changes content matches.
-type ContentUpdates []ContentUpdatesItem
-
-// ContentUpdatesItem defines a model
-type ContentUpdatesItem struct {
+// ContentUpdate defines a model
+type ContentUpdate struct {
 	// The existing content string to find and replace. Must exactly match the page content.
 	OldStr string `json:"old_str"`
 	// The new content string to replace old_str with.
@@ -6308,6 +6305,9 @@ type ContentUpdatesItem struct {
 	// If true, replaces all occurrences of old_str. If false (default), the operation fails if there are multiple matches.
 	ReplaceAllMatches *bool `json:"replace_all_matches,omitzero"`
 }
+
+// An array of search-and-replace operations, each with old_str (content to find) and new_str (replacement content). Operations that match are applied, and each one that matches nothing is reported in "warnings". The call fails only when no operation that changes content matches.
+type ContentUpdates []ContentUpdate
 
 // ContentWithExpression defines a model
 type ContentWithExpression struct {
@@ -6791,16 +6791,16 @@ func (v *CreateACommentAllOfOneOfParent) MarshalJSONTo(enc *jsontext.Encoder) er
 	return json.MarshalEncode(enc, (*plain)(&out), jsonOptsTo(enc))
 }
 
-// An array of files to attach to the comment. Maximum of 3 allowed.
-type CreateACommentAttachments []CreateACommentAttachmentsItem
-
-// CreateACommentAttachmentsItem defines a model
-type CreateACommentAttachmentsItem struct {
+// CreateACommentAttachment defines a model
+type CreateACommentAttachment struct {
 	// ID of a FileUpload object that has the status `uploaded`.
 	FileUploadID string `json:"file_upload_id"`
 	// Always `file_upload`
 	Type string `json:"type,omitzero"`
 }
+
+// An array of files to attach to the comment. Maximum of 3 allowed.
+type CreateACommentAttachments []CreateACommentAttachment
 
 // Display name for the comment.
 type CreateACommentDisplayName struct {
@@ -8005,7 +8005,7 @@ type CustomAgent struct {
 	// The model selection: automatic, or pinned to a public model ID.
 	Model AgentModel `json:"model"`
 	// Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.
-	Connections UpdateAgentConnectionsItems `json:"connections"`
+	Connections UpdateAgentConnections `json:"connections"`
 	// "active" when the agent can run; "disabled" when it is paused (see pause_reason); "deleted" when it has been removed.
 	Status AgentStatus `json:"status"`
 	// Why the agent is paused when status is "disabled" (e.g. "credit_limit", "disabled_from_workspace_settings"); null when active.
@@ -8125,16 +8125,16 @@ type CustomBlockDefinitionBindings struct {
 	Pages CustomBlockDefinitionBindingsPages `json:"pages,omitzero"`
 }
 
-// Resolved page bindings set on the definition.
-type CustomBlockDefinitionBindingsPages []CustomBlockDefinitionBindingsPagesItem
-
-// CustomBlockDefinitionBindingsPagesItem defines a model
-type CustomBlockDefinitionBindingsPagesItem struct {
+// CustomBlockDefinitionBindingsPage defines a model
+type CustomBlockDefinitionBindingsPage struct {
 	// Manifest page key.
 	Key string `json:"key"`
 	// UUID of the bound page.
 	PageID ID `json:"page_id"`
 }
+
+// Resolved page bindings set on the definition.
+type CustomBlockDefinitionBindingsPages []CustomBlockDefinitionBindingsPage
 
 // CustomBlockDefinitionObjectDataSources defines a model
 type CustomBlockDefinitionObjectDataSources []CustomBlockDataSource
@@ -8273,67 +8273,12 @@ type DashboardWidgetResponses []DashboardWidget
 
 // DataSource defines a model
 type DataSource struct {
-	// The data source object type name.
-	Object string `json:"object"`
-	// The ID of the data source.
-	ID ID `json:"id"`
-	// The title of the data source.
-	Title RichTexts `json:"title"`
-	// The description of the data source.
-	Description RichTexts `json:"description"`
-	// The parent of the data source.
-	Parent ParentOfDataSourceResponse `json:"parent"`
-	// The parent of the data source's containing database. This is typically a page, block, or workspace, but can be another database in the case of wikis.
-	DatabaseParent ParentOfDatabase `json:"database_parent"`
-	// Whether the data source is inline.
-	IsInline bool `json:"is_inline"`
-	// The type of typed database this data source belongs to, or `null` for a regular data source.
-	DatabaseType DatabaseType `json:"database_type"`
-	// Whether the data source is in the trash.
-	InTrash bool `json:"in_trash"`
-	// The time when the data source was created.
-	CreatedTime time.Time `json:"created_time"`
-	// The time when the data source was last edited.
-	LastEditedTime time.Time `json:"last_edited_time"`
-	// The user who created the data source.
-	CreatedBy PartialUser `json:"created_by"`
-	// The user who last edited the data source.
-	LastEditedBy PartialUser `json:"last_edited_by"`
-	// The properties schema of the data source.
-	Properties map[string]PropertyConfig `json:"properties"`
-	// The icon of the data source.
-	Icon PageIconResponse `json:"icon"`
-	// The cover of the data source.
-	Cover PageCoverResponse `json:"cover"`
-	// The URL of the data source.
-	URL string `json:"url"`
-	// The public URL of the data source if it is publicly accessible.
-	PublicURL string `json:"public_url"`
-	// Sync identity and available health, included when listing or retrieving data sources.
-	SyncMetadata *SyncMetadata `json:"sync_metadata,omitzero"`
-	RequestID    uuid.UUID     `json:"request_id,omitzero"`
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *DataSource) unknownEnum() bool {
-	return v.Title.unknownEnum() ||
-		v.Description.unknownEnum() ||
-		v.Parent.unknownEnum() ||
-		v.DatabaseParent.unknownEnum() ||
-		v.DatabaseType != "" && !v.DatabaseType.Valid() ||
-		func() bool {
-			for _, x := range v.Properties {
-				if x.unknownEnum() {
-					return true
-				}
-			}
-
-			return false
-		}() ||
-		v.Icon.unknownEnum() ||
-		v.Cover.unknownEnum() ||
-		v.SyncMetadata != nil && v.SyncMetadata.unknownEnum()
+	// Manifest data source key from `worker.customBlock(...)`.
+	Key string `json:"key"`
+	// UUID of the Notion data source to bind the key to.
+	DataSourceID ID `json:"data_source_id"`
+	// Map of manifest property keys to collection property IDs.
+	PropertyIDsByKey map[string]string `json:"property_ids_by_key,omitzero"`
 }
 
 // DataSourceContentUpdatedWebhookPayload defines a model
@@ -8380,11 +8325,76 @@ type DataSourceMovedWebhookPayload struct {
 	Data PageMovedWebhookPayloadData `json:"data"`
 }
 
+// DataSourceObject defines a model
+type DataSourceObject struct {
+	// The data source object type name.
+	Object string `json:"object"`
+	// The ID of the data source.
+	ID ID `json:"id"`
+	// The title of the data source.
+	Title RichTexts `json:"title"`
+	// The description of the data source.
+	Description RichTexts `json:"description"`
+	// The parent of the data source.
+	Parent ParentOfDataSourceResponse `json:"parent"`
+	// The parent of the data source's containing database. This is typically a page, block, or workspace, but can be another database in the case of wikis.
+	DatabaseParent ParentOfDatabase `json:"database_parent"`
+	// Whether the data source is inline.
+	IsInline bool `json:"is_inline"`
+	// The type of typed database this data source belongs to, or `null` for a regular data source.
+	DatabaseType DatabaseType `json:"database_type"`
+	// Whether the data source is in the trash.
+	InTrash bool `json:"in_trash"`
+	// The time when the data source was created.
+	CreatedTime time.Time `json:"created_time"`
+	// The time when the data source was last edited.
+	LastEditedTime time.Time `json:"last_edited_time"`
+	// The user who created the data source.
+	CreatedBy PartialUser `json:"created_by"`
+	// The user who last edited the data source.
+	LastEditedBy PartialUser `json:"last_edited_by"`
+	// The properties schema of the data source.
+	Properties map[string]PropertyConfig `json:"properties"`
+	// The icon of the data source.
+	Icon PageIconResponse `json:"icon"`
+	// The cover of the data source.
+	Cover PageCoverResponse `json:"cover"`
+	// The URL of the data source.
+	URL string `json:"url"`
+	// The public URL of the data source if it is publicly accessible.
+	PublicURL string `json:"public_url"`
+	// Sync identity and available health, included when listing or retrieving data sources.
+	SyncMetadata *SyncMetadata `json:"sync_metadata,omitzero"`
+	RequestID    uuid.UUID     `json:"request_id,omitzero"`
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *DataSourceObject) unknownEnum() bool {
+	return v.Title.unknownEnum() ||
+		v.Description.unknownEnum() ||
+		v.Parent.unknownEnum() ||
+		v.DatabaseParent.unknownEnum() ||
+		v.DatabaseType != "" && !v.DatabaseType.Valid() ||
+		func() bool {
+			for _, x := range v.Properties {
+				if x.unknownEnum() {
+					return true
+				}
+			}
+
+			return false
+		}() ||
+		v.Icon.unknownEnum() ||
+		v.Cover.unknownEnum() ||
+		v.SyncMetadata != nil && v.SyncMetadata.unknownEnum()
+}
+
 // DataSourceOrPartial defines a model
 // DataSourceOrPartial is an untagged anyOf union: at least one field is set after unmarshaling.
 type DataSourceOrPartial struct {
 	PartialDataSource *PartialDataSource
-	DataSource        *DataSource
+	DataSourceObject  *DataSourceObject
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -8421,9 +8431,9 @@ func (v *DataSourceOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"cover", "created_by", "created_time", "database_parent", "database_type", "description", "icon", "id", "in_trash", "is_inline", "last_edited_by", "last_edited_time", "object", "parent", "properties", "public_url", "title", "url"}, map[string]bool{"cover": true, "database_type": true, "icon": true, "public_url": true}, map[string]string{"object": "\"data_source\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv DataSource
+			var vv DataSourceObject
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DataSource = &vv
+				v.DataSourceObject = &vv
 				matched++
 			}
 		}
@@ -8442,8 +8452,8 @@ func (v *DataSourceOrPartial) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
 	case v.PartialDataSource != nil:
 		return json.MarshalEncode(enc, v.PartialDataSource, jsonOptsTo(enc))
-	case v.DataSource != nil:
-		return json.MarshalEncode(enc, v.DataSource, jsonOptsTo(enc))
+	case v.DataSourceObject != nil:
+		return json.MarshalEncode(enc, v.DataSourceObject, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
@@ -8453,7 +8463,7 @@ func (v *DataSourceOrPartial) MarshalJSONTo(enc *jsontext.Encoder) error {
 // records.
 func (v *DataSourceOrPartial) unknownEnum() bool {
 	return v.PartialDataSource != nil && v.PartialDataSource.unknownEnum() ||
-		v.DataSource != nil && v.DataSource.unknownEnum()
+		v.DataSourceObject != nil && v.DataSourceObject.unknownEnum()
 }
 
 // DataSourceParent defines a model
@@ -8501,6 +8511,28 @@ type DataSourceSchemaUpdatedWebhookPayload struct {
 	// Additional event-specific data.
 	Data DatabaseSchemaUpdatedWebhookPayloadData `json:"data"`
 }
+
+// DataSourceTemplates defines a model
+type DataSourceTemplates struct {
+	// Array of templates available in this data source.
+	Templates DataSourceTemplatesTemplates `json:"templates"`
+	// Whether there are more templates available beyond this page.
+	HasMore    bool `json:"has_more"`
+	NextCursor ID   `json:"next_cursor"`
+}
+
+// DataSourceTemplatesTemplate defines a model
+type DataSourceTemplatesTemplate struct {
+	// ID of the template page.
+	ID ID `json:"id"`
+	// Name of the template.
+	Name string `json:"name"`
+	// Whether this template is the default template for the data source.
+	IsDefault bool `json:"is_default"`
+}
+
+// Array of templates available in this data source.
+type DataSourceTemplatesTemplates []DataSourceTemplatesTemplate
 
 // DataSourceUndeletedWebhookPayload defines a model
 type DataSourceUndeletedWebhookPayload struct {
@@ -8656,17 +8688,7 @@ type DataSourceViewReference struct {
 type DataSourceViewReferenceResponses []DataSourceViewReference
 
 // Resolved data source bindings to set on the definition, replacing any prior bindings. Omit to preserve data source bindings.
-type DataSources []DataSourcesItem
-
-// DataSourcesItem defines a model
-type DataSourcesItem struct {
-	// Manifest data source key from `worker.customBlock(...)`.
-	Key string `json:"key"`
-	// UUID of the Notion data source to bind the key to.
-	DataSourceID ID `json:"data_source_id"`
-	// Map of manifest property keys to collection property IDs.
-	PropertyIDsByKey map[string]string `json:"property_ids_by_key,omitzero"`
-}
+type DataSources []DataSource
 
 // Database defines a model
 type Database struct {
@@ -12233,25 +12255,6 @@ func (v *GalleryViewConfigResponse) unknownEnum() bool {
 		v.CardLayout != "" && !v.CardLayout.Valid()
 }
 
-// GetPluginDirectoryOk defines a model
-type GetPluginDirectoryOk struct {
-	ID string `json:"id"`
-	// Opaque version identifier for the plugin directory. Compare this value for equality to determine whether the directory has changed. This matches the version_id in the corresponding plugin summary.
-	VersionID string `json:"version_id"`
-	// Temporary signed URL for downloading the plugin directory as a gzipped tar archive.
-	URL string `json:"url"`
-}
-
-// GetSkillDirectoryOk defines a model
-type GetSkillDirectoryOk struct {
-	// Identifier for the skill page.
-	ID uuid.UUID `json:"id"`
-	// Stable content version for the generated skill directory.
-	VersionID string `json:"version_id"`
-	// Temporary signed URL for downloading the skill directory archive.
-	URL string `json:"url"`
-}
-
 // GridLines defines a model
 type GridLines string
 
@@ -13539,28 +13542,6 @@ func (v *LinkToPageRequest) MarshalJSONTo(enc *jsontext.Encoder) error {
 	}
 
 	return json.MarshalEncode(enc, (*plain)(&out), jsonOptsTo(enc))
-}
-
-// ListDataSourceTemplatesOk defines a model
-type ListDataSourceTemplatesOk struct {
-	// Array of templates available in this data source.
-	Templates ListDataSourceTemplatesOkTemplates `json:"templates"`
-	// Whether there are more templates available beyond this page.
-	HasMore    bool `json:"has_more"`
-	NextCursor ID   `json:"next_cursor"`
-}
-
-// Array of templates available in this data source.
-type ListDataSourceTemplatesOkTemplates []ListDataSourceTemplatesOkTemplatesItem
-
-// ListDataSourceTemplatesOkTemplatesItem defines a model
-type ListDataSourceTemplatesOkTemplatesItem struct {
-	// ID of the template page.
-	ID ID `json:"id"`
-	// Name of the template.
-	Name string `json:"name"`
-	// Whether this template is the default template for the data source.
-	IsDefault bool `json:"is_default"`
 }
 
 // ListViewConfig defines a model
@@ -15155,7 +15136,7 @@ type NotionAIAgent struct {
 	Icon               NotionAIAgentIcon `json:"icon"`
 	Model              AgentModel        `json:"model"`
 	// Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.
-	Connections UpdateAgentConnectionsItems `json:"connections"`
+	Connections UpdateAgentConnections `json:"connections"`
 	// Always `active`
 	Status         string        `json:"status"`
 	PauseReason    *struct{}     `json:"pause_reason"`
@@ -16333,16 +16314,16 @@ type PageMarkdownComment struct {
 	Markdown string `json:"markdown"`
 }
 
-// Content warnings from a synchronous update. Returned only when there is at least one warning.
-type PageMarkdownWarnings []PageMarkdownWarningsItem
-
-// PageMarkdownWarningsItem defines a model
-type PageMarkdownWarningsItem struct {
+// PageMarkdownWarning defines a model
+type PageMarkdownWarning struct {
 	// The warning category, for example `unsupported_tag` or `no_match`.
 	Code string `json:"code"`
 	// What the request changed, ignored, or could not match.
 	Message string `json:"message"`
 }
+
+// Content warnings from a synchronous update. Returned only when there is at least one warning.
+type PageMarkdownWarnings []PageMarkdownWarning
 
 // PageMovedWebhookPayload defines a model
 type PageMovedWebhookPayload struct {
@@ -16669,7 +16650,7 @@ type PagePropertiesValue struct {
 	Date         *Date                               `json:"date,omitzero"`
 	Checkbox     *bool                               `json:"checkbox,omitzero"`
 	Relation     RelationItemPropertyValueResponses  `json:"relation,omitzero"`
-	Files        PagePropertiesValueFilesItems       `json:"files,omitzero"`
+	Files        PagePropertiesValueFilesFiles       `json:"files,omitzero"`
 	Status       *OptionRef                          `json:"status,omitzero"`
 	Place        *Place                              `json:"place,omitzero"`
 	Verification *VerificationValue                  `json:"verification,omitzero"`
@@ -16833,39 +16814,39 @@ func (v *PagePropertiesValue) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return json.MarshalEncode(enc, (*plain)(&out), jsonOptsTo(enc))
 }
 
-// PagePropertiesValueFilesItem defines a model
-type PagePropertiesValueFilesItem struct {
+// PagePropertiesValueFilesFile defines a model
+type PagePropertiesValueFilesFile struct {
 	Name       String                           `json:"name,omitzero"`
-	Type       PagePropertiesValueFilesItemType `json:"type,omitzero"`
+	Type       PagePropertiesValueFilesFileType `json:"type,omitzero"`
 	File       *InternalFile                    `json:"file,omitzero"`
 	External   *ExternalFile                    `json:"external,omitzero"`
 	FileUpload *FileUploadID                    `json:"file_upload,omitzero"`
 }
 
-// PagePropertiesValueFilesItemType is a value of PagePropertiesValueFilesItem's type, naming the members it holds.
-type PagePropertiesValueFilesItemType string
+// PagePropertiesValueFilesFileType is a value of PagePropertiesValueFilesFile's type, naming the members it holds.
+type PagePropertiesValueFilesFileType string
 
 const (
-	PagePropertiesValueFilesItemTypeFile       PagePropertiesValueFilesItemType = "file"
-	PagePropertiesValueFilesItemTypeExternal   PagePropertiesValueFilesItemType = "external"
-	PagePropertiesValueFilesItemTypeFileUpload PagePropertiesValueFilesItemType = "file_upload"
+	PagePropertiesValueFilesFileTypeFile       PagePropertiesValueFilesFileType = "file"
+	PagePropertiesValueFilesFileTypeExternal   PagePropertiesValueFilesFileType = "external"
+	PagePropertiesValueFilesFileTypeFileUpload PagePropertiesValueFilesFileType = "file_upload"
 )
 
-// Valid indicates whether the value is a known member of the PagePropertiesValueFilesItemType enum.
-func (e PagePropertiesValueFilesItemType) Valid() bool {
-	_, ok := tagsOfPagePropertiesValueFilesItem[string(e)]
+// Valid indicates whether the value is a known member of the PagePropertiesValueFilesFileType enum.
+func (e PagePropertiesValueFilesFileType) Valid() bool {
+	_, ok := tagsOfPagePropertiesValueFilesFile[string(e)]
 	return ok
 }
 
-// tagsOfPagePropertiesValueFilesItem holds, for each value of type, the members of its alternative's own, each with how it is needed.
-var tagsOfPagePropertiesValueFilesItem = map[string]map[string]union.TagNeed{
+// tagsOfPagePropertiesValueFilesFile holds, for each value of type, the members of its alternative's own, each with how it is needed.
+var tagsOfPagePropertiesValueFilesFile = map[string]map[string]union.TagNeed{
 	"file":        {"file": union.TagRequired},
 	"external":    {"external": union.TagRequired},
 	"file_upload": {"file_upload": union.TagRequired},
 }
 
 // taggedMembers returns those of the members of an alternative's own that are set.
-func (v *PagePropertiesValueFilesItem) taggedMembers() []string {
+func (v *PagePropertiesValueFilesFile) taggedMembers() []string {
 	var set []string
 	if v.File != nil {
 		set = append(set, "file")
@@ -16882,10 +16863,10 @@ func (v *PagePropertiesValueFilesItem) taggedMembers() []string {
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. It decodes the members, then checks that of those of an
 // alternative's own, only those of the one type names are set. Null sets no alternative.
-func (v *PagePropertiesValueFilesItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	type plain PagePropertiesValueFilesItem
+func (v *PagePropertiesValueFilesFile) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	type plain PagePropertiesValueFilesFile
 
-	*v = PagePropertiesValueFilesItem{}
+	*v = PagePropertiesValueFilesFile{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -16908,35 +16889,35 @@ func (v *PagePropertiesValueFilesItem) UnmarshalJSONFrom(dec *jsontext.Decoder) 
 	}
 
 	// type may be left out, and is then the value whose member is set, as encoding infers it
-	if tag, ok := union.InferTag(tagsOfPagePropertiesValueFilesItem, v.taggedMembers()); ok && v.Type == "" {
-		v.Type = PagePropertiesValueFilesItemType(tag)
+	if tag, ok := union.InferTag(tagsOfPagePropertiesValueFilesFile, v.taggedMembers()); ok && v.Type == "" {
+		v.Type = PagePropertiesValueFilesFileType(tag)
 	}
 
-	return union.CheckTag("type", string(v.Type), tagsOfPagePropertiesValueFilesItem, v.taggedMembers(), present, union.Strict(dec))
+	return union.CheckTag("type", string(v.Type), tagsOfPagePropertiesValueFilesFile, v.taggedMembers(), present, union.Strict(dec))
 }
 
 // MarshalJSONTo implements [json.MarshalerTo]. It checks the members as decoding does; with type left empty, it sends
 // the value whose member is set, or null where none is.
-func (v *PagePropertiesValueFilesItem) MarshalJSONTo(enc *jsontext.Encoder) error {
-	type plain PagePropertiesValueFilesItem
+func (v *PagePropertiesValueFilesFile) MarshalJSONTo(enc *jsontext.Encoder) error {
+	type plain PagePropertiesValueFilesFile
 
 	out, set := *v, v.taggedMembers()
 	if out.Type == "" && len(set) == 0 {
 		return enc.WriteToken(jsontext.Null)
 	}
-	if tag, ok := union.InferTag(tagsOfPagePropertiesValueFilesItem, set); ok && out.Type == "" {
-		out.Type = PagePropertiesValueFilesItemType(tag)
+	if tag, ok := union.InferTag(tagsOfPagePropertiesValueFilesFile, set); ok && out.Type == "" {
+		out.Type = PagePropertiesValueFilesFileType(tag)
 	}
 
-	if err := union.CheckTag("type", string(out.Type), tagsOfPagePropertiesValueFilesItem, set, nil, true); err != nil {
+	if err := union.CheckTag("type", string(out.Type), tagsOfPagePropertiesValueFilesFile, set, nil, true); err != nil {
 		return err
 	}
 
 	return json.MarshalEncode(enc, (*plain)(&out), jsonOptsTo(enc))
 }
 
-// PagePropertiesValueFilesItems defines a model
-type PagePropertiesValueFilesItems []PagePropertiesValueFilesItem
+// PagePropertiesValueFilesFiles defines a model
+type PagePropertiesValueFilesFiles []PagePropertiesValueFilesFile
 
 // PagePropertiesValueMultiSelectItem defines a model
 // PagePropertiesValueMultiSelectItem is an untagged anyOf union: at least one field is set after unmarshaling.
@@ -17144,6 +17125,74 @@ func (v *PagePropertiesValueVerificationVerified) unmarshalJSONMember(dec *jsont
 	}
 
 	return false, nil
+}
+
+// PageProperty defines a model
+// PageProperty is an untagged anyOf union: at least one field is set after unmarshaling.
+type PageProperty struct {
+	PropertyItem     *PropertyItem
+	PropertyItemList *PropertyItemList
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *PageProperty) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = PageProperty{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	{
+		var vv PropertyItem
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.PropertyItem = &vv
+			matched++
+		}
+	}
+
+	{
+		var vv PropertyItemList
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.PropertyItemList = &vv
+			matched++
+		}
+	}
+
+	if matched == 0 {
+		return &json.SemanticError{Err: errors.New("matches none of its alternatives")}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *PageProperty) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.PropertyItem != nil:
+		return json.MarshalEncode(enc, v.PropertyItem, jsonOptsTo(enc))
+	case v.PropertyItemList != nil:
+		return json.MarshalEncode(enc, v.PropertyItemList, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *PageProperty) unknownEnum() bool {
+	return v.PropertyItem != nil && v.PropertyItem.unknownEnum() ||
+		v.PropertyItemList != nil && v.PropertyItemList.unknownEnum()
 }
 
 // PageReference defines a model
@@ -18709,6 +18758,15 @@ type PlacePropertyValue struct {
 	GooglePlaceID string  `json:"google_place_id,omitzero"`
 }
 
+// PluginDirectory defines a model
+type PluginDirectory struct {
+	ID string `json:"id"`
+	// Opaque version identifier for the plugin directory. Compare this value for equality to determine whether the directory has changed. This matches the version_id in the corresponding plugin summary.
+	VersionID string `json:"version_id"`
+	// Temporary signed URL for downloading the plugin directory as a gzipped tar archive.
+	URL string `json:"url"`
+}
+
 // PluginList defines a model
 type PluginList struct {
 	// Always `list`
@@ -18721,17 +18779,17 @@ type PluginList struct {
 	NextCursor ID        `json:"next_cursor"`
 }
 
-// PluginListResults defines a model
-type PluginListResults []PluginListResultsItem
-
-// PluginListResultsItem defines a model
-type PluginListResultsItem struct {
+// PluginListResult defines a model
+type PluginListResult struct {
 	ID          string `json:"id"`
 	Name        string `json:"name"`
 	Description string `json:"description"`
 	// Opaque version identifier for the plugin. Compare this value for equality to determine whether the plugin has changed.
 	VersionID string `json:"version_id"`
 }
+
+// PluginListResults defines a model
+type PluginListResults []PluginListResult
 
 // PostDatabaseQuery defines a model
 type PostDatabaseQuery struct {
@@ -21714,34 +21772,34 @@ func (v *QueryAgentsFilterStatus) unmarshalJSONMember(dec *jsontext.Decoder, nam
 // QueryAgentsFilterStatusIn defines a model
 type QueryAgentsFilterStatusIn []AgentStatus
 
-// Ordered sort precedence. Defaults to created_time descending.
-type QueryAgentsSorts []QueryAgentsSortsItem
-
-// QueryAgentsSortsItem defines a model
-type QueryAgentsSortsItem struct {
+// QueryAgentsSort defines a model
+type QueryAgentsSort struct {
 	// Timestamp used to sort agents.
-	Property QueryAgentsSortsItemProperty `json:"property"`
+	Property QueryAgentsSortProperty `json:"property"`
 	// Sort direction.
 	Direction SortDirection `json:"direction"`
 }
 
 // Timestamp used to sort agents.
-type QueryAgentsSortsItemProperty string
+type QueryAgentsSortProperty string
 
 const (
-	QueryAgentsSortsItemPropertyCreatedTime QueryAgentsSortsItemProperty = "created_time"
-	QueryAgentsSortsItemPropertyLastRunAt   QueryAgentsSortsItemProperty = "last_run_at"
+	QueryAgentsSortPropertyCreatedTime QueryAgentsSortProperty = "created_time"
+	QueryAgentsSortPropertyLastRunAt   QueryAgentsSortProperty = "last_run_at"
 )
 
-// Valid indicates whether the value is a known member of the QueryAgentsSortsItemProperty enum.
-func (e QueryAgentsSortsItemProperty) Valid() bool {
+// Valid indicates whether the value is a known member of the QueryAgentsSortProperty enum.
+func (e QueryAgentsSortProperty) Valid() bool {
 	switch e {
-	case QueryAgentsSortsItemPropertyCreatedTime, QueryAgentsSortsItemPropertyLastRunAt:
+	case QueryAgentsSortPropertyCreatedTime, QueryAgentsSortPropertyLastRunAt:
 		return true
 	default:
 		return false
 	}
 }
+
+// Ordered sort precedence. Defaults to created_time descending.
+type QueryAgentsSorts []QueryAgentsSort
 
 // Where a query of a data source goes on: "s:" and two UUIDs, unlike the cursor of any other list.
 type QueryCursor string
@@ -21781,19 +21839,19 @@ type QueryMeetingNotesFilter struct {
 	// Operator for combinator filters.
 	Operator QueryMeetingNotesFilterOperator `json:"operator"`
 	// Nested filters; each may be a combinator (and/or) or property filter.
-	Filters QueryMeetingNotesFilterFiltersItems `json:"filters,omitzero"`
+	Filters QueryMeetingNotesFilterFilters `json:"filters,omitzero"`
 }
 
-// QueryMeetingNotesFilterFiltersItem defines a model
-// QueryMeetingNotesFilterFiltersItem is an untagged oneOf union: exactly one field is set after unmarshaling.
-type QueryMeetingNotesFilterFiltersItem struct {
+// QueryMeetingNotesFilterFilter defines a model
+// QueryMeetingNotesFilterFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
+type QueryMeetingNotesFilterFilter struct {
 	MeetingNotesPropertyFilter *MeetingNotesPropertyFilter
 	FilterGroup                *FilterGroup
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *QueryMeetingNotesFilterFiltersItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = QueryMeetingNotesFilterFiltersItem{}
+func (v *QueryMeetingNotesFilterFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = QueryMeetingNotesFilterFilter{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -21853,7 +21911,7 @@ func (v *QueryMeetingNotesFilterFiltersItem) UnmarshalJSONFrom(dec *jsontext.Dec
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
 // where none is set.
-func (v *QueryMeetingNotesFilterFiltersItem) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *QueryMeetingNotesFilterFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
 	case v.MeetingNotesPropertyFilter != nil:
 		return json.MarshalEncode(enc, v.MeetingNotesPropertyFilter, jsonOptsTo(enc))
@@ -21865,7 +21923,7 @@ func (v *QueryMeetingNotesFilterFiltersItem) MarshalJSONTo(enc *jsontext.Encoder
 }
 
 // Nested filters; each may be a combinator (and/or) or property filter.
-type QueryMeetingNotesFilterFiltersItems []QueryMeetingNotesFilterFiltersItem
+type QueryMeetingNotesFilterFilters []QueryMeetingNotesFilterFilter
 
 // QueryMeetingNotesFilterOperator defines a model
 type QueryMeetingNotesFilterOperator string
@@ -22373,34 +22431,34 @@ func (e QuerySessionEventsFilterTypeProperty) Valid() bool {
 	}
 }
 
-// Ordered sort precedence. Defaults to sequence ascending.
-type QuerySessionEventsSorts []QuerySessionEventsSortsItem
-
-// QuerySessionEventsSortsItem defines a model
-type QuerySessionEventsSortsItem struct {
+// QuerySessionEventsSort defines a model
+type QuerySessionEventsSort struct {
 	// One of: `sequence`, `created_at`
-	Property QuerySessionEventsSortsItemProperty `json:"property"`
+	Property QuerySessionEventsSortProperty `json:"property"`
 	// One of: `ascending`, `descending`
 	Direction SortDirection `json:"direction"`
 }
 
 // One of: `sequence`, `created_at`
-type QuerySessionEventsSortsItemProperty string
+type QuerySessionEventsSortProperty string
 
 const (
-	QuerySessionEventsSortsItemPropertySequence  QuerySessionEventsSortsItemProperty = "sequence"
-	QuerySessionEventsSortsItemPropertyCreatedAt QuerySessionEventsSortsItemProperty = "created_at"
+	QuerySessionEventsSortPropertySequence  QuerySessionEventsSortProperty = "sequence"
+	QuerySessionEventsSortPropertyCreatedAt QuerySessionEventsSortProperty = "created_at"
 )
 
-// Valid indicates whether the value is a known member of the QuerySessionEventsSortsItemProperty enum.
-func (e QuerySessionEventsSortsItemProperty) Valid() bool {
+// Valid indicates whether the value is a known member of the QuerySessionEventsSortProperty enum.
+func (e QuerySessionEventsSortProperty) Valid() bool {
 	switch e {
-	case QuerySessionEventsSortsItemPropertySequence, QuerySessionEventsSortsItemPropertyCreatedAt:
+	case QuerySessionEventsSortPropertySequence, QuerySessionEventsSortPropertyCreatedAt:
 		return true
 	default:
 		return false
 	}
 }
+
+// Ordered sort precedence. Defaults to sequence ascending.
+type QuerySessionEventsSorts []QuerySessionEventsSort
 
 // QuerySessions defines a model
 type QuerySessions struct {
@@ -22572,34 +22630,34 @@ type QuerySessionsFilterOr struct {
 	Or SessionNestedFilters `json:"or"`
 }
 
-// Ordered sort precedence. Defaults to updated_at descending.
-type QuerySessionsSorts []QuerySessionsSortsItem
-
-// QuerySessionsSortsItem defines a model
-type QuerySessionsSortsItem struct {
+// QuerySessionsSort defines a model
+type QuerySessionsSort struct {
 	// One of: `created_at`, `updated_at`
-	Property QuerySessionsSortsItemProperty `json:"property"`
+	Property QuerySessionsSortProperty `json:"property"`
 	// One of: `ascending`, `descending`
 	Direction SortDirection `json:"direction"`
 }
 
-// QuerySessionsSortsItemProperty defines a model
-type QuerySessionsSortsItemProperty string
+// QuerySessionsSortProperty defines a model
+type QuerySessionsSortProperty string
 
 const (
-	QuerySessionsSortsItemPropertyCreatedAt QuerySessionsSortsItemProperty = "created_at"
-	QuerySessionsSortsItemPropertyUpdatedAt QuerySessionsSortsItemProperty = "updated_at"
+	QuerySessionsSortPropertyCreatedAt QuerySessionsSortProperty = "created_at"
+	QuerySessionsSortPropertyUpdatedAt QuerySessionsSortProperty = "updated_at"
 )
 
-// Valid indicates whether the value is a known member of the QuerySessionsSortsItemProperty enum.
-func (e QuerySessionsSortsItemProperty) Valid() bool {
+// Valid indicates whether the value is a known member of the QuerySessionsSortProperty enum.
+func (e QuerySessionsSortProperty) Valid() bool {
 	switch e {
-	case QuerySessionsSortsItemPropertyCreatedAt, QuerySessionsSortsItemPropertyUpdatedAt:
+	case QuerySessionsSortPropertyCreatedAt, QuerySessionsSortPropertyUpdatedAt:
 		return true
 	default:
 		return false
 	}
 }
+
+// Ordered sort precedence. Defaults to updated_at descending.
+type QuerySessionsSorts []QuerySessionsSort
 
 // A property filter condition. The quick filter key identifies the property. Pass an empty object to add the property to the filter bar without criteria.
 // QuickFilterCondition is an untagged anyOf union: at least one field is set after unmarshaling.
@@ -23437,39 +23495,21 @@ func (v *RequestStatusResponse) unknownEnum() bool {
 	return v.Type != "" && !v.Type.Valid()
 }
 
-// RequiredActions defines a model
-type RequiredActions []RequiredActionsItem
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v RequiredActions) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x RequiredActionsItem) bool { return x.unknownEnum() })
-}
-
-// RequiredActionsItem defines a model
-type RequiredActionsItem struct {
-	ActionID string                     `json:"action_id"`
-	Title    string                     `json:"title"`
-	Options  RequiredActionsItemOptions `json:"options"`
+// RequiredAction defines a model
+type RequiredAction struct {
+	ActionID string                `json:"action_id"`
+	Title    string                `json:"title"`
+	Options  RequiredActionOptions `json:"options"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v *RequiredActionsItem) unknownEnum() bool {
+func (v *RequiredAction) unknownEnum() bool {
 	return v.Options.unknownEnum()
 }
 
-// RequiredActionsItemOptions defines a model
-type RequiredActionsItemOptions []RequiredActionsItemOptionsItem
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v RequiredActionsItemOptions) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x RequiredActionsItemOptionsItem) bool { return x.unknownEnum() })
-}
-
-// RequiredActionsItemOptionsItem defines a model
-type RequiredActionsItemOptionsItem struct {
+// RequiredActionOption defines a model
+type RequiredActionOption struct {
 	// One of: `approve`, `reject`
 	ID    OptionID `json:"id"`
 	Label string   `json:"label"`
@@ -23477,8 +23517,26 @@ type RequiredActionsItemOptionsItem struct {
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v *RequiredActionsItemOptionsItem) unknownEnum() bool {
+func (v *RequiredActionOption) unknownEnum() bool {
 	return v.ID != "" && !v.ID.Valid()
+}
+
+// RequiredActionOptions defines a model
+type RequiredActionOptions []RequiredActionOption
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v RequiredActionOptions) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x RequiredActionOption) bool { return x.unknownEnum() })
+}
+
+// RequiredActions defines a model
+type RequiredActions []RequiredAction
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v RequiredActions) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x RequiredAction) bool { return x.unknownEnum() })
 }
 
 // ResultType defines a model
@@ -23497,74 +23555,6 @@ func (e ResultType) Valid() bool {
 	default:
 		return false
 	}
-}
-
-// RetrieveAPagePropertyOk defines a model
-// RetrieveAPagePropertyOk is an untagged anyOf union: at least one field is set after unmarshaling.
-type RetrieveAPagePropertyOk struct {
-	PropertyItem     *PropertyItem
-	PropertyItemList *PropertyItemList
-}
-
-// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *RetrieveAPagePropertyOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = RetrieveAPagePropertyOk{}
-
-	if dec.PeekKind() == 'n' {
-		_, err := dec.ReadToken()
-		return err
-	}
-
-	opts := jsonOptsOf(dec)
-
-	raw, err := dec.ReadValue()
-	if err != nil {
-		return err
-	}
-
-	var matched int
-
-	{
-		var vv PropertyItem
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.PropertyItem = &vv
-			matched++
-		}
-	}
-
-	{
-		var vv PropertyItemList
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.PropertyItemList = &vv
-			matched++
-		}
-	}
-
-	if matched == 0 {
-		return &json.SemanticError{Err: errors.New("matches none of its alternatives")}
-	}
-
-	return nil
-}
-
-// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
-// where none is set.
-func (v *RetrieveAPagePropertyOk) MarshalJSONTo(enc *jsontext.Encoder) error {
-	switch {
-	case v.PropertyItem != nil:
-		return json.MarshalEncode(enc, v.PropertyItem, jsonOptsTo(enc))
-	case v.PropertyItemList != nil:
-		return json.MarshalEncode(enc, v.PropertyItemList, jsonOptsTo(enc))
-	}
-
-	return enc.WriteToken(jsontext.Null)
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *RetrieveAPagePropertyOk) unknownEnum() bool {
-	return v.PropertyItem != nil && v.PropertyItem.unknownEnum() ||
-		v.PropertyItemList != nil && v.PropertyItemList.unknownEnum()
 }
 
 // RetrieveAsyncTaskOk defines a model
@@ -23677,7 +23667,7 @@ type RetrieveAsyncTaskOkFailed struct {
 	ID          string                         `json:"id"`
 	StatusURL   string                         `json:"status_url"`
 	CreatedTime time.Time                      `json:"created_time"`
-	Operation   AgentBatchOperation            `json:"operation"`
+	Operation   AgentBatchOkOperation          `json:"operation"`
 	Status      string                         `json:"status"`
 	Err         RetrieveAsyncTaskOkFailedError `json:"error"`
 }
@@ -24598,7 +24588,7 @@ type RetrieveAsyncTaskOkSucceeded struct {
 	ID          string                                             `json:"id"`
 	StatusURL   string                                             `json:"status_url"`
 	CreatedTime time.Time                                          `json:"created_time"`
-	Operation   AgentBatchOperation                                `json:"operation"`
+	Operation   AgentBatchOkOperation                              `json:"operation"`
 	Status      string                                             `json:"status"`
 	Result      map[string]PublicAPIAsyncTaskStatusResultJSONValue `json:"result"`
 }
@@ -26047,16 +26037,16 @@ type SelectPropertyConfigurationSelect struct {
 	Options SelectPropertyConfigurationSelectOptions `json:"options,omitzero"`
 }
 
-// SelectPropertyConfigurationSelectOptions defines a model
-type SelectPropertyConfigurationSelectOptions []SelectPropertyConfigurationSelectOptionsItem
-
-// SelectPropertyConfigurationSelectOptionsItem defines a model
-type SelectPropertyConfigurationSelectOptionsItem struct {
+// SelectPropertyConfigurationSelectOption defines a model
+type SelectPropertyConfigurationSelectOption struct {
 	Name string `json:"name"`
 	// One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`
 	Color       SelectColor `json:"color,omitzero"`
 	Description string      `json:"description,omitzero"`
 }
+
+// SelectPropertyConfigurationSelectOptions defines a model
+type SelectPropertyConfigurationSelectOptions []SelectPropertyConfigurationSelectOption
 
 // SelectPropertyFilter defines a model
 // SelectPropertyFilter is an untagged anyOf union: at least one field is set after unmarshaling.
@@ -26254,15 +26244,15 @@ type SessionAnswer struct {
 	Metadata  map[string]string    `json:"metadata,omitzero"`
 }
 
-// SessionAnswerActions defines a model
-type SessionAnswerActions []SessionAnswerActionsItem
-
-// SessionAnswerActionsItem defines a model
-type SessionAnswerActionsItem struct {
+// SessionAnswerAction defines a model
+type SessionAnswerAction struct {
 	ActionID ID `json:"action_id"`
 	// One of: `approve`, `reject`
 	OptionID OptionID `json:"option_id"`
 }
+
+// SessionAnswerActions defines a model
+type SessionAnswerActions []SessionAnswerAction
 
 // SessionContinuation defines a model
 type SessionContinuation struct {
@@ -26555,12 +26545,12 @@ type SessionEventList struct {
 	// Always `list`
 	Object string `json:"object"`
 	// Always `session_event`
-	Type         string                       `json:"type"`
-	SessionEvent struct{}                     `json:"session_event"`
-	Results      SessionEventListResultsItems `json:"results"`
-	HasMore      bool                         `json:"has_more"`
-	NextCursor   string                       `json:"next_cursor"`
-	RequestID    uuid.UUID                    `json:"request_id,omitzero"`
+	Type         string                  `json:"type"`
+	SessionEvent struct{}                `json:"session_event"`
+	Results      SessionEventListResults `json:"results"`
+	HasMore      bool                    `json:"has_more"`
+	NextCursor   string                  `json:"next_cursor"`
+	RequestID    uuid.UUID               `json:"request_id,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -26569,9 +26559,9 @@ func (v *SessionEventList) unknownEnum() bool {
 	return v.Results.unknownEnum()
 }
 
-// SessionEventListResultsItem defines a model
-// SessionEventListResultsItem is an untagged oneOf union: exactly one field is set after unmarshaling.
-type SessionEventListResultsItem struct {
+// SessionEventListResult defines a model
+// SessionEventListResult is an untagged oneOf union: exactly one field is set after unmarshaling.
+type SessionEventListResult struct {
 	SessionEventListResultsItemUserMessage     *SessionEventListResultsItemUserMessage
 	SessionEventListResultsItemAgentMessage    *SessionEventListResultsItemAgentMessage
 	SessionEventListResultsItemAgentThinking   *SessionEventListResultsItemAgentThinking
@@ -26582,8 +26572,8 @@ type SessionEventListResultsItem struct {
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member type names the alternative, which then
 // decodes each further member as it is read. With type first, nothing is read twice. Null sets no alternative.
-func (v *SessionEventListResultsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = SessionEventListResultsItem{}
+func (v *SessionEventListResult) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = SessionEventListResult{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -26647,7 +26637,7 @@ func (v *SessionEventListResultsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) e
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with type first, as decoding wants it, and set to the variant's value, or null
 // where none is set.
-func (v *SessionEventListResultsItem) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *SessionEventListResult) MarshalJSONTo(enc *jsontext.Encoder) error {
 	var (
 		variant any
 		tag     string
@@ -26684,10 +26674,19 @@ func (v *SessionEventListResultsItem) MarshalJSONTo(enc *jsontext.Encoder) error
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v *SessionEventListResultsItem) unknownEnum() bool {
+func (v *SessionEventListResult) unknownEnum() bool {
 	return v.SessionEventListResultsItemUserMessage != nil && v.SessionEventListResultsItemUserMessage.unknownEnum() ||
 		v.SessionEventListResultsItemAgentMessage != nil && v.SessionEventListResultsItemAgentMessage.unknownEnum() ||
 		v.SessionEventListResultsItemSessionStatus != nil && v.SessionEventListResultsItemSessionStatus.unknownEnum()
+}
+
+// SessionEventListResults defines a model
+type SessionEventListResults []SessionEventListResult
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v SessionEventListResults) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x SessionEventListResult) bool { return x.unknownEnum() })
 }
 
 // SessionEventListResultsItemAgentMessage defines a model
@@ -27075,15 +27074,6 @@ func (v *SessionEventListResultsItemUserMessageContentItemText) unmarshalJSONMem
 // SessionEventListResultsItemUserMessageContentItems defines a model
 type SessionEventListResultsItemUserMessageContentItems []SessionEventListResultsItemUserMessageContentItem
 
-// SessionEventListResultsItems defines a model
-type SessionEventListResultsItems []SessionEventListResultsItem
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v SessionEventListResultsItems) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x SessionEventListResultsItem) bool { return x.unknownEnum() })
-}
-
 // One of: `requires_action`, `completed`, `failed`, `canceled`, `terminated`
 type SessionEventStatus string
 
@@ -27164,17 +27154,8 @@ func (v *SessionList) unknownEnum() bool {
 	return v.Results.unknownEnum()
 }
 
-// Sessions found in this bounded scan. Access filtering can leave this array empty while has_more is true.
-type SessionListResults []SessionListResultsItem
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v SessionListResults) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x SessionListResultsItem) bool { return x.unknownEnum() })
-}
-
-// SessionListResultsItem defines a model
-type SessionListResultsItem struct {
+// SessionListResult defines a model
+type SessionListResult struct {
 	// Always `session`
 	Object  string `json:"object"`
 	ID      string `json:"id"`
@@ -27202,10 +27183,19 @@ type SessionListResultsItem struct {
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v *SessionListResultsItem) unknownEnum() bool {
+func (v *SessionListResult) unknownEnum() bool {
 	return v.Status != "" && !v.Status.Valid() ||
 		v.CreatedBy.unknownEnum() ||
 		v.RequiredActions.unknownEnum()
+}
+
+// Sessions found in this bounded scan. Access filtering can leave this array empty while has_more is true.
+type SessionListResults []SessionListResult
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v SessionListResults) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x SessionListResult) bool { return x.unknownEnum() })
 }
 
 // SessionMessage defines a model
@@ -27220,21 +27210,21 @@ type SessionMessage struct {
 	PromptContext string                    `json:"prompt_context,omitzero"`
 }
 
-// SessionMessageAttachments defines a model
-type SessionMessageAttachments []SessionMessageAttachmentsItem
-
-// SessionMessageAttachmentsItem defines a model
-type SessionMessageAttachmentsItem struct {
-	FileUpload SessionMessageAttachmentsItemFileUpload `json:"file_upload"`
+// SessionMessageAttachment defines a model
+type SessionMessageAttachment struct {
+	FileUpload SessionMessageAttachmentFileUpload `json:"file_upload"`
 	// Always `file_upload`
 	Type string `json:"type,omitzero"`
 	Name string `json:"name,omitzero"`
 }
 
-// SessionMessageAttachmentsItemFileUpload defines a model
-type SessionMessageAttachmentsItemFileUpload struct {
+// SessionMessageAttachmentFileUpload defines a model
+type SessionMessageAttachmentFileUpload struct {
 	ID string `json:"id"`
 }
+
+// SessionMessageAttachments defines a model
+type SessionMessageAttachments []SessionMessageAttachment
 
 // SessionModels defines a model
 // SessionModels is an untagged oneOf union: exactly one field is set after unmarshaling.
@@ -27619,12 +27609,12 @@ type SessionNestedFilterOrItems []SessionNestedFilterOrItem
 type SessionNestedFilters []SessionNestedFilter
 
 // SessionRequiredActions defines a model
-type SessionRequiredActions []RequiredActionsItem
+type SessionRequiredActions []RequiredAction
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v SessionRequiredActions) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x RequiredActionsItem) bool { return x.unknownEnum() })
+	return slices.ContainsFunc(v, func(x RequiredAction) bool { return x.unknownEnum() })
 }
 
 // SessionStatus defines a model
@@ -27689,7 +27679,7 @@ type SessionStatusFilterStatusIn []SessionStatus
 // SessionTimestampFilter defines a model
 type SessionTimestampFilter struct {
 	// The session timestamp to compare.
-	Property QuerySessionsSortsItemProperty `json:"property"`
+	Property QuerySessionsSortProperty `json:"property"`
 	// A timestamp range.
 	Timestamp SessionTimestampFilterTimestamp `json:"timestamp"`
 }
@@ -27958,6 +27948,16 @@ func (v SimpleOrArrayPropertyValueResponses) unknownEnum() bool {
 	return slices.ContainsFunc(v, func(x SimpleOrArrayPropertyValue) bool { return x.unknownEnum() })
 }
 
+// SkillDirectory defines a model
+type SkillDirectory struct {
+	// Identifier for the skill page.
+	ID uuid.UUID `json:"id"`
+	// Stable content version for the generated skill directory.
+	VersionID string `json:"version_id"`
+	// Temporary signed URL for downloading the skill directory archive.
+	URL string `json:"url"`
+}
+
 // A sort of a data source's entries, by a property or a timestamp.
 // Sort is an untagged oneOf union: exactly one field is set after unmarshaling.
 type Sort struct {
@@ -28109,17 +28109,8 @@ func (v *StatusDatabasePropertyConfigStatus) unknownEnum() bool {
 		v.Groups.unknownEnum()
 }
 
-// The groups for the status property.
-type StatusDatabasePropertyConfigStatusGroups []StatusDatabasePropertyConfigStatusGroupsItem
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v StatusDatabasePropertyConfigStatusGroups) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x StatusDatabasePropertyConfigStatusGroupsItem) bool { return x.unknownEnum() })
-}
-
-// StatusDatabasePropertyConfigStatusGroupsItem defines a model
-type StatusDatabasePropertyConfigStatusGroupsItem struct {
+// StatusDatabasePropertyConfigStatusGroup defines a model
+type StatusDatabasePropertyConfigStatusGroup struct {
 	// The ID of the status group.
 	ID string `json:"id"`
 	// The name of the status group.
@@ -28132,8 +28123,17 @@ type StatusDatabasePropertyConfigStatusGroupsItem struct {
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v *StatusDatabasePropertyConfigStatusGroupsItem) unknownEnum() bool {
+func (v *StatusDatabasePropertyConfigStatusGroup) unknownEnum() bool {
 	return v.Color != "" && !v.Color.Valid()
+}
+
+// The groups for the status property.
+type StatusDatabasePropertyConfigStatusGroups []StatusDatabasePropertyConfigStatusGroup
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v StatusDatabasePropertyConfigStatusGroups) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x StatusDatabasePropertyConfigStatusGroup) bool { return x.unknownEnum() })
 }
 
 // StatusGroupByConfig defines a model
@@ -31550,25 +31550,22 @@ type UpdateADataSourcePropertiesValueOneOfAllOfSelect struct {
 	Options UpdateADataSourcePropertiesValueOneOfAllOfSelectOptions `json:"options,omitzero"`
 }
 
-// UpdateADataSourcePropertiesValueOneOfAllOfSelectOptions defines a model
-type UpdateADataSourcePropertiesValueOneOfAllOfSelectOptions []UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem
-
-// UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem defines a model
-type UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem struct {
+// UpdateADataSourcePropertiesValueOneOfAllOfSelectOption defines a model
+type UpdateADataSourcePropertiesValueOneOfAllOfSelectOption struct {
 	// One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`
 	Color                   SelectColor             `json:"color,omitzero"`
 	Description             string                  `json:"description,omitzero"`
 	StatusOptionUpdateAllOf StatusOptionUpdateAllOf `json:"-"`
 }
 
-// fieldsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem is UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem without its methods, to encode the fields outside its union.
-type fieldsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem
+// fieldsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption is UpdateADataSourcePropertiesValueOneOfAllOfSelectOption without its methods, to encode the fields outside its union.
+type fieldsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption UpdateADataSourcePropertiesValueOneOfAllOfSelectOption
 
-// membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem are the members UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem declares outside its union.
-var membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem = map[string]bool{"color": true, "description": true}
+// membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption are the members UpdateADataSourcePropertiesValueOneOfAllOfSelectOption declares outside its union.
+var membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption = map[string]bool{"color": true, "description": true}
 
-// variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem are the alternatives its union is decoded as, in order.
-var variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem = []union.Variant{
+// variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption are the alternatives its union is decoded as, in order.
+var variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption = []union.Variant{
 	{
 		Value:    "",
 		Members:  map[string]bool{"id": true, "name": true},
@@ -31585,32 +31582,32 @@ var variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem = []un
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. The fields and the chosen alternative of StatusOptionUpdateAllOf each
 // decode the members they declare, and a member neither declares is an error.
-func (v *UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+func (v *UpdateADataSourcePropertiesValueOneOfAllOfSelectOption) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	opts, strict := jsonOptsOf(dec), union.Strict(dec)
 
-	*v = UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem{}
+	*v = UpdateADataSourcePropertiesValueOneOfAllOfSelectOption{}
 
 	raw, err := dec.ReadValue()
 	if err != nil {
 		return err
 	}
 
-	chosen, err := union.ChooseVariants(raw, "", variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem, membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem, false, strict)
+	chosen, err := union.ChooseVariants(raw, "", variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption, membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption, false, strict)
 	if err != nil {
 		return err
 	}
 
-	fields, err := union.Select(raw, membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem)
+	fields, err := union.Select(raw, membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption)
 	if err != nil {
 		return err
 	}
 
-	if err := json.Unmarshal(fields, (*fieldsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem)(v), opts); err != nil {
+	if err := json.Unmarshal(fields, (*fieldsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption)(v), opts); err != nil {
 		return err
 	}
 
 	for _, i := range chosen {
-		variant, err := union.Select(raw, variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem[i].Members)
+		variant, err := union.Select(raw, variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption[i].Members)
 		if err != nil {
 			return err
 		}
@@ -31638,8 +31635,8 @@ func (v *UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem) UnmarshalJ
 
 // MarshalJSONTo implements [json.MarshalerTo]. It merges the fields with each alternative of StatusOptionUpdateAllOf that is set;
 // a member both write must have the same value in each.
-func (v *UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem) MarshalJSONTo(enc *jsontext.Encoder) error {
-	out, err := json.Marshal((*fieldsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem)(v), jsonOptsTo(enc))
+func (v *UpdateADataSourcePropertiesValueOneOfAllOfSelectOption) MarshalJSONTo(enc *jsontext.Encoder) error {
+	out, err := json.Marshal((*fieldsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption)(v), jsonOptsTo(enc))
 	if err != nil {
 		return err
 	}
@@ -31681,6 +31678,9 @@ func (v *UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem) MarshalJSO
 	return enc.WriteValue(out)
 }
 
+// UpdateADataSourcePropertiesValueOneOfAllOfSelectOptions defines a model
+type UpdateADataSourcePropertiesValueOneOfAllOfSelectOptions []UpdateADataSourcePropertiesValueOneOfAllOfSelectOption
+
 // UpdateAgent defines a model
 type UpdateAgent struct {
 	// Enable or disable the agent. Re-enabling works only for an agent an editor disabled, through the API or in agent settings.
@@ -31696,12 +31696,12 @@ type UpdateAgent struct {
 }
 
 // Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.
-type UpdateAgentConnectionsItems []AgentConnectionsItem
+type UpdateAgentConnections []AgentConnection
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v UpdateAgentConnectionsItems) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x AgentConnectionsItem) bool { return x.unknownEnum() })
+func (v UpdateAgentConnections) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x AgentConnection) bool { return x.unknownEnum() })
 }
 
 // UpdateAgentCreditLimit defines a model
@@ -31938,14 +31938,14 @@ func (v *UpdateCustomBlockDefinitionOk) MarshalJSONTo(enc *jsontext.Encoder) err
 	return enc.WriteToken(jsontext.Null)
 }
 
-// Replace page bindings with up to 100 key and page_id entries. Omit to preserve page bindings.
-type UpdateCustomBlockDefinitionPages []UpdateCustomBlockDefinitionPagesItem
-
-// UpdateCustomBlockDefinitionPagesItem defines a model
-type UpdateCustomBlockDefinitionPagesItem struct {
+// UpdateCustomBlockDefinitionPage defines a model
+type UpdateCustomBlockDefinitionPage struct {
 	Key    string `json:"key"`
 	PageID ID     `json:"page_id"`
 }
+
+// Replace page bindings with up to 100 key and page_id entries. Omit to preserve page bindings.
+type UpdateCustomBlockDefinitionPages []UpdateCustomBlockDefinitionPage
 
 // UpdateDatabase defines a model
 type UpdateDatabase struct {
@@ -32463,55 +32463,55 @@ type UpdateView struct {
 	Configuration ViewConfig `json:"configuration,omitzero"`
 }
 
-// The fields of the view that were updated.
-type UpdatedFields []UpdatedFieldsItem
-
 // One of: `name`, `filter`, `sorts`, `configuration`
-type UpdatedFieldsItem string
+type UpdatedField string
 
 const (
-	UpdatedFieldsItemName          UpdatedFieldsItem = "name"
-	UpdatedFieldsItemFilter        UpdatedFieldsItem = "filter"
-	UpdatedFieldsItemSorts         UpdatedFieldsItem = "sorts"
-	UpdatedFieldsItemConfiguration UpdatedFieldsItem = "configuration"
+	UpdatedFieldName          UpdatedField = "name"
+	UpdatedFieldFilter        UpdatedField = "filter"
+	UpdatedFieldSorts         UpdatedField = "sorts"
+	UpdatedFieldConfiguration UpdatedField = "configuration"
 )
 
-// Valid indicates whether the value is a known member of the UpdatedFieldsItem enum.
-func (e UpdatedFieldsItem) Valid() bool {
+// Valid indicates whether the value is a known member of the UpdatedField enum.
+func (e UpdatedField) Valid() bool {
 	switch e {
-	case UpdatedFieldsItemName, UpdatedFieldsItemFilter, UpdatedFieldsItemSorts, UpdatedFieldsItemConfiguration:
+	case UpdatedFieldName, UpdatedFieldFilter, UpdatedFieldSorts, UpdatedFieldConfiguration:
 		return true
 	default:
 		return false
 	}
 }
 
-// The database properties that were created, updated, or deleted.
-type UpdatedProperties []UpdatedPropertiesItem
+// The fields of the view that were updated.
+type UpdatedFields []UpdatedField
 
-// UpdatedPropertiesItem defines a model
-type UpdatedPropertiesItem struct {
+// The database properties that were created, updated, or deleted.
+type UpdatedProperties []UpdatedProperty
+
+// UpdatedProperty defines a model
+type UpdatedProperty struct {
 	// The ID of the database property that changed.
 	ID string `json:"id"`
 	// The name of the database property, or `null` if deleted.
 	Name string `json:"name"`
 	// The action taken on the property.
-	Action UpdatedPropertiesItemAction `json:"action"`
+	Action UpdatedPropertyAction `json:"action"`
 }
 
 // The action taken on the property.
-type UpdatedPropertiesItemAction string
+type UpdatedPropertyAction string
 
 const (
-	UpdatedPropertiesItemActionCreated UpdatedPropertiesItemAction = "created"
-	UpdatedPropertiesItemActionUpdated UpdatedPropertiesItemAction = "updated"
-	UpdatedPropertiesItemActionDeleted UpdatedPropertiesItemAction = "deleted"
+	UpdatedPropertyActionCreated UpdatedPropertyAction = "created"
+	UpdatedPropertyActionUpdated UpdatedPropertyAction = "updated"
+	UpdatedPropertyActionDeleted UpdatedPropertyAction = "deleted"
 )
 
-// Valid indicates whether the value is a known member of the UpdatedPropertiesItemAction enum.
-func (e UpdatedPropertiesItemAction) Valid() bool {
+// Valid indicates whether the value is a known member of the UpdatedPropertyAction enum.
+func (e UpdatedPropertyAction) Valid() bool {
 	switch e {
-	case UpdatedPropertiesItemActionCreated, UpdatedPropertiesItemActionUpdated, UpdatedPropertiesItemActionDeleted:
+	case UpdatedPropertyActionCreated, UpdatedPropertyActionUpdated, UpdatedPropertyActionDeleted:
 		return true
 	default:
 		return false

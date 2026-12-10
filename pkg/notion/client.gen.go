@@ -871,7 +871,7 @@ func (c *Client) MovePage(ctx context.Context, pageID ID, body MovePage) (*PageO
 // Retrieve a page property item
 //
 //	GET /pages/{page_id}/properties/{property_id}
-func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyID string, params *RetrieveAPagePropertyParams) (*RetrieveAPagePropertyOk, error) {
+func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyID string, params *RetrieveAPagePropertyParams) (*PageProperty, error) {
 	if c.bearer == "" {
 		return nil, errors.New("bearer token NOTION_API_TOKEN not provided")
 	}
@@ -916,7 +916,7 @@ func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyI
 		// OK
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
-			var out RetrieveAPagePropertyOk
+			var out PageProperty
 			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
@@ -2167,7 +2167,7 @@ func (c *Client) CreateADatabase(ctx context.Context, body CreateADatabase) (*Da
 // List templates in a data source
 //
 //	GET /data_sources/{data_source_id}/templates
-func (c *Client) ListDataSourceTemplates(ctx context.Context, dataSourceID ID, params *ListDataSourceTemplatesParams) (*ListDataSourceTemplatesOk, error) {
+func (c *Client) ListDataSourceTemplates(ctx context.Context, dataSourceID ID, params *ListDataSourceTemplatesParams) (*DataSourceTemplates, error) {
 	if c.bearer == "" {
 		return nil, errors.New("bearer token NOTION_API_TOKEN not provided")
 	}
@@ -2216,7 +2216,7 @@ func (c *Client) ListDataSourceTemplates(ctx context.Context, dataSourceID ID, p
 		// OK
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
-			var out ListDataSourceTemplatesOk
+			var out DataSourceTemplates
 			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
@@ -2266,8 +2266,8 @@ func (c *Client) ListDataSourceTemplates(ctx context.Context, dataSourceID ID, p
 
 // ListDataSourceTemplatesPages yields each page of what ListDataSourceTemplates lists, fetching the next as the one before is used up.
 // It stops when the loop breaks, and at the first error, which it yields.
-func (c *Client) ListDataSourceTemplatesPages(ctx context.Context, dataSourceID ID, params *ListDataSourceTemplatesParams) iter.Seq2[*ListDataSourceTemplatesOk, error] {
-	return paging.Pages(func(cursor ID) (*ListDataSourceTemplatesOk, error) {
+func (c *Client) ListDataSourceTemplatesPages(ctx context.Context, dataSourceID ID, params *ListDataSourceTemplatesParams) iter.Seq2[*DataSourceTemplates, error] {
+	return paging.Pages(func(cursor ID) (*DataSourceTemplates, error) {
 		var p ListDataSourceTemplatesParams
 		if params != nil {
 			p = *params
@@ -2275,15 +2275,15 @@ func (c *Client) ListDataSourceTemplatesPages(ctx context.Context, dataSourceID 
 		p.StartCursor = cursor
 
 		return c.ListDataSourceTemplates(ctx, dataSourceID, &p)
-	}, func(l *ListDataSourceTemplatesOk) (ID, bool) {
+	}, func(l *DataSourceTemplates) (ID, bool) {
 		return l.NextCursor, l.HasMore
 	})
 }
 
 // ListDataSourceTemplatesAll yields every item of what ListDataSourceTemplates lists, fetching a page at a time. It stops when the loop
 // breaks, and at the first error, which it yields.
-func (c *Client) ListDataSourceTemplatesAll(ctx context.Context, dataSourceID ID, params *ListDataSourceTemplatesParams) iter.Seq2[ListDataSourceTemplatesOkTemplatesItem, error] {
-	return paging.Items(c.ListDataSourceTemplatesPages(ctx, dataSourceID, params), func(l *ListDataSourceTemplatesOk) []ListDataSourceTemplatesOkTemplatesItem {
+func (c *Client) ListDataSourceTemplatesAll(ctx context.Context, dataSourceID ID, params *ListDataSourceTemplatesParams) iter.Seq2[DataSourceTemplatesTemplate, error] {
+	return paging.Items(c.ListDataSourceTemplatesPages(ctx, dataSourceID, params), func(l *DataSourceTemplates) []DataSourceTemplatesTemplate {
 		return l.Templates
 	})
 }
@@ -5289,8 +5289,8 @@ func (c *Client) QueryAgentsPages(ctx context.Context, body QueryAgents) iter.Se
 
 // QueryAgentsAll yields every item of what QueryAgents lists, fetching a page at a time. It stops when the loop
 // breaks, and at the first error, which it yields.
-func (c *Client) QueryAgentsAll(ctx context.Context, body QueryAgents) iter.Seq2[AgentListResultsItem, error] {
-	return paging.Items(c.QueryAgentsPages(ctx, body), func(l *AgentList) []AgentListResultsItem {
+func (c *Client) QueryAgentsAll(ctx context.Context, body QueryAgents) iter.Seq2[AgentListResult, error] {
+	return paging.Items(c.QueryAgentsPages(ctx, body), func(l *AgentList) []AgentListResult {
 		return l.Results
 	})
 }
@@ -6072,8 +6072,8 @@ func (c *Client) ListSkillsPluginsPages(ctx context.Context, params *ListSkillsP
 
 // ListSkillsPluginsAll yields every item of what ListSkillsPlugins lists, fetching a page at a time. It stops when the loop
 // breaks, and at the first error, which it yields.
-func (c *Client) ListSkillsPluginsAll(ctx context.Context, params *ListSkillsPluginsParams) iter.Seq2[PluginListResultsItem, error] {
-	return paging.Items(c.ListSkillsPluginsPages(ctx, params), func(l *PluginList) []PluginListResultsItem {
+func (c *Client) ListSkillsPluginsAll(ctx context.Context, params *ListSkillsPluginsParams) iter.Seq2[PluginListResult, error] {
+	return paging.Items(c.ListSkillsPluginsPages(ctx, params), func(l *PluginList) []PluginListResult {
 		return l.Results
 	})
 }
@@ -6081,7 +6081,7 @@ func (c *Client) ListSkillsPluginsAll(ctx context.Context, params *ListSkillsPlu
 // Get a plugin directory
 //
 //	GET /ai/plugins/{id}
-func (c *Client) GetPluginDirectory(ctx context.Context, id string) (*GetPluginDirectoryOk, error) {
+func (c *Client) GetPluginDirectory(ctx context.Context, id string) (*PluginDirectory, error) {
 	if c.bearer == "" {
 		return nil, errors.New("bearer token NOTION_API_TOKEN not provided")
 	}
@@ -6112,7 +6112,7 @@ func (c *Client) GetPluginDirectory(ctx context.Context, id string) (*GetPluginD
 		// OK
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
-			var out GetPluginDirectoryOk
+			var out PluginDirectory
 			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
@@ -6163,7 +6163,7 @@ func (c *Client) GetPluginDirectory(ctx context.Context, id string) (*GetPluginD
 // Get a skill directory
 //
 //	GET /ai/skills/{id}
-func (c *Client) GetSkillDirectory(ctx context.Context, id ID) (*GetSkillDirectoryOk, error) {
+func (c *Client) GetSkillDirectory(ctx context.Context, id ID) (*SkillDirectory, error) {
 	if c.bearer == "" {
 		return nil, errors.New("bearer token NOTION_API_TOKEN not provided")
 	}
@@ -6194,7 +6194,7 @@ func (c *Client) GetSkillDirectory(ctx context.Context, id ID) (*GetSkillDirecto
 		// OK
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
-			var out GetSkillDirectoryOk
+			var out SkillDirectory
 			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
@@ -6537,8 +6537,8 @@ func (c *Client) QuerySessionsPages(ctx context.Context, body QuerySessions) ite
 
 // QuerySessionsAll yields every item of what QuerySessions lists, fetching a page at a time. It stops when the loop
 // breaks, and at the first error, which it yields.
-func (c *Client) QuerySessionsAll(ctx context.Context, body QuerySessions) iter.Seq2[SessionListResultsItem, error] {
-	return paging.Items(c.QuerySessionsPages(ctx, body), func(l *SessionList) []SessionListResultsItem {
+func (c *Client) QuerySessionsAll(ctx context.Context, body QuerySessions) iter.Seq2[SessionListResult, error] {
+	return paging.Items(c.QuerySessionsPages(ctx, body), func(l *SessionList) []SessionListResult {
 		return l.Results
 	})
 }
@@ -6653,8 +6653,8 @@ func (c *Client) QuerySessionEventsPages(ctx context.Context, sessionID ID, body
 
 // QuerySessionEventsAll yields every item of what QuerySessionEvents lists, fetching a page at a time. It stops when the loop
 // breaks, and at the first error, which it yields.
-func (c *Client) QuerySessionEventsAll(ctx context.Context, sessionID ID, body QuerySessionEvents) iter.Seq2[SessionEventListResultsItem, error] {
-	return paging.Items(c.QuerySessionEventsPages(ctx, sessionID, body), func(l *SessionEventList) []SessionEventListResultsItem {
+func (c *Client) QuerySessionEventsAll(ctx context.Context, sessionID ID, body QuerySessionEvents) iter.Seq2[SessionEventListResult, error] {
+	return paging.Items(c.QuerySessionEventsPages(ctx, sessionID, body), func(l *SessionEventList) []SessionEventListResult {
 		return l.Results
 	})
 }

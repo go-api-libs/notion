@@ -5492,7 +5492,7 @@
             "$ref": "#/components/schemas/AgentModel"
           },
           "connections": {
-            "$ref": "#/components/schemas/AgentConnectionsItems"
+            "$ref": "#/components/schemas/AgentConnections"
           },
           "status": {
             "description": "\"active\" when the agent can run; \"disabled\" when it is paused (see pause_reason); \"deleted\" when it has been removed.",
@@ -5616,7 +5616,7 @@
         "type": "object",
         "properties": {
           "operations": {
-            "$ref": "#/components/schemas/AgentBatchOperationsItems"
+            "$ref": "#/components/schemas/AgentBatchOperations"
           }
         },
         "required": [
@@ -5644,7 +5644,7 @@
             "format": "date-time"
           },
           "operation": {
-            "$ref": "#/components/schemas/AgentBatchOperation"
+            "$ref": "#/components/schemas/AgentBatchOkOperation"
           },
           "status": {
             "$ref": "#/components/schemas/nonTerminalAsyncTaskStatus"
@@ -5665,7 +5665,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentBatchOperation": {
+      "AgentBatchOkOperation": {
         "type": "object",
         "properties": {
           "surface": {
@@ -5682,14 +5682,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentBatchOperationSurface": {
-        "type": "string",
-        "enum": [
-          "rest",
-          "mcp"
-        ]
-      },
-      "AgentBatchOperationsItem": {
+      "AgentBatchOperation": {
         "description": "One action to apply to one agent. Each operation is authorized and applied on its own.",
         "oneOf": [
           {
@@ -5702,6 +5695,22 @@
             "$ref": "#/components/schemas/AgentBatchOperationsItemDelete"
           }
         ]
+      },
+      "AgentBatchOperationSurface": {
+        "type": "string",
+        "enum": [
+          "rest",
+          "mcp"
+        ]
+      },
+      "AgentBatchOperations": {
+        "description": "The operations to apply, at least one and at most 100. Operations are applied in the order given, and the batch is not atomic: each operation succeeds or fails on its own, and per-operation outcomes are reported in the async task's result.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentBatchOperation"
+        }
       },
       "AgentBatchOperationsItemDelete": {
         "type": "object",
@@ -5770,16 +5779,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentBatchOperationsItems": {
-        "description": "The operations to apply, at least one and at most 100. Operations are applied in the order given, and the batch is not atomic: each operation succeeds or fails on its own, and per-operation outcomes are reported in the async task's result.",
-        "type": "array",
-        "minItems": 1,
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentBatchOperationsItem"
-        }
-      },
-      "AgentConnectionsItem": {
+      "AgentConnection": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/AgentConnectionsItemNotion"
@@ -5797,9 +5797,138 @@
             "$ref": "#/components/schemas/AgentConnectionsItemCustomMcpServer"
           },
           {
-            "$ref": "#/components/schemas/AgentConnectionsItemOneOf"
+            "$ref": "#/components/schemas/AgentConnectionOneOf"
           }
         ]
+      },
+      "AgentConnectionOneOf": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/AgentConnectionOneOfType"
+          },
+          "name": {
+            "type": "string"
+          },
+          "account": {
+            "description": "The provider-side account identifier, null when none is linked, or \"hidden\" when the caller lacks edit access to the agent.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "permissions": {
+            "$ref": "#/components/schemas/AgentConnectionOneOfPermissions"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "account",
+          "permissions"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionOneOfPermission": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/AgentConnectionOneOfPermissionTarget"
+          },
+          "scopes": {
+            "description": "The scopes granted on this target.",
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "target",
+          "scopes"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionOneOfPermissionTarget": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionOneOfPermissions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentConnectionOneOfPermission"
+        }
+      },
+      "AgentConnectionOneOfType": {
+        "description": "The connector's machine name (e.g. \"github\", \"google_drive\").",
+        "type": "string",
+        "enum": [
+          "asana",
+          "box",
+          "calendar",
+          "computer",
+          "confluence",
+          "cursor",
+          "feedback",
+          "files",
+          "fs",
+          "github",
+          "gmail",
+          "google_calendar",
+          "google_drive",
+          "google_drive_oauth",
+          "gtm",
+          "helpdocs",
+          "images",
+          "jira",
+          "linear",
+          "mail",
+          "marketplace",
+          "memory",
+          "microsoft_teams",
+          "microsoft_teams_oauth",
+          "outlook",
+          "salesforce",
+          "search",
+          "security",
+          "sharepoint",
+          "sharepoint_oauth",
+          "shopify",
+          "skills",
+          "system",
+          "test",
+          "web",
+          "webhooks",
+          "worker",
+          "workers"
+        ]
+      },
+      "AgentConnections": {
+        "description": "Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentConnection"
+        },
+        "x-flattened-from": "#/components/schemas/Agent/properties/connections"
       },
       "AgentConnectionsItemCustomMcpServer": {
         "type": "object",
@@ -5891,18 +6020,11 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemDiscordPermissions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermissionsItem"
-        }
-      },
-      "AgentConnectionsItemDiscordPermissionsItem": {
+      "AgentConnectionsItemDiscordPermission": {
         "type": "object",
         "properties": {
           "target": {
-            "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermissionsItemTarget"
+            "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermissionTarget"
           },
           "scopes": {
             "description": "Discord verbs granted on this target (\"read\" | \"write\" | \"reply_in_thread\" | \"react\").",
@@ -5919,7 +6041,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemDiscordPermissionsItemTarget": {
+      "AgentConnectionsItemDiscordPermissionTarget": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel"
@@ -5928,6 +6050,13 @@
             "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels"
           }
         ]
+      },
+      "AgentConnectionsItemDiscordPermissions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermission"
+        }
       },
       "AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels": {
         "type": "object",
@@ -6098,18 +6227,11 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemNotionPermissions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItem"
-        }
-      },
-      "AgentConnectionsItemNotionPermissionsItem": {
+      "AgentConnectionsItemNotionPermission": {
         "type": "object",
         "properties": {
           "target": {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTarget"
+            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionTarget"
           },
           "scopes": {
             "description": "Content roles (\"reader\" | \"comment_only\" | \"read_and_write\" | \"editor\") for scoped targets, or search verbs (\"allow\" | \"disallow\") for the search targets.",
@@ -6126,7 +6248,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemNotionPermissionsItemTarget": {
+      "AgentConnectionsItemNotionPermissionTarget": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTargetPage"
@@ -6150,6 +6272,13 @@
             "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch"
           }
         ]
+      },
+      "AgentConnectionsItemNotionPermissions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentConnectionsItemNotionPermission"
+        }
       },
       "AgentConnectionsItemNotionPermissionsItemTargetAgent": {
         "type": "object",
@@ -6282,126 +6411,6 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemOneOf": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/AgentConnectionsItemOneOfType"
-          },
-          "name": {
-            "type": "string"
-          },
-          "account": {
-            "description": "The provider-side account identifier, null when none is linked, or \"hidden\" when the caller lacks edit access to the agent.",
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "permissions": {
-            "$ref": "#/components/schemas/AgentConnectionsItemOneOfPermissions"
-          }
-        },
-        "required": [
-          "type",
-          "name",
-          "account",
-          "permissions"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemOneOfPermissions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItemOneOfPermissionsItem"
-        }
-      },
-      "AgentConnectionsItemOneOfPermissionsItem": {
-        "type": "object",
-        "properties": {
-          "target": {
-            "$ref": "#/components/schemas/AgentConnectionsItemOneOfPermissionsItemTarget"
-          },
-          "scopes": {
-            "description": "The scopes granted on this target.",
-            "type": "array",
-            "maxItems": 100,
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "target",
-          "scopes"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemOneOfPermissionsItemTarget": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemOneOfType": {
-        "description": "The connector's machine name (e.g. \"github\", \"google_drive\").",
-        "type": "string",
-        "enum": [
-          "asana",
-          "box",
-          "calendar",
-          "computer",
-          "confluence",
-          "cursor",
-          "feedback",
-          "files",
-          "fs",
-          "github",
-          "gmail",
-          "google_calendar",
-          "google_drive",
-          "google_drive_oauth",
-          "gtm",
-          "helpdocs",
-          "images",
-          "jira",
-          "linear",
-          "mail",
-          "marketplace",
-          "memory",
-          "microsoft_teams",
-          "microsoft_teams_oauth",
-          "outlook",
-          "salesforce",
-          "search",
-          "security",
-          "sharepoint",
-          "sharepoint_oauth",
-          "shopify",
-          "skills",
-          "system",
-          "test",
-          "web",
-          "webhooks",
-          "worker",
-          "workers"
-        ]
-      },
       "AgentConnectionsItemSlack": {
         "type": "object",
         "properties": {
@@ -6462,18 +6471,11 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemSlackPermissions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissionsItem"
-        }
-      },
-      "AgentConnectionsItemSlackPermissionsItem": {
+      "AgentConnectionsItemSlackPermission": {
         "type": "object",
         "properties": {
           "target": {
-            "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissionsItemTarget"
+            "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissionTarget"
           },
           "scopes": {
             "description": "Slack verbs granted on this target (\"read\" | \"write\" | \"reply_in_thread\" | \"react\").",
@@ -6490,7 +6492,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemSlackPermissionsItemTarget": {
+      "AgentConnectionsItemSlackPermissionTarget": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissionsItemTargetSlackChannel"
@@ -6502,6 +6504,13 @@
             "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels"
           }
         ]
+      },
+      "AgentConnectionsItemSlackPermissions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentConnectionsItemSlackPermission"
+        }
       },
       "AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels": {
         "type": "object",
@@ -6548,15 +6557,6 @@
           "id"
         ],
         "additionalProperties": false
-      },
-      "AgentConnectionsItems": {
-        "description": "Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItem"
-        },
-        "x-flattened-from": "#/components/schemas/Agent/properties/connections"
       },
       "AgentCreatedByUser": {
         "type": "object",
@@ -6792,7 +6792,7 @@
             "const": "agent"
           },
           "results": {
-            "$ref": "#/components/schemas/AgentListResultsItems"
+            "$ref": "#/components/schemas/AgentListResults"
           },
           "has_more": {
             "type": "boolean"
@@ -6822,111 +6822,13 @@
         ],
         "additionalProperties": false
       },
-      "AgentListResultsItem": {
+      "AgentListResult": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/CustomAgent"
           },
           {
             "$ref": "#/components/schemas/NotionAIAgent"
-          }
-        ]
-      },
-      "NotionAIAgent": {
-        "type": "object",
-        "properties": {
-          "object": {
-            "description": "Always `agent`",
-            "type": "string",
-            "const": "agent"
-          },
-          "id": {
-            "description": "Always `notion_ai`",
-            "type": "string",
-            "const": "notion_ai"
-          },
-          "agent_type": {
-            "description": "Always `notion_ai`",
-            "type": "string",
-            "const": "notion_ai"
-          },
-          "name": {
-            "type": "string"
-          },
-          "description": {
-            "type": "null"
-          },
-          "instructions_page_id": {
-            "type": "null"
-          },
-          "icon": {
-            "$ref": "#/components/schemas/NotionAIAgentIcon"
-          },
-          "model": {
-            "$ref": "#/components/schemas/AgentModel"
-          },
-          "connections": {
-            "$ref": "#/components/schemas/AgentConnectionsItems"
-          },
-          "status": {
-            "description": "Always `active`",
-            "type": "string",
-            "const": "active"
-          },
-          "pause_reason": {
-            "type": "null"
-          },
-          "created_by": {
-            "type": "null"
-          },
-          "agent_version": {
-            "type": "null"
-          },
-          "created_time": {
-            "type": "null"
-          },
-          "last_edited_time": {
-            "type": "null"
-          },
-          "last_run_at": {
-            "type": "null"
-          },
-          "credit_limit": {
-            "type": "null"
-          },
-          "triggers": {
-            "$ref": "#/components/schemas/AgentTriggers"
-          }
-        },
-        "required": [
-          "object",
-          "id",
-          "agent_type",
-          "name",
-          "description",
-          "instructions_page_id",
-          "icon",
-          "model",
-          "connections",
-          "status",
-          "pause_reason",
-          "created_by",
-          "agent_version",
-          "created_time",
-          "last_edited_time",
-          "last_run_at",
-          "credit_limit",
-          "triggers"
-        ],
-        "additionalProperties": false
-      },
-      "NotionAIAgentIcon": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/pageIconResponse"
-          },
-          {
-            "$ref": "#/components/schemas/AgentIconCustomAgentAvatar"
           }
         ]
       },
@@ -6976,7 +6878,7 @@
           },
           "connections": {
             "description": "Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.",
-            "$ref": "#/components/schemas/AgentConnectionsItems"
+            "$ref": "#/components/schemas/AgentConnections"
           },
           "status": {
             "description": "\"active\" when the agent can run; \"disabled\" when it is paused (see pause_reason); \"deleted\" when it has been removed.",
@@ -7092,13 +6994,111 @@
         ],
         "additionalProperties": false
       },
-      "AgentListResultsItems": {
+      "AgentListResults": {
         "type": "array",
         "maxItems": 100,
         "items": {
-          "$ref": "#/components/schemas/AgentListResultsItem"
+          "$ref": "#/components/schemas/AgentListResult"
         },
         "x-flattened-from": "#/components/schemas/AgentList/properties/results"
+      },
+      "NotionAIAgent": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "description": "Always `agent`",
+            "type": "string",
+            "const": "agent"
+          },
+          "id": {
+            "description": "Always `notion_ai`",
+            "type": "string",
+            "const": "notion_ai"
+          },
+          "agent_type": {
+            "description": "Always `notion_ai`",
+            "type": "string",
+            "const": "notion_ai"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "null"
+          },
+          "instructions_page_id": {
+            "type": "null"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/NotionAIAgentIcon"
+          },
+          "model": {
+            "$ref": "#/components/schemas/AgentModel"
+          },
+          "connections": {
+            "$ref": "#/components/schemas/AgentConnections"
+          },
+          "status": {
+            "description": "Always `active`",
+            "type": "string",
+            "const": "active"
+          },
+          "pause_reason": {
+            "type": "null"
+          },
+          "created_by": {
+            "type": "null"
+          },
+          "agent_version": {
+            "type": "null"
+          },
+          "created_time": {
+            "type": "null"
+          },
+          "last_edited_time": {
+            "type": "null"
+          },
+          "last_run_at": {
+            "type": "null"
+          },
+          "credit_limit": {
+            "type": "null"
+          },
+          "triggers": {
+            "$ref": "#/components/schemas/AgentTriggers"
+          }
+        },
+        "required": [
+          "object",
+          "id",
+          "agent_type",
+          "name",
+          "description",
+          "instructions_page_id",
+          "icon",
+          "model",
+          "connections",
+          "status",
+          "pause_reason",
+          "created_by",
+          "agent_version",
+          "created_time",
+          "last_edited_time",
+          "last_run_at",
+          "credit_limit",
+          "triggers"
+        ],
+        "additionalProperties": false
+      },
+      "NotionAIAgentIcon": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/pageIconResponse"
+          },
+          {
+            "$ref": "#/components/schemas/AgentIconCustomAgentAvatar"
+          }
+        ]
       },
       "AgentModel": {
         "oneOf": [
@@ -7158,14 +7158,7 @@
           "deleted"
         ]
       },
-      "AgentTriggers": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentTriggersItem"
-        }
-      },
-      "AgentTriggersItem": {
+      "AgentTrigger": {
         "type": "object",
         "properties": {
           "type": {
@@ -7177,7 +7170,7 @@
             "type": "boolean"
           },
           "schedule": {
-            "$ref": "#/components/schemas/AgentTriggersItemSchedule"
+            "$ref": "#/components/schemas/AgentTriggerSchedule"
           },
           "config": {
             "description": "Remaining per-type trigger configuration (e.g. watched channel ids, reaction config), keys in snake_case. Present only when the trigger carries such state.",
@@ -7191,7 +7184,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentTriggersItemSchedule": {
+      "AgentTriggerSchedule": {
         "description": "Structured recurrence cadence. Present only for recurrence triggers.",
         "type": "object",
         "properties": {
@@ -7248,7 +7241,7 @@
             "type": "string"
           },
           "end": {
-            "$ref": "#/components/schemas/AgentTriggersItemScheduleEnd"
+            "$ref": "#/components/schemas/AgentTriggerScheduleEnd"
           }
         },
         "required": [
@@ -7257,7 +7250,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentTriggersItemScheduleEnd": {
+      "AgentTriggerScheduleEnd": {
         "description": "When the schedule stops, when it is bounded.",
         "oneOf": [
           {
@@ -7267,6 +7260,13 @@
             "$ref": "#/components/schemas/AgentTriggersItemScheduleEndCount"
           }
         ]
+      },
+      "AgentTriggers": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentTrigger"
+        }
       },
       "AgentTriggersItemScheduleEndCount": {
         "type": "object",
@@ -10394,19 +10394,11 @@
         ],
         "additionalProperties": false
       },
-      "CommentAttachments": {
-        "description": "Any file attachments associated with the comment.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/CommentAttachmentsItem"
-        }
-      },
-      "CommentAttachmentsItem": {
+      "CommentAttachment": {
         "type": "object",
         "properties": {
           "category": {
-            "$ref": "#/components/schemas/CommentAttachmentsItemCategory"
+            "$ref": "#/components/schemas/CommentAttachmentCategory"
           },
           "file": {
             "$ref": "#/components/schemas/internalFileResponse"
@@ -10418,7 +10410,7 @@
         ],
         "additionalProperties": false
       },
-      "CommentAttachmentsItemCategory": {
+      "CommentAttachmentCategory": {
         "description": "One of: `audio`, `image`, `pdf`, `productivity`, `video`",
         "type": "string",
         "enum": [
@@ -10428,6 +10420,14 @@
           "productivity",
           "video"
         ]
+      },
+      "CommentAttachments": {
+        "description": "Any file attachments associated with the comment.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/CommentAttachment"
+        }
       },
       "CommentOrPartial": {
         "anyOf": [
@@ -10439,15 +10439,7 @@
           }
         ]
       },
-      "ContentUpdates": {
-        "description": "An array of search-and-replace operations, each with old_str (content to find) and new_str (replacement content). Operations that match are applied, and each one that matches nothing is reported in \"warnings\". The call fails only when no operation that changes content matches.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/ContentUpdatesItem"
-        }
-      },
-      "ContentUpdatesItem": {
+      "ContentUpdate": {
         "type": "object",
         "properties": {
           "old_str": {
@@ -10468,6 +10460,14 @@
           "old_str",
           "new_str"
         ]
+      },
+      "ContentUpdates": {
+        "description": "An array of search-and-replace operations, each with old_str (content to find) and new_str (replacement content). Operations that match are applied, and each one that matches nothing is reported in \"warnings\". The call fails only when no operation that changes content matches.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/ContentUpdate"
+        }
       },
       "ContentWithExpression": {
         "type": "object",
@@ -10753,15 +10753,7 @@
           "block_id"
         ]
       },
-      "CreateACommentAttachments": {
-        "description": "An array of files to attach to the comment. Maximum of 3 allowed.",
-        "type": "array",
-        "maxItems": 3,
-        "items": {
-          "$ref": "#/components/schemas/CreateACommentAttachmentsItem"
-        }
-      },
-      "CreateACommentAttachmentsItem": {
+      "CreateACommentAttachment": {
         "type": "object",
         "properties": {
           "file_upload_id": {
@@ -10777,6 +10769,14 @@
         "required": [
           "file_upload_id"
         ]
+      },
+      "CreateACommentAttachments": {
+        "description": "An array of files to attach to the comment. Maximum of 3 allowed.",
+        "type": "array",
+        "maxItems": 3,
+        "items": {
+          "$ref": "#/components/schemas/CreateACommentAttachment"
+        }
       },
       "CreateACommentDisplayName": {
         "description": "Display name for the comment.",
@@ -11860,15 +11860,7 @@
         },
         "additionalProperties": false
       },
-      "CustomBlockDefinitionBindingsPages": {
-        "description": "Resolved page bindings set on the definition.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/CustomBlockDefinitionBindingsPagesItem"
-        }
-      },
-      "CustomBlockDefinitionBindingsPagesItem": {
+      "CustomBlockDefinitionBindingsPage": {
         "type": "object",
         "properties": {
           "key": {
@@ -11885,6 +11877,14 @@
           "page_id"
         ],
         "additionalProperties": false
+      },
+      "CustomBlockDefinitionBindingsPages": {
+        "description": "Resolved page bindings set on the definition.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/CustomBlockDefinitionBindingsPage"
+        }
       },
       "CustomEmoji": {
         "type": "object",
@@ -11976,48 +11976,7 @@
           "dash"
         ]
       },
-      "SyncHealthPaused": {
-        "type": "object",
-        "properties": {
-          "paused": {
-            "type": "boolean",
-            "const": true
-          }
-        },
-        "required": [
-          "paused"
-        ],
-        "additionalProperties": false
-      },
-      "DataSourceOrPartial": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/PartialDataSource"
-          },
-          {
-            "$ref": "#/components/schemas/DataSource"
-          }
-        ]
-      },
-      "DataSourceViewOrPartial": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/PartialDataSourceView"
-          },
-          {
-            "$ref": "#/components/schemas/DataSourceView"
-          }
-        ]
-      },
-      "DataSources": {
-        "description": "Resolved data source bindings to set on the definition, replacing any prior bindings. Omit to preserve data source bindings.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/DataSourcesItem"
-        }
-      },
-      "DataSourcesItem": {
+      "DataSource": {
         "type": "object",
         "properties": {
           "key": {
@@ -12043,6 +12002,106 @@
           "key",
           "data_source_id"
         ]
+      },
+      "SyncHealthPaused": {
+        "type": "object",
+        "properties": {
+          "paused": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "paused"
+        ],
+        "additionalProperties": false
+      },
+      "DataSourceOrPartial": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PartialDataSource"
+          },
+          {
+            "$ref": "#/components/schemas/DataSourceObject"
+          }
+        ]
+      },
+      "DataSourceTemplates": {
+        "type": "object",
+        "properties": {
+          "templates": {
+            "$ref": "#/components/schemas/DataSourceTemplatesTemplates"
+          },
+          "has_more": {
+            "description": "Whether there are more templates available beyond this page.",
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ID"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "templates",
+          "has_more",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "DataSourceTemplatesTemplate": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "ID of the template page.",
+            "$ref": "#/components/schemas/ID"
+          },
+          "name": {
+            "description": "Name of the template.",
+            "type": "string"
+          },
+          "is_default": {
+            "description": "Whether this template is the default template for the data source.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "is_default"
+        ],
+        "additionalProperties": false
+      },
+      "DataSourceTemplatesTemplates": {
+        "description": "Array of templates available in this data source.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/DataSourceTemplatesTemplate"
+        }
+      },
+      "DataSourceViewOrPartial": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PartialDataSourceView"
+          },
+          {
+            "$ref": "#/components/schemas/DataSourceView"
+          }
+        ]
+      },
+      "DataSources": {
+        "description": "Resolved data source bindings to set on the definition, replacing any prior bindings. Omit to preserve data source bindings.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/DataSource"
+        }
       },
       "Database": {
         "type": "object",
@@ -13554,57 +13613,6 @@
           "type"
         ]
       },
-      "GetPluginDirectoryOk": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "version_id": {
-            "description": "Opaque version identifier for the plugin directory. Compare this value for equality to determine whether the directory has changed. This matches the version_id in the corresponding plugin summary.",
-            "type": "string",
-            "minLength": 64,
-            "maxLength": 64
-          },
-          "url": {
-            "description": "Temporary signed URL for downloading the plugin directory as a gzipped tar archive.",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "version_id",
-          "url"
-        ],
-        "additionalProperties": false
-      },
-      "GetSkillDirectoryOk": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "description": "Identifier for the skill page.",
-            "type": "string",
-            "format": "uuid"
-          },
-          "version_id": {
-            "description": "Stable content version for the generated skill directory.",
-            "type": "string",
-            "minLength": 64,
-            "maxLength": 64
-          },
-          "url": {
-            "description": "Temporary signed URL for downloading the skill directory archive.",
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "id",
-          "version_id",
-          "url"
-        ],
-        "additionalProperties": false
-      },
       "GridLines": {
         "type": "string",
         "enum": [
@@ -14129,65 +14137,6 @@
           "type",
           "database_id"
         ]
-      },
-      "ListDataSourceTemplatesOk": {
-        "type": "object",
-        "properties": {
-          "templates": {
-            "$ref": "#/components/schemas/ListDataSourceTemplatesOkTemplates"
-          },
-          "has_more": {
-            "description": "Whether there are more templates available beyond this page.",
-            "type": "boolean"
-          },
-          "next_cursor": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/ID"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "templates",
-          "has_more",
-          "next_cursor"
-        ],
-        "additionalProperties": false
-      },
-      "ListDataSourceTemplatesOkTemplates": {
-        "description": "Array of templates available in this data source.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/ListDataSourceTemplatesOkTemplatesItem"
-        }
-      },
-      "ListDataSourceTemplatesOkTemplatesItem": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "description": "ID of the template page.",
-            "$ref": "#/components/schemas/ID"
-          },
-          "name": {
-            "description": "Name of the template.",
-            "type": "string"
-          },
-          "is_default": {
-            "description": "Whether this template is the default template for the data source.",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "is_default"
-        ],
-        "additionalProperties": false
       },
       "ListViewConfig": {
         "type": "object",
@@ -15889,15 +15838,7 @@
         ],
         "additionalProperties": false
       },
-      "PageMarkdownWarnings": {
-        "description": "Content warnings from a synchronous update. Returned only when there is at least one warning.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/PageMarkdownWarningsItem"
-        }
-      },
-      "PageMarkdownWarningsItem": {
+      "PageMarkdownWarning": {
         "type": "object",
         "properties": {
           "code": {
@@ -15914,6 +15855,14 @@
           "message"
         ],
         "additionalProperties": false
+      },
+      "PageMarkdownWarnings": {
+        "description": "Content warnings from a synchronous update. Returned only when there is at least one warning.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/PageMarkdownWarning"
+        }
       },
       "PageMovedWebhookPayloadData": {
         "description": "Additional event-specific data.",
@@ -16180,7 +16129,7 @@
         "type": "object",
         "properties": {
           "files": {
-            "$ref": "#/components/schemas/PagePropertiesValueFilesItems"
+            "$ref": "#/components/schemas/PagePropertiesValueFilesFiles"
           },
           "type": {
             "type": "string",
@@ -16192,7 +16141,7 @@
         ],
         "additionalProperties": false
       },
-      "PagePropertiesValueFilesItem": {
+      "PagePropertiesValueFilesFile": {
         "anyOf": [
           {
             "$ref": "#/components/schemas/InternalOrExternalFileWithName"
@@ -16202,11 +16151,11 @@
           }
         ]
       },
-      "PagePropertiesValueFilesItems": {
+      "PagePropertiesValueFilesFiles": {
         "type": "array",
         "maxItems": 100,
         "items": {
-          "$ref": "#/components/schemas/PagePropertiesValueFilesItem"
+          "$ref": "#/components/schemas/PagePropertiesValueFilesFile"
         },
         "x-flattened-from": "#/components/schemas/PagePropertiesValueFiles/properties/files"
       },
@@ -16615,6 +16564,16 @@
           "state"
         ]
       },
+      "PageProperty": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PropertyItem"
+          },
+          {
+            "$ref": "#/components/schemas/propertyItemListResponse"
+          }
+        ]
+      },
       "PageTemplateDefault": {
         "type": "object",
         "properties": {
@@ -17004,6 +16963,30 @@
           "place"
         ]
       },
+      "PluginDirectory": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version_id": {
+            "description": "Opaque version identifier for the plugin directory. Compare this value for equality to determine whether the directory has changed. This matches the version_id in the corresponding plugin summary.",
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "url": {
+            "description": "Temporary signed URL for downloading the plugin directory as a gzipped tar archive.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version_id",
+          "url"
+        ],
+        "additionalProperties": false
+      },
       "PluginList": {
         "type": "object",
         "properties": {
@@ -17047,14 +17030,7 @@
         ],
         "additionalProperties": false
       },
-      "PluginListResults": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/PluginListResultsItem"
-        }
-      },
-      "PluginListResultsItem": {
+      "PluginListResult": {
         "type": "object",
         "properties": {
           "id": {
@@ -17080,6 +17056,13 @@
           "version_id"
         ],
         "additionalProperties": false
+      },
+      "PluginListResults": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/PluginListResult"
+        }
       },
       "PostDatabaseQuery": {
         "type": "object",
@@ -18716,20 +18699,11 @@
         ],
         "additionalProperties": false
       },
-      "QueryAgentsSorts": {
-        "description": "Ordered sort precedence. Defaults to created_time descending.",
-        "type": "array",
-        "minItems": 1,
-        "maxItems": 2,
-        "items": {
-          "$ref": "#/components/schemas/QueryAgentsSortsItem"
-        }
-      },
-      "QueryAgentsSortsItem": {
+      "QueryAgentsSort": {
         "type": "object",
         "properties": {
           "property": {
-            "$ref": "#/components/schemas/QueryAgentsSortsItemProperty"
+            "$ref": "#/components/schemas/QueryAgentsSortProperty"
           },
           "direction": {
             "description": "Sort direction.",
@@ -18742,13 +18716,22 @@
         ],
         "additionalProperties": false
       },
-      "QueryAgentsSortsItemProperty": {
+      "QueryAgentsSortProperty": {
         "description": "Timestamp used to sort agents.",
         "type": "string",
         "enum": [
           "created_time",
           "last_run_at"
         ]
+      },
+      "QueryAgentsSorts": {
+        "description": "Ordered sort precedence. Defaults to created_time descending.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 2,
+        "items": {
+          "$ref": "#/components/schemas/QueryAgentsSort"
+        }
       },
       "QueryCursor": {
         "description": "Where a query of a data source goes on: \"s:\" and two UUIDs, unlike the cursor of any other list.",
@@ -18830,14 +18813,14 @@
             "$ref": "#/components/schemas/QueryMeetingNotesFilterOperator"
           },
           "filters": {
-            "$ref": "#/components/schemas/QueryMeetingNotesFilterFiltersItems"
+            "$ref": "#/components/schemas/QueryMeetingNotesFilterFilters"
           }
         },
         "required": [
           "operator"
         ]
       },
-      "QueryMeetingNotesFilterFiltersItem": {
+      "QueryMeetingNotesFilterFilter": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/meetingNotesPropertyFilter"
@@ -18864,12 +18847,12 @@
         ],
         "additionalProperties": false
       },
-      "QueryMeetingNotesFilterFiltersItems": {
+      "QueryMeetingNotesFilterFilters": {
         "description": "Nested filters; each may be a combinator (and/or) or property filter.",
         "type": "array",
         "maxItems": 100,
         "items": {
-          "$ref": "#/components/schemas/QueryMeetingNotesFilterFiltersItem"
+          "$ref": "#/components/schemas/QueryMeetingNotesFilterFilter"
         }
       },
       "QueryMeetingNotesFilterOperator": {
@@ -19248,20 +19231,11 @@
           "type"
         ]
       },
-      "QuerySessionEventsSorts": {
-        "description": "Ordered sort precedence. Defaults to sequence ascending.",
-        "type": "array",
-        "minItems": 1,
-        "maxItems": 2,
-        "items": {
-          "$ref": "#/components/schemas/QuerySessionEventsSortsItem"
-        }
-      },
-      "QuerySessionEventsSortsItem": {
+      "QuerySessionEventsSort": {
         "type": "object",
         "properties": {
           "property": {
-            "$ref": "#/components/schemas/QuerySessionEventsSortsItemProperty"
+            "$ref": "#/components/schemas/QuerySessionEventsSortProperty"
           },
           "direction": {
             "description": "One of: `ascending`, `descending`",
@@ -19274,13 +19248,22 @@
         ],
         "additionalProperties": false
       },
-      "QuerySessionEventsSortsItemProperty": {
+      "QuerySessionEventsSortProperty": {
         "description": "One of: `sequence`, `created_at`",
         "type": "string",
         "enum": [
           "sequence",
           "created_at"
         ]
+      },
+      "QuerySessionEventsSorts": {
+        "description": "Ordered sort precedence. Defaults to sequence ascending.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 2,
+        "items": {
+          "$ref": "#/components/schemas/QuerySessionEventsSort"
+        }
       },
       "QuerySessions": {
         "type": "object",
@@ -19357,21 +19340,12 @@
         ],
         "additionalProperties": false
       },
-      "QuerySessionsSorts": {
-        "description": "Ordered sort precedence. Defaults to updated_at descending.",
-        "type": "array",
-        "minItems": 1,
-        "maxItems": 2,
-        "items": {
-          "$ref": "#/components/schemas/QuerySessionsSortsItem"
-        }
-      },
-      "QuerySessionsSortsItem": {
+      "QuerySessionsSort": {
         "type": "object",
         "properties": {
           "property": {
             "description": "One of: `created_at`, `updated_at`",
-            "$ref": "#/components/schemas/QuerySessionsSortsItemProperty"
+            "$ref": "#/components/schemas/QuerySessionsSortProperty"
           },
           "direction": {
             "description": "One of: `ascending`, `descending`",
@@ -19384,12 +19358,21 @@
         ],
         "additionalProperties": false
       },
-      "QuerySessionsSortsItemProperty": {
+      "QuerySessionsSortProperty": {
         "type": "string",
         "enum": [
           "created_at",
           "updated_at"
         ]
+      },
+      "QuerySessionsSorts": {
+        "description": "Ordered sort precedence. Defaults to updated_at descending.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 2,
+        "items": {
+          "$ref": "#/components/schemas/QuerySessionsSort"
+        }
       },
       "QuickFilterCondition": {
         "description": "A property filter condition. The quick filter key identifies the property. Pass an empty object to add the property to the filter bar without criteria.",
@@ -20023,14 +20006,7 @@
           "type"
         ]
       },
-      "RequiredActions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/RequiredActionsItem"
-        }
-      },
-      "RequiredActionsItem": {
+      "RequiredAction": {
         "type": "object",
         "properties": {
           "action_id": {
@@ -20040,7 +20016,7 @@
             "type": "string"
           },
           "options": {
-            "$ref": "#/components/schemas/RequiredActionsItemOptions"
+            "$ref": "#/components/schemas/RequiredActionOptions"
           }
         },
         "required": [
@@ -20050,14 +20026,7 @@
         ],
         "additionalProperties": false
       },
-      "RequiredActionsItemOptions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/RequiredActionsItemOptionsItem"
-        }
-      },
-      "RequiredActionsItemOptionsItem": {
+      "RequiredActionOption": {
         "type": "object",
         "properties": {
           "id": {
@@ -20073,21 +20042,25 @@
         ],
         "additionalProperties": false
       },
+      "RequiredActionOptions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/RequiredActionOption"
+        }
+      },
+      "RequiredActions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/RequiredAction"
+        }
+      },
       "ResultType": {
         "type": "string",
         "enum": [
           "page",
           "data_source"
-        ]
-      },
-      "RetrieveAPagePropertyOk": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/PropertyItem"
-          },
-          {
-            "$ref": "#/components/schemas/propertyItemListResponse"
-          }
         ]
       },
       "RetrieveAsyncTaskOk": {
@@ -20123,7 +20096,7 @@
             "format": "date-time"
           },
           "operation": {
-            "$ref": "#/components/schemas/AgentBatchOperation"
+            "$ref": "#/components/schemas/AgentBatchOkOperation"
           },
           "status": {
             "type": "string",
@@ -21019,7 +20992,7 @@
             "format": "date-time"
           },
           "operation": {
-            "$ref": "#/components/schemas/AgentBatchOperation"
+            "$ref": "#/components/schemas/AgentBatchOkOperation"
           },
           "status": {
             "type": "string",
@@ -21692,14 +21665,7 @@
           }
         }
       },
-      "SelectPropertyConfigurationSelectOptions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/SelectPropertyConfigurationSelectOptionsItem"
-        }
-      },
-      "SelectPropertyConfigurationSelectOptionsItem": {
+      "SelectPropertyConfigurationSelectOption": {
         "type": "object",
         "properties": {
           "name": {
@@ -21722,6 +21688,13 @@
         "required": [
           "name"
         ]
+      },
+      "SelectPropertyConfigurationSelectOptions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/SelectPropertyConfigurationSelectOption"
+        }
       },
       "Session": {
         "type": "object",
@@ -21966,7 +21939,7 @@
             "additionalProperties": false
           },
           "results": {
-            "$ref": "#/components/schemas/SessionEventListResultsItems"
+            "$ref": "#/components/schemas/SessionEventListResults"
           },
           "has_more": {
             "type": "boolean"
@@ -21997,7 +21970,7 @@
         ],
         "additionalProperties": false
       },
-      "SessionEventListResultsItem": {
+      "SessionEventListResult": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/SessionEventListResultsItemUserMessage"
@@ -22018,6 +21991,14 @@
             "$ref": "#/components/schemas/SessionEventListResultsItemSessionStatus"
           }
         ]
+      },
+      "SessionEventListResults": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/SessionEventListResult"
+        },
+        "x-flattened-from": "#/components/schemas/SessionEventList/properties/results"
       },
       "SessionEventListResultsItemAgentMessage": {
         "type": "object",
@@ -22420,14 +22401,6 @@
         },
         "x-flattened-from": "#/components/schemas/SessionEventListResultsItemUserMessage/properties/content"
       },
-      "SessionEventListResultsItems": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/SessionEventListResultsItem"
-        },
-        "x-flattened-from": "#/components/schemas/SessionEventList/properties/results"
-      },
       "SessionIDFilterProperty": {
         "type": "string",
         "enum": [
@@ -22484,15 +22457,7 @@
         ],
         "additionalProperties": false
       },
-      "SessionListResults": {
-        "description": "Sessions found in this bounded scan. Access filtering can leave this array empty while has_more is true.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/SessionListResultsItem"
-        }
-      },
-      "SessionListResultsItem": {
+      "SessionListResult": {
         "type": "object",
         "properties": {
           "object": {
@@ -22645,6 +22610,14 @@
         ],
         "additionalProperties": false
       },
+      "SessionListResults": {
+        "description": "Sessions found in this bounded scan. Access filtering can leave this array empty while has_more is true.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/SessionListResult"
+        }
+      },
       "SessionModels": {
         "oneOf": [
           {
@@ -22750,7 +22723,7 @@
       "SessionRequiredActions": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/RequiredActionsItem"
+          "$ref": "#/components/schemas/RequiredAction"
         }
       },
       "SessionStatus": {
@@ -22821,6 +22794,33 @@
         },
         "additionalProperties": false
       },
+      "SkillDirectory": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Identifier for the skill page.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "version_id": {
+            "description": "Stable content version for the generated skill directory.",
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "url": {
+            "description": "Temporary signed URL for downloading the skill directory archive.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "version_id",
+          "url"
+        ],
+        "additionalProperties": false
+      },
       "Sort": {
         "description": "A sort of a data source's entries, by a property or a timestamp.",
         "oneOf": [
@@ -22885,15 +22885,7 @@
         ],
         "additionalProperties": false
       },
-      "StatusDatabasePropertyConfigStatusGroups": {
-        "description": "The groups for the status property.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/StatusDatabasePropertyConfigStatusGroupsItem"
-        }
-      },
-      "StatusDatabasePropertyConfigStatusGroupsItem": {
+      "StatusDatabasePropertyConfigStatusGroup": {
         "type": "object",
         "properties": {
           "id": {
@@ -22927,6 +22919,14 @@
           "option_ids"
         ],
         "additionalProperties": false
+      },
+      "StatusDatabasePropertyConfigStatusGroups": {
+        "description": "The groups for the status property.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/StatusDatabasePropertyConfigStatusGroup"
+        }
       },
       "StatusGroupByConfig": {
         "type": "object",
@@ -25166,14 +25166,7 @@
           }
         }
       },
-      "UpdateADataSourcePropertiesValueOneOfAllOfSelectOptions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem"
-        }
-      },
-      "UpdateADataSourcePropertiesValueOneOfAllOfSelectOptionsItem": {
+      "UpdateADataSourcePropertiesValueOneOfAllOfSelectOption": {
         "type": "object",
         "allOf": [
           {
@@ -25194,6 +25187,13 @@
               }
             ]
           }
+        }
+      },
+      "UpdateADataSourcePropertiesValueOneOfAllOfSelectOptions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/UpdateADataSourcePropertiesValueOneOfAllOfSelectOption"
         }
       },
       "UpdateAgent": {
@@ -25345,7 +25345,7 @@
             "$ref": "#/components/schemas/AgentModel"
           },
           "connections": {
-            "$ref": "#/components/schemas/UpdateAgentOkConnectionsItems"
+            "$ref": "#/components/schemas/UpdateAgentOkConnections"
           },
           "status": {
             "description": "\"active\" when the agent can run; \"disabled\" when it is paused (see pause_reason); \"deleted\" when it has been removed.",
@@ -25465,12 +25465,12 @@
         ],
         "additionalProperties": false
       },
-      "UpdateAgentOkConnectionsItems": {
+      "UpdateAgentOkConnections": {
         "description": "Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.",
         "type": "array",
         "maxItems": 100,
         "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItem"
+          "$ref": "#/components/schemas/AgentConnection"
         }
       },
       "UpdateAgentStatus": {
@@ -25587,15 +25587,7 @@
         ],
         "additionalProperties": false
       },
-      "UpdateCustomBlockDefinitionPages": {
-        "description": "Replace page bindings with up to 100 key and page_id entries. Omit to preserve page bindings.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/UpdateCustomBlockDefinitionPagesItem"
-        }
-      },
-      "UpdateCustomBlockDefinitionPagesItem": {
+      "UpdateCustomBlockDefinitionPage": {
         "type": "object",
         "properties": {
           "key": {
@@ -25612,6 +25604,14 @@
           "page_id"
         ],
         "additionalProperties": false
+      },
+      "UpdateCustomBlockDefinitionPages": {
+        "description": "Replace page bindings with up to 100 key and page_id entries. Omit to preserve page bindings.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/UpdateCustomBlockDefinitionPage"
+        }
       },
       "UpdateDatabase": {
         "type": "object",
@@ -26042,18 +26042,11 @@
         ],
         "additionalProperties": false
       },
-      "SessionMessageAttachments": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/SessionMessageAttachmentsItem"
-        }
-      },
-      "SessionMessageAttachmentsItem": {
+      "SessionMessageAttachment": {
         "type": "object",
         "properties": {
           "file_upload": {
-            "$ref": "#/components/schemas/SessionMessageAttachmentsItemFileUpload"
+            "$ref": "#/components/schemas/SessionMessageAttachmentFileUpload"
           },
           "type": {
             "description": "Always `file_upload`",
@@ -26070,7 +26063,7 @@
         ],
         "additionalProperties": false
       },
-      "SessionMessageAttachmentsItemFileUpload": {
+      "SessionMessageAttachmentFileUpload": {
         "type": "object",
         "properties": {
           "id": {
@@ -26082,6 +26075,13 @@
           "id"
         ],
         "additionalProperties": false
+      },
+      "SessionMessageAttachments": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/SessionMessageAttachment"
+        }
       },
       "SessionAnswer": {
         "type": "object",
@@ -26107,16 +26107,7 @@
         ],
         "additionalProperties": false
       },
-      "SessionAnswerActions": {
-        "type": "array",
-        "minItems": 1,
-        "maxItems": 100,
-        "uniqueItems": true,
-        "items": {
-          "$ref": "#/components/schemas/SessionAnswerActionsItem"
-        }
-      },
-      "SessionAnswerActionsItem": {
+      "SessionAnswerAction": {
         "type": "object",
         "properties": {
           "action_id": {
@@ -26131,6 +26122,15 @@
           "option_id"
         ],
         "additionalProperties": false
+      },
+      "SessionAnswerActions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/components/schemas/SessionAnswerAction"
+        }
       },
       "SessionContinuation": {
         "type": "object",
@@ -26205,15 +26205,7 @@
           }
         }
       },
-      "UpdatedFields": {
-        "description": "The fields of the view that were updated.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/UpdatedFieldsItem"
-        }
-      },
-      "UpdatedFieldsItem": {
+      "UpdatedField": {
         "description": "One of: `name`, `filter`, `sorts`, `configuration`",
         "type": "string",
         "enum": [
@@ -26223,15 +26215,23 @@
           "configuration"
         ]
       },
+      "UpdatedFields": {
+        "description": "The fields of the view that were updated.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/UpdatedField"
+        }
+      },
       "UpdatedProperties": {
         "description": "The database properties that were created, updated, or deleted.",
         "type": "array",
         "maxItems": 100,
         "items": {
-          "$ref": "#/components/schemas/UpdatedPropertiesItem"
+          "$ref": "#/components/schemas/UpdatedProperty"
         }
       },
-      "UpdatedPropertiesItem": {
+      "UpdatedProperty": {
         "type": "object",
         "properties": {
           "id": {
@@ -26250,7 +26250,7 @@
             ]
           },
           "action": {
-            "$ref": "#/components/schemas/UpdatedPropertiesItemAction"
+            "$ref": "#/components/schemas/UpdatedPropertyAction"
           }
         },
         "required": [
@@ -26260,7 +26260,7 @@
         ],
         "additionalProperties": false
       },
-      "UpdatedPropertiesItemAction": {
+      "UpdatedPropertyAction": {
         "description": "The action taken on the property.",
         "type": "string",
         "enum": [
@@ -29183,7 +29183,7 @@
           "data"
         ]
       },
-      "DataSource": {
+      "DataSourceObject": {
         "type": "object",
         "properties": {
           "object": {
@@ -35168,7 +35168,7 @@
         "properties": {
           "property": {
             "description": "The session timestamp to compare.",
-            "$ref": "#/components/schemas/QuerySessionsSortsItemProperty"
+            "$ref": "#/components/schemas/QuerySessionsSortProperty"
           },
           "timestamp": {
             "$ref": "#/components/schemas/SessionTimestampFilterTimestamp"
@@ -37969,7 +37969,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/GetPluginDirectoryOk"
+              "$ref": "#/components/schemas/PluginDirectory"
             }
           }
         }
@@ -37989,7 +37989,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/GetSkillDirectoryOk"
+              "$ref": "#/components/schemas/SkillDirectory"
             }
           }
         }
@@ -38059,7 +38059,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/ListDataSourceTemplatesOk"
+              "$ref": "#/components/schemas/DataSourceTemplates"
             }
           }
         }
@@ -38239,7 +38239,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/RetrieveAPagePropertyOk"
+              "$ref": "#/components/schemas/PageProperty"
             }
           }
         }

@@ -65,14 +65,14 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("AgentBatchOperationSurface(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []AgentConnectionsItemOneOfType{AgentConnectionsItemOneOfTypeAsana, AgentConnectionsItemOneOfTypeBox, AgentConnectionsItemOneOfTypeCalendar, AgentConnectionsItemOneOfTypeComputer, AgentConnectionsItemOneOfTypeConfluence, AgentConnectionsItemOneOfTypeCursor, AgentConnectionsItemOneOfTypeFeedback, AgentConnectionsItemOneOfTypeFiles, AgentConnectionsItemOneOfTypeFs, AgentConnectionsItemOneOfTypeGithub, AgentConnectionsItemOneOfTypeGmail, AgentConnectionsItemOneOfTypeGoogleCalendar, AgentConnectionsItemOneOfTypeGoogleDrive, AgentConnectionsItemOneOfTypeGoogleDriveOauth, AgentConnectionsItemOneOfTypeGtm, AgentConnectionsItemOneOfTypeHelpdocs, AgentConnectionsItemOneOfTypeImages, AgentConnectionsItemOneOfTypeJira, AgentConnectionsItemOneOfTypeLinear, AgentConnectionsItemOneOfTypeMail, AgentConnectionsItemOneOfTypeMarketplace, AgentConnectionsItemOneOfTypeMemory, AgentConnectionsItemOneOfTypeMicrosoftTeams, AgentConnectionsItemOneOfTypeMicrosoftTeamsOauth, AgentConnectionsItemOneOfTypeOutlook, AgentConnectionsItemOneOfTypeSalesforce, AgentConnectionsItemOneOfTypeSearch, AgentConnectionsItemOneOfTypeSecurity, AgentConnectionsItemOneOfTypeSharepoint, AgentConnectionsItemOneOfTypeSharepointOauth, AgentConnectionsItemOneOfTypeShopify, AgentConnectionsItemOneOfTypeSkills, AgentConnectionsItemOneOfTypeSystem, AgentConnectionsItemOneOfTypeTest, AgentConnectionsItemOneOfTypeWeb, AgentConnectionsItemOneOfTypeWebhooks, AgentConnectionsItemOneOfTypeWorker, AgentConnectionsItemOneOfTypeWorkers} {
+	for _, v := range []AgentConnectionOneOfType{AgentConnectionOneOfTypeAsana, AgentConnectionOneOfTypeBox, AgentConnectionOneOfTypeCalendar, AgentConnectionOneOfTypeComputer, AgentConnectionOneOfTypeConfluence, AgentConnectionOneOfTypeCursor, AgentConnectionOneOfTypeFeedback, AgentConnectionOneOfTypeFiles, AgentConnectionOneOfTypeFs, AgentConnectionOneOfTypeGithub, AgentConnectionOneOfTypeGmail, AgentConnectionOneOfTypeGoogleCalendar, AgentConnectionOneOfTypeGoogleDrive, AgentConnectionOneOfTypeGoogleDriveOauth, AgentConnectionOneOfTypeGtm, AgentConnectionOneOfTypeHelpdocs, AgentConnectionOneOfTypeImages, AgentConnectionOneOfTypeJira, AgentConnectionOneOfTypeLinear, AgentConnectionOneOfTypeMail, AgentConnectionOneOfTypeMarketplace, AgentConnectionOneOfTypeMemory, AgentConnectionOneOfTypeMicrosoftTeams, AgentConnectionOneOfTypeMicrosoftTeamsOauth, AgentConnectionOneOfTypeOutlook, AgentConnectionOneOfTypeSalesforce, AgentConnectionOneOfTypeSearch, AgentConnectionOneOfTypeSecurity, AgentConnectionOneOfTypeSharepoint, AgentConnectionOneOfTypeSharepointOauth, AgentConnectionOneOfTypeShopify, AgentConnectionOneOfTypeSkills, AgentConnectionOneOfTypeSystem, AgentConnectionOneOfTypeTest, AgentConnectionOneOfTypeWeb, AgentConnectionOneOfTypeWebhooks, AgentConnectionOneOfTypeWorker, AgentConnectionOneOfTypeWorkers} {
 		if !v.Valid() {
-			t.Errorf("AgentConnectionsItemOneOfType %v: not valid", v)
+			t.Errorf("AgentConnectionOneOfType %v: not valid", v)
 		}
 	}
 
-	if AgentConnectionsItemOneOfType("not a member").Valid() {
-		t.Errorf("AgentConnectionsItemOneOfType(%v): valid, though no member", "not a member")
+	if AgentConnectionOneOfType("not a member").Valid() {
+		t.Errorf("AgentConnectionOneOfType(%v): valid, though no member", "not a member")
 	}
 
 	for _, v := range []AgentInsightsAgentType{AgentInsightsAgentTypeNotionAi, AgentInsightsAgentTypeCustomAgent, AgentInsightsAgentTypeAutofillCustomAgent} {
@@ -255,14 +255,14 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("ColorTheme(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []CommentAttachmentsItemCategory{CommentAttachmentsItemCategoryAudio, CommentAttachmentsItemCategoryImage, CommentAttachmentsItemCategoryPdf, CommentAttachmentsItemCategoryProductivity, CommentAttachmentsItemCategoryVideo} {
+	for _, v := range []CommentAttachmentCategory{CommentAttachmentCategoryAudio, CommentAttachmentCategoryImage, CommentAttachmentCategoryPdf, CommentAttachmentCategoryProductivity, CommentAttachmentCategoryVideo} {
 		if !v.Valid() {
-			t.Errorf("CommentAttachmentsItemCategory %v: not valid", v)
+			t.Errorf("CommentAttachmentCategory %v: not valid", v)
 		}
 	}
 
-	if CommentAttachmentsItemCategory("not a member").Valid() {
-		t.Errorf("CommentAttachmentsItemCategory(%v): valid, though no member", "not a member")
+	if CommentAttachmentCategory("not a member").Valid() {
+		t.Errorf("CommentAttachmentCategory(%v): valid, though no member", "not a member")
 	}
 
 	for _, v := range []CommentParentType{CommentParentTypePageID, CommentParentTypeBlockID} {
@@ -1005,14 +1005,14 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("PagePropertiesValueType(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []PagePropertiesValueFilesItemType{PagePropertiesValueFilesItemTypeFile, PagePropertiesValueFilesItemTypeExternal, PagePropertiesValueFilesItemTypeFileUpload} {
+	for _, v := range []PagePropertiesValueFilesFileType{PagePropertiesValueFilesFileTypeFile, PagePropertiesValueFilesFileTypeExternal, PagePropertiesValueFilesFileTypeFileUpload} {
 		if !v.Valid() {
-			t.Errorf("PagePropertiesValueFilesItemType %v: not valid", v)
+			t.Errorf("PagePropertiesValueFilesFileType %v: not valid", v)
 		}
 	}
 
-	if PagePropertiesValueFilesItemType("not a member").Valid() {
-		t.Errorf("PagePropertiesValueFilesItemType(%v): valid, though no member", "not a member")
+	if PagePropertiesValueFilesFileType("not a member").Valid() {
+		t.Errorf("PagePropertiesValueFilesFileType(%v): valid, though no member", "not a member")
 	}
 
 	for _, v := range []PageWriteNotificationsSchemaMode{PageWriteNotificationsSchemaModeDefault, PageWriteNotificationsSchemaModeSilent} {
@@ -1215,14 +1215,14 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("QueryAgentsFilterModelModeSelectEquals(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []QueryAgentsSortsItemProperty{QueryAgentsSortsItemPropertyCreatedTime, QueryAgentsSortsItemPropertyLastRunAt} {
+	for _, v := range []QueryAgentsSortProperty{QueryAgentsSortPropertyCreatedTime, QueryAgentsSortPropertyLastRunAt} {
 		if !v.Valid() {
-			t.Errorf("QueryAgentsSortsItemProperty %v: not valid", v)
+			t.Errorf("QueryAgentsSortProperty %v: not valid", v)
 		}
 	}
 
-	if QueryAgentsSortsItemProperty("not a member").Valid() {
-		t.Errorf("QueryAgentsSortsItemProperty(%v): valid, though no member", "not a member")
+	if QueryAgentsSortProperty("not a member").Valid() {
+		t.Errorf("QueryAgentsSortProperty(%v): valid, though no member", "not a member")
 	}
 
 	for _, v := range []QueryMeetingNotesFilterOperator{QueryMeetingNotesFilterOperatorAnd, QueryMeetingNotesFilterOperatorOr} {
@@ -1275,24 +1275,24 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("QuerySessionEventsFilterTypeProperty(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []QuerySessionEventsSortsItemProperty{QuerySessionEventsSortsItemPropertySequence, QuerySessionEventsSortsItemPropertyCreatedAt} {
+	for _, v := range []QuerySessionEventsSortProperty{QuerySessionEventsSortPropertySequence, QuerySessionEventsSortPropertyCreatedAt} {
 		if !v.Valid() {
-			t.Errorf("QuerySessionEventsSortsItemProperty %v: not valid", v)
+			t.Errorf("QuerySessionEventsSortProperty %v: not valid", v)
 		}
 	}
 
-	if QuerySessionEventsSortsItemProperty("not a member").Valid() {
-		t.Errorf("QuerySessionEventsSortsItemProperty(%v): valid, though no member", "not a member")
+	if QuerySessionEventsSortProperty("not a member").Valid() {
+		t.Errorf("QuerySessionEventsSortProperty(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []QuerySessionsSortsItemProperty{QuerySessionsSortsItemPropertyCreatedAt, QuerySessionsSortsItemPropertyUpdatedAt} {
+	for _, v := range []QuerySessionsSortProperty{QuerySessionsSortPropertyCreatedAt, QuerySessionsSortPropertyUpdatedAt} {
 		if !v.Valid() {
-			t.Errorf("QuerySessionsSortsItemProperty %v: not valid", v)
+			t.Errorf("QuerySessionsSortProperty %v: not valid", v)
 		}
 	}
 
-	if QuerySessionsSortsItemProperty("not a member").Valid() {
-		t.Errorf("QuerySessionsSortsItemProperty(%v): valid, though no member", "not a member")
+	if QuerySessionsSortProperty("not a member").Valid() {
+		t.Errorf("QuerySessionsSortProperty(%v): valid, though no member", "not a member")
 	}
 
 	for _, v := range []RelationPropertyConfigurationRelationType{RelationPropertyConfigurationRelationTypeSingleProperty, RelationPropertyConfigurationRelationTypeDualProperty} {
@@ -1695,24 +1695,24 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("UpdatePageMarkdownAcceptedOperationRestSurface(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []UpdatedFieldsItem{UpdatedFieldsItemName, UpdatedFieldsItemFilter, UpdatedFieldsItemSorts, UpdatedFieldsItemConfiguration} {
+	for _, v := range []UpdatedField{UpdatedFieldName, UpdatedFieldFilter, UpdatedFieldSorts, UpdatedFieldConfiguration} {
 		if !v.Valid() {
-			t.Errorf("UpdatedFieldsItem %v: not valid", v)
+			t.Errorf("UpdatedField %v: not valid", v)
 		}
 	}
 
-	if UpdatedFieldsItem("not a member").Valid() {
-		t.Errorf("UpdatedFieldsItem(%v): valid, though no member", "not a member")
+	if UpdatedField("not a member").Valid() {
+		t.Errorf("UpdatedField(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []UpdatedPropertiesItemAction{UpdatedPropertiesItemActionCreated, UpdatedPropertiesItemActionUpdated, UpdatedPropertiesItemActionDeleted} {
+	for _, v := range []UpdatedPropertyAction{UpdatedPropertyActionCreated, UpdatedPropertyActionUpdated, UpdatedPropertyActionDeleted} {
 		if !v.Valid() {
-			t.Errorf("UpdatedPropertiesItemAction %v: not valid", v)
+			t.Errorf("UpdatedPropertyAction %v: not valid", v)
 		}
 	}
 
-	if UpdatedPropertiesItemAction("not a member").Valid() {
-		t.Errorf("UpdatedPropertiesItemAction(%v): valid, though no member", "not a member")
+	if UpdatedPropertyAction("not a member").Valid() {
+		t.Errorf("UpdatedPropertyAction(%v): valid, though no member", "not a member")
 	}
 
 	for _, v := range []UserType{UserTypePerson, UserTypeBot} {
@@ -1879,19 +1879,19 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, AgentCondition{QueryAgentsFilterLastRunAt: &v}, func(u AgentCondition) bool { return u.QueryAgentsFilterLastRunAt != nil }, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItem/AgentConnectionsItemMcpServer", func(t *testing.T) {
+	t.Run("AgentConnection/AgentConnectionsItemMcpServer", func(t *testing.T) {
 		v := AgentConnectionsItemMcpServer{Type: "mcp_server", Account: AgentConnectionsItemMcpServerAccount{AgentConnectionsItemMcpServerAccountMcpServer: new(AgentConnectionsItemMcpServerAccountMcpServer{Type: "mcp_server"})}, EnabledTools: AgentConnectionsItemMcpServerEnabledTools{AgentConnectionsItemMcpServerEnabledToolsOneOf: AgentConnectionsItemMcpServerEnabledToolsOneOf{AgentConnectionsItemMcpServerEnabledToolsOneOfItem{}}}}
-		apitest.RoundTrip(t, AgentConnectionsItem{AgentConnectionsItemMcpServer: &v}, func(u AgentConnectionsItem) bool { return u.AgentConnectionsItemMcpServer != nil }, jsonOpts)
+		apitest.RoundTrip(t, AgentConnection{AgentConnectionsItemMcpServer: &v}, func(u AgentConnection) bool { return u.AgentConnectionsItemMcpServer != nil }, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItem/AgentConnectionsItemCustomMcpServer", func(t *testing.T) {
+	t.Run("AgentConnection/AgentConnectionsItemCustomMcpServer", func(t *testing.T) {
 		v := AgentConnectionsItemCustomMcpServer{Type: "custom_mcp_server", Account: AgentConnectionsItemMcpServerAccount{AgentConnectionsItemMcpServerAccountMcpServer: new(AgentConnectionsItemMcpServerAccountMcpServer{Type: "mcp_server"})}, EnabledTools: AgentConnectionsItemMcpServerEnabledTools{AgentConnectionsItemMcpServerEnabledToolsOneOf: AgentConnectionsItemMcpServerEnabledToolsOneOf{AgentConnectionsItemMcpServerEnabledToolsOneOfItem{}}}}
-		apitest.RoundTrip(t, AgentConnectionsItem{AgentConnectionsItemCustomMcpServer: &v}, func(u AgentConnectionsItem) bool { return u.AgentConnectionsItemCustomMcpServer != nil }, jsonOpts)
+		apitest.RoundTrip(t, AgentConnection{AgentConnectionsItemCustomMcpServer: &v}, func(u AgentConnection) bool { return u.AgentConnectionsItemCustomMcpServer != nil }, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItem/AgentConnectionsItemOneOf", func(t *testing.T) {
-		v := AgentConnectionsItemOneOf{Type: "asana"}
-		apitest.RoundTrip(t, AgentConnectionsItem{AgentConnectionsItemOneOf: &v}, func(u AgentConnectionsItem) bool { return u.AgentConnectionsItemOneOf != nil }, jsonOpts)
+	t.Run("AgentConnection/AgentConnectionOneOf", func(t *testing.T) {
+		v := AgentConnectionOneOf{Type: "asana"}
+		apitest.RoundTrip(t, AgentConnection{AgentConnectionOneOf: &v}, func(u AgentConnection) bool { return u.AgentConnectionOneOf != nil }, jsonOpts)
 	})
 
 	t.Run("AgentConnectionsItemDiscordAccount/AgentConnectionsItemDiscordAccountDiscordServer", func(t *testing.T) {
@@ -1906,16 +1906,16 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, AgentConnectionsItemDiscordAccount{String: v}, func(u AgentConnectionsItemDiscordAccount) bool { return u.String != "" }, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemDiscordPermissionsItemTarget/AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel", func(t *testing.T) {
+	t.Run("AgentConnectionsItemDiscordPermissionTarget/AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel", func(t *testing.T) {
 		v := AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel{Type: "discord_channel"}
-		apitest.RoundTrip(t, AgentConnectionsItemDiscordPermissionsItemTarget{AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel: &v}, func(u AgentConnectionsItemDiscordPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemDiscordPermissionTarget{AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel: &v}, func(u AgentConnectionsItemDiscordPermissionTarget) bool {
 			return u.AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel != nil
 		}, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemDiscordPermissionsItemTarget/AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels", func(t *testing.T) {
+	t.Run("AgentConnectionsItemDiscordPermissionTarget/AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels", func(t *testing.T) {
 		v := AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels{Type: "discord_all_channels"}
-		apitest.RoundTrip(t, AgentConnectionsItemDiscordPermissionsItemTarget{AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels: &v}, func(u AgentConnectionsItemDiscordPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemDiscordPermissionTarget{AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels: &v}, func(u AgentConnectionsItemDiscordPermissionTarget) bool {
 			return u.AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels != nil
 		}, jsonOpts)
 	})
@@ -1944,51 +1944,51 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, AgentConnectionsItemMcpServerEnabledTools{String: v}, func(u AgentConnectionsItemMcpServerEnabledTools) bool { return u.String != "" }, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemNotionPermissionsItemTarget/AgentConnectionsItemNotionPermissionsItemTargetPage", func(t *testing.T) {
+	t.Run("AgentConnectionsItemNotionPermissionTarget/AgentConnectionsItemNotionPermissionsItemTargetPage", func(t *testing.T) {
 		v := AgentConnectionsItemNotionPermissionsItemTargetPage{Type: "page"}
-		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionsItemTarget{AgentConnectionsItemNotionPermissionsItemTargetPage: &v}, func(u AgentConnectionsItemNotionPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionTarget{AgentConnectionsItemNotionPermissionsItemTargetPage: &v}, func(u AgentConnectionsItemNotionPermissionTarget) bool {
 			return u.AgentConnectionsItemNotionPermissionsItemTargetPage != nil
 		}, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemNotionPermissionsItemTarget/AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty", func(t *testing.T) {
+	t.Run("AgentConnectionsItemNotionPermissionTarget/AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty", func(t *testing.T) {
 		v := AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty{Type: "database_property"}
-		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionsItemTarget{AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty: &v}, func(u AgentConnectionsItemNotionPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionTarget{AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty: &v}, func(u AgentConnectionsItemNotionPermissionTarget) bool {
 			return u.AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty != nil
 		}, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemNotionPermissionsItemTarget/AgentConnectionsItemNotionPermissionsItemTargetAgent", func(t *testing.T) {
+	t.Run("AgentConnectionsItemNotionPermissionTarget/AgentConnectionsItemNotionPermissionsItemTargetAgent", func(t *testing.T) {
 		v := AgentConnectionsItemNotionPermissionsItemTargetAgent{Type: "agent"}
-		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionsItemTarget{AgentConnectionsItemNotionPermissionsItemTargetAgent: &v}, func(u AgentConnectionsItemNotionPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionTarget{AgentConnectionsItemNotionPermissionsItemTargetAgent: &v}, func(u AgentConnectionsItemNotionPermissionTarget) bool {
 			return u.AgentConnectionsItemNotionPermissionsItemTargetAgent != nil
 		}, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemNotionPermissionsItemTarget/AgentConnectionsItemNotionPermissionsItemTargetWorkspace", func(t *testing.T) {
+	t.Run("AgentConnectionsItemNotionPermissionTarget/AgentConnectionsItemNotionPermissionsItemTargetWorkspace", func(t *testing.T) {
 		v := AgentConnectionsItemNotionPermissionsItemTargetWorkspace{Type: "workspace"}
-		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionsItemTarget{AgentConnectionsItemNotionPermissionsItemTargetWorkspace: &v}, func(u AgentConnectionsItemNotionPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionTarget{AgentConnectionsItemNotionPermissionsItemTargetWorkspace: &v}, func(u AgentConnectionsItemNotionPermissionTarget) bool {
 			return u.AgentConnectionsItemNotionPermissionsItemTargetWorkspace != nil
 		}, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemNotionPermissionsItemTarget/AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages", func(t *testing.T) {
+	t.Run("AgentConnectionsItemNotionPermissionTarget/AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages", func(t *testing.T) {
 		v := AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages{Type: "owner_private_pages"}
-		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionsItemTarget{AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages: &v}, func(u AgentConnectionsItemNotionPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionTarget{AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages: &v}, func(u AgentConnectionsItemNotionPermissionTarget) bool {
 			return u.AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages != nil
 		}, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemNotionPermissionsItemTarget/AgentConnectionsItemNotionPermissionsItemTargetWebSearch", func(t *testing.T) {
+	t.Run("AgentConnectionsItemNotionPermissionTarget/AgentConnectionsItemNotionPermissionsItemTargetWebSearch", func(t *testing.T) {
 		v := AgentConnectionsItemNotionPermissionsItemTargetWebSearch{Type: "web_search"}
-		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionsItemTarget{AgentConnectionsItemNotionPermissionsItemTargetWebSearch: &v}, func(u AgentConnectionsItemNotionPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionTarget{AgentConnectionsItemNotionPermissionsItemTargetWebSearch: &v}, func(u AgentConnectionsItemNotionPermissionTarget) bool {
 			return u.AgentConnectionsItemNotionPermissionsItemTargetWebSearch != nil
 		}, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemNotionPermissionsItemTarget/AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch", func(t *testing.T) {
+	t.Run("AgentConnectionsItemNotionPermissionTarget/AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch", func(t *testing.T) {
 		v := AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch{Type: "notion_help_docs_search"}
-		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionsItemTarget{AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch: &v}, func(u AgentConnectionsItemNotionPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemNotionPermissionTarget{AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch: &v}, func(u AgentConnectionsItemNotionPermissionTarget) bool {
 			return u.AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch != nil
 		}, jsonOpts)
 	})
@@ -2005,23 +2005,23 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, AgentConnectionsItemSlackAccount{String: v}, func(u AgentConnectionsItemSlackAccount) bool { return u.String != "" }, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemSlackPermissionsItemTarget/AgentConnectionsItemSlackPermissionsItemTargetSlackChannel", func(t *testing.T) {
+	t.Run("AgentConnectionsItemSlackPermissionTarget/AgentConnectionsItemSlackPermissionsItemTargetSlackChannel", func(t *testing.T) {
 		v := AgentConnectionsItemSlackPermissionsItemTargetSlackChannel{Type: "slack_channel"}
-		apitest.RoundTrip(t, AgentConnectionsItemSlackPermissionsItemTarget{AgentConnectionsItemSlackPermissionsItemTargetSlackChannel: &v}, func(u AgentConnectionsItemSlackPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemSlackPermissionTarget{AgentConnectionsItemSlackPermissionsItemTargetSlackChannel: &v}, func(u AgentConnectionsItemSlackPermissionTarget) bool {
 			return u.AgentConnectionsItemSlackPermissionsItemTargetSlackChannel != nil
 		}, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemSlackPermissionsItemTarget/AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels", func(t *testing.T) {
+	t.Run("AgentConnectionsItemSlackPermissionTarget/AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels", func(t *testing.T) {
 		v := AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels{Type: "slack_all_public_channels"}
-		apitest.RoundTrip(t, AgentConnectionsItemSlackPermissionsItemTarget{AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels: &v}, func(u AgentConnectionsItemSlackPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemSlackPermissionTarget{AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels: &v}, func(u AgentConnectionsItemSlackPermissionTarget) bool {
 			return u.AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels != nil
 		}, jsonOpts)
 	})
 
-	t.Run("AgentConnectionsItemSlackPermissionsItemTarget/AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels", func(t *testing.T) {
+	t.Run("AgentConnectionsItemSlackPermissionTarget/AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels", func(t *testing.T) {
 		v := AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels{Type: "slack_all_channels"}
-		apitest.RoundTrip(t, AgentConnectionsItemSlackPermissionsItemTarget{AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels: &v}, func(u AgentConnectionsItemSlackPermissionsItemTarget) bool {
+		apitest.RoundTrip(t, AgentConnectionsItemSlackPermissionTarget{AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels: &v}, func(u AgentConnectionsItemSlackPermissionTarget) bool {
 			return u.AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels != nil
 		}, jsonOpts)
 	})
@@ -2076,14 +2076,14 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, AgentModel{AgentModelPinned: &v}, func(u AgentModel) bool { return u.AgentModelPinned != nil }, jsonOpts)
 	})
 
-	t.Run("AgentTriggersItemScheduleEnd/AgentTriggersItemScheduleEndDate", func(t *testing.T) {
+	t.Run("AgentTriggerScheduleEnd/AgentTriggersItemScheduleEndDate", func(t *testing.T) {
 		v := AgentTriggersItemScheduleEndDate{Type: "date"}
-		apitest.RoundTrip(t, AgentTriggersItemScheduleEnd{AgentTriggersItemScheduleEndDate: &v}, func(u AgentTriggersItemScheduleEnd) bool { return u.AgentTriggersItemScheduleEndDate != nil }, jsonOpts)
+		apitest.RoundTrip(t, AgentTriggerScheduleEnd{AgentTriggersItemScheduleEndDate: &v}, func(u AgentTriggerScheduleEnd) bool { return u.AgentTriggersItemScheduleEndDate != nil }, jsonOpts)
 	})
 
-	t.Run("AgentTriggersItemScheduleEnd/AgentTriggersItemScheduleEndCount", func(t *testing.T) {
+	t.Run("AgentTriggerScheduleEnd/AgentTriggersItemScheduleEndCount", func(t *testing.T) {
 		v := AgentTriggersItemScheduleEndCount{Type: "count"}
-		apitest.RoundTrip(t, AgentTriggersItemScheduleEnd{AgentTriggersItemScheduleEndCount: &v}, func(u AgentTriggersItemScheduleEnd) bool { return u.AgentTriggersItemScheduleEndCount != nil }, jsonOpts)
+		apitest.RoundTrip(t, AgentTriggerScheduleEnd{AgentTriggersItemScheduleEndCount: &v}, func(u AgentTriggerScheduleEnd) bool { return u.AgentTriggersItemScheduleEndCount != nil }, jsonOpts)
 	})
 
 	t.Run("AsyncTaskOperation/AsyncTaskOperationRest", func(t *testing.T) {
@@ -2191,9 +2191,9 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, DataSourceOrPartial{PartialDataSource: &v}, func(u DataSourceOrPartial) bool { return u.PartialDataSource != nil }, jsonOpts)
 	})
 
-	t.Run("DataSourceOrPartial/DataSource", func(t *testing.T) {
-		v := DataSource{Object: "data_source", Parent: ParentOfDataSourceResponse{Type: "database_id"}, DatabaseParent: ParentOfDatabase{Type: "page_id", PageID: new(ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")))}, CreatedBy: PartialUser{Object: "user"}, LastEditedBy: PartialUser{Object: "user"}, Icon: PageIconResponse{Type: "emoji", Emoji: Emoji("sample")}, Cover: PageCoverResponse{Type: "file", File: new(InternalFileResponse{})}}
-		apitest.RoundTrip(t, DataSourceOrPartial{DataSource: &v}, func(u DataSourceOrPartial) bool { return u.DataSource != nil }, jsonOpts)
+	t.Run("DataSourceOrPartial/DataSourceObject", func(t *testing.T) {
+		v := DataSourceObject{Object: "data_source", Parent: ParentOfDataSourceResponse{Type: "database_id"}, DatabaseParent: ParentOfDatabase{Type: "page_id", PageID: new(ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")))}, CreatedBy: PartialUser{Object: "user"}, LastEditedBy: PartialUser{Object: "user"}, Icon: PageIconResponse{Type: "emoji", Emoji: Emoji("sample")}, Cover: PageCoverResponse{Type: "file", File: new(InternalFileResponse{})}}
+		apitest.RoundTrip(t, DataSourceOrPartial{DataSourceObject: &v}, func(u DataSourceOrPartial) bool { return u.DataSourceObject != nil }, jsonOpts)
 	})
 
 	t.Run("DataSourceViewOrPartial/PartialDataSourceView", func(t *testing.T) {
@@ -2742,14 +2742,14 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, QueryAgentsFilterOrItem{QueryAgentsFilterOrItemOr: &v}, func(u QueryAgentsFilterOrItem) bool { return u.QueryAgentsFilterOrItemOr != nil }, jsonOpts)
 	})
 
-	t.Run("QueryMeetingNotesFilterFiltersItem/MeetingNotesPropertyFilter", func(t *testing.T) {
+	t.Run("QueryMeetingNotesFilterFilter/MeetingNotesPropertyFilter", func(t *testing.T) {
 		v := MeetingNotesPropertyFilter{Filter: MeetingNotesCondition{MeetingNotesPropertyFilterOperator: new(MeetingNotesPropertyFilterOperator{Operator: "is_empty"})}, Property: "title"}
-		apitest.RoundTrip(t, QueryMeetingNotesFilterFiltersItem{MeetingNotesPropertyFilter: &v}, func(u QueryMeetingNotesFilterFiltersItem) bool { return u.MeetingNotesPropertyFilter != nil }, jsonOpts)
+		apitest.RoundTrip(t, QueryMeetingNotesFilterFilter{MeetingNotesPropertyFilter: &v}, func(u QueryMeetingNotesFilterFilter) bool { return u.MeetingNotesPropertyFilter != nil }, jsonOpts)
 	})
 
-	t.Run("QueryMeetingNotesFilterFiltersItem/FilterGroup", func(t *testing.T) {
+	t.Run("QueryMeetingNotesFilterFilter/FilterGroup", func(t *testing.T) {
 		v := FilterGroup{Operator: "and"}
-		apitest.RoundTrip(t, QueryMeetingNotesFilterFiltersItem{FilterGroup: &v}, func(u QueryMeetingNotesFilterFiltersItem) bool { return u.FilterGroup != nil }, jsonOpts)
+		apitest.RoundTrip(t, QueryMeetingNotesFilterFilter{FilterGroup: &v}, func(u QueryMeetingNotesFilterFilter) bool { return u.FilterGroup != nil }, jsonOpts)
 	})
 
 	t.Run("QuerySessionEventsFilter/SessionIDFilter", func(t *testing.T) {
@@ -3137,34 +3137,34 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, SessionEventFilterItem{SessionEventFilterOr: &v}, func(u SessionEventFilterItem) bool { return u.SessionEventFilterOr != nil }, jsonOpts)
 	})
 
-	t.Run("SessionEventListResultsItem/SessionEventListResultsItemUserMessage", func(t *testing.T) {
+	t.Run("SessionEventListResult/SessionEventListResultsItemUserMessage", func(t *testing.T) {
 		v := SessionEventListResultsItemUserMessage{Object: "session_event", Type: "user.message"}
-		apitest.RoundTrip(t, SessionEventListResultsItem{SessionEventListResultsItemUserMessage: &v}, func(u SessionEventListResultsItem) bool { return u.SessionEventListResultsItemUserMessage != nil }, jsonOpts)
+		apitest.RoundTrip(t, SessionEventListResult{SessionEventListResultsItemUserMessage: &v}, func(u SessionEventListResult) bool { return u.SessionEventListResultsItemUserMessage != nil }, jsonOpts)
 	})
 
-	t.Run("SessionEventListResultsItem/SessionEventListResultsItemAgentMessage", func(t *testing.T) {
+	t.Run("SessionEventListResult/SessionEventListResultsItemAgentMessage", func(t *testing.T) {
 		v := SessionEventListResultsItemAgentMessage{Object: "session_event", Type: "agent.message"}
-		apitest.RoundTrip(t, SessionEventListResultsItem{SessionEventListResultsItemAgentMessage: &v}, func(u SessionEventListResultsItem) bool { return u.SessionEventListResultsItemAgentMessage != nil }, jsonOpts)
+		apitest.RoundTrip(t, SessionEventListResult{SessionEventListResultsItemAgentMessage: &v}, func(u SessionEventListResult) bool { return u.SessionEventListResultsItemAgentMessage != nil }, jsonOpts)
 	})
 
-	t.Run("SessionEventListResultsItem/SessionEventListResultsItemAgentThinking", func(t *testing.T) {
+	t.Run("SessionEventListResult/SessionEventListResultsItemAgentThinking", func(t *testing.T) {
 		v := SessionEventListResultsItemAgentThinking{Object: "session_event", Type: "agent.thinking"}
-		apitest.RoundTrip(t, SessionEventListResultsItem{SessionEventListResultsItemAgentThinking: &v}, func(u SessionEventListResultsItem) bool { return u.SessionEventListResultsItemAgentThinking != nil }, jsonOpts)
+		apitest.RoundTrip(t, SessionEventListResult{SessionEventListResultsItemAgentThinking: &v}, func(u SessionEventListResult) bool { return u.SessionEventListResultsItemAgentThinking != nil }, jsonOpts)
 	})
 
-	t.Run("SessionEventListResultsItem/SessionEventListResultsItemAgentToolUse", func(t *testing.T) {
+	t.Run("SessionEventListResult/SessionEventListResultsItemAgentToolUse", func(t *testing.T) {
 		v := SessionEventListResultsItemAgentToolUse{Object: "session_event", Type: "agent.tool_use"}
-		apitest.RoundTrip(t, SessionEventListResultsItem{SessionEventListResultsItemAgentToolUse: &v}, func(u SessionEventListResultsItem) bool { return u.SessionEventListResultsItemAgentToolUse != nil }, jsonOpts)
+		apitest.RoundTrip(t, SessionEventListResult{SessionEventListResultsItemAgentToolUse: &v}, func(u SessionEventListResult) bool { return u.SessionEventListResultsItemAgentToolUse != nil }, jsonOpts)
 	})
 
-	t.Run("SessionEventListResultsItem/SessionEventListResultsItemAgentToolResult", func(t *testing.T) {
+	t.Run("SessionEventListResult/SessionEventListResultsItemAgentToolResult", func(t *testing.T) {
 		v := SessionEventListResultsItemAgentToolResult{Object: "session_event", Type: "agent.tool_result"}
-		apitest.RoundTrip(t, SessionEventListResultsItem{SessionEventListResultsItemAgentToolResult: &v}, func(u SessionEventListResultsItem) bool { return u.SessionEventListResultsItemAgentToolResult != nil }, jsonOpts)
+		apitest.RoundTrip(t, SessionEventListResult{SessionEventListResultsItemAgentToolResult: &v}, func(u SessionEventListResult) bool { return u.SessionEventListResultsItemAgentToolResult != nil }, jsonOpts)
 	})
 
-	t.Run("SessionEventListResultsItem/SessionEventListResultsItemSessionStatus", func(t *testing.T) {
+	t.Run("SessionEventListResult/SessionEventListResultsItemSessionStatus", func(t *testing.T) {
 		v := SessionEventListResultsItemSessionStatus{Object: "session_event", Type: "session.status", Status: "requires_action"}
-		apitest.RoundTrip(t, SessionEventListResultsItem{SessionEventListResultsItemSessionStatus: &v}, func(u SessionEventListResultsItem) bool { return u.SessionEventListResultsItemSessionStatus != nil }, jsonOpts)
+		apitest.RoundTrip(t, SessionEventListResult{SessionEventListResultsItemSessionStatus: &v}, func(u SessionEventListResult) bool { return u.SessionEventListResultsItemSessionStatus != nil }, jsonOpts)
 	})
 
 	t.Run("SessionEventListResultsItemUserMessageContentItem/SessionEventListResultsItemUserMessageContentItemText", func(t *testing.T) {
@@ -3690,16 +3690,16 @@ func TestUnions_RoundTrip(t *testing.T) {
 // none, as for a member an API sends as null.
 func TestUnions_Null(t *testing.T) {
 	apitest.Null[AdditionalDataValue](t, jsonOpts)
-	apitest.Null[AgentBatchOperationsItem](t, jsonOpts)
+	apitest.Null[AgentBatchOperation](t, jsonOpts)
 	apitest.Null[AgentCondition](t, jsonOpts)
-	apitest.Null[AgentConnectionsItem](t, jsonOpts)
+	apitest.Null[AgentConnection](t, jsonOpts)
 	apitest.Null[AgentConnectionsItemDiscordAccount](t, jsonOpts)
-	apitest.Null[AgentConnectionsItemDiscordPermissionsItemTarget](t, jsonOpts)
+	apitest.Null[AgentConnectionsItemDiscordPermissionTarget](t, jsonOpts)
 	apitest.Null[AgentConnectionsItemMcpServerAccount](t, jsonOpts)
 	apitest.Null[AgentConnectionsItemMcpServerEnabledTools](t, jsonOpts)
-	apitest.Null[AgentConnectionsItemNotionPermissionsItemTarget](t, jsonOpts)
+	apitest.Null[AgentConnectionsItemNotionPermissionTarget](t, jsonOpts)
 	apitest.Null[AgentConnectionsItemSlackAccount](t, jsonOpts)
-	apitest.Null[AgentConnectionsItemSlackPermissionsItemTarget](t, jsonOpts)
+	apitest.Null[AgentConnectionsItemSlackPermissionTarget](t, jsonOpts)
 	apitest.Null[AgentCreditLimit](t, jsonOpts)
 	apitest.Null[AgentHasUnpublishedChanges](t, jsonOpts)
 	apitest.Null[AgentID](t, jsonOpts)
@@ -3707,9 +3707,9 @@ func TestUnions_Null(t *testing.T) {
 	apitest.Null[AgentInsightsCreditLimit](t, jsonOpts)
 	apitest.Null[AgentInsightsID](t, jsonOpts)
 	apitest.Null[AgentLastRunAt](t, jsonOpts)
-	apitest.Null[AgentListResultsItem](t, jsonOpts)
+	apitest.Null[AgentListResult](t, jsonOpts)
 	apitest.Null[AgentModel](t, jsonOpts)
-	apitest.Null[AgentTriggersItemScheduleEnd](t, jsonOpts)
+	apitest.Null[AgentTriggerScheduleEnd](t, jsonOpts)
 	apitest.Null[AsyncTaskOperation](t, jsonOpts)
 	apitest.Null[BlockOrPartial](t, jsonOpts)
 	apitest.Null[BotOwnerUser](t, jsonOpts)
@@ -3748,6 +3748,7 @@ func TestUnions_Null(t *testing.T) {
 	apitest.Null[PageOrPartial](t, jsonOpts)
 	apitest.Null[PagePropertiesValueMultiSelectItem](t, jsonOpts)
 	apitest.Null[PagePropertiesValuePeopleItem](t, jsonOpts)
+	apitest.Null[PageProperty](t, jsonOpts)
 	apitest.Null[PeopleArrayBasedPropertyValuePeopleItem](t, jsonOpts)
 	apitest.Null[PeoplePropertyFilter](t, jsonOpts)
 	apitest.Null[PeoplePropertyItemPeople](t, jsonOpts)
@@ -3760,13 +3761,12 @@ func TestUnions_Null(t *testing.T) {
 	apitest.Null[PublicAPIAsyncTaskStatusResultJSONValue](t, jsonOpts)
 	apitest.Null[QueryAgentsFilter](t, jsonOpts)
 	apitest.Null[QueryAgentsFilterOrItem](t, jsonOpts)
-	apitest.Null[QueryMeetingNotesFilterFiltersItem](t, jsonOpts)
+	apitest.Null[QueryMeetingNotesFilterFilter](t, jsonOpts)
 	apitest.Null[QuerySessionEventsFilter](t, jsonOpts)
 	apitest.Null[QuerySessionEventsFilterOrItem](t, jsonOpts)
 	apitest.Null[QuerySessionsFilter](t, jsonOpts)
 	apitest.Null[QuickFilterCondition](t, jsonOpts)
 	apitest.Null[RelationPropertyFilter](t, jsonOpts)
-	apitest.Null[RetrieveAPagePropertyOk](t, jsonOpts)
 	apitest.Null[RetrieveAsyncTaskOk](t, jsonOpts)
 	apitest.Null[RetrieveAsyncTaskOkFailedError](t, jsonOpts)
 	apitest.Null[RollupPropertyConfigurationRollupAllOf](t, jsonOpts)
@@ -3776,7 +3776,7 @@ func TestUnions_Null(t *testing.T) {
 	apitest.Null[SelectPropertyFilter](t, jsonOpts)
 	apitest.Null[SessionEventCondition](t, jsonOpts)
 	apitest.Null[SessionEventFilterItem](t, jsonOpts)
-	apitest.Null[SessionEventListResultsItem](t, jsonOpts)
+	apitest.Null[SessionEventListResult](t, jsonOpts)
 	apitest.Null[SessionEventListResultsItemUserMessageContentItem](t, jsonOpts)
 	apitest.Null[SessionModels](t, jsonOpts)
 	apitest.Null[SessionNestedFilter](t, jsonOpts)
@@ -4719,7 +4719,7 @@ func TestTagged_RoundTrip(t *testing.T) {
 	})
 
 	t.Run("PagePropertiesValue/files", func(t *testing.T) {
-		apitest.RoundTrip(t, PagePropertiesValue{Type: "files", Files: PagePropertiesValueFilesItems{PagePropertiesValueFilesItem{Type: "file", File: new(InternalFile{})}}}, func(v PagePropertiesValue) bool { return v.Type == "files" }, jsonOpts)
+		apitest.RoundTrip(t, PagePropertiesValue{Type: "files", Files: PagePropertiesValueFilesFiles{PagePropertiesValueFilesFile{Type: "file", File: new(InternalFile{})}}}, func(v PagePropertiesValue) bool { return v.Type == "files" }, jsonOpts)
 	})
 
 	t.Run("PagePropertiesValue/status", func(t *testing.T) {
@@ -4734,16 +4734,16 @@ func TestTagged_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, PagePropertiesValue{Type: "verification", Verification: new(VerificationValue{PagePropertiesValueVerificationVerified: new(PagePropertiesValueVerificationVerified{State: "verified"})})}, func(v PagePropertiesValue) bool { return v.Type == "verification" }, jsonOpts)
 	})
 
-	t.Run("PagePropertiesValueFilesItem/file", func(t *testing.T) {
-		apitest.RoundTrip(t, PagePropertiesValueFilesItem{Type: "file", File: new(InternalFile{})}, func(v PagePropertiesValueFilesItem) bool { return v.Type == "file" }, jsonOpts)
+	t.Run("PagePropertiesValueFilesFile/file", func(t *testing.T) {
+		apitest.RoundTrip(t, PagePropertiesValueFilesFile{Type: "file", File: new(InternalFile{})}, func(v PagePropertiesValueFilesFile) bool { return v.Type == "file" }, jsonOpts)
 	})
 
-	t.Run("PagePropertiesValueFilesItem/external", func(t *testing.T) {
-		apitest.RoundTrip(t, PagePropertiesValueFilesItem{Type: "external", External: new(ExternalFile{})}, func(v PagePropertiesValueFilesItem) bool { return v.Type == "external" }, jsonOpts)
+	t.Run("PagePropertiesValueFilesFile/external", func(t *testing.T) {
+		apitest.RoundTrip(t, PagePropertiesValueFilesFile{Type: "external", External: new(ExternalFile{})}, func(v PagePropertiesValueFilesFile) bool { return v.Type == "external" }, jsonOpts)
 	})
 
-	t.Run("PagePropertiesValueFilesItem/file_upload", func(t *testing.T) {
-		apitest.RoundTrip(t, PagePropertiesValueFilesItem{Type: "file_upload", FileUpload: new(FileUploadID{})}, func(v PagePropertiesValueFilesItem) bool { return v.Type == "file_upload" }, jsonOpts)
+	t.Run("PagePropertiesValueFilesFile/file_upload", func(t *testing.T) {
+		apitest.RoundTrip(t, PagePropertiesValueFilesFile{Type: "file_upload", FileUpload: new(FileUploadID{})}, func(v PagePropertiesValueFilesFile) bool { return v.Type == "file_upload" }, jsonOpts)
 	})
 
 	t.Run("ParentForBlockBased/database_id", func(t *testing.T) {

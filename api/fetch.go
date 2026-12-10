@@ -151,10 +151,10 @@ func persistOpenAPI(ctx context.Context) error {
 // DateFilterOperator for MeetingNotesPropertyFilterFilterOneOf2Operator. A name in exactNames is renamed
 // whole and goes before a prefix. An entry that names no schema fails the run.
 var shortNames = map[string]string{
-	"AgentListResultsItemOneOf0":   "CustomAgent",
+	"AgentListResultOneOf0":        "CustomAgent",
 	"AgentListResultsItemNotionAi": "NotionAIAgent",
 
-	"AgentListResultsItemOneOf0CreatedBy": "AgentCreator", // the user or bot that created it
+	"AgentListResultOneOf0CreatedBy": "AgentCreator", // the user or bot that created it
 
 	"CreateACommentAllOf0OneOf0": "PageComment",
 	"CreateACommentAllOf0OneOf1": "PageMarkdownComment",
@@ -175,7 +175,7 @@ var shortNames = map[string]string{
 	"MeetingNotesPropertyFilterFilterOneOf3": "DateRangeFilter",
 
 	"MeetingNotesPropertyFilterFilterOneOf3ValueOneOf2": "DateRangeFilterRelative",
-	"QueryMeetingNotesFilterFiltersItemOneOf1":          "FilterGroup",
+	"QueryMeetingNotesFilterFilterOneOf1":               "FilterGroup",
 
 	"SyncMetadataHealthAnyOf":                  "SyncHealth", // what the failing and the healthy share
 	"DataSourceObjectSyncMetadataHealthPaused": "SyncHealthPaused",
@@ -208,7 +208,7 @@ var exactNames = map[string]string{
 
 	// what a property value, a filter or an owner holds, named after it, where saying the word once would name what
 	// holds it
-	"AgentListResultsItemOneOf0AgentType":                                "CustomAgentType",
+	"AgentListResultOneOf0AgentType":                                     "CustomAgentType",
 	"BotInfoResponseOwnerUserUser":                                       "BotOwnerUser",
 	"CreateACommentDisplayNameCustomCustom":                              "CustomDisplayName",
 	"CreateATokenOkAnyOf0OwnerUserUser":                                  "TokenOwnerUser",
