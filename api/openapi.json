@@ -7722,7 +7722,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "6a57b01b-4246-4e68-80bc-e7da23d1f461"
+            "example": "863086ab-a840-4dd9-a357-44b8134eb9be"
           },
           "next_cursor": {
             "oneOf": [
@@ -10371,7 +10371,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "0dbd2ad6-b150-4246-ad54-ad580223e0ef"
+            "example": "e88b7011-4a8f-484e-8600-5ff64694bfed"
           },
           "next_cursor": {
             "oneOf": [
@@ -12211,7 +12211,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "c4ef02a0-6d82-4cb8-aed0-f67e0e9d4d81"
+            "example": "3cb63b24-c004-49f4-a032-649c57fa1991"
           }
         },
         "required": [
@@ -12732,7 +12732,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "77776c93-7fc3-4358-b785-bf6e046ccb1c"
+            "example": "23010446-13e4-44b0-a51d-5af568c33318"
           },
           "code": {
             "$ref": "#/components/schemas/ErrorCode"
@@ -15639,7 +15639,7 @@
             "description": "Date and time when this page was last edited.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-09T20:53:00.000Z"
+            "example": "2026-12-10T13:21:00.000Z"
           },
           "in_trash": {
             "description": "Whether the page is in trash.",
@@ -15718,7 +15718,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b27116a6-97b8-4654-8176-526ded21134c"
+            "example": "229dbffc-f45a-4f50-b04f-3041a07ec76f"
           }
         },
         "required": [
@@ -18736,7 +18736,7 @@
       "QueryCursor": {
         "description": "Where a query of a data source goes on: \"s:\" and two UUIDs, unlike the cursor of any other list.",
         "type": "string",
-        "example": "s:d341546c-43c0-4aea-a2f5-997c8e2749d7:ddac03cb-886e-46e2-b51e-9c36762b3137"
+        "example": "s:abff2b8d-fb3d-4a87-88fe-d6266e230e73:ddac03cb-886e-46e2-b51e-9c36762b3137"
       },
       "QueryList": {
         "title": "Page Or Data Source",
@@ -18775,7 +18775,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "983702aa-65be-4cb5-9d63-d67c896d9b47"
+            "example": "93af768d-6803-4d6c-8c4c-f418f58c7007"
           }
         },
         "required": [
@@ -21595,7 +21595,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "56b0998b-2eca-4881-bccd-36714d36444a"
+            "example": "74af4c06-6094-4452-b318-7fb67ccf2c10"
           }
         },
         "required": [
@@ -26347,7 +26347,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "23cba8c3-78f8-4c68-97b7-6a56c93e05ab"
+            "example": "92fd2927-b145-4d05-ac09-25d29c3edc95"
           },
           "next_cursor": {
             "oneOf": [
@@ -26483,7 +26483,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "af6bd011-fed3-49a7-b804-78a5a1f75da8"
+            "example": "74d771b2-ba19-4b78-8e1e-9fd971cde746"
           },
           "next_cursor": {
             "oneOf": [
@@ -26946,7 +26946,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b7716337-b607-45f2-9b6a-a91837c81010"
+            "example": "f4ff3bbc-5e63-4946-8353-852366664aae"
           }
         },
         "required": [
@@ -27224,7 +27224,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "6fa29db3-1a9e-4528-9d22-3bac7c483ce4"
+            "example": "d25b4453-497e-49f0-8aa9-b86f531ff1ba"
           }
         },
         "required": [
@@ -27337,7 +27337,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "25d21dfc-e1bc-4751-854d-41ba284fb6d0"
+            "example": "a27631b8-c4dc-4ef6-a063-81944a2b9458"
           }
         },
         "required": [
@@ -27393,7 +27393,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "63c59dc5-863d-4875-94b6-f5c1067c15de"
+            "example": "e9994d00-18b0-4f5d-88f0-e801ebb99cee"
           }
         },
         "required": [
@@ -27458,7 +27458,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "35af0b19-0bf3-455b-b886-c69e9ab5e522"
+            "example": "cb2e138a-cb6b-4747-9a84-c19a1a3f1358"
           }
         },
         "required": [
@@ -27603,7 +27603,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "cdfef0ac-3fa5-454d-8d1c-0005ac96b456"
+            "example": "4b605a91-62f9-4076-a82c-dfa5289c66c1"
           }
         },
         "required": [
@@ -27926,7 +27926,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "d8c46221-e618-46d6-8b63-84c90286340e"
+            "example": "31108a3c-40cc-4918-bbc5-01944caf9456"
           }
         },
         "required": [
@@ -28003,7 +28003,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e2b2170d-9760-4238-a271-6c0d8af8327d"
+            "example": "b985e23b-1855-4bf5-ac9f-65c37b0145dc"
           }
         },
         "required": [
@@ -28068,7 +28068,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "765b1b3c-897e-480c-9c22-600eab4d0106"
+            "example": "e17b24eb-5508-4dd8-9003-b91b9e2ee998"
           }
         },
         "required": [
@@ -28133,7 +28133,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "01aae6bd-8a7e-49c1-a808-e1f3b72e37f3"
+            "example": "a837efca-f7f3-4f18-b161-1aee273e1fc0"
           }
         },
         "required": [
@@ -28198,7 +28198,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ac6b2ed8-9a0f-472c-8300-c5c14fc7b242"
+            "example": "3614da1b-6f0c-4f6d-87ae-b6590764a5e6"
           }
         },
         "required": [
@@ -28263,7 +28263,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "03aa60e0-1d5a-473b-b0ae-7bcac6af8736"
+            "example": "f01da155-fc3c-4bcc-bd15-4e17d88e7c2f"
           }
         },
         "required": [
@@ -28607,7 +28607,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "6af8491f-531e-44a2-840a-00f7fcb1b759"
+            "example": "184506a4-20dd-4a56-97fc-10e33fa35bbf"
           }
         },
         "required": [
@@ -28678,7 +28678,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "2533a298-f425-4139-944a-13c1b4d6b259"
+            "example": "63be0a35-0235-41c4-967f-0dd92e76445b"
           }
         },
         "required": [
@@ -29303,7 +29303,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "220cc8ab-31fb-4556-b32f-d2491faa9b79"
+            "example": "e65a6b89-73d0-41e2-a453-aa16c42b3fc6"
           }
         },
         "required": [
@@ -29568,7 +29568,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "84840dc9-dac2-41fa-97d5-406dd9e857e7"
+            "example": "25bc7fb0-b1f7-45eb-9bdc-671b46d9720c"
           }
         },
         "required": [
@@ -30062,7 +30062,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "17bee3ca-ed94-48af-8107-183a900afb53"
+            "example": "ac427e95-62dc-4f1c-8327-73387f604b26"
           }
         },
         "required": [
@@ -30207,7 +30207,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "468e5d64-a7b6-498c-a54d-db5470d5baef"
+            "example": "29d0d19e-df20-4f99-a676-2582a24b87c9"
           }
         },
         "required": [
@@ -30284,7 +30284,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "45f867a1-c4fd-43fb-841e-c12ebb03d171"
+            "example": "aea9d976-a82b-4018-848b-568a18420bf6"
           }
         },
         "required": [
@@ -30368,7 +30368,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "b213b29c-ef74-48ae-9828-5b0724e250be"
+            "example": "f62fff93-cd0b-497d-a10e-e9e41c5a90c7"
           }
         },
         "required": [
@@ -30464,7 +30464,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "bdbd5941-7414-4f0e-8013-428475b3ccaf"
+            "example": "6eef7929-d5b3-4f1c-a793-5666f45d3f27"
           }
         },
         "required": [
@@ -30659,7 +30659,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "28c62b7e-2916-458f-b707-32769a353533"
+            "example": "48f3e439-a9fd-4d25-9f2a-6cc881b2e5f6"
           }
         },
         "required": [
@@ -31003,7 +31003,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "89f57fc9-cc93-4adb-9207-0a907a712e24"
+            "example": "53dbd011-0aa9-499d-8315-44767ed7512d"
           }
         },
         "required": [
@@ -31231,7 +31231,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "aff66cf4-a40f-4883-ae48-01d5ab682ff9"
+            "example": "999507a6-0d4c-431c-b2ac-c6a1b6f109d7"
           }
         },
         "required": [
@@ -31518,7 +31518,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "216eec1a-29f0-4151-8488-c83b8073d38f"
+            "example": "858e0588-f02b-4eb2-bd37-707dd5f7e24e"
           }
         },
         "required": [
@@ -31583,7 +31583,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a1292024-a21c-4be4-9be5-7d7586fbe241"
+            "example": "d9afe96b-a821-431b-b755-0862bc953427"
           }
         },
         "required": [
@@ -31648,7 +31648,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "896a0c46-2c85-4738-b519-674abc5314df"
+            "example": "2afa1bc2-3d64-4ff6-b75e-e6ab1923ad54"
           }
         },
         "required": [
@@ -31713,7 +31713,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4e547f66-2f67-41ee-a846-5fb333f18a39"
+            "example": "953a0c6b-8632-4722-90bd-6128e73bb890"
           }
         },
         "required": [
@@ -31818,7 +31818,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "6c586f17-61c6-4591-a23b-1b988d5ccd17"
+            "example": "e72aba96-4879-4dd6-935a-982a5079d99a"
           }
         },
         "required": [
@@ -31841,13 +31841,13 @@
           "url": {
             "description": "The URL of the file.",
             "type": "string",
-            "example": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4664FYEYHAX%2F20261209%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T205620Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCEbN8Ol4fMDzUfhtJkZK%2B1RqgI5j%2F3PE%2Bh1V4xGOqS0gIhAJtGOgvBsxdCg%2Bjf6Q4er3E1mnwB0ptczf8uepJIZwi1KogECPz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1Igxmb0KsooMxmkmGd7Mq3ANVNmq54JedkGCXRUzGL9qkwA9XF5epVHVa0XdSWHGY%2BnIp%2FNL9Av3ihw8IjDMsk0VGAJAgjfzMMKdqECaSqxeTqAi2ZaKKW2IKEp2PAunjYaBXupwJq%2FKunyBt9TcmzgzLqfFFdstuD6uphH5v6Z5W1KH6wsuC6XNe4i7Tk7yWFolRdxtkYsIqsSEyObm%2BSBFrub8ZAD64rqIPvXegqo3zU3FAeUZnUTYnsCq%2BK8vpX9q2VvIg9EbHZG5kUECtoYOVwKUTOdm2zULxWkDXT%2FnBJrk1NnKqUq2azQBGWBqeC1SnwjmnWZb4DOckDcH9x7sLfKx5qCundl7dcYU29L5xNRBhqcRZ8KxCoUElCRUxf93tUcMj0oGbtyQFxz0fuFf04PbCtRbWqP%2FoOzCl7Lg%2BE4%2F1KV01yYaKByfouRw7NHDd32d2VBB4Lw3k9F2ucSVhjpHgrFiXlHX%2B7gXtkueTyGQDmFEFbyfcd8DD6FxekwnE%2Bmfg8JTYKyIfRDYkQcXwH6Bk1kKftqLsj%2F8eg0khYCV%2FDHfHSxnDtzhaHnaVbTHMbPNMVkze0tpqsR4B0uvNHDnMHG3c3CKuUKVP8R81%2BfLcKsgaKzEIPV0XDjjNfKlD3SL9KynPJM5ZcjCH2ebYBjqkAYvnzTepAKTLNj8IjoD0qa8RNRsmvvnFCYxXxGDbR%2FG%2BeCtWG%2BdHsfsMpDcyScD4NVlU9m0X%2FcQCJW6eVLzVwxfYbs%2B%2BMl1MCvYTZKzBpex5Bq7mvvpHk1ZfLylX09lyYyGnUlIW59JMakcLfgvf58YDPaUW5xjM8ppWVMbQnrdRCBHTcOKT0zIxRj8HcezJHj8pngZXyZbwagfw6ML3q92xb8Dr&X-Amz-Signature=98f0d48e7c90bbe9cbc5d98cd00bb0d93ba4d3a838cf59cc66e5e99757a6dceb&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+            "example": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png"
           },
           "expiry_time": {
             "description": "The time when the URL will expire.",
             "type": "string",
             "format": "date-time",
-            "example": "2026-12-09T21:56:20.663Z"
+            "example": "2026-12-10T14:29:04.506Z"
           }
         },
         "required": [
@@ -31936,7 +31936,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "651677f9-5e8f-4f50-bba2-39ee8ca13acd"
+            "example": "4534e0d0-b9c1-4bf3-a35d-3396322db6eb"
           }
         },
         "required": [
@@ -32007,7 +32007,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "bbd5e6e6-74ab-4161-ba96-efcd9a5adbd4"
+            "example": "1bca2738-ea36-41a2-9e70-df61dbf0f04d"
           }
         },
         "required": [
@@ -32085,7 +32085,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "79100ee4-d5be-4209-afda-ac26e67682fb"
+            "example": "bdeded04-3879-418e-8da7-72eace870600"
           }
         },
         "required": [
@@ -32225,7 +32225,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "dd662faf-29b7-4cf3-94ef-605695b037bf"
+            "example": "781b4ef1-1c43-4876-88be-da2d91bc6fa5"
           }
         },
         "required": [
@@ -32304,7 +32304,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "5b18a76f-55b7-4041-8954-c93f7cb31d87"
+            "example": "5ae24f0e-c768-45ad-aac5-5b2a66f2babd"
           }
         },
         "required": [
@@ -32468,7 +32468,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "11b9d179-60d0-4c39-800e-83ce74ae5b7c"
+            "example": "34f36cef-b3b1-4f9a-95cd-e915529a290a"
           }
         },
         "required": [
@@ -32580,7 +32580,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "eedaf791-1490-473e-b924-9525fd37b372"
+            "example": "055def5f-175e-44b8-a69e-2e87078d2fc2"
           }
         },
         "required": [
@@ -32829,7 +32829,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "ff8627aa-32c8-4c7a-9020-1642d140d56a"
+            "example": "e432fb84-d221-48cc-b078-f65d693e386d"
           }
         },
         "required": [
@@ -32922,7 +32922,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "cb102bdc-5df0-4be1-ae13-a997924dd01c"
+            "example": "4c4e46bc-2c7d-4204-b506-6ca46a33b03b"
           }
         },
         "required": [
@@ -33110,7 +33110,7 @@
           "markdown": {
             "description": "The page content as Markdown, in the syntax set by `markdown_version`: Notion-flavored Markdown (`v2`, recommended) or enhanced markdown (`v1`, deprecated, the default on `2026-03-11` and older).",
             "type": "string",
-            "example": "<p />\n\nThis is a simple paragraph.\n\n<span color=\"red\">This is a red paragraph.</span>\n\nThis <span color=\"red\">word</span> is red.\n\n<p color=\"yellow\">\nThis is <span color=\"blue\">blue</span> but the entire paragraph is yellow.\n</p>\n\n<p color=\"yellow_bg\">\n<span color=\"red\">Red on yellow.</span>\n</p>\n\n<i><u>This</u></i><u> </u><b><u>paragraph</u></b><b> </b><i><b>has</b></i><b> </b><s><b>some</b></s><s> </s><s><code>formatting</code></s>.\n\n[This link to Google.](https://www.google.com/)\n\n<p>\nThis paragraph\n\nhas a child paragraph.\n</p>\n\n# This <i><span color=\"purple\">is</span></i><span color=\"purple\"> a big </span><b><span color=\"purple\">heading</span></b> 1\n\n<toggle heading=\"h2\">\nMedium toggle heading \n\nA heading you can toggle!\n</toggle>\n\n### Small heading\n\n<callout icon=\"🔥\" color=\"gray_bg\">\nCallout with a fire emoji.\n</callout>\n\n<callout icon=\"https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/240/apple/325/melting-face_1fae0.png\" color=\"orange\">\nOrange callout with a custom melting face.\n\n### A heading child.\n</callout>\n\n<callout icon=\"https://s3-us-west-2.amazonaws.com/secure.notion-static.com/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png\" color=\"gray_bg\">\nCallout with uploaded sparkles.\n</callout>\n\n<quote color=\"green\">\n “The problem with <code>internet</code> quotes is that you cannot always depend on their accuracy.” — Abraham Lincoln, 1864\n</quote>\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\n<p />\n\n<ol>\n<li>\nCollect underpants.\n</li>\n<li color=\"red_bg\">\n???\n</li>\n<li>\nProfit.\n</li>\n</ol>\n\n- foo\n- bar\n  - sublist\n    - subsublist one\n    - subsublist two\n      - subsubsublist\n        - even deeper\n          <ul>\n          <li>\n          yet deeper\n          </li>\n          <li>\n          two \n          </li>\n          <li>\n          three \n\n          1. yes\n          2. no\n             1. let’s see\n              …"
+            "example": "<p />\n\nThis is a simple paragraph.\n\n<span color=\"red\">This is a red paragraph.</span>\n\nThis <span color=\"red\">word</span> is red.\n\n<p color=\"yellow\">\nThis is <span color=\"blue\">blue</span> but the entire paragraph is yellow.\n</p>\n\n<p color=\"yellow_bg\">\n<span color=\"red\">Red on yellow.</span>\n</p>\n\n<i><u>This</u></i><u> </u><b><u>paragraph</u></b><b> </b><i><b>has</b></i><b> </b><s><b>some</b></s><s> </s><s><code>formatting</code></s>.\n\n[This link to Google.](https://www.google.com/)\n\n<p>\nThis paragraph\n\nhas a child paragraph.\n</p>\n\n# This <i><span color=\"purple\">is</span></i><span color=\"purple\"> a big </span><b><span color=\"purple\">heading</span></b> 1\n\n<toggle heading=\"h2\">\nMedium toggle heading \n\nA heading you can toggle!\n</toggle>\n\n### Small heading\n\n<callout icon=\"🔥\" color=\"gray_bg\">\nCallout with a fire emoji.\n</callout>\n\n<callout icon=\"https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/240/apple/325/melting-face_1fae0.png\" color=\"orange\">\nOrange callout with a custom melting face.\n\n### A heading child.\n</callout>\n\n<callout icon=\"https://s3-us-west-2.amazonaws.com/secure.notion-static.com/30d8226f-1494-40f3-898c-4683f6e14a38/sparkles_2728.png\" color=\"gray_bg\">\nCallout with uploaded sparkles.\n</callout>\n\n<quote color=\"green\">\n “The problem with <code>internet</code> quotes is that you cannot always depend on their accuracy.” — Abraham Lincoln, 1864\n</quote>\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\n<p />\n\n<ol>\n<li>\nCollect underpants.\n</li>\n<li color=\"red_bg\">\n???\n</li>\n<li>\nProfit.\n</li>\n</ol>\n\n- foo\n- bar\n  - sublist\n    - subsublist one\n    - subsublist two\n      - subsubsublist\n        - even deeper\n          <ul>\n          <li>\n          yet deeper\n          </li>\n          <li>\n          two \n          </li>\n          <li>\n          three \n\n          1. yes\n          2. no\n             1. let’s see\n                1. roman numerals\n                   1. back to numbers\n\n                - unordered one\n                - unordered two\n          </li>\n          <li>\n          four\n          </li>\n          </ul>\n        - even deeper two\n        - three\n\n1. another list\n2. two\n\n- bullet\n- another bullet\n\n<ol>\n<li></li>\n</ol>\n\n- [ ] finish this document\n- [x] take a long vacation\n\n<toggle>\nToggle\n\n<toggle color=\"blue\">\n…ception!\n\n<p color=\"yellow\">\nThanks for clicking.\n</p>\n</toggle>\n</toggle>\n\n```go\nfunc main() {\n\tstartNotion()\n}\n```\n\n<page url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">\nMy child page\n</page>\n\n<database url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\">\nMy Child Database\n</database>\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#40a8cb72ab5c42f7aa4af5400ffe7178\" alt=\"tweet\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#86cd42aaade64419893d964e28e14f74\" alt=\"maps\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#f56731fc6ea14240b652cb78346260b6\" alt=\"codepen\" />\n\n<pdf source=\"https://bitcoin.org/bitcoin.pdf\">\nThis is the whitepaper introducing <span color=\"yellow\">bitcoin</span>.\n</pdf>\n\n<pdf source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/69893027-1bf7-4177-a7b8-06a53dc4d1a6/bitcoin.pdf\">\nSame PDF but <i>uploaded</i>.\n</pdf>\n\n<p />\n\n<columns>\n<column ratio=\"50\">\nColumn 1\n\n![An embedded picture.](https://imgs.search.brave.com/RfiTLs3-DjJ2NVwmCNL1x6UaARTeuBz05wPYZUi5Zv8/rs:fit:1200:1200:1/g:ce/aHR0cHM6Ly9pbnNw/aXJhdGlvbnNlZWsu/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDE2LzAyL0N1dGUt/RG9nLVBob3RvLmpw/Zw)\n</column>\n<column ratio=\"50\">\n<p color=\"orange\">\nColumn 2\n</p>\n\n<image source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/820b7b33-1a55-412a-b7be-8b67412d177f/hd-wallpaper-g6e0a7c1ce_1920.jpeg\" />\n</column>\n</columns>\n\n<video source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/1162837c-64dd-401a-aa1d-91f795079052/small.mp4\" />\n\nThe same astronomical image as above but as a file:\n\n<file source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/5960876f-0eff-473b-9e62-0714480008bd/hd-wallpaper-g6e0a7c1ce_1920.jpeg\" />\n\n<bookmark source=\"https://example.com/\">\nA bookmark object.\n</bookmark>\n\n<p />\n\nA mention:\n\n[Example Domain](https://example.com/)\n\n<p />\n\n<synced-block-reference url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block-reference>\n\nEuler’s identity ($e^{\\pi i}+1=0$) is shown here inline. Let’s make it bigger:\n\n$$\ne^{\\pi i}+1 = 0\n$$\n\nAnd now to something completely different.\n\n---\n\n<table-of-contents color=\"gray\" />\n\n<table-of-contents color=\"red\" />\n\nThe following is a breadcrumb block.\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#adfd6f37c3b04c2dbda4be9c3cfbc682\" alt=\"breadcrumb\" />\n\n<columns>\n<column ratio=\"20\">\nColumn 1\n</column>\n<column ratio=\"20\">\nColumn 2\n\n<callout icon=\"😅\" color=\"pink\">\nI don’t have much space!\n</callout>\n</column>\n<column ratio=\"20\">\nColumn 3\n</column>\n<column ratio=\"20\">\nColumn 4\n</column>\n<column ratio=\"20\">\nColumn 5\n</column>\n</columns>\n\nA link preview to the notion API library in go:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18e88fcddaf4800c8864e9467fd4274a\" alt=\"external_object_instance\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#49d7456b013c4aec8f6d2843aff9b7dc\" alt=\"button\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#bc6b54d9b0784869ac762025d7ded188\" alt=\"alias\" />\n\nchild database as a mention:\n\n<mention url=\"https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce\" type=\"database\">My Child Database</mention> is mentioned.\n\nchild database embedded:\n\n<database url=\"https://app.notion.com/p/d105edb4586a4dccaaa6ea944eb8d864\" data-source-url=\"collection://d58cc2b8-177b-4ab6-af2e-26cf1c5817b4\" inline=\"true\"></database>\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#0960b64c81c94f19a873e8072b083a40\">\nThis is synced.\n\n- [x] Create three of these synced blocks.\n</synced-block>\n\n<table header-row=\"true\" header-column=\"true\">\n<colgroup>\n<col width=\"301\" />\n<col width=\"301\" />\n</colgroup>\n<tr>\n<td>\n[Person](https://de.wiktionary.org/wiki/sein)\n</td>\n<td>\nWortform\n</td>\n</tr>\n<tr>\n<td>\nich\n</td>\n<td>\nbin\n</td>\n</tr>\n<tr>\n<td>\ndu\n</td>\n<td>\nbist\n</td>\n</tr>\n<tr>\n<td>\ner/sie/es\n</td>\n<td>\nist\n</td>\n</tr>\n</table>\n\n<table>\n<tr>\n<td>\n1\n</td>\n<td>\n2\n</td>\n<td>\n3\n</td>\n<td>\n4\n</td>\n<td>\n5\n</td>\n<td>\n6\n</td>\n</tr>\n<tr>\n<td>\n2\n</td>\n<td>\n4\n</td>\n<td>\n<u>6</u>\n</td>\n<td>\n<b>8</b>\n</td>\n<td>\n10\n</td>\n<td>\n12\n</td>\n</tr>\n<tr>\n<td>\n3\n</td>\n<td>\n6\n</td>\n<td>\n9\n</td>\n<td>\n[12](https://github.com/faetools/go-notion)\n</td>\n<td>\n15\n</td>\n<td>\n18\n</td>\n</tr>\n<tr>\n<td>\n4\n</td>\n<td>\n8\n</td>\n<td>\n<span color=\"red\">12</span>\n</td>\n<td>\n16\n</td>\n<td>\n20\n</td>\n<td>\n24\n</td>\n</tr>\n</table>\n\n<mention url=\"user://af171d5d-c36f-45bc-a0a3-6086c0dafa45/mark@faetools.com\">Fae Tools</mention> created this page.\n\n<date start=\"2022-07-14\" /> is July 14 but this will change at midnight.\n\nI need to get out of bed at <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (12 hours) or <date start=\"2022-07-15\" start-time=\"09:00\" time-zone=\"Europe/Paris\" /> (24 hours).\n\n<mention url=\"https://app.notion.com/p/2633808e7e364f4e972accd2d3c49004\">My child page</mention> was already mentioned.\n\nI 😍 Notion.\n\n<embed source=\"https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO\">\nApparently, you can also embed spotify.\n</embed>\n\nAudio embed via Link:\n\n<audio source=\"https://upload.wikimedia.org/wikipedia/commons/f/f7/En-us-notion.ogg\" />\n\nAudio embed via upload:\n\n<audio source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0bbd5b1f-358c-4cdc-9cb6-ed497d79f10a/9caa2f78-8249-4bfc-97e5-b833a486f487/En-us-notion.ogg\" />\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#b7e4026e87d04327b699ce6aec970e41\" alt=\"typeform\" />\n\nanother typeform:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#18f5182ae1a84f41b602084a32daf96f\" alt=\"typeform\" />\n\n- [ ] check 1\n\n<todo checked=\"false\" color=\"red\">\ncheck 2 in red\n</todo>\n\n- [ ] check 3\n\n<todo checked=\"true\" color=\"green\">\ndone in green\n</todo>\n\n- [x] done\n- [ ] check with children\n  <p>\n  normal child\n  </p>\n\n  <todo checked=\"false\" color=\"orange\">\n  check child in orange\n\n  - [ ] another check child\n\n  <todo checked=\"false\" color=\"blue\">\n  now in blue\n  </todo>\n\n  - [ ] in orange again\n  </todo>\n\n<p />\n\n<synced-block url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#6b9335c363eb47d0afb5071bb89b96d9\"></synced-block>\n\n<p />\n\n<database url=\"https://app.notion.com/p/395eb62b9b4e45a09931b0d27b2ca59b\" data-source-url=\"collection://32280d2e-f03f-4683-8338-5163d11cb847\" inline=\"true\">\nEmpty Database \n</database>\n\n<p />\n\nThis YouTube video is embedded:\n\n<video source=\"https://www.youtube.com/watch?v=RKhhCYim48g\" />\n\nThis YouTube video is a bookmark:\n\n<bookmark source=\"https://www.youtube.com/watch?v=ROcups0YaHE\" />\n\n<database url=\"https://app.notion.com/p/caa8455ecb7e4351a6e221ecb937f3e9\" data-source-url=\"collection://12786ec9-98aa-48d1-9597-ea91780085d3\" inline=\"false\">\nSimple Database\n</database>\n\n## Added for API coverage\n\n#### Heading 4\n\n<tabs>\n<tab>\nFirst tab\n</tab>\n<tab>\nSecond tab\n</tab>\n</tabs>\n\nA date with a time: <date start=\"2026-10-06\" start-time=\"09:30\" time-zone=\"Etc/GMT-2\" />\n\n<database url=\"https://app.notion.com/p/cbfdfb259bb5499ead1d64a11bfe95dd\" data-source-url=\"collection://c1df42f3-5a67-4995-b51f-7f296e6ab0eb\" inline=\"true\">\nAPI Coverage Database\n</database>\n\n<page url=\"https://app.notion.com/p/3f188fcddaf481fb8780f9b94d9fcaf4\">\nPage with a Notion icon\n</page>\n\nA button:\n\n<unknown url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480ddbb07dc9687229fe1\" alt=\"button\" />\n\nCustom emoji: :old-man-yells-at-notion:\n\n<page url=\"https://app.notion.com/p/3f188fcddaf48089bf73d43c6c0d032c\">\nPage with custom emoji\n</page>\n\nGitHub mention:\n\n<link-preview url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf4805c9450ca4b227eed19\" source=\"https://github.com/go-api-libs/notion/pull/4\" />\n\n<meeting-notes view-url=\"https://app.notion.com/p/96245c8f178444a482ad1941127c3ec3#3f188fcddaf480d2a980f5cdc36e2c4a\" legacy=\"true\">\nMeeting <date start=\"2026-10-06\" />\n\n<meeting-notes-section-notes>\nNothing was transcribed (yet), this is just an AI meeting notes block.\n</meeting-notes-section-notes>\n</meeting-notes>\n\n<span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-802c-9b73-c87c31982ada/3f188fcd-daf4-80da-a972-001c90593f79\">This text has a comment.</span>\n\nOnly <span discussion-urls=\"discussion://96245c8f-1784-44a4-82ad-1941127c3ec3/3f188fcd-daf4-80d3-86ae-d5a90628a60a/3f188fcd-daf4-8064-89a6-001cbbf347a4\">these three words</span> have a comment.\n\n<p />"
           },
           "truncated": {
             "description": "Whether the content was truncated due to exceeding the record count limit.",
@@ -33126,7 +33126,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "1069709e-7e91-45d1-8f8e-ebdf11fc459f"
+            "example": "70477209-baf0-4c4a-af72-ae36e78dcfeb"
           }
         },
         "required": [
@@ -33399,7 +33399,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "d74676d1-44f4-4069-9030-bc3b36d3cb7d"
+            "example": "993944ca-9b2b-445e-95de-07a46e73f494"
           }
         },
         "required": [
@@ -33797,7 +33797,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "680232e0-b7f2-40ce-aeb9-0fdcacb32b49"
+            "example": "44989be5-906c-4948-8a9b-14476618087a"
           }
         },
         "required": [
@@ -33993,7 +33993,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "4b040b60-f73b-45f2-a0dd-6fa19b73d30f"
+            "example": "ffc800a8-de7e-4bc4-b92e-a07eef6907c1"
           }
         },
         "required": [
@@ -34068,7 +34068,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "f60a6866-c669-48e5-824c-79609ab37c31"
+            "example": "474763af-e383-4b15-b867-99dc46da2cf1"
           }
         },
         "required": [
@@ -34364,7 +34364,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "da250dff-1703-422a-9afb-55d7f8b67382"
+            "example": "0b44dad0-6bc5-41d3-b4fb-15c9ecc64dbb"
           }
         },
         "required": [
@@ -34482,7 +34482,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "5a91cf2e-d01f-4a78-b42a-16e3df8ec596"
+            "example": "6f24acc2-4c22-4992-b1d0-ccc6e28f483c"
           }
         },
         "required": [
@@ -35039,7 +35039,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e53bdcd0-3f6c-48a0-9279-9e835195b94f"
+            "example": "2488ce78-e471-4672-8fde-3d021d9263af"
           }
         },
         "required": [
@@ -35426,7 +35426,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e970b40d-9a3a-4a33-91b8-b9c85e1e1ced"
+            "example": "3cc9d0b1-a89c-49b8-9b48-485bc35bb893"
           }
         },
         "required": [
@@ -35608,7 +35608,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "d664420c-2b11-401b-b24c-fbaa8691e932"
+            "example": "7ff98ff9-ee19-4f36-80f7-451533665bea"
           }
         },
         "required": [
@@ -35673,7 +35673,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "e14a4203-72ac-4c4a-a79b-30a534f41fc6"
+            "example": "15f5005e-eeed-4884-a9b9-72ab2aa8deef"
           }
         },
         "required": [
@@ -35820,7 +35820,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "c64fc10e-1a75-4a9e-bcfc-650f4f3ea35f"
+            "example": "a5836668-79ce-4ed5-ae18-8de20afb9681"
           }
         },
         "required": [
@@ -35918,7 +35918,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "18a48218-b90c-42b9-88e1-a8db440f669a"
+            "example": "cef15272-a2c1-444b-9c42-cfa992cf36dc"
           }
         },
         "required": [
@@ -36006,7 +36006,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "7eed3945-33da-4059-b2c4-e460fe9b62fb"
+            "example": "6a0dd685-49db-42bf-b17b-9e02d9f8072f"
           }
         },
         "required": [
@@ -36531,7 +36531,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "dd46063c-806a-427f-8e73-da288f72fcc8"
+            "example": "049acbf3-52b8-4a13-aef1-8e7e1554c75e"
           }
         },
         "required": [
@@ -36596,7 +36596,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "12e2dced-a2f9-4264-a448-3bcfea192349"
+            "example": "fd02ed27-78d2-44a1-894c-a17ca9d47920"
           }
         },
         "required": [
@@ -36729,7 +36729,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "3a03931d-97fc-4ce3-ac64-5b55657d4745"
+            "example": "baa95787-81aa-4e77-a864-870910c53923"
           }
         },
         "required": [
@@ -36838,7 +36838,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "54cd476a-b004-47f8-961b-9cf90481c2f9"
+            "example": "6e497a47-a0c9-44bb-b045-0cc0165107aa"
           }
         },
         "required": [
@@ -36935,7 +36935,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "cdd3a81f-8381-47e2-a00c-a29781e8b987"
+            "example": "3ad412c3-190d-4134-84c1-9160d6544c72"
           }
         },
         "required": [
@@ -37245,7 +37245,7 @@
           "request_id": {
             "type": "string",
             "format": "uuid",
-            "example": "a38ca2a4-20d2-4ed4-8de7-7c6503341962"
+            "example": "55808673-091c-4c60-8e8f-14f02b0d558a"
           }
         },
         "required": [
