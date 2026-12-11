@@ -11979,28 +11979,156 @@
       "DataSource": {
         "type": "object",
         "properties": {
-          "key": {
-            "description": "Manifest data source key from `worker.customBlock(...)`.",
+          "object": {
+            "description": "The data source object type name.",
             "type": "string",
-            "minLength": 1,
-            "maxLength": 255
+            "const": "data_source"
           },
-          "data_source_id": {
-            "description": "UUID of the Notion data source to bind the key to.",
+          "id": {
+            "description": "The ID of the data source.",
             "$ref": "#/components/schemas/ID"
           },
-          "property_ids_by_key": {
-            "description": "Map of manifest property keys to collection property IDs.",
+          "title": {
+            "description": "The title of the data source.",
+            "$ref": "#/components/schemas/RichTexts"
+          },
+          "description": {
+            "description": "The description of the data source.",
+            "$ref": "#/components/schemas/RichTexts"
+          },
+          "parent": {
+            "description": "The parent of the data source.",
+            "$ref": "#/components/schemas/parentOfDataSourceResponse"
+          },
+          "database_parent": {
+            "description": "The parent of the data source's containing database. This is typically a page, block, or workspace, but can be another database in the case of wikis.",
+            "$ref": "#/components/schemas/ParentOfDatabase"
+          },
+          "is_inline": {
+            "description": "Whether the data source is inline.",
+            "type": "boolean"
+          },
+          "database_type": {
+            "description": "The type of typed database this data source belongs to, or `null` for a regular data source.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DatabaseType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "in_trash": {
+            "description": "Whether the data source is in the trash.",
+            "type": "boolean"
+          },
+          "created_time": {
+            "description": "The time when the data source was created.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-07-14T18:03:00.000Z"
+          },
+          "last_edited_time": {
+            "description": "The time when the data source was last edited.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-10-10T22:53:00.000Z"
+          },
+          "created_by": {
+            "description": "The user who created the data source.",
+            "$ref": "#/components/schemas/PartialUser"
+          },
+          "last_edited_by": {
+            "description": "The user who last edited the data source.",
+            "$ref": "#/components/schemas/PartialUser"
+          },
+          "properties": {
+            "description": "The properties schema of the data source.",
             "type": "object",
             "additionalProperties": {
-              "type": "string",
-              "minLength": 1
+              "$ref": "#/components/schemas/PropertyConfig"
             }
+          },
+          "icon": {
+            "description": "The icon of the data source.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/pageIconResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cover": {
+            "description": "The cover of the data source.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/pageCoverResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "url": {
+            "description": "The URL of the data source.",
+            "type": "string",
+            "example": "https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce"
+          },
+          "public_url": {
+            "description": "The public URL of the data source if it is publicly accessible.",
+            "oneOf": [
+              {
+                "type": "string",
+                "example": "https://fae-tools.notion.site/7a3c647e4c1e4c27bf1dcfb0105e55ce"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sync_metadata": {
+            "description": "Sync identity and available health, included when listing or retrieving data sources.",
+            "$ref": "#/components/schemas/SyncMetadata"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "e65a6b89-73d0-41e2-a453-aa16c42b3fc6"
           }
         },
         "required": [
-          "key",
-          "data_source_id"
+          "object",
+          "id",
+          "title",
+          "description",
+          "parent",
+          "database_parent",
+          "is_inline",
+          "database_type",
+          "in_trash",
+          "created_time",
+          "last_edited_time",
+          "created_by",
+          "last_edited_by",
+          "properties",
+          "icon",
+          "cover",
+          "url",
+          "public_url"
+        ],
+        "additionalProperties": false
+      },
+      "DataSourceOrPartial": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PartialDataSource"
+          },
+          {
+            "$ref": "#/components/schemas/DataSource"
+          }
         ]
       },
       "SyncHealthPaused": {
@@ -12015,16 +12143,6 @@
           "paused"
         ],
         "additionalProperties": false
-      },
-      "DataSourceOrPartial": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/PartialDataSource"
-          },
-          {
-            "$ref": "#/components/schemas/DataSourceObject"
-          }
-        ]
       },
       "DataSourceTemplates": {
         "type": "object",
@@ -12100,8 +12218,35 @@
         "type": "array",
         "maxItems": 100,
         "items": {
-          "$ref": "#/components/schemas/DataSource"
+          "$ref": "#/components/schemas/DataSourcesItem"
         }
+      },
+      "DataSourcesItem": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "description": "Manifest data source key from `worker.customBlock(...)`.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "data_source_id": {
+            "description": "UUID of the Notion data source to bind the key to.",
+            "$ref": "#/components/schemas/ID"
+          },
+          "property_ids_by_key": {
+            "description": "Map of manifest property keys to collection property IDs.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "data_source_id"
+        ]
       },
       "Database": {
         "type": "object",
@@ -29182,151 +29327,6 @@
           "entity",
           "data"
         ]
-      },
-      "DataSourceObject": {
-        "type": "object",
-        "properties": {
-          "object": {
-            "description": "The data source object type name.",
-            "type": "string",
-            "const": "data_source"
-          },
-          "id": {
-            "description": "The ID of the data source.",
-            "$ref": "#/components/schemas/ID"
-          },
-          "title": {
-            "description": "The title of the data source.",
-            "$ref": "#/components/schemas/RichTexts"
-          },
-          "description": {
-            "description": "The description of the data source.",
-            "$ref": "#/components/schemas/RichTexts"
-          },
-          "parent": {
-            "description": "The parent of the data source.",
-            "$ref": "#/components/schemas/parentOfDataSourceResponse"
-          },
-          "database_parent": {
-            "description": "The parent of the data source's containing database. This is typically a page, block, or workspace, but can be another database in the case of wikis.",
-            "$ref": "#/components/schemas/ParentOfDatabase"
-          },
-          "is_inline": {
-            "description": "Whether the data source is inline.",
-            "type": "boolean"
-          },
-          "database_type": {
-            "description": "The type of typed database this data source belongs to, or `null` for a regular data source.",
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/DatabaseType"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "in_trash": {
-            "description": "Whether the data source is in the trash.",
-            "type": "boolean"
-          },
-          "created_time": {
-            "description": "The time when the data source was created.",
-            "type": "string",
-            "format": "date-time",
-            "example": "2022-07-14T18:03:00.000Z"
-          },
-          "last_edited_time": {
-            "description": "The time when the data source was last edited.",
-            "type": "string",
-            "format": "date-time",
-            "example": "2022-10-10T22:53:00.000Z"
-          },
-          "created_by": {
-            "description": "The user who created the data source.",
-            "$ref": "#/components/schemas/PartialUser"
-          },
-          "last_edited_by": {
-            "description": "The user who last edited the data source.",
-            "$ref": "#/components/schemas/PartialUser"
-          },
-          "properties": {
-            "description": "The properties schema of the data source.",
-            "type": "object",
-            "additionalProperties": {
-              "$ref": "#/components/schemas/PropertyConfig"
-            }
-          },
-          "icon": {
-            "description": "The icon of the data source.",
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/pageIconResponse"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "cover": {
-            "description": "The cover of the data source.",
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/pageCoverResponse"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "url": {
-            "description": "The URL of the data source.",
-            "type": "string",
-            "example": "https://app.notion.com/p/7a3c647e4c1e4c27bf1dcfb0105e55ce"
-          },
-          "public_url": {
-            "description": "The public URL of the data source if it is publicly accessible.",
-            "oneOf": [
-              {
-                "type": "string",
-                "example": "https://fae-tools.notion.site/7a3c647e4c1e4c27bf1dcfb0105e55ce"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "sync_metadata": {
-            "description": "Sync identity and available health, included when listing or retrieving data sources.",
-            "$ref": "#/components/schemas/SyncMetadata"
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid",
-            "example": "e65a6b89-73d0-41e2-a453-aa16c42b3fc6"
-          }
-        },
-        "required": [
-          "object",
-          "id",
-          "title",
-          "description",
-          "parent",
-          "database_parent",
-          "is_inline",
-          "database_type",
-          "in_trash",
-          "created_time",
-          "last_edited_time",
-          "created_by",
-          "last_edited_by",
-          "properties",
-          "icon",
-          "cover",
-          "url",
-          "public_url"
-        ],
-        "additionalProperties": false
       },
       "DataSourceParent": {
         "type": "object",

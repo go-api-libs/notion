@@ -177,8 +177,8 @@ var shortNames = map[string]string{
 	"MeetingNotesPropertyFilterFilterOneOf3ValueOneOf2": "DateRangeFilterRelative",
 	"QueryMeetingNotesFilterFilterOneOf1":               "FilterGroup",
 
-	"SyncMetadataHealthAnyOf":                  "SyncHealth", // what the failing and the healthy share
-	"DataSourceObjectSyncMetadataHealthPaused": "SyncHealthPaused",
+	"SyncMetadataHealthAnyOf":            "SyncHealth", // what the failing and the healthy share
+	"DataSourceSyncMetadataHealthPaused": "SyncHealthPaused",
 
 	"RollupPropertyConfigurationRollupAllOfOneOf":   "RollupByNames",
 	"RollupPropertyConfigurationRollupAllOf0OneOf1": "RollupByRelationID",
@@ -1854,8 +1854,10 @@ func fixOpenAPI() (*openapi.Document, error) {
 		}}
 	}
 
+	// named before flatten, which gives a free name to the item of a list, as DataSource to an item of DataSources
 	if err := edit.RenameSchemas(doc, map[string]string{
 		"blockObjectResponse":             "Block",
+		"dataSourceObjectResponse":        "DataSource",
 		"databaseObjectResponse":          "Database",
 		"databasePropertyConfigResponse":  "PropertyConfig",
 		"pageObjectResponse":              "Page",
