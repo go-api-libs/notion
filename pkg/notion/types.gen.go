@@ -8273,12 +8273,67 @@ type DashboardWidgetResponses []DashboardWidget
 
 // DataSource defines a model
 type DataSource struct {
-	// Manifest data source key from `worker.customBlock(...)`.
-	Key string `json:"key"`
-	// UUID of the Notion data source to bind the key to.
-	DataSourceID ID `json:"data_source_id"`
-	// Map of manifest property keys to collection property IDs.
-	PropertyIDsByKey map[string]string `json:"property_ids_by_key,omitzero"`
+	// The data source object type name.
+	Object string `json:"object"`
+	// The ID of the data source.
+	ID ID `json:"id"`
+	// The title of the data source.
+	Title RichTexts `json:"title"`
+	// The description of the data source.
+	Description RichTexts `json:"description"`
+	// The parent of the data source.
+	Parent ParentOfDataSourceResponse `json:"parent"`
+	// The parent of the data source's containing database. This is typically a page, block, or workspace, but can be another database in the case of wikis.
+	DatabaseParent ParentOfDatabase `json:"database_parent"`
+	// Whether the data source is inline.
+	IsInline bool `json:"is_inline"`
+	// The type of typed database this data source belongs to, or `null` for a regular data source.
+	DatabaseType DatabaseType `json:"database_type"`
+	// Whether the data source is in the trash.
+	InTrash bool `json:"in_trash"`
+	// The time when the data source was created.
+	CreatedTime time.Time `json:"created_time"`
+	// The time when the data source was last edited.
+	LastEditedTime time.Time `json:"last_edited_time"`
+	// The user who created the data source.
+	CreatedBy PartialUser `json:"created_by"`
+	// The user who last edited the data source.
+	LastEditedBy PartialUser `json:"last_edited_by"`
+	// The properties schema of the data source.
+	Properties map[string]PropertyConfig `json:"properties"`
+	// The icon of the data source.
+	Icon PageIconResponse `json:"icon"`
+	// The cover of the data source.
+	Cover PageCoverResponse `json:"cover"`
+	// The URL of the data source.
+	URL string `json:"url"`
+	// The public URL of the data source if it is publicly accessible.
+	PublicURL string `json:"public_url"`
+	// Sync identity and available health, included when listing or retrieving data sources.
+	SyncMetadata *SyncMetadata `json:"sync_metadata,omitzero"`
+	RequestID    uuid.UUID     `json:"request_id,omitzero"`
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *DataSource) unknownEnum() bool {
+	return v.Title.unknownEnum() ||
+		v.Description.unknownEnum() ||
+		v.Parent.unknownEnum() ||
+		v.DatabaseParent.unknownEnum() ||
+		v.DatabaseType != "" && !v.DatabaseType.Valid() ||
+		func() bool {
+			for _, x := range v.Properties {
+				if x.unknownEnum() {
+					return true
+				}
+			}
+
+			return false
+		}() ||
+		v.Icon.unknownEnum() ||
+		v.Cover.unknownEnum() ||
+		v.SyncMetadata != nil && v.SyncMetadata.unknownEnum()
 }
 
 // DataSourceContentUpdatedWebhookPayload defines a model
@@ -8325,76 +8380,11 @@ type DataSourceMovedWebhookPayload struct {
 	Data PageMovedWebhookPayloadData `json:"data"`
 }
 
-// DataSourceObject defines a model
-type DataSourceObject struct {
-	// The data source object type name.
-	Object string `json:"object"`
-	// The ID of the data source.
-	ID ID `json:"id"`
-	// The title of the data source.
-	Title RichTexts `json:"title"`
-	// The description of the data source.
-	Description RichTexts `json:"description"`
-	// The parent of the data source.
-	Parent ParentOfDataSourceResponse `json:"parent"`
-	// The parent of the data source's containing database. This is typically a page, block, or workspace, but can be another database in the case of wikis.
-	DatabaseParent ParentOfDatabase `json:"database_parent"`
-	// Whether the data source is inline.
-	IsInline bool `json:"is_inline"`
-	// The type of typed database this data source belongs to, or `null` for a regular data source.
-	DatabaseType DatabaseType `json:"database_type"`
-	// Whether the data source is in the trash.
-	InTrash bool `json:"in_trash"`
-	// The time when the data source was created.
-	CreatedTime time.Time `json:"created_time"`
-	// The time when the data source was last edited.
-	LastEditedTime time.Time `json:"last_edited_time"`
-	// The user who created the data source.
-	CreatedBy PartialUser `json:"created_by"`
-	// The user who last edited the data source.
-	LastEditedBy PartialUser `json:"last_edited_by"`
-	// The properties schema of the data source.
-	Properties map[string]PropertyConfig `json:"properties"`
-	// The icon of the data source.
-	Icon PageIconResponse `json:"icon"`
-	// The cover of the data source.
-	Cover PageCoverResponse `json:"cover"`
-	// The URL of the data source.
-	URL string `json:"url"`
-	// The public URL of the data source if it is publicly accessible.
-	PublicURL string `json:"public_url"`
-	// Sync identity and available health, included when listing or retrieving data sources.
-	SyncMetadata *SyncMetadata `json:"sync_metadata,omitzero"`
-	RequestID    uuid.UUID     `json:"request_id,omitzero"`
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *DataSourceObject) unknownEnum() bool {
-	return v.Title.unknownEnum() ||
-		v.Description.unknownEnum() ||
-		v.Parent.unknownEnum() ||
-		v.DatabaseParent.unknownEnum() ||
-		v.DatabaseType != "" && !v.DatabaseType.Valid() ||
-		func() bool {
-			for _, x := range v.Properties {
-				if x.unknownEnum() {
-					return true
-				}
-			}
-
-			return false
-		}() ||
-		v.Icon.unknownEnum() ||
-		v.Cover.unknownEnum() ||
-		v.SyncMetadata != nil && v.SyncMetadata.unknownEnum()
-}
-
 // DataSourceOrPartial defines a model
 // DataSourceOrPartial is an untagged anyOf union: at least one field is set after unmarshaling.
 type DataSourceOrPartial struct {
 	PartialDataSource *PartialDataSource
-	DataSourceObject  *DataSourceObject
+	DataSource        *DataSource
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -8431,9 +8421,9 @@ func (v *DataSourceOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"cover", "created_by", "created_time", "database_parent", "database_type", "description", "icon", "id", "in_trash", "is_inline", "last_edited_by", "last_edited_time", "object", "parent", "properties", "public_url", "title", "url"}, map[string]bool{"cover": true, "database_type": true, "icon": true, "public_url": true}, map[string]string{"object": "\"data_source\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv DataSourceObject
+			var vv DataSource
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DataSourceObject = &vv
+				v.DataSource = &vv
 				matched++
 			}
 		}
@@ -8452,8 +8442,8 @@ func (v *DataSourceOrPartial) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
 	case v.PartialDataSource != nil:
 		return json.MarshalEncode(enc, v.PartialDataSource, jsonOptsTo(enc))
-	case v.DataSourceObject != nil:
-		return json.MarshalEncode(enc, v.DataSourceObject, jsonOptsTo(enc))
+	case v.DataSource != nil:
+		return json.MarshalEncode(enc, v.DataSource, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
@@ -8463,7 +8453,7 @@ func (v *DataSourceOrPartial) MarshalJSONTo(enc *jsontext.Encoder) error {
 // records.
 func (v *DataSourceOrPartial) unknownEnum() bool {
 	return v.PartialDataSource != nil && v.PartialDataSource.unknownEnum() ||
-		v.DataSourceObject != nil && v.DataSourceObject.unknownEnum()
+		v.DataSource != nil && v.DataSource.unknownEnum()
 }
 
 // DataSourceParent defines a model
@@ -8688,7 +8678,17 @@ type DataSourceViewReference struct {
 type DataSourceViewReferenceResponses []DataSourceViewReference
 
 // Resolved data source bindings to set on the definition, replacing any prior bindings. Omit to preserve data source bindings.
-type DataSources []DataSource
+type DataSources []DataSourcesItem
+
+// DataSourcesItem defines a model
+type DataSourcesItem struct {
+	// Manifest data source key from `worker.customBlock(...)`.
+	Key string `json:"key"`
+	// UUID of the Notion data source to bind the key to.
+	DataSourceID ID `json:"data_source_id"`
+	// Map of manifest property keys to collection property IDs.
+	PropertyIDsByKey map[string]string `json:"property_ids_by_key,omitzero"`
+}
 
 // Database defines a model
 type Database struct {

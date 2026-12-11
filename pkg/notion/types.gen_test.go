@@ -2191,9 +2191,9 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, DataSourceOrPartial{PartialDataSource: &v}, func(u DataSourceOrPartial) bool { return u.PartialDataSource != nil }, jsonOpts)
 	})
 
-	t.Run("DataSourceOrPartial/DataSourceObject", func(t *testing.T) {
-		v := DataSourceObject{Object: "data_source", Parent: ParentOfDataSourceResponse{Type: "database_id"}, DatabaseParent: ParentOfDatabase{Type: "page_id", PageID: new(ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")))}, CreatedBy: PartialUser{Object: "user"}, LastEditedBy: PartialUser{Object: "user"}, Icon: PageIconResponse{Type: "emoji", Emoji: Emoji("sample")}, Cover: PageCoverResponse{Type: "file", File: new(InternalFileResponse{})}}
-		apitest.RoundTrip(t, DataSourceOrPartial{DataSourceObject: &v}, func(u DataSourceOrPartial) bool { return u.DataSourceObject != nil }, jsonOpts)
+	t.Run("DataSourceOrPartial/DataSource", func(t *testing.T) {
+		v := DataSource{Object: "data_source", Parent: ParentOfDataSourceResponse{Type: "database_id"}, DatabaseParent: ParentOfDatabase{Type: "page_id", PageID: new(ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")))}, CreatedBy: PartialUser{Object: "user"}, LastEditedBy: PartialUser{Object: "user"}, Icon: PageIconResponse{Type: "emoji", Emoji: Emoji("sample")}, Cover: PageCoverResponse{Type: "file", File: new(InternalFileResponse{})}}
+		apitest.RoundTrip(t, DataSourceOrPartial{DataSource: &v}, func(u DataSourceOrPartial) bool { return u.DataSource != nil }, jsonOpts)
 	})
 
 	t.Run("DataSourceViewOrPartial/PartialDataSourceView", func(t *testing.T) {
