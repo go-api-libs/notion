@@ -388,24 +388,24 @@ type Agent struct {
 	// The model the agent runs on: auto (Notion selects) or a pinned model.
 	Model AgentModel `json:"model"`
 	// Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.
-	Connections UpdateAgentConnections `json:"connections"`
+	Connections AgentConnectionResponses `json:"connections"`
 	// "active" when the agent can run; "disabled" when it is paused (see pause_reason); "deleted" when it has been removed.
-	Status AgentStatus `json:"status"`
+	Status AgentInsightsStatus `json:"status"`
 	// Why the agent is paused when status is "disabled" (e.g. "credit_limit", "disabled_from_workspace_settings"); null when active.
-	PauseReason  PauseReason        `json:"pause_reason"`
-	CreatedBy    AgentCreatedByUser `json:"created_by"`
-	Version      AgentVersion       `json:"version"`
-	AgentVersion AgentVersion       `json:"agent_version"`
+	PauseReason  PauseReason          `json:"pause_reason"`
+	CreatedBy    AgentCreatedByUser   `json:"created_by"`
+	Version      AgentVersionResponse `json:"version"`
+	AgentVersion AgentVersionResponse `json:"agent_version"`
 	// Whether the draft has edits not yet in the published version, or "hidden" when the caller lacks edit access to the agent.
 	HasUnpublishedChanges AgentHasUnpublishedChanges `json:"has_unpublished_changes"`
 	// ISO 8601 timestamp of the agent's most recent run, null if it has never run, or "hidden" when the caller lacks edit access to the agent.
-	LastRunTime AgentLastRunAt `json:"last_run_time"`
+	LastRunTime AgentObjectLastRunAt `json:"last_run_time"`
 	// ISO 8601 timestamp of the agent's most recent run, null if it has never run, or "hidden" when the caller lacks edit access to the agent.
-	LastRunAt AgentLastRunAt `json:"last_run_at"`
+	LastRunAt AgentObjectLastRunAt `json:"last_run_at"`
 	// The per-agent credit limit that applies to this agent, null when uncapped, or "hidden" when the caller lacks full access to the agent. This is the effective limit computed at runtime, folding in both the agent's own limit and any workspace-admin default.
-	CreditLimit AgentCreditLimit `json:"credit_limit"`
+	CreditLimit AgentObjectCreditLimit `json:"credit_limit"`
 	// The agent's configured triggers, each with a machine type, an enabled flag, and (for recurrence triggers) a structured schedule.
-	Triggers AgentTriggers `json:"triggers"`
+	Triggers AgentTriggerResponses `json:"triggers"`
 	// Whether this agent is in the caller's personal favorites, or null when the caller has no personal favorites scope.
 	IsFavorited bool `json:"is_favorited"`
 	// Date and time when this agent was created.
@@ -634,168 +634,15 @@ func (v *AgentBatchOperationsItemUpdateStatus) unmarshalJSONMember(dec *jsontext
 	return false, nil
 }
 
-// AgentCondition defines a model
-// AgentCondition is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentCondition struct {
-	QueryAgentsFilterID           *QueryAgentsFilterID
-	QueryAgentsFilterAgentType    *QueryAgentsFilterAgentType
-	QueryAgentsFilterCreatedBy    *QueryAgentsFilterCreatedBy
-	QueryAgentsFilterCreatedTime  *QueryAgentsFilterCreatedTime
-	QueryAgentsFilterFavorited    *QueryAgentsFilterFavorited
-	QueryAgentsFilterConnections  *QueryAgentsFilterConnections
-	QueryAgentsFilterStatus       *QueryAgentsFilterStatus
-	QueryAgentsFilterModelMode    *QueryAgentsFilterModelMode
-	QueryAgentsFilterAgentVersion *QueryAgentsFilterAgentVersion
-	QueryAgentsFilterLastRunAt    *QueryAgentsFilterLastRunAt
-}
-
-// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member property names the alternative, which then
-// decodes each further member as it is read. With property first, nothing is read twice. Null sets no alternative.
-func (v *AgentCondition) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentCondition{}
-
-	if dec.PeekKind() == 'n' {
-		_, err := dec.ReadToken()
-		return err
-	}
-
-	tag, first, dec, err := union.FirstMember(dec, "property")
-	if err != nil {
-		return err
-	}
-
-	switch tag {
-	case "id":
-		var vv QueryAgentsFilterID
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterID = &vv
-	case "agent_type":
-		var vv QueryAgentsFilterAgentType
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterAgentType = &vv
-	case "created_by":
-		var vv QueryAgentsFilterCreatedBy
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterCreatedBy = &vv
-	case "created_time":
-		var vv QueryAgentsFilterCreatedTime
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterCreatedTime = &vv
-	case "favorited":
-		var vv QueryAgentsFilterFavorited
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterFavorited = &vv
-	case "connections":
-		var vv QueryAgentsFilterConnections
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterConnections = &vv
-	case "status":
-		var vv QueryAgentsFilterStatus
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterStatus = &vv
-	case "model_mode":
-		var vv QueryAgentsFilterModelMode
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterModelMode = &vv
-	case "agent_version":
-		var vv QueryAgentsFilterAgentVersion
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterAgentVersion = &vv
-	case "last_run_at":
-		var vv QueryAgentsFilterLastRunAt
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QueryAgentsFilterLastRunAt = &vv
-	default:
-		return union.UnknownValue("property", tag)
-	}
-
-	return nil
-}
-
-// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with property first, as decoding wants it, and set to the variant's value, or null
-// where none is set.
-func (v *AgentCondition) MarshalJSONTo(enc *jsontext.Encoder) error {
-	var (
-		variant any
-		tag     string
-	)
-
-	switch {
-	case v.QueryAgentsFilterID != nil:
-		variant, tag = v.QueryAgentsFilterID, "id"
-	case v.QueryAgentsFilterAgentType != nil:
-		variant, tag = v.QueryAgentsFilterAgentType, "agent_type"
-	case v.QueryAgentsFilterCreatedBy != nil:
-		variant, tag = v.QueryAgentsFilterCreatedBy, "created_by"
-	case v.QueryAgentsFilterCreatedTime != nil:
-		variant, tag = v.QueryAgentsFilterCreatedTime, "created_time"
-	case v.QueryAgentsFilterFavorited != nil:
-		variant, tag = v.QueryAgentsFilterFavorited, "favorited"
-	case v.QueryAgentsFilterConnections != nil:
-		variant, tag = v.QueryAgentsFilterConnections, "connections"
-	case v.QueryAgentsFilterStatus != nil:
-		variant, tag = v.QueryAgentsFilterStatus, "status"
-	case v.QueryAgentsFilterModelMode != nil:
-		variant, tag = v.QueryAgentsFilterModelMode, "model_mode"
-	case v.QueryAgentsFilterAgentVersion != nil:
-		variant, tag = v.QueryAgentsFilterAgentVersion, "agent_version"
-	case v.QueryAgentsFilterLastRunAt != nil:
-		variant, tag = v.QueryAgentsFilterLastRunAt, "last_run_at"
-	default:
-		return enc.WriteToken(jsontext.Null)
-	}
-
-	out, err := json.Marshal(variant, jsonOptsTo(enc))
-	if err != nil {
-		return err
-	}
-
-	if out, err = union.First(out, "property", tag); err != nil {
-		return err
-	}
-
-	return enc.WriteValue(out)
-}
-
 // AgentConnection defines a model
 // AgentConnection is an untagged oneOf union: exactly one field is set after unmarshaling.
 type AgentConnection struct {
-	AgentConnectionsItemNotion          *AgentConnectionsItemNotion
-	AgentConnectionsItemSlack           *AgentConnectionsItemSlack
-	AgentConnectionsItemDiscord         *AgentConnectionsItemDiscord
-	AgentConnectionsItemMcpServer       *AgentConnectionsItemMcpServer
-	AgentConnectionsItemCustomMcpServer *AgentConnectionsItemCustomMcpServer
-	AgentConnectionOneOf                *AgentConnectionOneOf
+	AgentConnectionNotion          *AgentConnectionNotion
+	AgentConnectionSlack           *AgentConnectionSlack
+	AgentConnectionDiscord         *AgentConnectionDiscord
+	AgentConnectionMcpServer       *AgentConnectionMcpServer
+	AgentConnectionCustomMcpServer *AgentConnectionCustomMcpServer
+	AgentConnectionOneOf5          *AgentConnectionOneOf5
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -825,9 +672,9 @@ func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{"type": "\"notion\""}
 			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionsItemNotion
+				var vv AgentConnectionNotion
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionsItemNotion = &vv
+					v.AgentConnectionNotion = &vv
 					matched++
 				}
 			}
@@ -838,9 +685,9 @@ func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{"type": "\"slack\""}
 			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionsItemSlack
+				var vv AgentConnectionSlack
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionsItemSlack = &vv
+					v.AgentConnectionSlack = &vv
 					matched++
 				}
 			}
@@ -851,9 +698,9 @@ func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{"type": "\"discord\""}
 			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionsItemDiscord
+				var vv AgentConnectionDiscord
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionsItemDiscord = &vv
+					v.AgentConnectionDiscord = &vv
 					matched++
 				}
 			}
@@ -864,9 +711,9 @@ func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"account", "enabled_tools", "name", "run_tools_automatically", "type"}, map[string]bool{"account": true, "enabled_tools": true}, map[string]string{"type": "\"mcp_server\""}
 			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionsItemMcpServer
+				var vv AgentConnectionMcpServer
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionsItemMcpServer = &vv
+					v.AgentConnectionMcpServer = &vv
 					matched++
 				}
 			}
@@ -877,9 +724,9 @@ func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"account", "enabled_tools", "name", "run_tools_automatically", "type"}, map[string]bool{"account": true, "enabled_tools": true}, map[string]string{"type": "\"custom_mcp_server\""}
 			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionsItemCustomMcpServer
+				var vv AgentConnectionCustomMcpServer
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionsItemCustomMcpServer = &vv
+					v.AgentConnectionCustomMcpServer = &vv
 					matched++
 				}
 			}
@@ -890,9 +737,9 @@ func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{}
 			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"asana\"", "\"box\"", "\"calendar\"", "\"computer\"", "\"confluence\"", "\"cursor\"", "\"feedback\"", "\"files\"", "\"fs\"", "\"github\"", "\"gmail\"", "\"google_calendar\"", "\"google_drive\"", "\"google_drive_oauth\"", "\"gtm\"", "\"helpdocs\"", "\"images\"", "\"jira\"", "\"linear\"", "\"mail\"", "\"marketplace\"", "\"memory\"", "\"microsoft_teams\"", "\"microsoft_teams_oauth\"", "\"outlook\"", "\"salesforce\"", "\"search\"", "\"security\"", "\"sharepoint\"", "\"sharepoint_oauth\"", "\"shopify\"", "\"skills\"", "\"system\"", "\"test\"", "\"web\"", "\"webhooks\"", "\"worker\"", "\"workers\""}})) {
-				var vv AgentConnectionOneOf
+				var vv AgentConnectionOneOf5
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionOneOf = &vv
+					v.AgentConnectionOneOf5 = &vv
 					matched++
 				}
 			}
@@ -914,18 +761,18 @@ func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 // where none is set.
 func (v *AgentConnection) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.AgentConnectionsItemNotion != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemNotion, jsonOptsTo(enc))
-	case v.AgentConnectionsItemSlack != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemSlack, jsonOptsTo(enc))
-	case v.AgentConnectionsItemDiscord != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemDiscord, jsonOptsTo(enc))
-	case v.AgentConnectionsItemMcpServer != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemMcpServer, jsonOptsTo(enc))
-	case v.AgentConnectionsItemCustomMcpServer != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemCustomMcpServer, jsonOptsTo(enc))
-	case v.AgentConnectionOneOf != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionOneOf, jsonOptsTo(enc))
+	case v.AgentConnectionNotion != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionNotion, jsonOptsTo(enc))
+	case v.AgentConnectionSlack != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionSlack, jsonOptsTo(enc))
+	case v.AgentConnectionDiscord != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionDiscord, jsonOptsTo(enc))
+	case v.AgentConnectionMcpServer != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionMcpServer, jsonOptsTo(enc))
+	case v.AgentConnectionCustomMcpServer != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionCustomMcpServer, jsonOptsTo(enc))
+	case v.AgentConnectionOneOf5 != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionOneOf5, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
@@ -934,128 +781,42 @@ func (v *AgentConnection) MarshalJSONTo(enc *jsontext.Encoder) error {
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v *AgentConnection) unknownEnum() bool {
-	return v.AgentConnectionOneOf != nil && v.AgentConnectionOneOf.unknownEnum()
+	return v.AgentConnectionOneOf5 != nil && v.AgentConnectionOneOf5.unknownEnum()
 }
 
-// AgentConnectionOneOf defines a model
-type AgentConnectionOneOf struct {
-	// The connector's machine name (e.g. "github", "google_drive").
-	Type AgentConnectionOneOfType `json:"type"`
-	Name string                   `json:"name"`
-	// The provider-side account identifier, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
-	Account     string                          `json:"account"`
-	Permissions AgentConnectionOneOfPermissions `json:"permissions"`
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *AgentConnectionOneOf) unknownEnum() bool {
-	return v.Type != "" && !v.Type.Valid()
-}
-
-// AgentConnectionOneOfPermission defines a model
-type AgentConnectionOneOfPermission struct {
-	Target AgentConnectionOneOfPermissionTarget `json:"target"`
-	// The scopes granted on this target.
-	Scopes []string `json:"scopes"`
-}
-
-// AgentConnectionOneOfPermissionTarget defines a model
-type AgentConnectionOneOfPermissionTarget struct {
-	Type string `json:"type"`
-	ID   string `json:"id"`
-}
-
-// AgentConnectionOneOfPermissions defines a model
-type AgentConnectionOneOfPermissions []AgentConnectionOneOfPermission
-
-// The connector's machine name (e.g. "github", "google_drive").
-type AgentConnectionOneOfType string
-
-const (
-	AgentConnectionOneOfTypeAsana               AgentConnectionOneOfType = "asana"
-	AgentConnectionOneOfTypeBox                 AgentConnectionOneOfType = "box"
-	AgentConnectionOneOfTypeCalendar            AgentConnectionOneOfType = "calendar"
-	AgentConnectionOneOfTypeComputer            AgentConnectionOneOfType = "computer"
-	AgentConnectionOneOfTypeConfluence          AgentConnectionOneOfType = "confluence"
-	AgentConnectionOneOfTypeCursor              AgentConnectionOneOfType = "cursor"
-	AgentConnectionOneOfTypeFeedback            AgentConnectionOneOfType = "feedback"
-	AgentConnectionOneOfTypeFiles               AgentConnectionOneOfType = "files"
-	AgentConnectionOneOfTypeFs                  AgentConnectionOneOfType = "fs"
-	AgentConnectionOneOfTypeGithub              AgentConnectionOneOfType = "github"
-	AgentConnectionOneOfTypeGmail               AgentConnectionOneOfType = "gmail"
-	AgentConnectionOneOfTypeGoogleCalendar      AgentConnectionOneOfType = "google_calendar"
-	AgentConnectionOneOfTypeGoogleDrive         AgentConnectionOneOfType = "google_drive"
-	AgentConnectionOneOfTypeGoogleDriveOauth    AgentConnectionOneOfType = "google_drive_oauth"
-	AgentConnectionOneOfTypeGtm                 AgentConnectionOneOfType = "gtm"
-	AgentConnectionOneOfTypeHelpdocs            AgentConnectionOneOfType = "helpdocs"
-	AgentConnectionOneOfTypeImages              AgentConnectionOneOfType = "images"
-	AgentConnectionOneOfTypeJira                AgentConnectionOneOfType = "jira"
-	AgentConnectionOneOfTypeLinear              AgentConnectionOneOfType = "linear"
-	AgentConnectionOneOfTypeMail                AgentConnectionOneOfType = "mail"
-	AgentConnectionOneOfTypeMarketplace         AgentConnectionOneOfType = "marketplace"
-	AgentConnectionOneOfTypeMemory              AgentConnectionOneOfType = "memory"
-	AgentConnectionOneOfTypeMicrosoftTeams      AgentConnectionOneOfType = "microsoft_teams"
-	AgentConnectionOneOfTypeMicrosoftTeamsOauth AgentConnectionOneOfType = "microsoft_teams_oauth"
-	AgentConnectionOneOfTypeOutlook             AgentConnectionOneOfType = "outlook"
-	AgentConnectionOneOfTypeSalesforce          AgentConnectionOneOfType = "salesforce"
-	AgentConnectionOneOfTypeSearch              AgentConnectionOneOfType = "search"
-	AgentConnectionOneOfTypeSecurity            AgentConnectionOneOfType = "security"
-	AgentConnectionOneOfTypeSharepoint          AgentConnectionOneOfType = "sharepoint"
-	AgentConnectionOneOfTypeSharepointOauth     AgentConnectionOneOfType = "sharepoint_oauth"
-	AgentConnectionOneOfTypeShopify             AgentConnectionOneOfType = "shopify"
-	AgentConnectionOneOfTypeSkills              AgentConnectionOneOfType = "skills"
-	AgentConnectionOneOfTypeSystem              AgentConnectionOneOfType = "system"
-	AgentConnectionOneOfTypeTest                AgentConnectionOneOfType = "test"
-	AgentConnectionOneOfTypeWeb                 AgentConnectionOneOfType = "web"
-	AgentConnectionOneOfTypeWebhooks            AgentConnectionOneOfType = "webhooks"
-	AgentConnectionOneOfTypeWorker              AgentConnectionOneOfType = "worker"
-	AgentConnectionOneOfTypeWorkers             AgentConnectionOneOfType = "workers"
-)
-
-// Valid indicates whether the value is a known member of the AgentConnectionOneOfType enum.
-func (e AgentConnectionOneOfType) Valid() bool {
-	switch e {
-	case AgentConnectionOneOfTypeAsana, AgentConnectionOneOfTypeBox, AgentConnectionOneOfTypeCalendar, AgentConnectionOneOfTypeComputer, AgentConnectionOneOfTypeConfluence, AgentConnectionOneOfTypeCursor, AgentConnectionOneOfTypeFeedback, AgentConnectionOneOfTypeFiles, AgentConnectionOneOfTypeFs, AgentConnectionOneOfTypeGithub, AgentConnectionOneOfTypeGmail, AgentConnectionOneOfTypeGoogleCalendar, AgentConnectionOneOfTypeGoogleDrive, AgentConnectionOneOfTypeGoogleDriveOauth, AgentConnectionOneOfTypeGtm, AgentConnectionOneOfTypeHelpdocs, AgentConnectionOneOfTypeImages, AgentConnectionOneOfTypeJira, AgentConnectionOneOfTypeLinear, AgentConnectionOneOfTypeMail, AgentConnectionOneOfTypeMarketplace, AgentConnectionOneOfTypeMemory, AgentConnectionOneOfTypeMicrosoftTeams, AgentConnectionOneOfTypeMicrosoftTeamsOauth, AgentConnectionOneOfTypeOutlook, AgentConnectionOneOfTypeSalesforce, AgentConnectionOneOfTypeSearch, AgentConnectionOneOfTypeSecurity, AgentConnectionOneOfTypeSharepoint, AgentConnectionOneOfTypeSharepointOauth, AgentConnectionOneOfTypeShopify, AgentConnectionOneOfTypeSkills, AgentConnectionOneOfTypeSystem, AgentConnectionOneOfTypeTest, AgentConnectionOneOfTypeWeb, AgentConnectionOneOfTypeWebhooks, AgentConnectionOneOfTypeWorker, AgentConnectionOneOfTypeWorkers:
-		return true
-	default:
-		return false
-	}
-}
-
-// AgentConnectionsItemCustomMcpServer defines a model
-type AgentConnectionsItemCustomMcpServer struct {
+// AgentConnectionCustomMcpServer defines a model
+type AgentConnectionCustomMcpServer struct {
 	// Always `custom_mcp_server`
 	Type string `json:"type"`
 	Name string `json:"name"`
 	// The MCP server host, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
-	Account AgentConnectionsItemMcpServerAccount `json:"account"`
+	Account AgentConnectionMcpServerAccount `json:"account"`
 	// The tools the agent may call, null when all tools are enabled (including any the server adds later), or "hidden" when the caller lacks edit access to the agent.
-	EnabledTools AgentConnectionsItemMcpServerEnabledTools `json:"enabled_tools"`
+	EnabledTools AgentConnectionMcpServerEnabledTools `json:"enabled_tools"`
 	// Whether read / write tool calls run without a confirmation step.
 	RunToolsAutomatically RunToolsAutomatically `json:"run_tools_automatically"`
 }
 
-// AgentConnectionsItemDiscord defines a model
-type AgentConnectionsItemDiscord struct {
+// AgentConnectionDiscord defines a model
+type AgentConnectionDiscord struct {
 	// Always `discord`
 	Type string `json:"type"`
 	Name string `json:"name"`
 	// The linked Discord server, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
-	Account     AgentConnectionsItemDiscordAccount     `json:"account"`
-	Permissions AgentConnectionsItemDiscordPermissions `json:"permissions"`
+	Account     AgentConnectionDiscordAccount     `json:"account"`
+	Permissions AgentConnectionDiscordPermissions `json:"permissions"`
 }
 
 // The linked Discord server, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
-// AgentConnectionsItemDiscordAccount is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemDiscordAccount struct {
-	AgentConnectionsItemDiscordAccountDiscordServer *AgentConnectionsItemDiscordAccountDiscordServer
-	String                                          string
+// AgentConnectionDiscordAccount is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionDiscordAccount struct {
+	AgentConnectionDiscordAccountDiscordServer *AgentConnectionDiscordAccountDiscordServer
+	String                                     string
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *AgentConnectionsItemDiscordAccount) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemDiscordAccount{}
+func (v *AgentConnectionDiscordAccount) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionDiscordAccount{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1077,9 +838,9 @@ func (v *AgentConnectionsItemDiscordAccount) UnmarshalJSONFrom(dec *jsontext.Dec
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"id", "type"}, map[string]bool{}, map[string]string{"type": "\"discord_server\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv AgentConnectionsItemDiscordAccountDiscordServer
+			var vv AgentConnectionDiscordAccountDiscordServer
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AgentConnectionsItemDiscordAccountDiscordServer = &vv
+				v.AgentConnectionDiscordAccountDiscordServer = &vv
 				matched++
 			}
 		}
@@ -1103,10 +864,10 @@ func (v *AgentConnectionsItemDiscordAccount) UnmarshalJSONFrom(dec *jsontext.Dec
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
 // where none is set.
-func (v *AgentConnectionsItemDiscordAccount) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionDiscordAccount) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.AgentConnectionsItemDiscordAccountDiscordServer != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemDiscordAccountDiscordServer, jsonOptsTo(enc))
+	case v.AgentConnectionDiscordAccountDiscordServer != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionDiscordAccountDiscordServer, jsonOptsTo(enc))
 	case v.String != "":
 		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
 	}
@@ -1114,31 +875,31 @@ func (v *AgentConnectionsItemDiscordAccount) MarshalJSONTo(enc *jsontext.Encoder
 	return enc.WriteToken(jsontext.Null)
 }
 
-// AgentConnectionsItemDiscordAccountDiscordServer defines a model
-type AgentConnectionsItemDiscordAccountDiscordServer struct {
+// AgentConnectionDiscordAccountDiscordServer defines a model
+type AgentConnectionDiscordAccountDiscordServer struct {
 	// Always `discord_server`
 	Type string `json:"type"`
 	ID   string `json:"id"`
 }
 
-// AgentConnectionsItemDiscordPermission defines a model
-type AgentConnectionsItemDiscordPermission struct {
-	Target AgentConnectionsItemDiscordPermissionTarget `json:"target"`
+// AgentConnectionDiscordPermission defines a model
+type AgentConnectionDiscordPermission struct {
+	Target AgentConnectionDiscordPermissionTarget `json:"target"`
 	// Discord verbs granted on this target ("read" | "write" | "reply_in_thread" | "react").
 	Scopes []string `json:"scopes"`
 }
 
-// AgentConnectionsItemDiscordPermissionTarget defines a model
-// AgentConnectionsItemDiscordPermissionTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemDiscordPermissionTarget struct {
-	AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel     *AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel
-	AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels *AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels
+// AgentConnectionDiscordPermissionTarget defines a model
+// AgentConnectionDiscordPermissionTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionDiscordPermissionTarget struct {
+	AgentConnectionDiscordPermissionsItemTargetDiscordChannel     *AgentConnectionDiscordPermissionsItemTargetDiscordChannel
+	AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels *AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member type names the alternative, which then
 // decodes each further member as it is read. With type first, nothing is read twice. Null sets no alternative.
-func (v *AgentConnectionsItemDiscordPermissionTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemDiscordPermissionTarget{}
+func (v *AgentConnectionDiscordPermissionTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionDiscordPermissionTarget{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1152,19 +913,19 @@ func (v *AgentConnectionsItemDiscordPermissionTarget) UnmarshalJSONFrom(dec *jso
 
 	switch tag {
 	case "discord_channel":
-		var vv AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel
+		var vv AgentConnectionDiscordPermissionsItemTargetDiscordChannel
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel = &vv
+		v.AgentConnectionDiscordPermissionsItemTargetDiscordChannel = &vv
 	case "discord_all_channels":
-		var vv AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels
+		var vv AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels = &vv
+		v.AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels = &vv
 	default:
 		return union.UnknownValue("type", tag)
 	}
@@ -1174,17 +935,17 @@ func (v *AgentConnectionsItemDiscordPermissionTarget) UnmarshalJSONFrom(dec *jso
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with type first, as decoding wants it, and set to the variant's value, or null
 // where none is set.
-func (v *AgentConnectionsItemDiscordPermissionTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionDiscordPermissionTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
 	var (
 		variant any
 		tag     string
 	)
 
 	switch {
-	case v.AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel != nil:
-		variant, tag = v.AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel, "discord_channel"
-	case v.AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels != nil:
-		variant, tag = v.AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels, "discord_all_channels"
+	case v.AgentConnectionDiscordPermissionsItemTargetDiscordChannel != nil:
+		variant, tag = v.AgentConnectionDiscordPermissionsItemTargetDiscordChannel, "discord_channel"
+	case v.AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels != nil:
+		variant, tag = v.AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels, "discord_all_channels"
 	default:
 		return enc.WriteToken(jsontext.Null)
 	}
@@ -1201,17 +962,17 @@ func (v *AgentConnectionsItemDiscordPermissionTarget) MarshalJSONTo(enc *jsontex
 	return enc.WriteValue(out)
 }
 
-// AgentConnectionsItemDiscordPermissions defines a model
-type AgentConnectionsItemDiscordPermissions []AgentConnectionsItemDiscordPermission
+// AgentConnectionDiscordPermissions defines a model
+type AgentConnectionDiscordPermissions []AgentConnectionDiscordPermission
 
-// AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels defines a model
-type AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels struct {
+// AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels defines a model
+type AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels struct {
 	// Always `discord_all_channels`
 	Type string `json:"type"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels declares it.
-func (v *AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels declares it.
+func (v *AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1220,15 +981,15 @@ func (v *AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels) unm
 	return false, nil
 }
 
-// AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel defines a model
-type AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel struct {
+// AgentConnectionDiscordPermissionsItemTargetDiscordChannel defines a model
+type AgentConnectionDiscordPermissionsItemTargetDiscordChannel struct {
 	// Always `discord_channel`
 	Type string `json:"type"`
 	ID   string `json:"id"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel declares it.
-func (v *AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionDiscordPermissionsItemTargetDiscordChannel declares it.
+func (v *AgentConnectionDiscordPermissionsItemTargetDiscordChannel) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1239,29 +1000,29 @@ func (v *AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel) unmarsh
 	return false, nil
 }
 
-// AgentConnectionsItemMcpServer defines a model
-type AgentConnectionsItemMcpServer struct {
+// AgentConnectionMcpServer defines a model
+type AgentConnectionMcpServer struct {
 	// Always `mcp_server`
 	Type string `json:"type"`
 	Name string `json:"name"`
 	// The MCP server host, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
-	Account AgentConnectionsItemMcpServerAccount `json:"account"`
+	Account AgentConnectionMcpServerAccount `json:"account"`
 	// The tools the agent may call, null when all tools are enabled (including any the server adds later), or "hidden" when the caller lacks edit access to the agent.
-	EnabledTools AgentConnectionsItemMcpServerEnabledTools `json:"enabled_tools"`
+	EnabledTools AgentConnectionMcpServerEnabledTools `json:"enabled_tools"`
 	// Whether read / write tool calls run without a confirmation step.
 	RunToolsAutomatically RunToolsAutomatically `json:"run_tools_automatically"`
 }
 
 // The MCP server host, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
-// AgentConnectionsItemMcpServerAccount is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemMcpServerAccount struct {
-	AgentConnectionsItemMcpServerAccountMcpServer *AgentConnectionsItemMcpServerAccountMcpServer
-	String                                        string
+// AgentConnectionMcpServerAccount is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionMcpServerAccount struct {
+	AgentConnectionMcpServerAccountMcpServer *AgentConnectionMcpServerAccountMcpServer
+	String                                   string
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *AgentConnectionsItemMcpServerAccount) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemMcpServerAccount{}
+func (v *AgentConnectionMcpServerAccount) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionMcpServerAccount{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1283,9 +1044,9 @@ func (v *AgentConnectionsItemMcpServerAccount) UnmarshalJSONFrom(dec *jsontext.D
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"server_host", "type"}, map[string]bool{}, map[string]string{"type": "\"mcp_server\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv AgentConnectionsItemMcpServerAccountMcpServer
+			var vv AgentConnectionMcpServerAccountMcpServer
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AgentConnectionsItemMcpServerAccountMcpServer = &vv
+				v.AgentConnectionMcpServerAccountMcpServer = &vv
 				matched++
 			}
 		}
@@ -1309,10 +1070,10 @@ func (v *AgentConnectionsItemMcpServerAccount) UnmarshalJSONFrom(dec *jsontext.D
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
 // where none is set.
-func (v *AgentConnectionsItemMcpServerAccount) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionMcpServerAccount) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.AgentConnectionsItemMcpServerAccountMcpServer != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemMcpServerAccountMcpServer, jsonOptsTo(enc))
+	case v.AgentConnectionMcpServerAccountMcpServer != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionMcpServerAccountMcpServer, jsonOptsTo(enc))
 	case v.String != "":
 		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
 	}
@@ -1320,8 +1081,8 @@ func (v *AgentConnectionsItemMcpServerAccount) MarshalJSONTo(enc *jsontext.Encod
 	return enc.WriteToken(jsontext.Null)
 }
 
-// AgentConnectionsItemMcpServerAccountMcpServer defines a model
-type AgentConnectionsItemMcpServerAccountMcpServer struct {
+// AgentConnectionMcpServerAccountMcpServer defines a model
+type AgentConnectionMcpServerAccountMcpServer struct {
 	// Always `mcp_server`
 	Type string `json:"type"`
 	// The MCP server host (never the full URL, which can carry credentials or private path components).
@@ -1329,15 +1090,15 @@ type AgentConnectionsItemMcpServerAccountMcpServer struct {
 }
 
 // The tools the agent may call, null when all tools are enabled (including any the server adds later), or "hidden" when the caller lacks edit access to the agent.
-// AgentConnectionsItemMcpServerEnabledTools is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemMcpServerEnabledTools struct {
-	AgentConnectionsItemMcpServerEnabledToolsOneOf AgentConnectionsItemMcpServerEnabledToolsOneOf
-	String                                         string
+// AgentConnectionMcpServerEnabledTools is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionMcpServerEnabledTools struct {
+	AgentConnectionMcpServerEnabledToolsOneOf AgentConnectionMcpServerEnabledToolsOneOf
+	String                                    string
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *AgentConnectionsItemMcpServerEnabledTools) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemMcpServerEnabledTools{}
+func (v *AgentConnectionMcpServerEnabledTools) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionMcpServerEnabledTools{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1356,9 +1117,9 @@ func (v *AgentConnectionsItemMcpServerEnabledTools) UnmarshalJSONFrom(dec *jsont
 
 	// leniently, more than one may match, and the first does
 	if strict || matched == 0 {
-		var vv AgentConnectionsItemMcpServerEnabledToolsOneOf
+		var vv AgentConnectionMcpServerEnabledToolsOneOf
 		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.AgentConnectionsItemMcpServerEnabledToolsOneOf = vv
+			v.AgentConnectionMcpServerEnabledToolsOneOf = vv
 			matched++
 		}
 	}
@@ -1381,10 +1142,10 @@ func (v *AgentConnectionsItemMcpServerEnabledTools) UnmarshalJSONFrom(dec *jsont
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
 // where none is set.
-func (v *AgentConnectionsItemMcpServerEnabledTools) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionMcpServerEnabledTools) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.AgentConnectionsItemMcpServerEnabledToolsOneOf != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemMcpServerEnabledToolsOneOf, jsonOptsTo(enc))
+	case v.AgentConnectionMcpServerEnabledToolsOneOf != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionMcpServerEnabledToolsOneOf, jsonOptsTo(enc))
 	case v.String != "":
 		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
 	}
@@ -1392,47 +1153,47 @@ func (v *AgentConnectionsItemMcpServerEnabledTools) MarshalJSONTo(enc *jsontext.
 	return enc.WriteToken(jsontext.Null)
 }
 
-// AgentConnectionsItemMcpServerEnabledToolsOneOf defines a model
-type AgentConnectionsItemMcpServerEnabledToolsOneOf []AgentConnectionsItemMcpServerEnabledToolsOneOfItem
+// AgentConnectionMcpServerEnabledToolsOneOf defines a model
+type AgentConnectionMcpServerEnabledToolsOneOf []AgentConnectionMcpServerEnabledToolsOneOfItem
 
-// AgentConnectionsItemMcpServerEnabledToolsOneOfItem defines a model
-type AgentConnectionsItemMcpServerEnabledToolsOneOfItem struct {
+// AgentConnectionMcpServerEnabledToolsOneOfItem defines a model
+type AgentConnectionMcpServerEnabledToolsOneOfItem struct {
 	Name  string `json:"name"`
 	Title string `json:"title"`
 }
 
-// AgentConnectionsItemNotion defines a model
-type AgentConnectionsItemNotion struct {
+// AgentConnectionNotion defines a model
+type AgentConnectionNotion struct {
 	// Always `notion`
-	Type        string                                `json:"type"`
-	Name        string                                `json:"name"`
-	Account     *struct{}                             `json:"account"`
-	Permissions AgentConnectionsItemNotionPermissions `json:"permissions"`
+	Type        string                           `json:"type"`
+	Name        string                           `json:"name"`
+	Account     *struct{}                        `json:"account"`
+	Permissions AgentConnectionNotionPermissions `json:"permissions"`
 }
 
-// AgentConnectionsItemNotionPermission defines a model
-type AgentConnectionsItemNotionPermission struct {
-	Target AgentConnectionsItemNotionPermissionTarget `json:"target"`
+// AgentConnectionNotionPermission defines a model
+type AgentConnectionNotionPermission struct {
+	Target AgentConnectionNotionPermissionTarget `json:"target"`
 	// Content roles ("reader" | "comment_only" | "read_and_write" | "editor") for scoped targets, or search verbs ("allow" | "disallow") for the search targets.
 	Scopes []string `json:"scopes"`
 }
 
-// AgentConnectionsItemNotionPermissionTarget defines a model
-// AgentConnectionsItemNotionPermissionTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemNotionPermissionTarget struct {
-	AgentConnectionsItemNotionPermissionsItemTargetPage                 *AgentConnectionsItemNotionPermissionsItemTargetPage
-	AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty     *AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty
-	AgentConnectionsItemNotionPermissionsItemTargetAgent                *AgentConnectionsItemNotionPermissionsItemTargetAgent
-	AgentConnectionsItemNotionPermissionsItemTargetWorkspace            *AgentConnectionsItemNotionPermissionsItemTargetWorkspace
-	AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages    *AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages
-	AgentConnectionsItemNotionPermissionsItemTargetWebSearch            *AgentConnectionsItemNotionPermissionsItemTargetWebSearch
-	AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch *AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch
+// AgentConnectionNotionPermissionTarget defines a model
+// AgentConnectionNotionPermissionTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionNotionPermissionTarget struct {
+	AgentConnectionNotionPermissionsItemTargetPage                 *AgentConnectionNotionPermissionsItemTargetPage
+	AgentConnectionNotionPermissionsItemTargetDatabaseProperty     *AgentConnectionNotionPermissionsItemTargetDatabaseProperty
+	AgentConnectionNotionPermissionsItemTargetAgent                *AgentConnectionNotionPermissionsItemTargetAgent
+	AgentConnectionNotionPermissionsItemTargetWorkspace            *AgentConnectionNotionPermissionsItemTargetWorkspace
+	AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages    *AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages
+	AgentConnectionNotionPermissionsItemTargetWebSearch            *AgentConnectionNotionPermissionsItemTargetWebSearch
+	AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch *AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member type names the alternative, which then
 // decodes each further member as it is read. With type first, nothing is read twice. Null sets no alternative.
-func (v *AgentConnectionsItemNotionPermissionTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemNotionPermissionTarget{}
+func (v *AgentConnectionNotionPermissionTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionNotionPermissionTarget{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1446,54 +1207,54 @@ func (v *AgentConnectionsItemNotionPermissionTarget) UnmarshalJSONFrom(dec *json
 
 	switch tag {
 	case "page":
-		var vv AgentConnectionsItemNotionPermissionsItemTargetPage
+		var vv AgentConnectionNotionPermissionsItemTargetPage
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemNotionPermissionsItemTargetPage = &vv
+		v.AgentConnectionNotionPermissionsItemTargetPage = &vv
 	case "database_property":
-		var vv AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty
+		var vv AgentConnectionNotionPermissionsItemTargetDatabaseProperty
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty = &vv
+		v.AgentConnectionNotionPermissionsItemTargetDatabaseProperty = &vv
 	case "agent":
-		var vv AgentConnectionsItemNotionPermissionsItemTargetAgent
+		var vv AgentConnectionNotionPermissionsItemTargetAgent
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemNotionPermissionsItemTargetAgent = &vv
+		v.AgentConnectionNotionPermissionsItemTargetAgent = &vv
 	case "workspace":
-		var vv AgentConnectionsItemNotionPermissionsItemTargetWorkspace
+		var vv AgentConnectionNotionPermissionsItemTargetWorkspace
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemNotionPermissionsItemTargetWorkspace = &vv
+		v.AgentConnectionNotionPermissionsItemTargetWorkspace = &vv
 	case "owner_private_pages":
-		var vv AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages
+		var vv AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages = &vv
+		v.AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages = &vv
 	case "web_search":
-		var vv AgentConnectionsItemNotionPermissionsItemTargetWebSearch
+		var vv AgentConnectionNotionPermissionsItemTargetWebSearch
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemNotionPermissionsItemTargetWebSearch = &vv
+		v.AgentConnectionNotionPermissionsItemTargetWebSearch = &vv
 	case "notion_help_docs_search":
-		var vv AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch
+		var vv AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch = &vv
+		v.AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch = &vv
 	default:
 		return union.UnknownValue("type", tag)
 	}
@@ -1503,27 +1264,27 @@ func (v *AgentConnectionsItemNotionPermissionTarget) UnmarshalJSONFrom(dec *json
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with type first, as decoding wants it, and set to the variant's value, or null
 // where none is set.
-func (v *AgentConnectionsItemNotionPermissionTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionNotionPermissionTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
 	var (
 		variant any
 		tag     string
 	)
 
 	switch {
-	case v.AgentConnectionsItemNotionPermissionsItemTargetPage != nil:
-		variant, tag = v.AgentConnectionsItemNotionPermissionsItemTargetPage, "page"
-	case v.AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty != nil:
-		variant, tag = v.AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty, "database_property"
-	case v.AgentConnectionsItemNotionPermissionsItemTargetAgent != nil:
-		variant, tag = v.AgentConnectionsItemNotionPermissionsItemTargetAgent, "agent"
-	case v.AgentConnectionsItemNotionPermissionsItemTargetWorkspace != nil:
-		variant, tag = v.AgentConnectionsItemNotionPermissionsItemTargetWorkspace, "workspace"
-	case v.AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages != nil:
-		variant, tag = v.AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages, "owner_private_pages"
-	case v.AgentConnectionsItemNotionPermissionsItemTargetWebSearch != nil:
-		variant, tag = v.AgentConnectionsItemNotionPermissionsItemTargetWebSearch, "web_search"
-	case v.AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch != nil:
-		variant, tag = v.AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch, "notion_help_docs_search"
+	case v.AgentConnectionNotionPermissionsItemTargetPage != nil:
+		variant, tag = v.AgentConnectionNotionPermissionsItemTargetPage, "page"
+	case v.AgentConnectionNotionPermissionsItemTargetDatabaseProperty != nil:
+		variant, tag = v.AgentConnectionNotionPermissionsItemTargetDatabaseProperty, "database_property"
+	case v.AgentConnectionNotionPermissionsItemTargetAgent != nil:
+		variant, tag = v.AgentConnectionNotionPermissionsItemTargetAgent, "agent"
+	case v.AgentConnectionNotionPermissionsItemTargetWorkspace != nil:
+		variant, tag = v.AgentConnectionNotionPermissionsItemTargetWorkspace, "workspace"
+	case v.AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages != nil:
+		variant, tag = v.AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages, "owner_private_pages"
+	case v.AgentConnectionNotionPermissionsItemTargetWebSearch != nil:
+		variant, tag = v.AgentConnectionNotionPermissionsItemTargetWebSearch, "web_search"
+	case v.AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch != nil:
+		variant, tag = v.AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch, "notion_help_docs_search"
 	default:
 		return enc.WriteToken(jsontext.Null)
 	}
@@ -1540,18 +1301,18 @@ func (v *AgentConnectionsItemNotionPermissionTarget) MarshalJSONTo(enc *jsontext
 	return enc.WriteValue(out)
 }
 
-// AgentConnectionsItemNotionPermissions defines a model
-type AgentConnectionsItemNotionPermissions []AgentConnectionsItemNotionPermission
+// AgentConnectionNotionPermissions defines a model
+type AgentConnectionNotionPermissions []AgentConnectionNotionPermission
 
-// AgentConnectionsItemNotionPermissionsItemTargetAgent defines a model
-type AgentConnectionsItemNotionPermissionsItemTargetAgent struct {
+// AgentConnectionNotionPermissionsItemTargetAgent defines a model
+type AgentConnectionNotionPermissionsItemTargetAgent struct {
 	// Always `agent`
 	Type string `json:"type"`
 	ID   string `json:"id"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemNotionPermissionsItemTargetAgent declares it.
-func (v *AgentConnectionsItemNotionPermissionsItemTargetAgent) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionNotionPermissionsItemTargetAgent declares it.
+func (v *AgentConnectionNotionPermissionsItemTargetAgent) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1562,16 +1323,16 @@ func (v *AgentConnectionsItemNotionPermissionsItemTargetAgent) unmarshalJSONMemb
 	return false, nil
 }
 
-// AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty defines a model
-type AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty struct {
+// AgentConnectionNotionPermissionsItemTargetDatabaseProperty defines a model
+type AgentConnectionNotionPermissionsItemTargetDatabaseProperty struct {
 	// Always `database_property`
 	Type         string    `json:"type"`
 	DataSourceID uuid.UUID `json:"data_source_id"`
 	PropertyID   string    `json:"property_id"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty declares it.
-func (v *AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionNotionPermissionsItemTargetDatabaseProperty declares it.
+func (v *AgentConnectionNotionPermissionsItemTargetDatabaseProperty) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1584,14 +1345,14 @@ func (v *AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty) unmars
 	return false, nil
 }
 
-// AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch defines a model
-type AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch struct {
+// AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch defines a model
+type AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch struct {
 	// Always `notion_help_docs_search`
 	Type string `json:"type"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch declares it.
-func (v *AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch declares it.
+func (v *AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1600,14 +1361,14 @@ func (v *AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch) un
 	return false, nil
 }
 
-// AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages defines a model
-type AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages struct {
+// AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages defines a model
+type AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages struct {
 	// Always `owner_private_pages`
 	Type string `json:"type"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages declares it.
-func (v *AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages declares it.
+func (v *AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1616,15 +1377,15 @@ func (v *AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages) unmar
 	return false, nil
 }
 
-// AgentConnectionsItemNotionPermissionsItemTargetPage defines a model
-type AgentConnectionsItemNotionPermissionsItemTargetPage struct {
+// AgentConnectionNotionPermissionsItemTargetPage defines a model
+type AgentConnectionNotionPermissionsItemTargetPage struct {
 	// Always `page`
 	Type string `json:"type"`
 	ID   string `json:"id"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemNotionPermissionsItemTargetPage declares it.
-func (v *AgentConnectionsItemNotionPermissionsItemTargetPage) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionNotionPermissionsItemTargetPage declares it.
+func (v *AgentConnectionNotionPermissionsItemTargetPage) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1635,16 +1396,16 @@ func (v *AgentConnectionsItemNotionPermissionsItemTargetPage) unmarshalJSONMembe
 	return false, nil
 }
 
-// AgentConnectionsItemNotionPermissionsItemTargetWebSearch defines a model
-type AgentConnectionsItemNotionPermissionsItemTargetWebSearch struct {
+// AgentConnectionNotionPermissionsItemTargetWebSearch defines a model
+type AgentConnectionNotionPermissionsItemTargetWebSearch struct {
 	// Always `web_search`
 	Type string `json:"type"`
 	// Domains web search is restricted to, or null when unrestricted.
 	AllowedDomains []string `json:"allowed_domains"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemNotionPermissionsItemTargetWebSearch declares it.
-func (v *AgentConnectionsItemNotionPermissionsItemTargetWebSearch) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionNotionPermissionsItemTargetWebSearch declares it.
+func (v *AgentConnectionNotionPermissionsItemTargetWebSearch) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1655,14 +1416,14 @@ func (v *AgentConnectionsItemNotionPermissionsItemTargetWebSearch) unmarshalJSON
 	return false, nil
 }
 
-// AgentConnectionsItemNotionPermissionsItemTargetWorkspace defines a model
-type AgentConnectionsItemNotionPermissionsItemTargetWorkspace struct {
+// AgentConnectionNotionPermissionsItemTargetWorkspace defines a model
+type AgentConnectionNotionPermissionsItemTargetWorkspace struct {
 	// Always `workspace`
 	Type string `json:"type"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemNotionPermissionsItemTargetWorkspace declares it.
-func (v *AgentConnectionsItemNotionPermissionsItemTargetWorkspace) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionNotionPermissionsItemTargetWorkspace declares it.
+func (v *AgentConnectionNotionPermissionsItemTargetWorkspace) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1671,26 +1432,121 @@ func (v *AgentConnectionsItemNotionPermissionsItemTargetWorkspace) unmarshalJSON
 	return false, nil
 }
 
-// AgentConnectionsItemSlack defines a model
-type AgentConnectionsItemSlack struct {
+// AgentConnectionOneOf5 defines a model
+type AgentConnectionOneOf5 struct {
+	// The connector's machine name (e.g. "github", "google_drive").
+	Type AgentConnectionOneOf5Type `json:"type"`
+	Name string                    `json:"name"`
+	// The provider-side account identifier, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
+	Account     string                           `json:"account"`
+	Permissions AgentConnectionOneOf5Permissions `json:"permissions"`
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *AgentConnectionOneOf5) unknownEnum() bool {
+	return v.Type != "" && !v.Type.Valid()
+}
+
+// AgentConnectionOneOf5Permission defines a model
+type AgentConnectionOneOf5Permission struct {
+	Target AgentConnectionOneOf5PermissionTarget `json:"target"`
+	// The scopes granted on this target.
+	Scopes []string `json:"scopes"`
+}
+
+// AgentConnectionOneOf5PermissionTarget defines a model
+type AgentConnectionOneOf5PermissionTarget struct {
+	Type string `json:"type"`
+	ID   string `json:"id"`
+}
+
+// AgentConnectionOneOf5Permissions defines a model
+type AgentConnectionOneOf5Permissions []AgentConnectionOneOf5Permission
+
+// The connector's machine name (e.g. "github", "google_drive").
+type AgentConnectionOneOf5Type string
+
+const (
+	AgentConnectionOneOf5TypeAsana               AgentConnectionOneOf5Type = "asana"
+	AgentConnectionOneOf5TypeBox                 AgentConnectionOneOf5Type = "box"
+	AgentConnectionOneOf5TypeCalendar            AgentConnectionOneOf5Type = "calendar"
+	AgentConnectionOneOf5TypeComputer            AgentConnectionOneOf5Type = "computer"
+	AgentConnectionOneOf5TypeConfluence          AgentConnectionOneOf5Type = "confluence"
+	AgentConnectionOneOf5TypeCursor              AgentConnectionOneOf5Type = "cursor"
+	AgentConnectionOneOf5TypeFeedback            AgentConnectionOneOf5Type = "feedback"
+	AgentConnectionOneOf5TypeFiles               AgentConnectionOneOf5Type = "files"
+	AgentConnectionOneOf5TypeFs                  AgentConnectionOneOf5Type = "fs"
+	AgentConnectionOneOf5TypeGithub              AgentConnectionOneOf5Type = "github"
+	AgentConnectionOneOf5TypeGmail               AgentConnectionOneOf5Type = "gmail"
+	AgentConnectionOneOf5TypeGoogleCalendar      AgentConnectionOneOf5Type = "google_calendar"
+	AgentConnectionOneOf5TypeGoogleDrive         AgentConnectionOneOf5Type = "google_drive"
+	AgentConnectionOneOf5TypeGoogleDriveOauth    AgentConnectionOneOf5Type = "google_drive_oauth"
+	AgentConnectionOneOf5TypeGtm                 AgentConnectionOneOf5Type = "gtm"
+	AgentConnectionOneOf5TypeHelpdocs            AgentConnectionOneOf5Type = "helpdocs"
+	AgentConnectionOneOf5TypeImages              AgentConnectionOneOf5Type = "images"
+	AgentConnectionOneOf5TypeJira                AgentConnectionOneOf5Type = "jira"
+	AgentConnectionOneOf5TypeLinear              AgentConnectionOneOf5Type = "linear"
+	AgentConnectionOneOf5TypeMail                AgentConnectionOneOf5Type = "mail"
+	AgentConnectionOneOf5TypeMarketplace         AgentConnectionOneOf5Type = "marketplace"
+	AgentConnectionOneOf5TypeMemory              AgentConnectionOneOf5Type = "memory"
+	AgentConnectionOneOf5TypeMicrosoftTeams      AgentConnectionOneOf5Type = "microsoft_teams"
+	AgentConnectionOneOf5TypeMicrosoftTeamsOauth AgentConnectionOneOf5Type = "microsoft_teams_oauth"
+	AgentConnectionOneOf5TypeOutlook             AgentConnectionOneOf5Type = "outlook"
+	AgentConnectionOneOf5TypeSalesforce          AgentConnectionOneOf5Type = "salesforce"
+	AgentConnectionOneOf5TypeSearch              AgentConnectionOneOf5Type = "search"
+	AgentConnectionOneOf5TypeSecurity            AgentConnectionOneOf5Type = "security"
+	AgentConnectionOneOf5TypeSharepoint          AgentConnectionOneOf5Type = "sharepoint"
+	AgentConnectionOneOf5TypeSharepointOauth     AgentConnectionOneOf5Type = "sharepoint_oauth"
+	AgentConnectionOneOf5TypeShopify             AgentConnectionOneOf5Type = "shopify"
+	AgentConnectionOneOf5TypeSkills              AgentConnectionOneOf5Type = "skills"
+	AgentConnectionOneOf5TypeSystem              AgentConnectionOneOf5Type = "system"
+	AgentConnectionOneOf5TypeTest                AgentConnectionOneOf5Type = "test"
+	AgentConnectionOneOf5TypeWeb                 AgentConnectionOneOf5Type = "web"
+	AgentConnectionOneOf5TypeWebhooks            AgentConnectionOneOf5Type = "webhooks"
+	AgentConnectionOneOf5TypeWorker              AgentConnectionOneOf5Type = "worker"
+	AgentConnectionOneOf5TypeWorkers             AgentConnectionOneOf5Type = "workers"
+)
+
+// Valid indicates whether the value is a known member of the AgentConnectionOneOf5Type enum.
+func (e AgentConnectionOneOf5Type) Valid() bool {
+	switch e {
+	case AgentConnectionOneOf5TypeAsana, AgentConnectionOneOf5TypeBox, AgentConnectionOneOf5TypeCalendar, AgentConnectionOneOf5TypeComputer, AgentConnectionOneOf5TypeConfluence, AgentConnectionOneOf5TypeCursor, AgentConnectionOneOf5TypeFeedback, AgentConnectionOneOf5TypeFiles, AgentConnectionOneOf5TypeFs, AgentConnectionOneOf5TypeGithub, AgentConnectionOneOf5TypeGmail, AgentConnectionOneOf5TypeGoogleCalendar, AgentConnectionOneOf5TypeGoogleDrive, AgentConnectionOneOf5TypeGoogleDriveOauth, AgentConnectionOneOf5TypeGtm, AgentConnectionOneOf5TypeHelpdocs, AgentConnectionOneOf5TypeImages, AgentConnectionOneOf5TypeJira, AgentConnectionOneOf5TypeLinear, AgentConnectionOneOf5TypeMail, AgentConnectionOneOf5TypeMarketplace, AgentConnectionOneOf5TypeMemory, AgentConnectionOneOf5TypeMicrosoftTeams, AgentConnectionOneOf5TypeMicrosoftTeamsOauth, AgentConnectionOneOf5TypeOutlook, AgentConnectionOneOf5TypeSalesforce, AgentConnectionOneOf5TypeSearch, AgentConnectionOneOf5TypeSecurity, AgentConnectionOneOf5TypeSharepoint, AgentConnectionOneOf5TypeSharepointOauth, AgentConnectionOneOf5TypeShopify, AgentConnectionOneOf5TypeSkills, AgentConnectionOneOf5TypeSystem, AgentConnectionOneOf5TypeTest, AgentConnectionOneOf5TypeWeb, AgentConnectionOneOf5TypeWebhooks, AgentConnectionOneOf5TypeWorker, AgentConnectionOneOf5TypeWorkers:
+		return true
+	default:
+		return false
+	}
+}
+
+// Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.
+type AgentConnectionResponses []AgentConnection
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v AgentConnectionResponses) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x AgentConnection) bool { return x.unknownEnum() })
+}
+
+// AgentConnectionSlack defines a model
+type AgentConnectionSlack struct {
 	// Always `slack`
 	Type string `json:"type"`
 	Name string `json:"name"`
 	// The linked Slack workspace, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
-	Account     AgentConnectionsItemSlackAccount     `json:"account"`
-	Permissions AgentConnectionsItemSlackPermissions `json:"permissions"`
+	Account     AgentConnectionSlackAccount     `json:"account"`
+	Permissions AgentConnectionSlackPermissions `json:"permissions"`
 }
 
 // The linked Slack workspace, null when none is linked, or "hidden" when the caller lacks edit access to the agent.
-// AgentConnectionsItemSlackAccount is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemSlackAccount struct {
-	AgentConnectionsItemSlackAccountSlackWorkspace *AgentConnectionsItemSlackAccountSlackWorkspace
-	String                                         string
+// AgentConnectionSlackAccount is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionSlackAccount struct {
+	AgentConnectionSlackAccountSlackWorkspace *AgentConnectionSlackAccountSlackWorkspace
+	String                                    string
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *AgentConnectionsItemSlackAccount) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemSlackAccount{}
+func (v *AgentConnectionSlackAccount) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionSlackAccount{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1712,9 +1568,9 @@ func (v *AgentConnectionsItemSlackAccount) UnmarshalJSONFrom(dec *jsontext.Decod
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"team_id", "type"}, map[string]bool{}, map[string]string{"type": "\"slack_workspace\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv AgentConnectionsItemSlackAccountSlackWorkspace
+			var vv AgentConnectionSlackAccountSlackWorkspace
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AgentConnectionsItemSlackAccountSlackWorkspace = &vv
+				v.AgentConnectionSlackAccountSlackWorkspace = &vv
 				matched++
 			}
 		}
@@ -1738,10 +1594,10 @@ func (v *AgentConnectionsItemSlackAccount) UnmarshalJSONFrom(dec *jsontext.Decod
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
 // where none is set.
-func (v *AgentConnectionsItemSlackAccount) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionSlackAccount) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.AgentConnectionsItemSlackAccountSlackWorkspace != nil:
-		return json.MarshalEncode(enc, v.AgentConnectionsItemSlackAccountSlackWorkspace, jsonOptsTo(enc))
+	case v.AgentConnectionSlackAccountSlackWorkspace != nil:
+		return json.MarshalEncode(enc, v.AgentConnectionSlackAccountSlackWorkspace, jsonOptsTo(enc))
 	case v.String != "":
 		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
 	}
@@ -1749,32 +1605,32 @@ func (v *AgentConnectionsItemSlackAccount) MarshalJSONTo(enc *jsontext.Encoder) 
 	return enc.WriteToken(jsontext.Null)
 }
 
-// AgentConnectionsItemSlackAccountSlackWorkspace defines a model
-type AgentConnectionsItemSlackAccountSlackWorkspace struct {
+// AgentConnectionSlackAccountSlackWorkspace defines a model
+type AgentConnectionSlackAccountSlackWorkspace struct {
 	// Always `slack_workspace`
 	Type   string `json:"type"`
 	TeamID string `json:"team_id"`
 }
 
-// AgentConnectionsItemSlackPermission defines a model
-type AgentConnectionsItemSlackPermission struct {
-	Target AgentConnectionsItemSlackPermissionTarget `json:"target"`
+// AgentConnectionSlackPermission defines a model
+type AgentConnectionSlackPermission struct {
+	Target AgentConnectionSlackPermissionTarget `json:"target"`
 	// Slack verbs granted on this target ("read" | "write" | "reply_in_thread" | "react").
 	Scopes []string `json:"scopes"`
 }
 
-// AgentConnectionsItemSlackPermissionTarget defines a model
-// AgentConnectionsItemSlackPermissionTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentConnectionsItemSlackPermissionTarget struct {
-	AgentConnectionsItemSlackPermissionsItemTargetSlackChannel           *AgentConnectionsItemSlackPermissionsItemTargetSlackChannel
-	AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels *AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels
-	AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels       *AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels
+// AgentConnectionSlackPermissionTarget defines a model
+// AgentConnectionSlackPermissionTarget is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentConnectionSlackPermissionTarget struct {
+	AgentConnectionSlackPermissionsItemTargetSlackChannel           *AgentConnectionSlackPermissionsItemTargetSlackChannel
+	AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels *AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels
+	AgentConnectionSlackPermissionsItemTargetSlackAllChannels       *AgentConnectionSlackPermissionsItemTargetSlackAllChannels
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member type names the alternative, which then
 // decodes each further member as it is read. With type first, nothing is read twice. Null sets no alternative.
-func (v *AgentConnectionsItemSlackPermissionTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentConnectionsItemSlackPermissionTarget{}
+func (v *AgentConnectionSlackPermissionTarget) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentConnectionSlackPermissionTarget{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -1788,26 +1644,26 @@ func (v *AgentConnectionsItemSlackPermissionTarget) UnmarshalJSONFrom(dec *jsont
 
 	switch tag {
 	case "slack_channel":
-		var vv AgentConnectionsItemSlackPermissionsItemTargetSlackChannel
+		var vv AgentConnectionSlackPermissionsItemTargetSlackChannel
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemSlackPermissionsItemTargetSlackChannel = &vv
+		v.AgentConnectionSlackPermissionsItemTargetSlackChannel = &vv
 	case "slack_all_public_channels":
-		var vv AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels
+		var vv AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels = &vv
+		v.AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels = &vv
 	case "slack_all_channels":
-		var vv AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels
+		var vv AgentConnectionSlackPermissionsItemTargetSlackAllChannels
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels = &vv
+		v.AgentConnectionSlackPermissionsItemTargetSlackAllChannels = &vv
 	default:
 		return union.UnknownValue("type", tag)
 	}
@@ -1817,19 +1673,19 @@ func (v *AgentConnectionsItemSlackPermissionTarget) UnmarshalJSONFrom(dec *jsont
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with type first, as decoding wants it, and set to the variant's value, or null
 // where none is set.
-func (v *AgentConnectionsItemSlackPermissionTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *AgentConnectionSlackPermissionTarget) MarshalJSONTo(enc *jsontext.Encoder) error {
 	var (
 		variant any
 		tag     string
 	)
 
 	switch {
-	case v.AgentConnectionsItemSlackPermissionsItemTargetSlackChannel != nil:
-		variant, tag = v.AgentConnectionsItemSlackPermissionsItemTargetSlackChannel, "slack_channel"
-	case v.AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels != nil:
-		variant, tag = v.AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels, "slack_all_public_channels"
-	case v.AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels != nil:
-		variant, tag = v.AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels, "slack_all_channels"
+	case v.AgentConnectionSlackPermissionsItemTargetSlackChannel != nil:
+		variant, tag = v.AgentConnectionSlackPermissionsItemTargetSlackChannel, "slack_channel"
+	case v.AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels != nil:
+		variant, tag = v.AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels, "slack_all_public_channels"
+	case v.AgentConnectionSlackPermissionsItemTargetSlackAllChannels != nil:
+		variant, tag = v.AgentConnectionSlackPermissionsItemTargetSlackAllChannels, "slack_all_channels"
 	default:
 		return enc.WriteToken(jsontext.Null)
 	}
@@ -1846,17 +1702,17 @@ func (v *AgentConnectionsItemSlackPermissionTarget) MarshalJSONTo(enc *jsontext.
 	return enc.WriteValue(out)
 }
 
-// AgentConnectionsItemSlackPermissions defines a model
-type AgentConnectionsItemSlackPermissions []AgentConnectionsItemSlackPermission
+// AgentConnectionSlackPermissions defines a model
+type AgentConnectionSlackPermissions []AgentConnectionSlackPermission
 
-// AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels defines a model
-type AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels struct {
+// AgentConnectionSlackPermissionsItemTargetSlackAllChannels defines a model
+type AgentConnectionSlackPermissionsItemTargetSlackAllChannels struct {
 	// Always `slack_all_channels`
 	Type string `json:"type"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels declares it.
-func (v *AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionSlackPermissionsItemTargetSlackAllChannels declares it.
+func (v *AgentConnectionSlackPermissionsItemTargetSlackAllChannels) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1865,14 +1721,14 @@ func (v *AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels) unmarsh
 	return false, nil
 }
 
-// AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels defines a model
-type AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels struct {
+// AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels defines a model
+type AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels struct {
 	// Always `slack_all_public_channels`
 	Type string `json:"type"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels declares it.
-func (v *AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels declares it.
+func (v *AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1881,15 +1737,15 @@ func (v *AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels) u
 	return false, nil
 }
 
-// AgentConnectionsItemSlackPermissionsItemTargetSlackChannel defines a model
-type AgentConnectionsItemSlackPermissionsItemTargetSlackChannel struct {
+// AgentConnectionSlackPermissionsItemTargetSlackChannel defines a model
+type AgentConnectionSlackPermissionsItemTargetSlackChannel struct {
 	// Always `slack_channel`
 	Type string `json:"type"`
 	ID   string `json:"id"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionsItemSlackPermissionsItemTargetSlackChannel declares it.
-func (v *AgentConnectionsItemSlackPermissionsItemTargetSlackChannel) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentConnectionSlackPermissionsItemTargetSlackChannel declares it.
+func (v *AgentConnectionSlackPermissionsItemTargetSlackChannel) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -1922,70 +1778,6 @@ type AgentCreator struct {
 // records.
 func (v *AgentCreator) unknownEnum() bool {
 	return v.Type != "" && !v.Type.Valid()
-}
-
-// The per-agent credit limit that applies to this agent, null when uncapped, or "hidden" when the caller lacks full access to the agent. This is the effective limit computed at runtime, folding in both the agent's own limit and any workspace-admin default.
-// AgentCreditLimit is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentCreditLimit struct {
-	Int    *int
-	String string
-}
-
-// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *AgentCreditLimit) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentCreditLimit{}
-
-	if dec.PeekKind() == 'n' {
-		_, err := dec.ReadToken()
-		return err
-	}
-
-	opts := jsonOptsOf(dec)
-	strict := union.Strict(dec)
-
-	raw, err := dec.ReadValue()
-	if err != nil {
-		return err
-	}
-
-	var matched int
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv int
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Int = &vv
-			matched++
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
-		}
-	}
-
-	if matched != 1 {
-		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
-	}
-
-	return nil
-}
-
-// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
-// where none is set.
-func (v *AgentCreditLimit) MarshalJSONTo(enc *jsontext.Encoder) error {
-	switch {
-	case v.Int != nil:
-		return json.MarshalEncode(enc, v.Int, jsonOptsTo(enc))
-	case v.String != "":
-		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
-	}
-
-	return enc.WriteToken(jsontext.Null)
 }
 
 // Whether the draft has edits not yet in the published version, or "hidden" when the caller lacks edit access to the agent.
@@ -2114,14 +1906,80 @@ func (v *AgentID) MarshalJSONTo(enc *jsontext.Encoder) error {
 }
 
 // AgentIcon defines a model
-// AgentIcon is an untagged oneOf union: exactly one field is set after unmarshaling.
 type AgentIcon struct {
-	PageIconResponse           *PageIconResponse
-	AgentIconCustomAgentAvatar *AgentIconCustomAgentAvatar
+	Type AgentIconType `json:"type"`
+	// The emoji character used as the icon.
+	Emoji Emoji `json:"emoji,omitzero"`
+	// The file URL for the icon.
+	File *InternalFileResponse `json:"file,omitzero"`
+	// The external URL for the icon.
+	External *LinkPreviewMention `json:"external,omitzero"`
+	// The custom emoji details for the icon.
+	CustomEmoji *CustomEmojiResponse `json:"custom_emoji,omitzero"`
+	// The Notion native icon, specified by name and color.
+	Icon *NoticonIcon `json:"icon,omitzero"`
+	// The static and animated URLs for the agent avatar.
+	CustomAgentAvatar *CustomAgentAvatar `json:"custom_agent_avatar,omitzero"`
 }
 
-// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+// AgentIconType is a value of AgentIcon's type, naming the members it holds.
+type AgentIconType string
+
+const (
+	AgentIconTypeEmoji             AgentIconType = "emoji"
+	AgentIconTypeFile              AgentIconType = "file"
+	AgentIconTypeExternal          AgentIconType = "external"
+	AgentIconTypeCustomEmoji       AgentIconType = "custom_emoji"
+	AgentIconTypeIcon              AgentIconType = "icon"
+	AgentIconTypeCustomAgentAvatar AgentIconType = "custom_agent_avatar"
+)
+
+// Valid indicates whether the value is a known member of the AgentIconType enum.
+func (e AgentIconType) Valid() bool {
+	_, ok := tagsOfAgentIcon[string(e)]
+	return ok
+}
+
+// tagsOfAgentIcon holds, for each value of type, the members of its alternative's own, each with how it is needed.
+var tagsOfAgentIcon = map[string]map[string]union.TagNeed{
+	"emoji":               {"emoji": union.TagRequired},
+	"file":                {"file": union.TagRequired},
+	"external":            {"external": union.TagRequired},
+	"custom_emoji":        {"custom_emoji": union.TagRequired},
+	"icon":                {"icon": union.TagRequired},
+	"custom_agent_avatar": {"custom_agent_avatar": union.TagRequired},
+}
+
+// taggedMembers returns those of the members of an alternative's own that are set.
+func (v *AgentIcon) taggedMembers() []string {
+	var set []string
+	if v.Emoji != "" {
+		set = append(set, "emoji")
+	}
+	if v.File != nil {
+		set = append(set, "file")
+	}
+	if v.External != nil {
+		set = append(set, "external")
+	}
+	if v.CustomEmoji != nil {
+		set = append(set, "custom_emoji")
+	}
+	if v.Icon != nil {
+		set = append(set, "icon")
+	}
+	if v.CustomAgentAvatar != nil {
+		set = append(set, "custom_agent_avatar")
+	}
+
+	return set
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. It decodes the members, then checks that of those of an
+// alternative's own, only those of the one type names are set. Null sets no alternative.
 func (v *AgentIcon) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	type plain AgentIcon
+
 	*v = AgentIcon{}
 
 	if dec.PeekKind() == 'n' {
@@ -2129,74 +1987,49 @@ func (v *AgentIcon) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
-	strict := union.Strict(dec)
-
 	raw, err := dec.ReadValue()
 	if err != nil {
 		return err
 	}
 
-	var matched int
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"type"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PageIconResponse
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PageIconResponse = &vv
-				matched++
-			}
-		}
+	if err := json.Unmarshal(raw, (*plain)(v), jsonOptsOf(dec)); err != nil {
+		return err
 	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"custom_agent_avatar", "type"}, map[string]bool{}, map[string]string{"type": "\"custom_agent_avatar\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv AgentIconCustomAgentAvatar
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AgentIconCustomAgentAvatar = &vv
-				matched++
-			}
-		}
+	// a member sent as null is there, though its field reads as left out
+	present, err := union.Members(raw)
+	if err != nil {
+		return err
 	}
 
-	if matched != 1 {
-		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
-	}
-
-	return nil
+	return union.CheckTag("type", string(v.Type), tagsOfAgentIcon, v.taggedMembers(), present, union.Strict(dec))
 }
 
-// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
-// where none is set.
+// MarshalJSONTo implements [json.MarshalerTo]. It checks the members as decoding does; with type left empty, it sends
+// the value whose member is set, or null where none is.
 func (v *AgentIcon) MarshalJSONTo(enc *jsontext.Encoder) error {
-	switch {
-	case v.PageIconResponse != nil:
-		return json.MarshalEncode(enc, v.PageIconResponse, jsonOptsTo(enc))
-	case v.AgentIconCustomAgentAvatar != nil:
-		return json.MarshalEncode(enc, v.AgentIconCustomAgentAvatar, jsonOptsTo(enc))
+	type plain AgentIcon
+
+	out, set := *v, v.taggedMembers()
+	if out.Type == "" && len(set) == 0 {
+		return enc.WriteToken(jsontext.Null)
+	}
+	if tag, ok := union.InferTag(tagsOfAgentIcon, set); ok && out.Type == "" {
+		out.Type = AgentIconType(tag)
 	}
 
-	return enc.WriteToken(jsontext.Null)
+	if err := union.CheckTag("type", string(out.Type), tagsOfAgentIcon, set, nil, true); err != nil {
+		return err
+	}
+
+	return json.MarshalEncode(enc, (*plain)(&out), jsonOptsTo(enc))
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v *AgentIcon) unknownEnum() bool {
-	return v.PageIconResponse != nil && v.PageIconResponse.unknownEnum()
-}
-
-// AgentIconCustomAgentAvatar defines a model
-type AgentIconCustomAgentAvatar struct {
-	// Type of icon. In this case, a custom agent avatar.
-	Type string `json:"type"`
-	// The static and animated URLs for the agent avatar.
-	CustomAgentAvatar CustomAgentAvatar `json:"custom_agent_avatar"`
+	return v.Type != "" && !v.Type.Valid() ||
+		v.Icon != nil && v.Icon.unknownEnum()
 }
 
 // AgentInsights defines a model
@@ -2208,7 +2041,7 @@ type AgentInsights struct {
 	// One of: `notion_ai`, `custom_agent`, `autofill_custom_agent`
 	AgentType AgentInsightsAgentType `json:"agent_type"`
 	// One of: `active`, `disabled`, `deleted`
-	Status AgentStatus `json:"status"`
+	Status AgentInsightsStatus `json:"status"`
 	// One of: `run_limit`, `credit_limit`, `runaway_credit_usage`, `workspace_credit_limit`, `owner_allowance_limit`, `failure_limit`, `mark_session_failed_autopause`, `disabled_from_workspace_settings`, `disabled_from_workspace_settings_but_resumable`, `disabled_from_api`, `disabled_from_agent_settings`, `disabled_due_to_no_members_with_access`, `disabled_due_to_lack_of_editors`, `disabled_by_notion`, `internal_error`, `needs_user_review`, `tool_unavailable`
 	PauseReason PauseReason      `json:"pause_reason"`
 	CreatedBy   SessionCreatedBy `json:"created_by"`
@@ -2376,68 +2209,23 @@ func (v *AgentInsightsID) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return enc.WriteToken(jsontext.Null)
 }
 
-// ISO 8601 timestamp of the agent's most recent run, null if it has never run, or "hidden" when the caller lacks edit access to the agent.
-// AgentLastRunAt is an untagged oneOf union: exactly one field is set after unmarshaling.
-type AgentLastRunAt struct {
-	Time   *time.Time
-	String string
-}
+// AgentInsightsStatus defines a model
+type AgentInsightsStatus string
 
-// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *AgentLastRunAt) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = AgentLastRunAt{}
+const (
+	AgentInsightsStatusActive   AgentInsightsStatus = "active"
+	AgentInsightsStatusDisabled AgentInsightsStatus = "disabled"
+	AgentInsightsStatusDeleted  AgentInsightsStatus = "deleted"
+)
 
-	if dec.PeekKind() == 'n' {
-		_, err := dec.ReadToken()
-		return err
+// Valid indicates whether the value is a known member of the AgentInsightsStatus enum.
+func (e AgentInsightsStatus) Valid() bool {
+	switch e {
+	case AgentInsightsStatusActive, AgentInsightsStatusDisabled, AgentInsightsStatusDeleted:
+		return true
+	default:
+		return false
 	}
-
-	opts := jsonOptsOf(dec)
-	strict := union.Strict(dec)
-
-	raw, err := dec.ReadValue()
-	if err != nil {
-		return err
-	}
-
-	var matched int
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv time.Time
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Time = &vv
-			matched++
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
-		}
-	}
-
-	if matched != 1 {
-		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
-	}
-
-	return nil
-}
-
-// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
-// where none is set.
-func (v *AgentLastRunAt) MarshalJSONTo(enc *jsontext.Encoder) error {
-	switch {
-	case v.Time != nil:
-		return json.MarshalEncode(enc, v.Time, jsonOptsTo(enc))
-	case v.String != "":
-		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
-	}
-
-	return enc.WriteToken(jsontext.Null)
 }
 
 // AgentList defines a model
@@ -2557,8 +2345,8 @@ func (v AgentListResults) unknownEnum() bool {
 // AgentModel defines a model
 // AgentModel is an untagged oneOf union: exactly one field is set after unmarshaling.
 type AgentModel struct {
-	AgentModelAuto   *AgentModelAuto
-	AgentModelPinned *AgentModelPinned
+	UpdateAgentModelAuto *UpdateAgentModelAuto
+	AgentModelPinned     *AgentModelPinned
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member mode names the alternative, which then
@@ -2578,12 +2366,12 @@ func (v *AgentModel) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	switch tag {
 	case "auto":
-		var vv AgentModelAuto
+		var vv UpdateAgentModelAuto
 		if err := union.MembersFrom(dec, "mode", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentModelAuto = &vv
+		v.UpdateAgentModelAuto = &vv
 	case "pinned":
 		var vv AgentModelPinned
 		if err := union.MembersFrom(dec, "mode", first, vv.unmarshalJSONMember); err != nil {
@@ -2607,8 +2395,8 @@ func (v *AgentModel) MarshalJSONTo(enc *jsontext.Encoder) error {
 	)
 
 	switch {
-	case v.AgentModelAuto != nil:
-		variant, tag = v.AgentModelAuto, "auto"
+	case v.UpdateAgentModelAuto != nil:
+		variant, tag = v.UpdateAgentModelAuto, "auto"
 	case v.AgentModelPinned != nil:
 		variant, tag = v.AgentModelPinned, "pinned"
 	default:
@@ -2625,22 +2413,6 @@ func (v *AgentModel) MarshalJSONTo(enc *jsontext.Encoder) error {
 	}
 
 	return enc.WriteValue(out)
-}
-
-// AgentModelAuto defines a model
-type AgentModelAuto struct {
-	// Always `auto`
-	Mode string `json:"mode"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentModelAuto declares it.
-func (v *AgentModelAuto) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "mode":
-		return true, json.UnmarshalDecode(dec, &v.Mode, jsonOptsOf(dec))
-	}
-
-	return false, nil
 }
 
 // AgentModelPinned defines a model
@@ -2663,28 +2435,602 @@ func (v *AgentModelPinned) unmarshalJSONMember(dec *jsontext.Decoder, name strin
 	return false, nil
 }
 
-// AgentStatus defines a model
-type AgentStatus string
+// AgentNestedFilter defines a model
+// AgentNestedFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentNestedFilter struct {
+	AgentNestedFilterAnd *AgentNestedFilterAnd
+	AgentNestedFilterOr  *AgentNestedFilterOr
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *AgentNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentNestedFilter{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv AgentNestedFilterAnd
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.AgentNestedFilterAnd = &vv
+				matched++
+			}
+		}
+	}
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv AgentNestedFilterOr
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.AgentNestedFilterOr = &vv
+				matched++
+			}
+		}
+	}
+
+	if matched != 1 {
+		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *AgentNestedFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.AgentNestedFilterAnd != nil:
+		return json.MarshalEncode(enc, v.AgentNestedFilterAnd, jsonOptsTo(enc))
+	case v.AgentNestedFilterOr != nil:
+		return json.MarshalEncode(enc, v.AgentNestedFilterOr, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// AgentNestedFilterAnd defines a model
+type AgentNestedFilterAnd struct {
+	And AgentPropertyFilters `json:"and"`
+}
+
+// AgentNestedFilterOr defines a model
+type AgentNestedFilterOr struct {
+	Or AgentPropertyFilters `json:"or"`
+}
+
+// The per-agent credit limit that applies to this agent, null when uncapped, or "hidden" when the caller lacks full access to the agent. This is the effective limit computed at runtime, folding in both the agent's own limit and any workspace-admin default.
+// AgentObjectCreditLimit is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentObjectCreditLimit struct {
+	Int    *int
+	String string
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *AgentObjectCreditLimit) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentObjectCreditLimit{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		var vv int
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.Int = &vv
+			matched++
+		}
+	}
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		var vv string
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.String = vv
+			matched++
+		}
+	}
+
+	if matched != 1 {
+		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *AgentObjectCreditLimit) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.Int != nil:
+		return json.MarshalEncode(enc, v.Int, jsonOptsTo(enc))
+	case v.String != "":
+		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// ISO 8601 timestamp of the agent's most recent run, null if it has never run, or "hidden" when the caller lacks edit access to the agent.
+// AgentObjectLastRunAt is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentObjectLastRunAt struct {
+	Time   *time.Time
+	String string
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *AgentObjectLastRunAt) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentObjectLastRunAt{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		var vv time.Time
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.Time = &vv
+			matched++
+		}
+	}
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		var vv string
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.String = vv
+			matched++
+		}
+	}
+
+	if matched != 1 {
+		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *AgentObjectLastRunAt) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.Time != nil:
+		return json.MarshalEncode(enc, v.Time, jsonOptsTo(enc))
+	case v.String != "":
+		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// AgentPropertyFilter defines a model
+// AgentPropertyFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
+type AgentPropertyFilter struct {
+	AgentPropertyFilterID           *AgentPropertyFilterID
+	AgentPropertyFilterAgentType    *AgentPropertyFilterAgentType
+	AgentPropertyFilterCreatedBy    *AgentPropertyFilterCreatedBy
+	AgentPropertyFilterCreatedTime  *AgentPropertyFilterCreatedTime
+	AgentPropertyFilterFavorited    *AgentPropertyFilterFavorited
+	AgentPropertyFilterConnections  *AgentPropertyFilterConnections
+	AgentPropertyFilterStatus       *AgentPropertyFilterStatus
+	AgentPropertyFilterModelMode    *AgentPropertyFilterModelMode
+	AgentPropertyFilterAgentVersion *AgentPropertyFilterAgentVersion
+	AgentPropertyFilterLastRunAt    *AgentPropertyFilterLastRunAt
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member property names the alternative, which then
+// decodes each further member as it is read. With property first, nothing is read twice. Null sets no alternative.
+func (v *AgentPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = AgentPropertyFilter{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	tag, first, dec, err := union.FirstMember(dec, "property")
+	if err != nil {
+		return err
+	}
+
+	switch tag {
+	case "id":
+		var vv AgentPropertyFilterID
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterID = &vv
+	case "agent_type":
+		var vv AgentPropertyFilterAgentType
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterAgentType = &vv
+	case "created_by":
+		var vv AgentPropertyFilterCreatedBy
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterCreatedBy = &vv
+	case "created_time":
+		var vv AgentPropertyFilterCreatedTime
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterCreatedTime = &vv
+	case "favorited":
+		var vv AgentPropertyFilterFavorited
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterFavorited = &vv
+	case "connections":
+		var vv AgentPropertyFilterConnections
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterConnections = &vv
+	case "status":
+		var vv AgentPropertyFilterStatus
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterStatus = &vv
+	case "model_mode":
+		var vv AgentPropertyFilterModelMode
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterModelMode = &vv
+	case "agent_version":
+		var vv AgentPropertyFilterAgentVersion
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterAgentVersion = &vv
+	case "last_run_at":
+		var vv AgentPropertyFilterLastRunAt
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.AgentPropertyFilterLastRunAt = &vv
+	default:
+		return union.UnknownValue("property", tag)
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with property first, as decoding wants it, and set to the variant's value, or null
+// where none is set.
+func (v *AgentPropertyFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
+	var (
+		variant any
+		tag     string
+	)
+
+	switch {
+	case v.AgentPropertyFilterID != nil:
+		variant, tag = v.AgentPropertyFilterID, "id"
+	case v.AgentPropertyFilterAgentType != nil:
+		variant, tag = v.AgentPropertyFilterAgentType, "agent_type"
+	case v.AgentPropertyFilterCreatedBy != nil:
+		variant, tag = v.AgentPropertyFilterCreatedBy, "created_by"
+	case v.AgentPropertyFilterCreatedTime != nil:
+		variant, tag = v.AgentPropertyFilterCreatedTime, "created_time"
+	case v.AgentPropertyFilterFavorited != nil:
+		variant, tag = v.AgentPropertyFilterFavorited, "favorited"
+	case v.AgentPropertyFilterConnections != nil:
+		variant, tag = v.AgentPropertyFilterConnections, "connections"
+	case v.AgentPropertyFilterStatus != nil:
+		variant, tag = v.AgentPropertyFilterStatus, "status"
+	case v.AgentPropertyFilterModelMode != nil:
+		variant, tag = v.AgentPropertyFilterModelMode, "model_mode"
+	case v.AgentPropertyFilterAgentVersion != nil:
+		variant, tag = v.AgentPropertyFilterAgentVersion, "agent_version"
+	case v.AgentPropertyFilterLastRunAt != nil:
+		variant, tag = v.AgentPropertyFilterLastRunAt, "last_run_at"
+	default:
+		return enc.WriteToken(jsontext.Null)
+	}
+
+	out, err := json.Marshal(variant, jsonOptsTo(enc))
+	if err != nil {
+		return err
+	}
+
+	if out, err = union.First(out, "property", tag); err != nil {
+		return err
+	}
+
+	return enc.WriteValue(out)
+}
+
+// AgentPropertyFilterAgentType defines a model
+type AgentPropertyFilterAgentType struct {
+	Property string                             `json:"property"`
+	String   AgentPropertyFilterAgentTypeString `json:"string"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterAgentType declares it.
+func (v *AgentPropertyFilterAgentType) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "string":
+		return true, json.UnmarshalDecode(dec, &v.String, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterAgentTypeString defines a model
+type AgentPropertyFilterAgentTypeString struct {
+	Equals AgentInsightsAgentType `json:"equals"`
+}
+
+// AgentPropertyFilterAgentVersion defines a model
+type AgentPropertyFilterAgentVersion struct {
+	Property string                                `json:"property"`
+	Number   AgentPropertyFilterAgentVersionNumber `json:"number"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterAgentVersion declares it.
+func (v *AgentPropertyFilterAgentVersion) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "number":
+		return true, json.UnmarshalDecode(dec, &v.Number, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterAgentVersionNumber defines a model
+type AgentPropertyFilterAgentVersionNumber struct {
+	Equals int `json:"equals"`
+}
+
+// AgentPropertyFilterConnections defines a model
+type AgentPropertyFilterConnections struct {
+	Property  string    `json:"property"`
+	McpServer McpServer `json:"mcp_server"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterConnections declares it.
+func (v *AgentPropertyFilterConnections) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "mcp_server":
+		return true, json.UnmarshalDecode(dec, &v.McpServer, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterCreatedBy defines a model
+type AgentPropertyFilterCreatedBy struct {
+	Property string    `json:"property"`
+	People   McpServer `json:"people"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterCreatedBy declares it.
+func (v *AgentPropertyFilterCreatedBy) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "people":
+		return true, json.UnmarshalDecode(dec, &v.People, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterCreatedTime defines a model
+type AgentPropertyFilterCreatedTime struct {
+	Property string                           `json:"property"`
+	Date     AgentPropertyFilterLastRunAtDate `json:"date"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterCreatedTime declares it.
+func (v *AgentPropertyFilterCreatedTime) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "date":
+		return true, json.UnmarshalDecode(dec, &v.Date, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterFavorited defines a model
+type AgentPropertyFilterFavorited struct {
+	Property string                               `json:"property"`
+	Checkbox AgentPropertyFilterFavoritedCheckbox `json:"checkbox"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterFavorited declares it.
+func (v *AgentPropertyFilterFavorited) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "checkbox":
+		return true, json.UnmarshalDecode(dec, &v.Checkbox, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterFavoritedCheckbox defines a model
+type AgentPropertyFilterFavoritedCheckbox struct {
+	Equals bool `json:"equals"`
+}
+
+// AgentPropertyFilterID defines a model
+type AgentPropertyFilterID struct {
+	Property string                `json:"property"`
+	ID       SessionIDFilterString `json:"id"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterID declares it.
+func (v *AgentPropertyFilterID) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "id":
+		return true, json.UnmarshalDecode(dec, &v.ID, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterLastRunAt defines a model
+type AgentPropertyFilterLastRunAt struct {
+	Property string                           `json:"property"`
+	Date     AgentPropertyFilterLastRunAtDate `json:"date"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterLastRunAt declares it.
+func (v *AgentPropertyFilterLastRunAt) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "date":
+		return true, json.UnmarshalDecode(dec, &v.Date, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterLastRunAtDate defines a model
+type AgentPropertyFilterLastRunAtDate struct {
+	After  time.Time `json:"after,omitzero"`
+	Before time.Time `json:"before,omitzero"`
+}
+
+// AgentPropertyFilterModelMode defines a model
+type AgentPropertyFilterModelMode struct {
+	Property string                             `json:"property"`
+	Select   AgentPropertyFilterModelModeSelect `json:"select"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterModelMode declares it.
+func (v *AgentPropertyFilterModelMode) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "select":
+		return true, json.UnmarshalDecode(dec, &v.Select, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterModelModeSelect defines a model
+type AgentPropertyFilterModelModeSelect struct {
+	Equals AgentPropertyFilterModelModeSelectEquals `json:"equals"`
+}
+
+// AgentPropertyFilterModelModeSelectEquals defines a model
+type AgentPropertyFilterModelModeSelectEquals string
 
 const (
-	AgentStatusActive   AgentStatus = "active"
-	AgentStatusDisabled AgentStatus = "disabled"
-	AgentStatusDeleted  AgentStatus = "deleted"
+	AgentPropertyFilterModelModeSelectEqualsAuto   AgentPropertyFilterModelModeSelectEquals = "auto"
+	AgentPropertyFilterModelModeSelectEqualsPinned AgentPropertyFilterModelModeSelectEquals = "pinned"
 )
 
-// Valid indicates whether the value is a known member of the AgentStatus enum.
-func (e AgentStatus) Valid() bool {
+// Valid indicates whether the value is a known member of the AgentPropertyFilterModelModeSelectEquals enum.
+func (e AgentPropertyFilterModelModeSelectEquals) Valid() bool {
 	switch e {
-	case AgentStatusActive, AgentStatusDisabled, AgentStatusDeleted:
+	case AgentPropertyFilterModelModeSelectEqualsAuto, AgentPropertyFilterModelModeSelectEqualsPinned:
 		return true
 	default:
 		return false
 	}
 }
 
+// AgentPropertyFilterStatus defines a model
+type AgentPropertyFilterStatus struct {
+	Property string        `json:"property"`
+	Status   AgentStatusIn `json:"status"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentPropertyFilterStatus declares it.
+func (v *AgentPropertyFilterStatus) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "status":
+		return true, json.UnmarshalDecode(dec, &v.Status, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// AgentPropertyFilterStatusIn defines a model
+type AgentPropertyFilterStatusIn []AgentInsightsStatus
+
+// AgentPropertyFilters defines a model
+type AgentPropertyFilters []AgentPropertyFilter
+
 // AgentStatusIn defines a model
 type AgentStatusIn struct {
-	In QueryAgentsFilterStatusIn `json:"in"`
+	In AgentPropertyFilterStatusIn `json:"in"`
 }
 
 // AgentStatusUpdate defines a model
@@ -2704,6 +3050,9 @@ type AgentTrigger struct {
 	// Remaining per-type trigger configuration (e.g. watched channel ids, reaction config), keys in snake_case. Present only when the trigger carries such state.
 	Config *struct{} `json:"config,omitzero"`
 }
+
+// The agent's configured triggers, each with a machine type, an enabled flag, and (for recurrence triggers) a structured schedule.
+type AgentTriggerResponses []AgentTrigger
 
 // Structured recurrence cadence. Present only for recurrence triggers.
 type AgentTriggerSchedule struct {
@@ -2732,8 +3081,8 @@ type AgentTriggerSchedule struct {
 // When the schedule stops, when it is bounded.
 // AgentTriggerScheduleEnd is an untagged oneOf union: exactly one field is set after unmarshaling.
 type AgentTriggerScheduleEnd struct {
-	AgentTriggersItemScheduleEndDate  *AgentTriggersItemScheduleEndDate
-	AgentTriggersItemScheduleEndCount *AgentTriggersItemScheduleEndCount
+	AgentTriggerScheduleEndDate  *AgentTriggerScheduleEndDate
+	AgentTriggerScheduleEndCount *AgentTriggerScheduleEndCount
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member type names the alternative, which then
@@ -2753,19 +3102,19 @@ func (v *AgentTriggerScheduleEnd) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 
 	switch tag {
 	case "date":
-		var vv AgentTriggersItemScheduleEndDate
+		var vv AgentTriggerScheduleEndDate
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentTriggersItemScheduleEndDate = &vv
+		v.AgentTriggerScheduleEndDate = &vv
 	case "count":
-		var vv AgentTriggersItemScheduleEndCount
+		var vv AgentTriggerScheduleEndCount
 		if err := union.MembersFrom(dec, "type", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentTriggersItemScheduleEndCount = &vv
+		v.AgentTriggerScheduleEndCount = &vv
 	default:
 		return union.UnknownValue("type", tag)
 	}
@@ -2782,10 +3131,10 @@ func (v *AgentTriggerScheduleEnd) MarshalJSONTo(enc *jsontext.Encoder) error {
 	)
 
 	switch {
-	case v.AgentTriggersItemScheduleEndDate != nil:
-		variant, tag = v.AgentTriggersItemScheduleEndDate, "date"
-	case v.AgentTriggersItemScheduleEndCount != nil:
-		variant, tag = v.AgentTriggersItemScheduleEndCount, "count"
+	case v.AgentTriggerScheduleEndDate != nil:
+		variant, tag = v.AgentTriggerScheduleEndDate, "date"
+	case v.AgentTriggerScheduleEndCount != nil:
+		variant, tag = v.AgentTriggerScheduleEndCount, "count"
 	default:
 		return enc.WriteToken(jsontext.Null)
 	}
@@ -2802,19 +3151,16 @@ func (v *AgentTriggerScheduleEnd) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return enc.WriteValue(out)
 }
 
-// AgentTriggers defines a model
-type AgentTriggers []AgentTrigger
-
-// AgentTriggersItemScheduleEndCount defines a model
-type AgentTriggersItemScheduleEndCount struct {
+// AgentTriggerScheduleEndCount defines a model
+type AgentTriggerScheduleEndCount struct {
 	// Always `count`
 	Type string `json:"type"`
 	// Number of occurrences after which the schedule stops.
 	Occurrences int `json:"occurrences"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentTriggersItemScheduleEndCount declares it.
-func (v *AgentTriggersItemScheduleEndCount) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentTriggerScheduleEndCount declares it.
+func (v *AgentTriggerScheduleEndCount) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -2825,16 +3171,16 @@ func (v *AgentTriggersItemScheduleEndCount) unmarshalJSONMember(dec *jsontext.De
 	return false, nil
 }
 
-// AgentTriggersItemScheduleEndDate defines a model
-type AgentTriggersItemScheduleEndDate struct {
+// AgentTriggerScheduleEndDate defines a model
+type AgentTriggerScheduleEndDate struct {
 	// Always `date`
 	Type string `json:"type"`
 	// ISO 8601 timestamp when the schedule stops.
 	EndAt string `json:"end_at"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentTriggersItemScheduleEndDate declares it.
-func (v *AgentTriggersItemScheduleEndDate) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether AgentTriggerScheduleEndDate declares it.
+func (v *AgentTriggerScheduleEndDate) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "type":
 		return true, json.UnmarshalDecode(dec, &v.Type, jsonOptsOf(dec))
@@ -2867,6 +3213,13 @@ func (e AgentType) Valid() bool {
 
 // AgentVersion defines a model
 type AgentVersion struct {
+	ID          string    `json:"id"`
+	Number      int       `json:"number"`
+	PublishedAt time.Time `json:"published_at"`
+}
+
+// AgentVersionResponse defines a model
+type AgentVersionResponse struct {
 	// The ID of the published artifact.
 	ID ID `json:"id"`
 	// The version number.
@@ -4979,16 +5332,20 @@ func (v *ButtonPropertyItem) unmarshalJSONMember(dec *jsontext.Decoder, name str
 	return false, nil
 }
 
-// Calendar event metadata associated with this meeting note.
+// CalendarEvent defines a model
 type CalendarEvent struct {
-	// ISO-8601 start time of the calendar event.
-	StartTime string `json:"start_time"`
-	// ISO-8601 end time of the calendar event.
-	EndTime string `json:"end_time"`
-	// ID of the calendar event, as returned by the calendar tools.
-	EventID string `json:"event_id,omitzero"`
-	// List of attendee user IDs.
-	Attendees IDResponses `json:"attendees,omitzero"`
+	// The calendar the event belongs to.
+	Calendar CalendarEventCalendar `json:"calendar"`
+	// ID of the event, as returned in eventId by Notion MCP's notion-calendar-list-events.
+	EventID string `json:"event_id"`
+}
+
+// The calendar the event belongs to.
+type CalendarEventCalendar struct {
+	// ID of the calendar account.
+	AccountID string `json:"account_id"`
+	// ID of the calendar.
+	CalendarID string `json:"calendar_id"`
 }
 
 // CalendarViewConfig defines a model
@@ -5096,28 +5453,6 @@ type CalloutRequest struct {
 type CancelSession struct {
 	// A session event identifying the turn to cancel. If omitted, cancels the current nonterminal turn.
 	EventID string `json:"event_id,omitzero"`
-}
-
-// CancelSessionOk defines a model
-type CancelSessionOk struct {
-	// Always `session`
-	Object  string `json:"object"`
-	ID      string `json:"id"`
-	AgentID string `json:"agent_id"`
-	Title   string `json:"title"`
-	// One of: `queued`, `in_progress`, `requires_action`, `completed`, `failed`, `canceled`, `terminated`
-	Status          SessionStatus   `json:"status"`
-	CreatedAt       time.Time       `json:"created_at"`
-	UpdatedAt       time.Time       `json:"updated_at"`
-	RequiredActions RequiredActions `json:"required_actions,omitzero"`
-	Err             SessionError    `json:"error,omitzero"`
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *CancelSessionOk) unknownEnum() bool {
-	return v.Status != "" && !v.Status.Valid() ||
-		v.RequiredActions.unknownEnum()
 }
 
 // CardLayout defines a model
@@ -7615,41 +7950,11 @@ func (e CreateMeetingNoteLanguage) Valid() bool {
 	}
 }
 
-// CreateMeetingNoteMeetingNotes defines a model
-type CreateMeetingNoteMeetingNotes struct {
-	// Always "block".
-	Object string `json:"object"`
-	// The ID of the meeting note block.
-	ID ID `json:"id"`
-	// Always "meeting_notes".
-	Type string `json:"type"`
-	// Meeting note content fields.
-	MeetingNotes MeetingNotes `json:"meeting_notes"`
-	// ISO-8601 timestamp when this meeting note was created.
-	CreatedTime string `json:"created_time"`
-	// ISO-8601 timestamp when this meeting note was last edited.
-	LastEditedTime string `json:"last_edited_time"`
-	// User who created this meeting note.
-	CreatedBy PartialUser `json:"created_by"`
-	// User who last edited this meeting note.
-	LastEditedBy PartialUser `json:"last_edited_by"`
-	// Whether this block has child blocks.
-	HasChildren bool `json:"has_children"`
-	// Whether this meeting note is in the trash.
-	InTrash bool `json:"in_trash"`
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *CreateMeetingNoteMeetingNotes) unknownEnum() bool {
-	return v.MeetingNotes.unknownEnum()
-}
-
 // CreateMeetingNoteOk defines a model
 // CreateMeetingNoteOk is an untagged oneOf union: exactly one field is set after unmarshaling.
 type CreateMeetingNoteOk struct {
-	MeetingNoteBlock              *MeetingNoteBlock
-	CreateMeetingNoteMeetingNotes *CreateMeetingNoteMeetingNotes
+	MeetingNoteBlock  *MeetingNoteBlock
+	MeetingNoteResult *MeetingNoteResult
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -7689,9 +7994,9 @@ func (v *CreateMeetingNoteOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"created_by", "created_time", "has_children", "id", "in_trash", "last_edited_by", "last_edited_time", "meeting_notes", "object", "type"}, map[string]bool{}, map[string]string{"object": "\"block\"", "type": "\"meeting_notes\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv CreateMeetingNoteMeetingNotes
+			var vv MeetingNoteResult
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.CreateMeetingNoteMeetingNotes = &vv
+				v.MeetingNoteResult = &vv
 				matched++
 			}
 		}
@@ -7710,8 +8015,8 @@ func (v *CreateMeetingNoteOk) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
 	case v.MeetingNoteBlock != nil:
 		return json.MarshalEncode(enc, v.MeetingNoteBlock, jsonOptsTo(enc))
-	case v.CreateMeetingNoteMeetingNotes != nil:
-		return json.MarshalEncode(enc, v.CreateMeetingNoteMeetingNotes, jsonOptsTo(enc))
+	case v.MeetingNoteResult != nil:
+		return json.MarshalEncode(enc, v.MeetingNoteResult, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
@@ -7720,7 +8025,7 @@ func (v *CreateMeetingNoteOk) MarshalJSONTo(enc *jsontext.Encoder) error {
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v *CreateMeetingNoteOk) unknownEnum() bool {
-	return v.CreateMeetingNoteMeetingNotes != nil && v.CreateMeetingNoteMeetingNotes.unknownEnum()
+	return v.MeetingNoteResult != nil && v.MeetingNoteResult.unknownEnum()
 }
 
 // Optional processing settings.
@@ -7738,25 +8043,9 @@ type CreateMeetingNotePage struct {
 	// Content for the meeting note's Notes tab, as Markdown. Not accepted with calendar_event.
 	Markdown string `json:"markdown,omitzero"`
 	// Calendar event to get or create the meeting note for. The meeting note is filed and titled like the event's other meeting notes. Add content to it afterwards.
-	CalendarEvent CreateMeetingNotePageCalendarEvent `json:"calendar_event,omitzero"`
+	CalendarEvent CalendarEvent `json:"calendar_event,omitzero"`
 	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.
 	MarkdownVersion MarkdownVersion `json:"markdown_version,omitzero"`
-}
-
-// CreateMeetingNotePageCalendarEvent defines a model
-type CreateMeetingNotePageCalendarEvent struct {
-	// The calendar the event belongs to.
-	Calendar CreateMeetingNotePageCalendarEventCalendar `json:"calendar"`
-	// ID of the event, as returned in eventId by Notion MCP's notion-calendar-list-events.
-	EventID string `json:"event_id"`
-}
-
-// The calendar the event belongs to.
-type CreateMeetingNotePageCalendarEventCalendar struct {
-	// ID of the calendar account.
-	AccountID string `json:"account_id"`
-	// ID of the calendar.
-	CalendarID string `json:"calendar_id"`
 }
 
 // Page or data source to create the meeting note in. Defaults to the user's meeting notes database, which is created if they don't have one. Not accepted with calendar_event.
@@ -8005,23 +8294,23 @@ type CustomAgent struct {
 	// The model selection: automatic, or pinned to a public model ID.
 	Model AgentModel `json:"model"`
 	// Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.
-	Connections UpdateAgentConnections `json:"connections"`
+	Connections AgentConnectionResponses `json:"connections"`
 	// "active" when the agent can run; "disabled" when it is paused (see pause_reason); "deleted" when it has been removed.
-	Status AgentStatus `json:"status"`
+	Status AgentInsightsStatus `json:"status"`
 	// Why the agent is paused when status is "disabled" (e.g. "credit_limit", "disabled_from_workspace_settings"); null when active.
-	PauseReason  PauseReason  `json:"pause_reason"`
-	CreatedBy    AgentCreator `json:"created_by"`
-	AgentVersion AgentVersion `json:"agent_version"`
+	PauseReason  PauseReason          `json:"pause_reason"`
+	CreatedBy    AgentCreator         `json:"created_by"`
+	AgentVersion AgentVersionResponse `json:"agent_version"`
 	// Date and time when this agent was created.
 	CreatedTime time.Time `json:"created_time"`
 	// Date and time when this agent was last edited.
 	LastEditedTime time.Time `json:"last_edited_time"`
 	// ISO 8601 timestamp of the agent's most recent run, null if it has never run, or "hidden" when the caller lacks edit access to the agent.
-	LastRunAt AgentLastRunAt `json:"last_run_at"`
+	LastRunAt AgentObjectLastRunAt `json:"last_run_at"`
 	// The per-agent credit limit that applies to this agent, null when uncapped, or "hidden" when the caller lacks full access to the agent. This is the effective limit computed at runtime, folding in both the agent's own limit and any workspace-admin default.
-	CreditLimit AgentCreditLimit `json:"credit_limit"`
+	CreditLimit AgentObjectCreditLimit `json:"credit_limit"`
 	// The agent's configured triggers, each with a machine type, an enabled flag, and a structured recurrence schedule when applicable.
-	Triggers AgentTriggers `json:"triggers"`
+	Triggers AgentTriggerResponses `json:"triggers"`
 	// The agent's inline instructions when verbose=true, or null when its instructions are stored on a page.
 	Instructions string `json:"instructions,omitzero"`
 }
@@ -12824,7 +13113,7 @@ type IDObject struct {
 	ID string `json:"id"`
 }
 
-// IDResponses defines a model
+// IDs of other meeting notes you can read that are linked to the same event. For a meeting note inside a page, this is the page's ID. Only the first 50 meeting notes found are checked.
 type IDResponses []ID
 
 // IncompleteReason defines a model
@@ -14205,7 +14494,7 @@ type MeetingNotePageResult struct {
 	// Always "meeting_note_page_result".
 	Object string `json:"object"`
 	// The full-page meeting note, as a meeting_notes block.
-	MeetingNote CreateMeetingNoteMeetingNotes `json:"meeting_note"`
+	MeetingNote MeetingNoteResult `json:"meeting_note"`
 	// Whether the meeting note was created, rather than an existing meeting note for the event returned.
 	Created bool `json:"created"`
 }
@@ -14214,6 +14503,45 @@ type MeetingNotePageResult struct {
 // records.
 func (v *MeetingNotePageResult) unknownEnum() bool {
 	return v.MeetingNote.unknownEnum()
+}
+
+// MeetingNoteResult defines a model
+type MeetingNoteResult struct {
+	// Always "block".
+	Object string `json:"object"`
+	// The ID of the meeting note block.
+	ID ID `json:"id"`
+	// Always "meeting_notes".
+	Type string `json:"type"`
+	// Meeting note content fields.
+	MeetingNotes MeetingNotes `json:"meeting_notes"`
+	// ISO-8601 timestamp when this meeting note was created.
+	CreatedTime string `json:"created_time"`
+	// ISO-8601 timestamp when this meeting note was last edited.
+	LastEditedTime string `json:"last_edited_time"`
+	// User who created this meeting note.
+	CreatedBy PartialUser `json:"created_by"`
+	// User who last edited this meeting note.
+	LastEditedBy PartialUser `json:"last_edited_by"`
+	// Whether this block has child blocks.
+	HasChildren bool `json:"has_children"`
+	// Whether this meeting note is in the trash.
+	InTrash bool `json:"in_trash"`
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *MeetingNoteResult) unknownEnum() bool {
+	return v.MeetingNotes.unknownEnum()
+}
+
+// Meeting note block objects.
+type MeetingNoteResultResponses []MeetingNoteResult
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v MeetingNoteResultResponses) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x MeetingNoteResult) bool { return x.unknownEnum() })
 }
 
 // MeetingNoteSource defines a model
@@ -14299,7 +14627,7 @@ type MeetingNotes struct {
 	// Block IDs for each tab (summary, notes, transcript).
 	Children *MeetingNotesChildren `json:"children,omitzero"`
 	// Calendar event metadata associated with this meeting note.
-	CalendarEvent CalendarEvent `json:"calendar_event,omitzero"`
+	CalendarEvent MeetingNotesCalendarEvent `json:"calendar_event,omitzero"`
 	// Start and end times of the actual recording.
 	Recording *MeetingNotesRecording `json:"recording,omitzero"`
 }
@@ -14309,6 +14637,18 @@ type MeetingNotes struct {
 func (v *MeetingNotes) unknownEnum() bool {
 	return v.Title.unknownEnum() ||
 		v.Status != "" && !v.Status.Valid()
+}
+
+// Calendar event metadata associated with this meeting note.
+type MeetingNotesCalendarEvent struct {
+	// ISO-8601 start time of the calendar event.
+	StartTime string `json:"start_time"`
+	// ISO-8601 end time of the calendar event.
+	EndTime string `json:"end_time"`
+	// ID of the calendar event, as returned by the calendar tools.
+	EventID string `json:"event_id,omitzero"`
+	// List of attendee user IDs.
+	Attendees UnknownBlockIds `json:"attendees,omitzero"`
 }
 
 // Block IDs for each tab (summary, notes, transcript).
@@ -15129,24 +15469,25 @@ type NotionAIAgent struct {
 	// Always `notion_ai`
 	ID string `json:"id"`
 	// Always `notion_ai`
-	AgentType          string            `json:"agent_type"`
-	Name               string            `json:"name"`
-	Description        *struct{}         `json:"description"`
-	InstructionsPageID *struct{}         `json:"instructions_page_id"`
-	Icon               NotionAIAgentIcon `json:"icon"`
-	Model              AgentModel        `json:"model"`
+	AgentType          string     `json:"agent_type"`
+	Name               string     `json:"name"`
+	Description        *struct{}  `json:"description"`
+	InstructionsPageID *struct{}  `json:"instructions_page_id"`
+	Icon               AgentIcon  `json:"icon"`
+	Model              AgentModel `json:"model"`
 	// Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.
-	Connections UpdateAgentConnections `json:"connections"`
+	Connections AgentConnectionResponses `json:"connections"`
 	// Always `active`
-	Status         string        `json:"status"`
-	PauseReason    *struct{}     `json:"pause_reason"`
-	CreatedBy      *struct{}     `json:"created_by"`
-	AgentVersion   *struct{}     `json:"agent_version"`
-	CreatedTime    *struct{}     `json:"created_time"`
-	LastEditedTime *struct{}     `json:"last_edited_time"`
-	LastRunAt      *struct{}     `json:"last_run_at"`
-	CreditLimit    *struct{}     `json:"credit_limit"`
-	Triggers       AgentTriggers `json:"triggers"`
+	Status         string    `json:"status"`
+	PauseReason    *struct{} `json:"pause_reason"`
+	CreatedBy      *struct{} `json:"created_by"`
+	AgentVersion   *struct{} `json:"agent_version"`
+	CreatedTime    *struct{} `json:"created_time"`
+	LastEditedTime *struct{} `json:"last_edited_time"`
+	LastRunAt      *struct{} `json:"last_run_at"`
+	CreditLimit    *struct{} `json:"credit_limit"`
+	// The agent's configured triggers, each with a machine type, an enabled flag, and (for recurrence triggers) a structured schedule.
+	Triggers AgentTriggerResponses `json:"triggers"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -15154,133 +15495,6 @@ type NotionAIAgent struct {
 func (v *NotionAIAgent) unknownEnum() bool {
 	return v.Icon.unknownEnum() ||
 		v.Connections.unknownEnum()
-}
-
-// NotionAIAgentIcon defines a model
-type NotionAIAgentIcon struct {
-	Type NotionAIAgentIconType `json:"type"`
-	// The emoji character used as the icon.
-	Emoji Emoji `json:"emoji,omitzero"`
-	// The file URL for the icon.
-	File *InternalFileResponse `json:"file,omitzero"`
-	// The external URL for the icon.
-	External *LinkPreviewMention `json:"external,omitzero"`
-	// The custom emoji details for the icon.
-	CustomEmoji *CustomEmojiResponse `json:"custom_emoji,omitzero"`
-	// The Notion native icon, specified by name and color.
-	Icon *NoticonIcon `json:"icon,omitzero"`
-	// The static and animated URLs for the agent avatar.
-	CustomAgentAvatar *CustomAgentAvatar `json:"custom_agent_avatar,omitzero"`
-}
-
-// NotionAIAgentIconType is a value of NotionAIAgentIcon's type, naming the members it holds.
-type NotionAIAgentIconType string
-
-const (
-	NotionAIAgentIconTypeEmoji             NotionAIAgentIconType = "emoji"
-	NotionAIAgentIconTypeFile              NotionAIAgentIconType = "file"
-	NotionAIAgentIconTypeExternal          NotionAIAgentIconType = "external"
-	NotionAIAgentIconTypeCustomEmoji       NotionAIAgentIconType = "custom_emoji"
-	NotionAIAgentIconTypeIcon              NotionAIAgentIconType = "icon"
-	NotionAIAgentIconTypeCustomAgentAvatar NotionAIAgentIconType = "custom_agent_avatar"
-)
-
-// Valid indicates whether the value is a known member of the NotionAIAgentIconType enum.
-func (e NotionAIAgentIconType) Valid() bool {
-	_, ok := tagsOfNotionAIAgentIcon[string(e)]
-	return ok
-}
-
-// tagsOfNotionAIAgentIcon holds, for each value of type, the members of its alternative's own, each with how it is needed.
-var tagsOfNotionAIAgentIcon = map[string]map[string]union.TagNeed{
-	"emoji":               {"emoji": union.TagRequired},
-	"file":                {"file": union.TagRequired},
-	"external":            {"external": union.TagRequired},
-	"custom_emoji":        {"custom_emoji": union.TagRequired},
-	"icon":                {"icon": union.TagRequired},
-	"custom_agent_avatar": {"custom_agent_avatar": union.TagRequired},
-}
-
-// taggedMembers returns those of the members of an alternative's own that are set.
-func (v *NotionAIAgentIcon) taggedMembers() []string {
-	var set []string
-	if v.Emoji != "" {
-		set = append(set, "emoji")
-	}
-	if v.File != nil {
-		set = append(set, "file")
-	}
-	if v.External != nil {
-		set = append(set, "external")
-	}
-	if v.CustomEmoji != nil {
-		set = append(set, "custom_emoji")
-	}
-	if v.Icon != nil {
-		set = append(set, "icon")
-	}
-	if v.CustomAgentAvatar != nil {
-		set = append(set, "custom_agent_avatar")
-	}
-
-	return set
-}
-
-// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. It decodes the members, then checks that of those of an
-// alternative's own, only those of the one type names are set. Null sets no alternative.
-func (v *NotionAIAgentIcon) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	type plain NotionAIAgentIcon
-
-	*v = NotionAIAgentIcon{}
-
-	if dec.PeekKind() == 'n' {
-		_, err := dec.ReadToken()
-		return err
-	}
-
-	raw, err := dec.ReadValue()
-	if err != nil {
-		return err
-	}
-
-	if err := json.Unmarshal(raw, (*plain)(v), jsonOptsOf(dec)); err != nil {
-		return err
-	}
-
-	// a member sent as null is there, though its field reads as left out
-	present, err := union.Members(raw)
-	if err != nil {
-		return err
-	}
-
-	return union.CheckTag("type", string(v.Type), tagsOfNotionAIAgentIcon, v.taggedMembers(), present, union.Strict(dec))
-}
-
-// MarshalJSONTo implements [json.MarshalerTo]. It checks the members as decoding does; with type left empty, it sends
-// the value whose member is set, or null where none is.
-func (v *NotionAIAgentIcon) MarshalJSONTo(enc *jsontext.Encoder) error {
-	type plain NotionAIAgentIcon
-
-	out, set := *v, v.taggedMembers()
-	if out.Type == "" && len(set) == 0 {
-		return enc.WriteToken(jsontext.Null)
-	}
-	if tag, ok := union.InferTag(tagsOfNotionAIAgentIcon, set); ok && out.Type == "" {
-		out.Type = NotionAIAgentIconType(tag)
-	}
-
-	if err := union.CheckTag("type", string(out.Type), tagsOfNotionAIAgentIcon, set, nil, true); err != nil {
-		return err
-	}
-
-	return json.MarshalEncode(enc, (*plain)(&out), jsonOptsTo(enc))
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *NotionAIAgentIcon) unknownEnum() bool {
-	return v.Type != "" && !v.Type.Valid() ||
-		v.Icon != nil && v.Icon.unknownEnum()
 }
 
 // NotionVersion defines a model
@@ -15710,9 +15924,6 @@ func (v *OptionRef) MarshalJSONTo(enc *jsontext.Encoder) error {
 
 	return enc.WriteToken(jsontext.Null)
 }
-
-// IDs of other meeting notes you can read that are linked to the same event. For a meeting note inside a page, this is the page's ID. Only the first 50 meeting notes found are checked.
-type OtherMeetingNoteIds []ID
 
 // Page defines a model
 type Page struct {
@@ -16300,7 +16511,7 @@ type PageMarkdown struct {
 	// Whether the content was truncated due to exceeding the record count limit.
 	Truncated bool `json:"truncated"`
 	// Block IDs that could not be loaded (appeared as <unknown> tags in the markdown). Pass these IDs back to this endpoint to fetch their content separately.
-	UnknownBlockIDs IDResponses `json:"unknown_block_ids"`
+	UnknownBlockIDs UnknownBlockIds `json:"unknown_block_ids"`
 	// Content warnings from a synchronous update. Returned only when there is at least one warning.
 	Warnings  PageMarkdownWarnings `json:"warnings,omitzero"`
 	RequestID uuid.UUID            `json:"request_id,omitzero"`
@@ -21058,18 +21269,9 @@ type QueryAgents struct {
 // Filter agents by public properties, optionally combined with and/or.
 // QueryAgentsFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
 type QueryAgentsFilter struct {
-	QueryAgentsFilterID           *QueryAgentsFilterID
-	QueryAgentsFilterAgentType    *QueryAgentsFilterAgentType
-	QueryAgentsFilterCreatedBy    *QueryAgentsFilterCreatedBy
-	QueryAgentsFilterCreatedTime  *QueryAgentsFilterCreatedTime
-	QueryAgentsFilterFavorited    *QueryAgentsFilterFavorited
-	QueryAgentsFilterConnections  *QueryAgentsFilterConnections
-	QueryAgentsFilterStatus       *QueryAgentsFilterStatus
-	QueryAgentsFilterModelMode    *QueryAgentsFilterModelMode
-	QueryAgentsFilterAgentVersion *QueryAgentsFilterAgentVersion
-	QueryAgentsFilterLastRunAt    *QueryAgentsFilterLastRunAt
-	QueryAgentsFilterAnd          *QueryAgentsFilterAnd
-	QueryAgentsFilterOr           *QueryAgentsFilterOr
+	AgentPropertyFilter  *AgentPropertyFilter
+	QueryAgentsFilterAnd *QueryAgentsFilterAnd
+	QueryAgentsFilterOr  *QueryAgentsFilterOr
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -21093,131 +21295,10 @@ func (v *QueryAgentsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	// leniently, more than one may match, and the first does
 	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "property"}, map[string]bool{}, map[string]string{"property": "\"id\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterID
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterID = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"agent_type\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterAgentType
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterAgentType = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"people", "property"}, map[string]bool{}, map[string]string{"property": "\"created_by\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterCreatedBy
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterCreatedBy = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"date", "property"}, map[string]bool{}, map[string]string{"property": "\"created_time\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterCreatedTime
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterCreatedTime = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"checkbox", "property"}, map[string]bool{}, map[string]string{"property": "\"favorited\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterFavorited
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterFavorited = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"mcp_server", "property"}, map[string]bool{}, map[string]string{"property": "\"connections\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterConnections
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterConnections = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "status"}, map[string]bool{}, map[string]string{"property": "\"status\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterStatus
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterStatus = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "select"}, map[string]bool{}, map[string]string{"property": "\"model_mode\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterModelMode
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterModelMode = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"agent_version\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterAgentVersion
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterAgentVersion = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"date", "property"}, map[string]bool{}, map[string]string{"property": "\"last_run_at\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterLastRunAt
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterLastRunAt = &vv
-				matched++
-			}
+		var vv AgentPropertyFilter
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.AgentPropertyFilter = &vv
+			matched++
 		}
 	}
 
@@ -21258,26 +21339,8 @@ func (v *QueryAgentsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 // where none is set.
 func (v *QueryAgentsFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.QueryAgentsFilterID != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterID, jsonOptsTo(enc))
-	case v.QueryAgentsFilterAgentType != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterAgentType, jsonOptsTo(enc))
-	case v.QueryAgentsFilterCreatedBy != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterCreatedBy, jsonOptsTo(enc))
-	case v.QueryAgentsFilterCreatedTime != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterCreatedTime, jsonOptsTo(enc))
-	case v.QueryAgentsFilterFavorited != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterFavorited, jsonOptsTo(enc))
-	case v.QueryAgentsFilterConnections != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterConnections, jsonOptsTo(enc))
-	case v.QueryAgentsFilterStatus != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterStatus, jsonOptsTo(enc))
-	case v.QueryAgentsFilterModelMode != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterModelMode, jsonOptsTo(enc))
-	case v.QueryAgentsFilterAgentVersion != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterAgentVersion, jsonOptsTo(enc))
-	case v.QueryAgentsFilterLastRunAt != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterLastRunAt, jsonOptsTo(enc))
+	case v.AgentPropertyFilter != nil:
+		return json.MarshalEncode(enc, v.AgentPropertyFilter, jsonOptsTo(enc))
 	case v.QueryAgentsFilterAnd != nil:
 		return json.MarshalEncode(enc, v.QueryAgentsFilterAnd, jsonOptsTo(enc))
 	case v.QueryAgentsFilterOr != nil:
@@ -21287,215 +21350,9 @@ func (v *QueryAgentsFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
 	return enc.WriteToken(jsontext.Null)
 }
 
-// QueryAgentsFilterAgentType defines a model
-type QueryAgentsFilterAgentType struct {
-	Property string                           `json:"property"`
-	String   QueryAgentsFilterAgentTypeString `json:"string"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterAgentType declares it.
-func (v *QueryAgentsFilterAgentType) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "string":
-		return true, json.UnmarshalDecode(dec, &v.String, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterAgentTypeString defines a model
-type QueryAgentsFilterAgentTypeString struct {
-	Equals AgentInsightsAgentType `json:"equals"`
-}
-
-// QueryAgentsFilterAgentVersion defines a model
-type QueryAgentsFilterAgentVersion struct {
-	Property string                              `json:"property"`
-	Number   QueryAgentsFilterAgentVersionNumber `json:"number"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterAgentVersion declares it.
-func (v *QueryAgentsFilterAgentVersion) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "number":
-		return true, json.UnmarshalDecode(dec, &v.Number, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterAgentVersionNumber defines a model
-type QueryAgentsFilterAgentVersionNumber struct {
-	Equals int `json:"equals"`
-}
-
 // QueryAgentsFilterAnd defines a model
 type QueryAgentsFilterAnd struct {
 	And QueryAgentsFilterOrItems `json:"and"`
-}
-
-// QueryAgentsFilterConnections defines a model
-type QueryAgentsFilterConnections struct {
-	Property  string    `json:"property"`
-	McpServer McpServer `json:"mcp_server"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterConnections declares it.
-func (v *QueryAgentsFilterConnections) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "mcp_server":
-		return true, json.UnmarshalDecode(dec, &v.McpServer, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterCreatedBy defines a model
-type QueryAgentsFilterCreatedBy struct {
-	Property string    `json:"property"`
-	People   McpServer `json:"people"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterCreatedBy declares it.
-func (v *QueryAgentsFilterCreatedBy) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "people":
-		return true, json.UnmarshalDecode(dec, &v.People, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterCreatedTime defines a model
-type QueryAgentsFilterCreatedTime struct {
-	Property string                         `json:"property"`
-	Date     QueryAgentsFilterLastRunAtDate `json:"date"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterCreatedTime declares it.
-func (v *QueryAgentsFilterCreatedTime) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "date":
-		return true, json.UnmarshalDecode(dec, &v.Date, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterFavorited defines a model
-type QueryAgentsFilterFavorited struct {
-	Property string                             `json:"property"`
-	Checkbox QueryAgentsFilterFavoritedCheckbox `json:"checkbox"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterFavorited declares it.
-func (v *QueryAgentsFilterFavorited) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "checkbox":
-		return true, json.UnmarshalDecode(dec, &v.Checkbox, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterFavoritedCheckbox defines a model
-type QueryAgentsFilterFavoritedCheckbox struct {
-	Equals bool `json:"equals"`
-}
-
-// QueryAgentsFilterID defines a model
-type QueryAgentsFilterID struct {
-	Property string       `json:"property"`
-	ID       StringEquals `json:"id"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterID declares it.
-func (v *QueryAgentsFilterID) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "id":
-		return true, json.UnmarshalDecode(dec, &v.ID, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterLastRunAt defines a model
-type QueryAgentsFilterLastRunAt struct {
-	Property string                         `json:"property"`
-	Date     QueryAgentsFilterLastRunAtDate `json:"date"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterLastRunAt declares it.
-func (v *QueryAgentsFilterLastRunAt) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "date":
-		return true, json.UnmarshalDecode(dec, &v.Date, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterLastRunAtDate defines a model
-type QueryAgentsFilterLastRunAtDate struct {
-	After  time.Time `json:"after,omitzero"`
-	Before time.Time `json:"before,omitzero"`
-}
-
-// QueryAgentsFilterModelMode defines a model
-type QueryAgentsFilterModelMode struct {
-	Property string                           `json:"property"`
-	Select   QueryAgentsFilterModelModeSelect `json:"select"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterModelMode declares it.
-func (v *QueryAgentsFilterModelMode) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "select":
-		return true, json.UnmarshalDecode(dec, &v.Select, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterModelModeSelect defines a model
-type QueryAgentsFilterModelModeSelect struct {
-	Equals QueryAgentsFilterModelModeSelectEquals `json:"equals"`
-}
-
-// QueryAgentsFilterModelModeSelectEquals defines a model
-type QueryAgentsFilterModelModeSelectEquals string
-
-const (
-	QueryAgentsFilterModelModeSelectEqualsAuto   QueryAgentsFilterModelModeSelectEquals = "auto"
-	QueryAgentsFilterModelModeSelectEqualsPinned QueryAgentsFilterModelModeSelectEquals = "pinned"
-)
-
-// Valid indicates whether the value is a known member of the QueryAgentsFilterModelModeSelectEquals enum.
-func (e QueryAgentsFilterModelModeSelectEquals) Valid() bool {
-	switch e {
-	case QueryAgentsFilterModelModeSelectEqualsAuto, QueryAgentsFilterModelModeSelectEqualsPinned:
-		return true
-	default:
-		return false
-	}
 }
 
 // QueryAgentsFilterOr defines a model
@@ -21506,18 +21363,8 @@ type QueryAgentsFilterOr struct {
 // QueryAgentsFilterOrItem defines a model
 // QueryAgentsFilterOrItem is an untagged oneOf union: exactly one field is set after unmarshaling.
 type QueryAgentsFilterOrItem struct {
-	QueryAgentsFilterID           *QueryAgentsFilterID
-	QueryAgentsFilterAgentType    *QueryAgentsFilterAgentType
-	QueryAgentsFilterCreatedBy    *QueryAgentsFilterCreatedBy
-	QueryAgentsFilterCreatedTime  *QueryAgentsFilterCreatedTime
-	QueryAgentsFilterFavorited    *QueryAgentsFilterFavorited
-	QueryAgentsFilterConnections  *QueryAgentsFilterConnections
-	QueryAgentsFilterStatus       *QueryAgentsFilterStatus
-	QueryAgentsFilterModelMode    *QueryAgentsFilterModelMode
-	QueryAgentsFilterAgentVersion *QueryAgentsFilterAgentVersion
-	QueryAgentsFilterLastRunAt    *QueryAgentsFilterLastRunAt
-	QueryAgentsFilterOrItemAnd    *QueryAgentsFilterOrItemAnd
-	QueryAgentsFilterOrItemOr     *QueryAgentsFilterOrItemOr
+	AgentPropertyFilter *AgentPropertyFilter
+	AgentNestedFilter   *AgentNestedFilter
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -21541,157 +21388,19 @@ func (v *QueryAgentsFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 
 	// leniently, more than one may match, and the first does
 	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "property"}, map[string]bool{}, map[string]string{"property": "\"id\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterID
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterID = &vv
-				matched++
-			}
+		var vv AgentPropertyFilter
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.AgentPropertyFilter = &vv
+			matched++
 		}
 	}
 
 	// leniently, more than one may match, and the first does
 	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"agent_type\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterAgentType
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterAgentType = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"people", "property"}, map[string]bool{}, map[string]string{"property": "\"created_by\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterCreatedBy
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterCreatedBy = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"date", "property"}, map[string]bool{}, map[string]string{"property": "\"created_time\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterCreatedTime
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterCreatedTime = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"checkbox", "property"}, map[string]bool{}, map[string]string{"property": "\"favorited\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterFavorited
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterFavorited = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"mcp_server", "property"}, map[string]bool{}, map[string]string{"property": "\"connections\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterConnections
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterConnections = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "status"}, map[string]bool{}, map[string]string{"property": "\"status\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterStatus
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterStatus = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "select"}, map[string]bool{}, map[string]string{"property": "\"model_mode\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterModelMode
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterModelMode = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"agent_version\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterAgentVersion
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterAgentVersion = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"date", "property"}, map[string]bool{}, map[string]string{"property": "\"last_run_at\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterLastRunAt
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterLastRunAt = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterOrItemAnd
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterOrItemAnd = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterOrItemOr
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterOrItemOr = &vv
-				matched++
-			}
+		var vv AgentNestedFilter
+		if err := json.Unmarshal(raw, &vv, opts); err == nil {
+			v.AgentNestedFilter = &vv
+			matched++
 		}
 	}
 
@@ -21706,71 +21415,17 @@ func (v *QueryAgentsFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 // where none is set.
 func (v *QueryAgentsFilterOrItem) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.QueryAgentsFilterID != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterID, jsonOptsTo(enc))
-	case v.QueryAgentsFilterAgentType != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterAgentType, jsonOptsTo(enc))
-	case v.QueryAgentsFilterCreatedBy != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterCreatedBy, jsonOptsTo(enc))
-	case v.QueryAgentsFilterCreatedTime != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterCreatedTime, jsonOptsTo(enc))
-	case v.QueryAgentsFilterFavorited != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterFavorited, jsonOptsTo(enc))
-	case v.QueryAgentsFilterConnections != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterConnections, jsonOptsTo(enc))
-	case v.QueryAgentsFilterStatus != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterStatus, jsonOptsTo(enc))
-	case v.QueryAgentsFilterModelMode != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterModelMode, jsonOptsTo(enc))
-	case v.QueryAgentsFilterAgentVersion != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterAgentVersion, jsonOptsTo(enc))
-	case v.QueryAgentsFilterLastRunAt != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterLastRunAt, jsonOptsTo(enc))
-	case v.QueryAgentsFilterOrItemAnd != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterOrItemAnd, jsonOptsTo(enc))
-	case v.QueryAgentsFilterOrItemOr != nil:
-		return json.MarshalEncode(enc, v.QueryAgentsFilterOrItemOr, jsonOptsTo(enc))
+	case v.AgentPropertyFilter != nil:
+		return json.MarshalEncode(enc, v.AgentPropertyFilter, jsonOptsTo(enc))
+	case v.AgentNestedFilter != nil:
+		return json.MarshalEncode(enc, v.AgentNestedFilter, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
 }
 
-// QueryAgentsFilterOrItemAnd defines a model
-type QueryAgentsFilterOrItemAnd struct {
-	And QueryAgentsFilterOrItemOrItems `json:"and"`
-}
-
-// QueryAgentsFilterOrItemOr defines a model
-type QueryAgentsFilterOrItemOr struct {
-	Or QueryAgentsFilterOrItemOrItems `json:"or"`
-}
-
-// QueryAgentsFilterOrItemOrItems defines a model
-type QueryAgentsFilterOrItemOrItems []AgentCondition
-
 // QueryAgentsFilterOrItems defines a model
 type QueryAgentsFilterOrItems []QueryAgentsFilterOrItem
-
-// QueryAgentsFilterStatus defines a model
-type QueryAgentsFilterStatus struct {
-	Property string        `json:"property"`
-	Status   AgentStatusIn `json:"status"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QueryAgentsFilterStatus declares it.
-func (v *QueryAgentsFilterStatus) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "status":
-		return true, json.UnmarshalDecode(dec, &v.Status, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QueryAgentsFilterStatusIn defines a model
-type QueryAgentsFilterStatusIn []AgentStatus
 
 // QueryAgentsSort defines a model
 type QueryAgentsSort struct {
@@ -21946,7 +21601,7 @@ func (e QueryMeetingNotesFilterOperator) Valid() bool {
 // QueryMeetingNotesOk defines a model
 type QueryMeetingNotesOk struct {
 	// Meeting note block objects.
-	Results QueryMeetingNotesOkResults `json:"results"`
+	Results MeetingNoteResultResponses `json:"results"`
 	// Whether additional results exist beyond the returned limit.
 	HasMore bool `json:"has_more"`
 }
@@ -21955,15 +21610,6 @@ type QueryMeetingNotesOk struct {
 // records.
 func (v *QueryMeetingNotesOk) unknownEnum() bool {
 	return v.Results.unknownEnum()
-}
-
-// Meeting note block objects.
-type QueryMeetingNotesOkResults []CreateMeetingNoteMeetingNotes
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v QueryMeetingNotesOkResults) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x CreateMeetingNoteMeetingNotes) bool { return x.unknownEnum() })
 }
 
 // Optional sort order for the results. Each entry specifies a property name and direction.
@@ -22014,12 +21660,12 @@ type QuerySessionEvents struct {
 // A session event property filter, or an and/or compound filter nested up to three levels deep.
 // QuerySessionEventsFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
 type QuerySessionEventsFilter struct {
-	SessionIDFilter                   *SessionIDFilter
-	QuerySessionEventsFilterType      *QuerySessionEventsFilterType
-	QuerySessionEventsFilterSequence  *QuerySessionEventsFilterSequence
-	QuerySessionEventsFilterCreatedAt *QuerySessionEventsFilterCreatedAt
-	QuerySessionEventsFilterAnd       *QuerySessionEventsFilterAnd
-	QuerySessionEventsFilterOr        *QuerySessionEventsFilterOr
+	SessionEventIDFilter        *SessionEventIDFilter
+	SessionEventTypeFilter      *SessionEventTypeFilter
+	SessionEventSequenceFilter  *SessionEventSequenceFilter
+	SessionEventTimestampFilter *SessionEventTimestampFilter
+	QuerySessionEventsFilterAnd *QuerySessionEventsFilterAnd
+	QuerySessionEventsFilterOr  *QuerySessionEventsFilterOr
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -22046,9 +21692,9 @@ func (v *QuerySessionEventsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionIDFilter
+			var vv SessionEventIDFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionIDFilter = &vv
+				v.SessionEventIDFilter = &vv
 				matched++
 			}
 		}
@@ -22059,9 +21705,9 @@ func (v *QuerySessionEventsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterType
+			var vv SessionEventTypeFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterType = &vv
+				v.SessionEventTypeFilter = &vv
 				matched++
 			}
 		}
@@ -22072,9 +21718,9 @@ func (v *QuerySessionEventsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterSequence
+			var vv SessionEventSequenceFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterSequence = &vv
+				v.SessionEventSequenceFilter = &vv
 				matched++
 			}
 		}
@@ -22085,9 +21731,9 @@ func (v *QuerySessionEventsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterCreatedAt
+			var vv SessionEventTimestampFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterCreatedAt = &vv
+				v.SessionEventTimestampFilter = &vv
 				matched++
 			}
 		}
@@ -22130,14 +21776,14 @@ func (v *QuerySessionEventsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 // where none is set.
 func (v *QuerySessionEventsFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.SessionIDFilter != nil:
-		return json.MarshalEncode(enc, v.SessionIDFilter, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterType != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterType, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterSequence != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterSequence, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterCreatedAt != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterCreatedAt, jsonOptsTo(enc))
+	case v.SessionEventIDFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventIDFilter, jsonOptsTo(enc))
+	case v.SessionEventTypeFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventTypeFilter, jsonOptsTo(enc))
+	case v.SessionEventSequenceFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventSequenceFilter, jsonOptsTo(enc))
+	case v.SessionEventTimestampFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventTimestampFilter, jsonOptsTo(enc))
 	case v.QuerySessionEventsFilterAnd != nil:
 		return json.MarshalEncode(enc, v.QuerySessionEventsFilterAnd, jsonOptsTo(enc))
 	case v.QuerySessionEventsFilterOr != nil:
@@ -22149,286 +21795,12 @@ func (v *QuerySessionEventsFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
 
 // QuerySessionEventsFilterAnd defines a model
 type QuerySessionEventsFilterAnd struct {
-	And QuerySessionEventsFilterOrItems `json:"and"`
-}
-
-// QuerySessionEventsFilterCreatedAt defines a model
-type QuerySessionEventsFilterCreatedAt struct {
-	Property  QuerySessionEventsFilterCreatedAtProperty  `json:"property"`
-	Timestamp QuerySessionEventsFilterCreatedAtTimestamp `json:"timestamp"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QuerySessionEventsFilterCreatedAt declares it.
-func (v *QuerySessionEventsFilterCreatedAt) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "timestamp":
-		return true, json.UnmarshalDecode(dec, &v.Timestamp, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QuerySessionEventsFilterCreatedAtProperty defines a model
-type QuerySessionEventsFilterCreatedAtProperty string
-
-const (
-	QuerySessionEventsFilterCreatedAtPropertyCreatedAt QuerySessionEventsFilterCreatedAtProperty = "created_at"
-)
-
-// Valid indicates whether the value is a known member of the QuerySessionEventsFilterCreatedAtProperty enum.
-func (e QuerySessionEventsFilterCreatedAtProperty) Valid() bool {
-	switch e {
-	case QuerySessionEventsFilterCreatedAtPropertyCreatedAt:
-		return true
-	default:
-		return false
-	}
-}
-
-// QuerySessionEventsFilterCreatedAtTimestamp defines a model
-type QuerySessionEventsFilterCreatedAtTimestamp struct {
-	Equals     time.Time `json:"equals,omitzero"`
-	Before     time.Time `json:"before,omitzero"`
-	After      time.Time `json:"after,omitzero"`
-	OnOrBefore time.Time `json:"on_or_before,omitzero"`
-	OnOrAfter  time.Time `json:"on_or_after,omitzero"`
+	And SessionEventNestedFilters `json:"and"`
 }
 
 // QuerySessionEventsFilterOr defines a model
 type QuerySessionEventsFilterOr struct {
-	Or QuerySessionEventsFilterOrItems `json:"or"`
-}
-
-// QuerySessionEventsFilterOrItem defines a model
-// QuerySessionEventsFilterOrItem is an untagged oneOf union: exactly one field is set after unmarshaling.
-type QuerySessionEventsFilterOrItem struct {
-	SessionIDFilter                   *SessionIDFilter
-	QuerySessionEventsFilterType      *QuerySessionEventsFilterType
-	QuerySessionEventsFilterSequence  *QuerySessionEventsFilterSequence
-	QuerySessionEventsFilterCreatedAt *QuerySessionEventsFilterCreatedAt
-	QuerySessionEventsFilterOrItemAnd *QuerySessionEventsFilterOrItemAnd
-	QuerySessionEventsFilterOrItemOr  *QuerySessionEventsFilterOrItemOr
-}
-
-// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *QuerySessionEventsFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = QuerySessionEventsFilterOrItem{}
-
-	if dec.PeekKind() == 'n' {
-		_, err := dec.ReadToken()
-		return err
-	}
-
-	opts := jsonOptsOf(dec)
-	strict := union.Strict(dec)
-
-	raw, err := dec.ReadValue()
-	if err != nil {
-		return err
-	}
-
-	var matched int
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionIDFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionIDFilter = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterType
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterType = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterSequence
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterSequence = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterCreatedAt
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterCreatedAt = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterOrItemAnd
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterOrItemAnd = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterOrItemOr
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterOrItemOr = &vv
-				matched++
-			}
-		}
-	}
-
-	if matched != 1 {
-		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
-	}
-
-	return nil
-}
-
-// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
-// where none is set.
-func (v *QuerySessionEventsFilterOrItem) MarshalJSONTo(enc *jsontext.Encoder) error {
-	switch {
-	case v.SessionIDFilter != nil:
-		return json.MarshalEncode(enc, v.SessionIDFilter, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterType != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterType, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterSequence != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterSequence, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterCreatedAt != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterCreatedAt, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterOrItemAnd != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterOrItemAnd, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterOrItemOr != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterOrItemOr, jsonOptsTo(enc))
-	}
-
-	return enc.WriteToken(jsontext.Null)
-}
-
-// QuerySessionEventsFilterOrItemAnd defines a model
-type QuerySessionEventsFilterOrItemAnd struct {
-	And QuerySessionEventsFilterOrItemOrItems `json:"and"`
-}
-
-// QuerySessionEventsFilterOrItemOr defines a model
-type QuerySessionEventsFilterOrItemOr struct {
-	Or QuerySessionEventsFilterOrItemOrItems `json:"or"`
-}
-
-// QuerySessionEventsFilterOrItemOrItems defines a model
-type QuerySessionEventsFilterOrItemOrItems []SessionEventFilterItem
-
-// QuerySessionEventsFilterOrItems defines a model
-type QuerySessionEventsFilterOrItems []QuerySessionEventsFilterOrItem
-
-// QuerySessionEventsFilterSequence defines a model
-type QuerySessionEventsFilterSequence struct {
-	Property QuerySessionEventsFilterSequenceProperty `json:"property"`
-	Number   QuerySessionEventsFilterSequenceNumber   `json:"number"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QuerySessionEventsFilterSequence declares it.
-func (v *QuerySessionEventsFilterSequence) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "number":
-		return true, json.UnmarshalDecode(dec, &v.Number, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QuerySessionEventsFilterSequenceNumber defines a model
-type QuerySessionEventsFilterSequenceNumber struct {
-	GreaterThan          *float64 `json:"greater_than,omitzero"`
-	GreaterThanOrEqualTo *float64 `json:"greater_than_or_equal_to,omitzero"`
-	LessThan             *float64 `json:"less_than,omitzero"`
-	LessThanOrEqualTo    *float64 `json:"less_than_or_equal_to,omitzero"`
-}
-
-// QuerySessionEventsFilterSequenceProperty defines a model
-type QuerySessionEventsFilterSequenceProperty string
-
-const (
-	QuerySessionEventsFilterSequencePropertySequence QuerySessionEventsFilterSequenceProperty = "sequence"
-)
-
-// Valid indicates whether the value is a known member of the QuerySessionEventsFilterSequenceProperty enum.
-func (e QuerySessionEventsFilterSequenceProperty) Valid() bool {
-	switch e {
-	case QuerySessionEventsFilterSequencePropertySequence:
-		return true
-	default:
-		return false
-	}
-}
-
-// QuerySessionEventsFilterType defines a model
-type QuerySessionEventsFilterType struct {
-	Property  QuerySessionEventsFilterTypeProperty `json:"property"`
-	EventType EventType                            `json:"event_type"`
-}
-
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether QuerySessionEventsFilterType declares it.
-func (v *QuerySessionEventsFilterType) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
-	switch name {
-	case "property":
-		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "event_type":
-		return true, json.UnmarshalDecode(dec, &v.EventType, jsonOptsOf(dec))
-	}
-
-	return false, nil
-}
-
-// QuerySessionEventsFilterTypeProperty defines a model
-type QuerySessionEventsFilterTypeProperty string
-
-const (
-	QuerySessionEventsFilterTypePropertyType QuerySessionEventsFilterTypeProperty = "type"
-)
-
-// Valid indicates whether the value is a known member of the QuerySessionEventsFilterTypeProperty enum.
-func (e QuerySessionEventsFilterTypeProperty) Valid() bool {
-	switch e {
-	case QuerySessionEventsFilterTypePropertyType:
-		return true
-	default:
-		return false
-	}
+	Or SessionEventNestedFilters `json:"or"`
 }
 
 // QuerySessionEventsSort defines a model
@@ -22477,7 +21849,7 @@ type QuerySessions struct {
 // A session property filter, or an and/or compound filter nested up to two levels deep.
 // QuerySessionsFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
 type QuerySessionsFilter struct {
-	SessionIDFilter        *SessionIDFilter
+	SessionEventIDFilter   *SessionEventIDFilter
 	SessionAgentIDFilter   *SessionAgentIDFilter
 	SessionStatusFilter    *SessionStatusFilter
 	SessionTimestampFilter *SessionTimestampFilter
@@ -22512,9 +21884,9 @@ func (v *QuerySessionsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
 			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionIDFilter
+				var vv SessionEventIDFilter
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionIDFilter = &vv
+					v.SessionEventIDFilter = &vv
 					matched++
 				}
 			}
@@ -22601,8 +21973,8 @@ func (v *QuerySessionsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 // where none is set.
 func (v *QuerySessionsFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.SessionIDFilter != nil:
-		return json.MarshalEncode(enc, v.SessionIDFilter, jsonOptsTo(enc))
+	case v.SessionEventIDFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventIDFilter, jsonOptsTo(enc))
 	case v.SessionAgentIDFilter != nil:
 		return json.MarshalEncode(enc, v.SessionAgentIDFilter, jsonOptsTo(enc))
 	case v.SessionStatusFilter != nil:
@@ -23495,19 +22867,6 @@ func (v *RequestStatusResponse) unknownEnum() bool {
 	return v.Type != "" && !v.Type.Valid()
 }
 
-// RequiredAction defines a model
-type RequiredAction struct {
-	ActionID string                `json:"action_id"`
-	Title    string                `json:"title"`
-	Options  RequiredActionOptions `json:"options"`
-}
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v *RequiredAction) unknownEnum() bool {
-	return v.Options.unknownEnum()
-}
-
 // RequiredActionOption defines a model
 type RequiredActionOption struct {
 	// One of: `approve`, `reject`
@@ -23531,12 +22890,12 @@ func (v RequiredActionOptions) unknownEnum() bool {
 }
 
 // RequiredActions defines a model
-type RequiredActions []RequiredAction
+type RequiredActions []SessionRequiredAction
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v RequiredActions) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x RequiredAction) bool { return x.unknownEnum() })
+	return slices.ContainsFunc(v, func(x SessionRequiredAction) bool { return x.unknownEnum() })
 }
 
 // ResultType defines a model
@@ -26178,19 +25537,19 @@ type Session struct {
 	AgentID string `json:"agent_id"`
 	Title   string `json:"title"`
 	// One of: `queued`, `in_progress`, `requires_action`, `completed`, `failed`, `canceled`, `terminated`
-	Status          SessionStatus          `json:"status"`
-	CreatedAt       time.Time              `json:"created_at"`
-	UpdatedAt       time.Time              `json:"updated_at"`
-	CreatedBy       SessionCreatedBy       `json:"created_by"`
-	AgentVersion    SessionAgentVersion    `json:"agent_version"`
-	Models          SessionModels          `json:"models"`
-	RequiredActions SessionRequiredActions `json:"required_actions,omitzero"`
-	Err             SessionError           `json:"error,omitzero"`
-	TriggerType     string                 `json:"trigger_type,omitzero"`
-	TypeLabels      []string               `json:"type_labels,omitzero"`
-	ChatUserEmails  []string               `json:"chat_user_emails,omitzero"`
-	ToolTypes       []string               `json:"tool_types,omitzero"`
-	ToolCallCount   *int                   `json:"tool_call_count,omitzero"`
+	Status          SessionStatus    `json:"status"`
+	CreatedAt       time.Time        `json:"created_at"`
+	UpdatedAt       time.Time        `json:"updated_at"`
+	CreatedBy       SessionCreatedBy `json:"created_by"`
+	AgentVersion    AgentVersion     `json:"agent_version"`
+	Models          SessionModels    `json:"models"`
+	RequiredActions RequiredActions  `json:"required_actions,omitzero"`
+	Err             SessionError     `json:"error,omitzero"`
+	TriggerType     string           `json:"trigger_type,omitzero"`
+	TypeLabels      []string         `json:"type_labels,omitzero"`
+	ChatUserEmails  []string         `json:"chat_user_emails,omitzero"`
+	ToolTypes       []string         `json:"tool_types,omitzero"`
+	ToolCallCount   *int             `json:"tool_call_count,omitzero"`
 	// Premium AI credits this session consumed. Values of 0.01 or more have at most two decimal places, and values below 0.01 have at most two significant figures. Both round down.
 	CreditsUsed   *float64 `json:"credits_used,omitzero"`
 	RunsCompleted *int     `json:"runs_completed,omitzero"`
@@ -26210,7 +25569,7 @@ type SessionAgentIDFilter struct {
 	// Filter sessions by agent_id.
 	Property SessionAgentIDFilterProperty `json:"property"`
 	// An exact string comparison.
-	String StringEquals `json:"string"`
+	String SessionIDFilterString `json:"string"`
 }
 
 // Filter sessions by agent_id.
@@ -26228,13 +25587,6 @@ func (e SessionAgentIDFilterProperty) Valid() bool {
 	default:
 		return false
 	}
-}
-
-// SessionAgentVersion defines a model
-type SessionAgentVersion struct {
-	ID          string    `json:"id"`
-	Number      int       `json:"number"`
-	PublishedAt time.Time `json:"published_at"`
 }
 
 // SessionAnswer defines a model
@@ -26298,118 +25650,40 @@ type SessionError struct {
 	Retryable bool   `json:"retryable"`
 }
 
-// SessionEventCondition defines a model
-// SessionEventCondition is an untagged oneOf union: exactly one field is set after unmarshaling.
-type SessionEventCondition struct {
-	SessionIDFilter                   *SessionIDFilter
-	QuerySessionEventsFilterType      *QuerySessionEventsFilterType
-	QuerySessionEventsFilterSequence  *QuerySessionEventsFilterSequence
-	QuerySessionEventsFilterCreatedAt *QuerySessionEventsFilterCreatedAt
+// SessionEventIDFilter defines a model
+type SessionEventIDFilter struct {
+	// Filter sessions by id.
+	Property SessionIDFilterProperty `json:"property"`
+	// An exact string comparison.
+	String SessionIDFilterString `json:"string"`
 }
 
-// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member property names the alternative, which then
-// decodes each further member as it is read. With property first, nothing is read twice. Null sets no alternative.
-func (v *SessionEventCondition) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = SessionEventCondition{}
-
-	if dec.PeekKind() == 'n' {
-		_, err := dec.ReadToken()
-		return err
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether SessionEventIDFilter declares it.
+func (v *SessionEventIDFilter) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "string":
+		return true, json.UnmarshalDecode(dec, &v.String, jsonOptsOf(dec))
 	}
 
-	tag, first, dec, err := union.FirstMember(dec, "property")
-	if err != nil {
-		return err
-	}
-
-	switch tag {
-	case "id":
-		var vv SessionIDFilter
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.SessionIDFilter = &vv
-	case "type":
-		var vv QuerySessionEventsFilterType
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QuerySessionEventsFilterType = &vv
-	case "sequence":
-		var vv QuerySessionEventsFilterSequence
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QuerySessionEventsFilterSequence = &vv
-	case "created_at":
-		var vv QuerySessionEventsFilterCreatedAt
-		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
-			return err
-		}
-
-		v.QuerySessionEventsFilterCreatedAt = &vv
-	default:
-		return union.UnknownValue("property", tag)
-	}
-
-	return nil
+	return false, nil
 }
 
-// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with property first, as decoding wants it, and set to the variant's value, or null
-// where none is set.
-func (v *SessionEventCondition) MarshalJSONTo(enc *jsontext.Encoder) error {
-	var (
-		variant any
-		tag     string
-	)
-
-	switch {
-	case v.SessionIDFilter != nil:
-		variant, tag = v.SessionIDFilter, "id"
-	case v.QuerySessionEventsFilterType != nil:
-		variant, tag = v.QuerySessionEventsFilterType, "type"
-	case v.QuerySessionEventsFilterSequence != nil:
-		variant, tag = v.QuerySessionEventsFilterSequence, "sequence"
-	case v.QuerySessionEventsFilterCreatedAt != nil:
-		variant, tag = v.QuerySessionEventsFilterCreatedAt, "created_at"
-	default:
-		return enc.WriteToken(jsontext.Null)
-	}
-
-	out, err := json.Marshal(variant, jsonOptsTo(enc))
-	if err != nil {
-		return err
-	}
-
-	if out, err = union.First(out, "property", tag); err != nil {
-		return err
-	}
-
-	return enc.WriteValue(out)
-}
-
-// SessionEventFilterAnd defines a model
-type SessionEventFilterAnd struct {
-	And SessionEventFilterOrItems `json:"and"`
-}
-
-// SessionEventFilterItem defines a model
-// SessionEventFilterItem is an untagged oneOf union: exactly one field is set after unmarshaling.
-type SessionEventFilterItem struct {
-	SessionIDFilter                   *SessionIDFilter
-	QuerySessionEventsFilterType      *QuerySessionEventsFilterType
-	QuerySessionEventsFilterSequence  *QuerySessionEventsFilterSequence
-	QuerySessionEventsFilterCreatedAt *QuerySessionEventsFilterCreatedAt
-	SessionEventFilterAnd             *SessionEventFilterAnd
-	SessionEventFilterOr              *SessionEventFilterOr
+// SessionEventInnerNestedFilter defines a model
+// SessionEventInnerNestedFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
+type SessionEventInnerNestedFilter struct {
+	SessionEventIDFilter             *SessionEventIDFilter
+	SessionEventTypeFilter           *SessionEventTypeFilter
+	SessionEventSequenceFilter       *SessionEventSequenceFilter
+	SessionEventTimestampFilter      *SessionEventTimestampFilter
+	SessionEventInnerNestedFilterAnd *SessionEventInnerNestedFilterAnd
+	SessionEventInnerNestedFilterOr  *SessionEventInnerNestedFilterOr
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
-func (v *SessionEventFilterItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	*v = SessionEventFilterItem{}
+func (v *SessionEventInnerNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = SessionEventInnerNestedFilter{}
 
 	if dec.PeekKind() == 'n' {
 		_, err := dec.ReadToken()
@@ -26431,9 +25705,9 @@ func (v *SessionEventFilterItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionIDFilter
+			var vv SessionEventIDFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionIDFilter = &vv
+				v.SessionEventIDFilter = &vv
 				matched++
 			}
 		}
@@ -26444,9 +25718,9 @@ func (v *SessionEventFilterItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterType
+			var vv SessionEventTypeFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterType = &vv
+				v.SessionEventTypeFilter = &vv
 				matched++
 			}
 		}
@@ -26457,9 +25731,9 @@ func (v *SessionEventFilterItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterSequence
+			var vv SessionEventSequenceFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterSequence = &vv
+				v.SessionEventSequenceFilter = &vv
 				matched++
 			}
 		}
@@ -26470,9 +25744,9 @@ func (v *SessionEventFilterItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterCreatedAt
+			var vv SessionEventTimestampFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterCreatedAt = &vv
+				v.SessionEventTimestampFilter = &vv
 				matched++
 			}
 		}
@@ -26483,9 +25757,9 @@ func (v *SessionEventFilterItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventFilterAnd
+			var vv SessionEventInnerNestedFilterAnd
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventFilterAnd = &vv
+				v.SessionEventInnerNestedFilterAnd = &vv
 				matched++
 			}
 		}
@@ -26496,9 +25770,9 @@ func (v *SessionEventFilterItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 		// decoding checks neither the members the alternative requires nor those it pins to one value
 		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
 		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventFilterOr
+			var vv SessionEventInnerNestedFilterOr
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventFilterOr = &vv
+				v.SessionEventInnerNestedFilterOr = &vv
 				matched++
 			}
 		}
@@ -26513,32 +25787,133 @@ func (v *SessionEventFilterItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 
 // MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
 // where none is set.
-func (v *SessionEventFilterItem) MarshalJSONTo(enc *jsontext.Encoder) error {
+func (v *SessionEventInnerNestedFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.SessionIDFilter != nil:
-		return json.MarshalEncode(enc, v.SessionIDFilter, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterType != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterType, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterSequence != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterSequence, jsonOptsTo(enc))
-	case v.QuerySessionEventsFilterCreatedAt != nil:
-		return json.MarshalEncode(enc, v.QuerySessionEventsFilterCreatedAt, jsonOptsTo(enc))
-	case v.SessionEventFilterAnd != nil:
-		return json.MarshalEncode(enc, v.SessionEventFilterAnd, jsonOptsTo(enc))
-	case v.SessionEventFilterOr != nil:
-		return json.MarshalEncode(enc, v.SessionEventFilterOr, jsonOptsTo(enc))
+	case v.SessionEventIDFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventIDFilter, jsonOptsTo(enc))
+	case v.SessionEventTypeFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventTypeFilter, jsonOptsTo(enc))
+	case v.SessionEventSequenceFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventSequenceFilter, jsonOptsTo(enc))
+	case v.SessionEventTimestampFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventTimestampFilter, jsonOptsTo(enc))
+	case v.SessionEventInnerNestedFilterAnd != nil:
+		return json.MarshalEncode(enc, v.SessionEventInnerNestedFilterAnd, jsonOptsTo(enc))
+	case v.SessionEventInnerNestedFilterOr != nil:
+		return json.MarshalEncode(enc, v.SessionEventInnerNestedFilterOr, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
 }
 
-// SessionEventFilterOr defines a model
-type SessionEventFilterOr struct {
-	Or SessionEventFilterOrItems `json:"or"`
+// SessionEventInnerNestedFilterAnd defines a model
+type SessionEventInnerNestedFilterAnd struct {
+	And SessionEventInnerNestedFilterOrItems `json:"and"`
 }
 
-// SessionEventFilterOrItems defines a model
-type SessionEventFilterOrItems []SessionEventCondition
+// SessionEventInnerNestedFilterOr defines a model
+type SessionEventInnerNestedFilterOr struct {
+	Or SessionEventInnerNestedFilterOrItems `json:"or"`
+}
+
+// SessionEventInnerNestedFilterOrItem defines a model
+// SessionEventInnerNestedFilterOrItem is an untagged oneOf union: exactly one field is set after unmarshaling.
+type SessionEventInnerNestedFilterOrItem struct {
+	SessionEventIDFilter        *SessionEventIDFilter
+	SessionEventTypeFilter      *SessionEventTypeFilter
+	SessionEventSequenceFilter  *SessionEventSequenceFilter
+	SessionEventTimestampFilter *SessionEventTimestampFilter
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Its member property names the alternative, which then
+// decodes each further member as it is read. With property first, nothing is read twice. Null sets no alternative.
+func (v *SessionEventInnerNestedFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = SessionEventInnerNestedFilterOrItem{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	tag, first, dec, err := union.FirstMember(dec, "property")
+	if err != nil {
+		return err
+	}
+
+	switch tag {
+	case "id":
+		var vv SessionEventIDFilter
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.SessionEventIDFilter = &vv
+	case "type":
+		var vv SessionEventTypeFilter
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.SessionEventTypeFilter = &vv
+	case "sequence":
+		var vv SessionEventSequenceFilter
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.SessionEventSequenceFilter = &vv
+	case "created_at":
+		var vv SessionEventTimestampFilter
+		if err := union.MembersFrom(dec, "property", first, vv.unmarshalJSONMember); err != nil {
+			return err
+		}
+
+		v.SessionEventTimestampFilter = &vv
+	default:
+		return union.UnknownValue("property", tag)
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, with property first, as decoding wants it, and set to the variant's value, or null
+// where none is set.
+func (v *SessionEventInnerNestedFilterOrItem) MarshalJSONTo(enc *jsontext.Encoder) error {
+	var (
+		variant any
+		tag     string
+	)
+
+	switch {
+	case v.SessionEventIDFilter != nil:
+		variant, tag = v.SessionEventIDFilter, "id"
+	case v.SessionEventTypeFilter != nil:
+		variant, tag = v.SessionEventTypeFilter, "type"
+	case v.SessionEventSequenceFilter != nil:
+		variant, tag = v.SessionEventSequenceFilter, "sequence"
+	case v.SessionEventTimestampFilter != nil:
+		variant, tag = v.SessionEventTimestampFilter, "created_at"
+	default:
+		return enc.WriteToken(jsontext.Null)
+	}
+
+	out, err := json.Marshal(variant, jsonOptsTo(enc))
+	if err != nil {
+		return err
+	}
+
+	if out, err = union.First(out, "property", tag); err != nil {
+		return err
+	}
+
+	return enc.WriteValue(out)
+}
+
+// SessionEventInnerNestedFilterOrItems defines a model
+type SessionEventInnerNestedFilterOrItems []SessionEventInnerNestedFilterOrItem
+
+// SessionEventInnerNestedFilters defines a model
+type SessionEventInnerNestedFilters []SessionEventInnerNestedFilter
 
 // SessionEventList defines a model
 type SessionEventList struct {
@@ -26866,9 +26241,9 @@ type SessionEventListResultsItemSessionStatus struct {
 	// Always `session.status`
 	Type string `json:"type"`
 	// One of: `requires_action`, `completed`, `failed`, `canceled`, `terminated`
-	Status          SessionEventStatus     `json:"status"`
-	RequiredActions SessionRequiredActions `json:"required_actions,omitzero"`
-	Err             SessionError           `json:"error,omitzero"`
+	Status          SessionEventStatus `json:"status"`
+	RequiredActions RequiredActions    `json:"required_actions,omitzero"`
+	Err             SessionError       `json:"error,omitzero"`
 }
 
 // unmarshalJSONMember decodes the value of the member name into its field, reporting whether SessionEventListResultsItemSessionStatus declares it.
@@ -27074,6 +26449,198 @@ func (v *SessionEventListResultsItemUserMessageContentItemText) unmarshalJSONMem
 // SessionEventListResultsItemUserMessageContentItems defines a model
 type SessionEventListResultsItemUserMessageContentItems []SessionEventListResultsItemUserMessageContentItem
 
+// SessionEventNestedFilter defines a model
+// SessionEventNestedFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
+type SessionEventNestedFilter struct {
+	SessionEventIDFilter        *SessionEventIDFilter
+	SessionEventTypeFilter      *SessionEventTypeFilter
+	SessionEventSequenceFilter  *SessionEventSequenceFilter
+	SessionEventTimestampFilter *SessionEventTimestampFilter
+	SessionEventNestedFilterAnd *SessionEventNestedFilterAnd
+	SessionEventNestedFilterOr  *SessionEventNestedFilterOr
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *SessionEventNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = SessionEventNestedFilter{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv SessionEventIDFilter
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.SessionEventIDFilter = &vv
+				matched++
+			}
+		}
+	}
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv SessionEventTypeFilter
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.SessionEventTypeFilter = &vv
+				matched++
+			}
+		}
+	}
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv SessionEventSequenceFilter
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.SessionEventSequenceFilter = &vv
+				matched++
+			}
+		}
+	}
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv SessionEventTimestampFilter
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.SessionEventTimestampFilter = &vv
+				matched++
+			}
+		}
+	}
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv SessionEventNestedFilterAnd
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.SessionEventNestedFilterAnd = &vv
+				matched++
+			}
+		}
+	}
+
+	// leniently, more than one may match, and the first does
+	if strict || matched == 0 {
+		// decoding checks neither the members the alternative requires nor those it pins to one value
+		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+		if union.Fits(raw, required, nullable, pinned) {
+			var vv SessionEventNestedFilterOr
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.SessionEventNestedFilterOr = &vv
+				matched++
+			}
+		}
+	}
+
+	if matched != 1 {
+		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *SessionEventNestedFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.SessionEventIDFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventIDFilter, jsonOptsTo(enc))
+	case v.SessionEventTypeFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventTypeFilter, jsonOptsTo(enc))
+	case v.SessionEventSequenceFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventSequenceFilter, jsonOptsTo(enc))
+	case v.SessionEventTimestampFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventTimestampFilter, jsonOptsTo(enc))
+	case v.SessionEventNestedFilterAnd != nil:
+		return json.MarshalEncode(enc, v.SessionEventNestedFilterAnd, jsonOptsTo(enc))
+	case v.SessionEventNestedFilterOr != nil:
+		return json.MarshalEncode(enc, v.SessionEventNestedFilterOr, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// SessionEventNestedFilterAnd defines a model
+type SessionEventNestedFilterAnd struct {
+	And SessionEventInnerNestedFilters `json:"and"`
+}
+
+// SessionEventNestedFilterOr defines a model
+type SessionEventNestedFilterOr struct {
+	Or SessionEventInnerNestedFilters `json:"or"`
+}
+
+// SessionEventNestedFilters defines a model
+type SessionEventNestedFilters []SessionEventNestedFilter
+
+// SessionEventSequenceFilter defines a model
+type SessionEventSequenceFilter struct {
+	Property SessionEventSequenceFilterProperty `json:"property"`
+	Number   SessionEventSequenceFilterNumber   `json:"number"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether SessionEventSequenceFilter declares it.
+func (v *SessionEventSequenceFilter) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "number":
+		return true, json.UnmarshalDecode(dec, &v.Number, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// SessionEventSequenceFilterNumber defines a model
+type SessionEventSequenceFilterNumber struct {
+	GreaterThan          *float64 `json:"greater_than,omitzero"`
+	GreaterThanOrEqualTo *float64 `json:"greater_than_or_equal_to,omitzero"`
+	LessThan             *float64 `json:"less_than,omitzero"`
+	LessThanOrEqualTo    *float64 `json:"less_than_or_equal_to,omitzero"`
+}
+
+// SessionEventSequenceFilterProperty defines a model
+type SessionEventSequenceFilterProperty string
+
+const (
+	SessionEventSequenceFilterPropertySequence SessionEventSequenceFilterProperty = "sequence"
+)
+
+// Valid indicates whether the value is a known member of the SessionEventSequenceFilterProperty enum.
+func (e SessionEventSequenceFilterProperty) Valid() bool {
+	switch e {
+	case SessionEventSequenceFilterPropertySequence:
+		return true
+	default:
+		return false
+	}
+}
+
 // One of: `requires_action`, `completed`, `failed`, `canceled`, `terminated`
 type SessionEventStatus string
 
@@ -27095,24 +26662,83 @@ func (e SessionEventStatus) Valid() bool {
 	}
 }
 
-// SessionIDFilter defines a model
-type SessionIDFilter struct {
-	// Filter sessions by id.
-	Property SessionIDFilterProperty `json:"property"`
-	// An exact string comparison.
-	String StringEquals `json:"string"`
+// SessionEventTimestampFilter defines a model
+type SessionEventTimestampFilter struct {
+	Property  SessionEventTimestampFilterProperty  `json:"property"`
+	Timestamp SessionEventTimestampFilterTimestamp `json:"timestamp"`
 }
 
-// unmarshalJSONMember decodes the value of the member name into its field, reporting whether SessionIDFilter declares it.
-func (v *SessionIDFilter) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether SessionEventTimestampFilter declares it.
+func (v *SessionEventTimestampFilter) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
 	switch name {
 	case "property":
 		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
-	case "string":
-		return true, json.UnmarshalDecode(dec, &v.String, jsonOptsOf(dec))
+	case "timestamp":
+		return true, json.UnmarshalDecode(dec, &v.Timestamp, jsonOptsOf(dec))
 	}
 
 	return false, nil
+}
+
+// SessionEventTimestampFilterProperty defines a model
+type SessionEventTimestampFilterProperty string
+
+const (
+	SessionEventTimestampFilterPropertyCreatedAt SessionEventTimestampFilterProperty = "created_at"
+)
+
+// Valid indicates whether the value is a known member of the SessionEventTimestampFilterProperty enum.
+func (e SessionEventTimestampFilterProperty) Valid() bool {
+	switch e {
+	case SessionEventTimestampFilterPropertyCreatedAt:
+		return true
+	default:
+		return false
+	}
+}
+
+// SessionEventTimestampFilterTimestamp defines a model
+type SessionEventTimestampFilterTimestamp struct {
+	Equals     time.Time `json:"equals,omitzero"`
+	Before     time.Time `json:"before,omitzero"`
+	After      time.Time `json:"after,omitzero"`
+	OnOrBefore time.Time `json:"on_or_before,omitzero"`
+	OnOrAfter  time.Time `json:"on_or_after,omitzero"`
+}
+
+// SessionEventTypeFilter defines a model
+type SessionEventTypeFilter struct {
+	Property  SessionEventTypeFilterProperty `json:"property"`
+	EventType EventType                      `json:"event_type"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether SessionEventTypeFilter declares it.
+func (v *SessionEventTypeFilter) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "property":
+		return true, json.UnmarshalDecode(dec, &v.Property, jsonOptsOf(dec))
+	case "event_type":
+		return true, json.UnmarshalDecode(dec, &v.EventType, jsonOptsOf(dec))
+	}
+
+	return false, nil
+}
+
+// SessionEventTypeFilterProperty defines a model
+type SessionEventTypeFilterProperty string
+
+const (
+	SessionEventTypeFilterPropertyType SessionEventTypeFilterProperty = "type"
+)
+
+// Valid indicates whether the value is a known member of the SessionEventTypeFilterProperty enum.
+func (e SessionEventTypeFilterProperty) Valid() bool {
+	switch e {
+	case SessionEventTypeFilterPropertyType:
+		return true
+	default:
+		return false
+	}
 }
 
 // SessionIDFilterProperty defines a model
@@ -27130,6 +26756,12 @@ func (e SessionIDFilterProperty) Valid() bool {
 	default:
 		return false
 	}
+}
+
+// SessionIDFilterString defines a model
+type SessionIDFilterString struct {
+	// Return sessions with this exact value.
+	Equals string `json:"equals"`
 }
 
 // SessionList defines a model
@@ -27162,19 +26794,19 @@ type SessionListResult struct {
 	AgentID string `json:"agent_id"`
 	Title   string `json:"title"`
 	// One of: `queued`, `in_progress`, `requires_action`, `completed`, `failed`, `canceled`, `terminated`
-	Status          SessionStatus          `json:"status"`
-	CreatedBy       SessionCreatedBy       `json:"created_by"`
-	AgentVersion    SessionAgentVersion    `json:"agent_version"`
-	Models          SessionModels          `json:"models"`
-	CreatedAt       time.Time              `json:"created_at"`
-	UpdatedAt       time.Time              `json:"updated_at"`
-	RequiredActions SessionRequiredActions `json:"required_actions,omitzero"`
-	Err             SessionError           `json:"error,omitzero"`
-	TriggerType     string                 `json:"trigger_type,omitzero"`
-	TypeLabels      []string               `json:"type_labels,omitzero"`
-	ChatUserEmails  []string               `json:"chat_user_emails,omitzero"`
-	ToolTypes       []string               `json:"tool_types,omitzero"`
-	ToolCallCount   *int                   `json:"tool_call_count,omitzero"`
+	Status          SessionStatus    `json:"status"`
+	CreatedBy       SessionCreatedBy `json:"created_by"`
+	AgentVersion    AgentVersion     `json:"agent_version"`
+	Models          SessionModels    `json:"models"`
+	CreatedAt       time.Time        `json:"created_at"`
+	UpdatedAt       time.Time        `json:"updated_at"`
+	RequiredActions RequiredActions  `json:"required_actions,omitzero"`
+	Err             SessionError     `json:"error,omitzero"`
+	TriggerType     string           `json:"trigger_type,omitzero"`
+	TypeLabels      []string         `json:"type_labels,omitzero"`
+	ChatUserEmails  []string         `json:"chat_user_emails,omitzero"`
+	ToolTypes       []string         `json:"tool_types,omitzero"`
+	ToolCallCount   *int             `json:"tool_call_count,omitzero"`
 	// Premium AI credits this session consumed. Values of 0.01 or more have at most two decimal places, and values below 0.01 have at most two significant figures. Both round down.
 	CreditsUsed   *float64 `json:"credits_used,omitzero"`
 	RunsCompleted *int     `json:"runs_completed,omitzero"`
@@ -27337,7 +26969,7 @@ func (v *SessionModelsPinned) unmarshalJSONMember(dec *jsontext.Decoder, name st
 // SessionNestedFilter defines a model
 // SessionNestedFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
 type SessionNestedFilter struct {
-	SessionIDFilter        *SessionIDFilter
+	SessionEventIDFilter   *SessionEventIDFilter
 	SessionAgentIDFilter   *SessionAgentIDFilter
 	SessionStatusFilter    *SessionStatusFilter
 	SessionTimestampFilter *SessionTimestampFilter
@@ -27372,9 +27004,9 @@ func (v *SessionNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
 			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionIDFilter
+				var vv SessionEventIDFilter
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionIDFilter = &vv
+					v.SessionEventIDFilter = &vv
 					matched++
 				}
 			}
@@ -27461,8 +27093,8 @@ func (v *SessionNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 // where none is set.
 func (v *SessionNestedFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.SessionIDFilter != nil:
-		return json.MarshalEncode(enc, v.SessionIDFilter, jsonOptsTo(enc))
+	case v.SessionEventIDFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventIDFilter, jsonOptsTo(enc))
 	case v.SessionAgentIDFilter != nil:
 		return json.MarshalEncode(enc, v.SessionAgentIDFilter, jsonOptsTo(enc))
 	case v.SessionStatusFilter != nil:
@@ -27493,7 +27125,7 @@ type SessionNestedFilterOr struct {
 // SessionNestedFilterOrItem defines a model
 // SessionNestedFilterOrItem is an untagged oneOf union: exactly one field is set after unmarshaling.
 type SessionNestedFilterOrItem struct {
-	SessionIDFilter        *SessionIDFilter
+	SessionEventIDFilter   *SessionEventIDFilter
 	SessionAgentIDFilter   *SessionAgentIDFilter
 	SessionStatusFilter    *SessionStatusFilter
 	SessionTimestampFilter *SessionTimestampFilter
@@ -27526,9 +27158,9 @@ func (v *SessionNestedFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) err
 			// decoding checks neither the members the alternative requires nor those it pins to one value
 			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
 			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionIDFilter
+				var vv SessionEventIDFilter
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionIDFilter = &vv
+					v.SessionEventIDFilter = &vv
 					matched++
 				}
 			}
@@ -27589,8 +27221,8 @@ func (v *SessionNestedFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) err
 // where none is set.
 func (v *SessionNestedFilterOrItem) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
-	case v.SessionIDFilter != nil:
-		return json.MarshalEncode(enc, v.SessionIDFilter, jsonOptsTo(enc))
+	case v.SessionEventIDFilter != nil:
+		return json.MarshalEncode(enc, v.SessionEventIDFilter, jsonOptsTo(enc))
 	case v.SessionAgentIDFilter != nil:
 		return json.MarshalEncode(enc, v.SessionAgentIDFilter, jsonOptsTo(enc))
 	case v.SessionStatusFilter != nil:
@@ -27608,13 +27240,48 @@ type SessionNestedFilterOrItems []SessionNestedFilterOrItem
 // Return sessions that match every child filter.
 type SessionNestedFilters []SessionNestedFilter
 
-// SessionRequiredActions defines a model
-type SessionRequiredActions []RequiredAction
+// SessionObject defines a model
+type SessionObject struct {
+	// Always `session`
+	Object  string `json:"object"`
+	ID      string `json:"id"`
+	AgentID string `json:"agent_id"`
+	Title   string `json:"title"`
+	// One of: `queued`, `in_progress`, `requires_action`, `completed`, `failed`, `canceled`, `terminated`
+	Status          SessionStatus                  `json:"status"`
+	CreatedAt       time.Time                      `json:"created_at"`
+	UpdatedAt       time.Time                      `json:"updated_at"`
+	RequiredActions SessionRequiredActionResponses `json:"required_actions,omitzero"`
+	Err             SessionError                   `json:"error,omitzero"`
+}
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
-func (v SessionRequiredActions) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x RequiredAction) bool { return x.unknownEnum() })
+func (v *SessionObject) unknownEnum() bool {
+	return v.Status != "" && !v.Status.Valid() ||
+		v.RequiredActions.unknownEnum()
+}
+
+// SessionRequiredAction defines a model
+type SessionRequiredAction struct {
+	ActionID string                `json:"action_id"`
+	Title    string                `json:"title"`
+	Options  RequiredActionOptions `json:"options"`
+}
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v *SessionRequiredAction) unknownEnum() bool {
+	return v.Options.unknownEnum()
+}
+
+// SessionRequiredActionResponses defines a model
+type SessionRequiredActionResponses []SessionRequiredAction
+
+// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
+// records.
+func (v SessionRequiredActionResponses) unknownEnum() bool {
+	return slices.ContainsFunc(v, func(x SessionRequiredAction) bool { return x.unknownEnum() })
 }
 
 // SessionStatus defines a model
@@ -28761,12 +28428,6 @@ type StatusValueFilterGroupEquals struct {
 
 // String defines a model
 type String string
-
-// StringEquals defines a model
-type StringEquals struct {
-	// Return sessions with this exact value.
-	Equals string `json:"equals"`
-}
 
 // StringOrStringArray defines a model
 // StringOrStringArray is an untagged anyOf union: at least one field is set after unmarshaling.
@@ -30259,7 +29920,7 @@ func (v *TimestampSort) unknownEnum() bool {
 		v.Direction != "" && !v.Direction.Valid()
 }
 
-// The timestamp to sort by.
+// TimestampSortTimestamp defines a model
 type TimestampSortTimestamp string
 
 const (
@@ -30481,10 +30142,10 @@ func (v *TranscriptionBlock) unknownEnum() bool {
 
 // TranscriptionCalendarEvent defines a model
 type TranscriptionCalendarEvent struct {
-	StartTime time.Time   `json:"start_time"`
-	EndTime   time.Time   `json:"end_time"`
-	EventID   string      `json:"event_id,omitzero"`
-	Attendees IDResponses `json:"attendees,omitzero"`
+	StartTime time.Time       `json:"start_time"`
+	EndTime   time.Time       `json:"end_time"`
+	EventID   string          `json:"event_id,omitzero"`
+	Attendees UnknownBlockIds `json:"attendees,omitzero"`
 }
 
 // TranscriptionChildren defines a model
@@ -30590,6 +30251,9 @@ type UniqueIDPropertyValue struct {
 	Prefix string  `json:"prefix"`
 	Number float64 `json:"number"`
 }
+
+// UnknownBlockIds defines a model
+type UnknownBlockIds []ID
 
 // UnsupportedBlockUnsupported defines a model
 type UnsupportedBlockUnsupported struct {
@@ -31695,15 +31359,6 @@ type UpdateAgent struct {
 	Model UpdateAgentModel `json:"model,omitzero"`
 }
 
-// Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.
-type UpdateAgentConnections []AgentConnection
-
-// unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
-// records.
-func (v UpdateAgentConnections) unknownEnum() bool {
-	return slices.ContainsFunc(v, func(x AgentConnection) bool { return x.unknownEnum() })
-}
-
 // UpdateAgentCreditLimit defines a model
 type UpdateAgentCreditLimit struct {
 	// The per-agent credit limit as a non-negative integer, or null to clear the limit.
@@ -31722,7 +31377,7 @@ type UpdateAgentCreditLimitOk struct {
 // The model selection. Use auto to let Notion choose, or pinned with an available public model ID.
 // UpdateAgentModel is an untagged oneOf union: exactly one field is set after unmarshaling.
 type UpdateAgentModel struct {
-	AgentModelAuto         *AgentModelAuto
+	UpdateAgentModelAuto   *UpdateAgentModelAuto
 	UpdateAgentModelPinned *UpdateAgentModelPinned
 }
 
@@ -31743,12 +31398,12 @@ func (v *UpdateAgentModel) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	switch tag {
 	case "auto":
-		var vv AgentModelAuto
+		var vv UpdateAgentModelAuto
 		if err := union.MembersFrom(dec, "mode", first, vv.unmarshalJSONMember); err != nil {
 			return err
 		}
 
-		v.AgentModelAuto = &vv
+		v.UpdateAgentModelAuto = &vv
 	case "pinned":
 		var vv UpdateAgentModelPinned
 		if err := union.MembersFrom(dec, "mode", first, vv.unmarshalJSONMember); err != nil {
@@ -31772,8 +31427,8 @@ func (v *UpdateAgentModel) MarshalJSONTo(enc *jsontext.Encoder) error {
 	)
 
 	switch {
-	case v.AgentModelAuto != nil:
-		variant, tag = v.AgentModelAuto, "auto"
+	case v.UpdateAgentModelAuto != nil:
+		variant, tag = v.UpdateAgentModelAuto, "auto"
 	case v.UpdateAgentModelPinned != nil:
 		variant, tag = v.UpdateAgentModelPinned, "pinned"
 	default:
@@ -31790,6 +31445,22 @@ func (v *UpdateAgentModel) MarshalJSONTo(enc *jsontext.Encoder) error {
 	}
 
 	return enc.WriteValue(out)
+}
+
+// UpdateAgentModelAuto defines a model
+type UpdateAgentModelAuto struct {
+	// Let Notion select the model for each run.
+	Mode string `json:"mode"`
+}
+
+// unmarshalJSONMember decodes the value of the member name into its field, reporting whether UpdateAgentModelAuto declares it.
+func (v *UpdateAgentModelAuto) unmarshalJSONMember(dec *jsontext.Decoder, name string) (bool, error) {
+	switch name {
+	case "mode":
+		return true, json.UnmarshalDecode(dec, &v.Mode, jsonOptsOf(dec))
+	}
+
+	return false, nil
 }
 
 // UpdateAgentModelPinned defines a model
@@ -31834,7 +31505,7 @@ func (e UpdateAgentStatus) Valid() bool {
 type UpdateAgentStatusOk struct {
 	AgentID ID `json:"agent_id"`
 	// "active" when the agent can run; "disabled" when it is paused (see pause_reason); "deleted" when it has been removed.
-	Status AgentStatus `json:"status"`
+	Status AgentInsightsStatus `json:"status"`
 	// Why the agent is paused when status is "disabled" (e.g. "disabled_from_api", "credit_limit"); null when active or deleted.
 	PauseReason PauseReason `json:"pause_reason"`
 	// ISO 8601 timestamp of when the agent was last edited.
@@ -32003,7 +31674,7 @@ type UpdateMediaContentWithURLAndCaption struct {
 // UpdateMeetingNotePage defines a model
 type UpdateMeetingNotePage struct {
 	// Calendar event to link the meeting note to. Replaces any event it is already linked to.
-	CalendarEvent CreateMeetingNotePageCalendarEvent `json:"calendar_event"`
+	CalendarEvent CalendarEvent `json:"calendar_event"`
 	// Link even when other meeting notes are linked to the same event. Defaults to false, which returns a 409 listing them instead.
 	AllowOtherMeetingNotes *bool `json:"allow_other_meeting_notes,omitzero"`
 }
@@ -32013,9 +31684,9 @@ type UpdateMeetingNotePageOk struct {
 	// Always "meeting_note_page_result".
 	Object string `json:"object"`
 	// The full-page meeting note, as a meeting_notes block.
-	MeetingNote CreateMeetingNoteMeetingNotes `json:"meeting_note"`
+	MeetingNote MeetingNoteResult `json:"meeting_note"`
 	// IDs of other meeting notes you can read that are linked to the same event. For a meeting note inside a page, this is the page's ID. Only the first 50 meeting notes found are checked.
-	OtherMeetingNoteIDs OtherMeetingNoteIds `json:"other_meeting_note_ids"`
+	OtherMeetingNoteIDs IDResponses `json:"other_meeting_note_ids"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -33472,6 +33143,189 @@ func (v *ViewList) unknownEnum() bool {
 	return v.RequestStatus.unknownEnum()
 }
 
+// A filter that can be a property filter, timestamp filter, or nested compound filter.
+// ViewNestedFilter is an untagged oneOf union: exactly one field is set after unmarshaling.
+type ViewNestedFilter struct {
+	ViewPropertyFilter     *ViewPropertyFilter
+	ViewTimestampFilter    *ViewTimestampFilter
+	ViewNestedFilterOneOf2 *ViewNestedFilterOneOf2
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *ViewNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = ViewNestedFilter{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	// a member outside its enum rules an alternative out; leniently, only while another fits
+	for _, enums := range union.EnumPasses(strict) {
+
+		// leniently, more than one may match, and the first does
+		if strict || matched == 0 {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv ViewPropertyFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.ViewPropertyFilter = &vv
+					matched++
+				}
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if strict || matched == 0 {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"timestamp"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"timestamp": {"\"created_time\"", "\"last_edited_time\""}})) {
+				var vv ViewTimestampFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.ViewTimestampFilter = &vv
+					matched++
+				}
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if strict || matched == 0 {
+			var vv ViewNestedFilterOneOf2
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.ViewNestedFilterOneOf2 = &vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
+		}
+	}
+
+	if matched != 1 {
+		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *ViewNestedFilter) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.ViewPropertyFilter != nil:
+		return json.MarshalEncode(enc, v.ViewPropertyFilter, jsonOptsTo(enc))
+	case v.ViewTimestampFilter != nil:
+		return json.MarshalEncode(enc, v.ViewTimestampFilter, jsonOptsTo(enc))
+	case v.ViewNestedFilterOneOf2 != nil:
+		return json.MarshalEncode(enc, v.ViewNestedFilterOneOf2, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// A compound filter at the deepest nesting level. Can only contain property or timestamp filters (no further nesting).
+type ViewNestedFilterOneOf2 struct {
+	// Filters combined with OR logic.
+	Or ViewNestedFilterOneOfOrItems `json:"or,omitzero"`
+	// Filters combined with AND logic.
+	And ViewNestedFilterOneOfOrItems `json:"and,omitzero"`
+}
+
+// A property filter or timestamp filter.
+// ViewNestedFilterOneOfOrItem is an untagged oneOf union: exactly one field is set after unmarshaling.
+type ViewNestedFilterOneOfOrItem struct {
+	ViewPropertyFilter  *ViewPropertyFilter
+	ViewTimestampFilter *ViewTimestampFilter
+}
+
+// UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
+func (v *ViewNestedFilterOneOfOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
+	*v = ViewNestedFilterOneOfOrItem{}
+
+	if dec.PeekKind() == 'n' {
+		_, err := dec.ReadToken()
+		return err
+	}
+
+	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+
+	raw, err := dec.ReadValue()
+	if err != nil {
+		return err
+	}
+
+	var matched int
+
+	// a member outside its enum rules an alternative out; leniently, only while another fits
+	for _, enums := range union.EnumPasses(strict) {
+
+		// leniently, more than one may match, and the first does
+		if strict || matched == 0 {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv ViewPropertyFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.ViewPropertyFilter = &vv
+					matched++
+				}
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if strict || matched == 0 {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"timestamp"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"timestamp": {"\"created_time\"", "\"last_edited_time\""}})) {
+				var vv ViewTimestampFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.ViewTimestampFilter = &vv
+					matched++
+				}
+			}
+		}
+
+		if matched > 0 {
+			break
+		}
+	}
+
+	if matched != 1 {
+		return &json.SemanticError{Err: fmt.Errorf("matches %d of its alternatives, want exactly one", matched)}
+	}
+
+	return nil
+}
+
+// MarshalJSONTo implements [json.MarshalerTo]. It emits the first non-nil variant, or null
+// where none is set.
+func (v *ViewNestedFilterOneOfOrItem) MarshalJSONTo(enc *jsontext.Encoder) error {
+	switch {
+	case v.ViewPropertyFilter != nil:
+		return json.MarshalEncode(enc, v.ViewPropertyFilter, jsonOptsTo(enc))
+	case v.ViewTimestampFilter != nil:
+		return json.MarshalEncode(enc, v.ViewTimestampFilter, jsonOptsTo(enc))
+	}
+
+	return enc.WriteToken(jsontext.Null)
+}
+
+// Filters combined with OR logic.
+type ViewNestedFilterOneOfOrItems []ViewNestedFilterOneOfOrItem
+
 // Position of the new view in the database's view tab bar.
 // ViewPosition is an untagged oneOf union: exactly one field is set after unmarshaling.
 type ViewPosition struct {
@@ -33670,6 +33524,12 @@ func (v ViewPropertyConfigResponses) unknownEnum() bool {
 // Property visibility and display configuration on cards. Pass null to clear.
 type ViewPropertyConfigs []ViewPropertyConfig
 
+// A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.).
+type ViewPropertyFilter struct {
+	// The name or ID of the property to filter on.
+	Property string `json:"property"`
+}
+
 // ViewQuery defines a model
 type ViewQuery struct {
 	// The object type.
@@ -33714,6 +33574,12 @@ func (e ViewRange) Valid() bool {
 	default:
 		return false
 	}
+}
+
+// A filter condition on a timestamp (created_time or last_edited_time). The timestamp field specifies which timestamp, and a matching field contains the date filter condition.
+type ViewTimestampFilter struct {
+	// The timestamp to filter on.
+	Timestamp TimestampSortTimestamp `json:"timestamp"`
 }
 
 // ViewType defines a model
