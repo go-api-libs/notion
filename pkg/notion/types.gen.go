@@ -9,6 +9,7 @@ import (
 	"encoding/json/v2"
 	"errors"
 	"fmt"
+	"io"
 	"net/url"
 	"slices"
 	"time"
@@ -32192,7 +32193,7 @@ func (e UpdatedPropertyAction) Valid() bool {
 // UploadFile defines a model
 type UploadFile struct {
 	// The raw binary file contents to upload.
-	File struct{} `json:"file"`
+	File io.Reader `json:"-"`
 	// When uploading files greater than 20MB in parts, this is the current part number. Must be an integer between 1 and 1,000.
 	PartNumber string `json:"part_number,omitzero"`
 }
@@ -32200,7 +32201,7 @@ type UploadFile struct {
 // UploadSkill defines a model
 type UploadSkill struct {
 	// The skill directory as a gzip-compressed tar archive (maximum 20 MiB).
-	File struct{} `json:"file"`
+	File io.Reader `json:"-"`
 }
 
 // UploadSkillOk defines a model

@@ -25588,7 +25588,8 @@
         "properties": {
           "file": {
             "description": "The raw binary file contents to upload.",
-            "type": "object"
+            "type": "string",
+            "format": "binary"
           },
           "part_number": {
             "description": "When uploading files greater than 20MB in parts, this is the current part number. Must be an integer between 1 and 1,000.",
@@ -25604,7 +25605,8 @@
         "properties": {
           "file": {
             "description": "The skill directory as a gzip-compressed tar archive (maximum 20 MiB).",
-            "type": "object"
+            "type": "string",
+            "format": "binary"
           }
         },
         "required": [
