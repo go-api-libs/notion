@@ -6245,7 +6245,7 @@ func (c *Client) GetSkillDirectory(ctx context.Context, id ID) (*SkillDirectory,
 // Update a session
 //
 //	POST /sessions
-func (c *Client) UpdateSession(ctx context.Context, body UpdateSession) (*CancelSessionOk, error) {
+func (c *Client) UpdateSession(ctx context.Context, body UpdateSession) (*SessionObject, error) {
 	if c.bearer == "" {
 		return nil, errors.New("bearer token NOTION_API_TOKEN not provided")
 	}
@@ -6283,7 +6283,7 @@ func (c *Client) UpdateSession(ctx context.Context, body UpdateSession) (*Cancel
 		// OK
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
-			var out CancelSessionOk
+			var out SessionObject
 			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
@@ -6662,7 +6662,7 @@ func (c *Client) QuerySessionEventsAll(ctx context.Context, sessionID ID, body Q
 // Cancel a session
 //
 //	POST /sessions/{session_id}/cancel
-func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSession) (*CancelSessionOk, error) {
+func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSession) (*SessionObject, error) {
 	if c.bearer == "" {
 		return nil, errors.New("bearer token NOTION_API_TOKEN not provided")
 	}
@@ -6700,7 +6700,7 @@ func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSes
 		// OK
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
-			var out CancelSessionOk
+			var out SessionObject
 			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err

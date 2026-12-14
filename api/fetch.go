@@ -209,6 +209,7 @@ var exactNames = map[string]string{
 	// what a property value, a filter or an owner holds, named after it, where saying the word once would name what
 	// holds it
 	"AgentListResultOneOf0AgentType":                                     "CustomAgentType",
+	"AgentPropertyFilterStatusStatus":                                    "AgentStatusIn",
 	"BotInfoResponseOwnerUserUser":                                       "BotOwnerUser",
 	"CreateACommentDisplayNameCustomCustom":                              "CustomDisplayName",
 	"CreateATokenOkAnyOf0OwnerUserUser":                                  "TokenOwnerUser",
@@ -221,13 +222,6 @@ var exactNames = map[string]string{
 	"PagePropertiesValueVerificationVerification":                        "VerificationValue",
 	"PropertyFilterVerificationVerification":                             "VerificationFilter",
 	"propertyItemPropertyItemListResponse":                               "PropertyItemList",
-	"QueryAgentsFilterIDID":                                              "StringEquals",
-	"QueryAgentsFilterOrItemOrItem":                                      "AgentCondition",
-	"QueryAgentsFilterStatusStatus":                                      "AgentStatusIn",
-	"QuerySessionEventsFilterOrItemOrItem":                               "SessionEventFilterItem",
-	"QuerySessionEventsFilterOrItemOrItemAnd":                            "SessionEventFilterAnd",
-	"QuerySessionEventsFilterOrItemOrItemOr":                             "SessionEventFilterOr",
-	"QuerySessionEventsFilterOrItemOrItemOrItem":                         "SessionEventCondition",
 	"RelationPropertyConfigurationRelationAllOfDualPropertyDualProperty": "DualPropertyRequest",
 	"SessionEventListResultsItemSessionStatusStatus":                     "SessionEventStatus",
 

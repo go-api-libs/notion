@@ -5447,171 +5447,6 @@
           }
         ]
       },
-      "Agent": {
-        "type": "object",
-        "properties": {
-          "object": {
-            "description": "Always `agent`",
-            "type": "string",
-            "const": "agent"
-          },
-          "id": {
-            "$ref": "#/components/schemas/AgentID"
-          },
-          "agent_type": {
-            "$ref": "#/components/schemas/AgentType"
-          },
-          "name": {
-            "type": "string"
-          },
-          "description": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "instructions_page_id": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/ID"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "icon": {
-            "$ref": "#/components/schemas/AgentIcon"
-          },
-          "model": {
-            "description": "The model the agent runs on: auto (Notion selects) or a pinned model.",
-            "$ref": "#/components/schemas/AgentModel"
-          },
-          "connections": {
-            "$ref": "#/components/schemas/AgentConnections"
-          },
-          "status": {
-            "description": "\"active\" when the agent can run; \"disabled\" when it is paused (see pause_reason); \"deleted\" when it has been removed.",
-            "$ref": "#/components/schemas/AgentStatus"
-          },
-          "pause_reason": {
-            "description": "Why the agent is paused when status is \"disabled\" (e.g. \"credit_limit\", \"disabled_from_workspace_settings\"); null when active.",
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/PauseReason"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "created_by": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/AgentCreatedByUser"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "version": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/AgentVersion"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "agent_version": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/AgentVersion"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "has_unpublished_changes": {
-            "$ref": "#/components/schemas/AgentHasUnpublishedChanges"
-          },
-          "last_run_time": {
-            "$ref": "#/components/schemas/AgentLastRunAt"
-          },
-          "last_run_at": {
-            "$ref": "#/components/schemas/AgentLastRunAt"
-          },
-          "credit_limit": {
-            "$ref": "#/components/schemas/AgentCreditLimit"
-          },
-          "triggers": {
-            "description": "The agent's configured triggers, each with a machine type, an enabled flag, and (for recurrence triggers) a structured schedule.",
-            "$ref": "#/components/schemas/AgentTriggers"
-          },
-          "is_favorited": {
-            "description": "Whether this agent is in the caller's personal favorites, or null when the caller has no personal favorites scope.",
-            "oneOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "created_time": {
-            "description": "Date and time when this agent was created.",
-            "type": "string",
-            "format": "date-time"
-          },
-          "last_edited_time": {
-            "description": "Date and time when this agent was last edited.",
-            "type": "string",
-            "format": "date-time"
-          },
-          "instructions": {
-            "description": "The agent's inline instructions when verbose=true, or null when its instructions are stored on a page.",
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "object",
-          "id",
-          "agent_type",
-          "name",
-          "description",
-          "instructions_page_id",
-          "icon",
-          "model",
-          "connections",
-          "status",
-          "pause_reason",
-          "created_by",
-          "version",
-          "agent_version",
-          "has_unpublished_changes",
-          "last_run_time",
-          "last_run_at",
-          "credit_limit",
-          "triggers",
-          "is_favorited"
-        ],
-        "additionalProperties": false
-      },
       "AgentBatch": {
         "type": "object",
         "properties": {
@@ -5779,39 +5614,71 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnection": {
+      "AgentConnectionMcpServerAccount": {
+        "description": "The MCP server host, null when none is linked, or \"hidden\" when the caller lacks edit access to the agent.",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotion"
+            "$ref": "#/components/schemas/AgentConnectionMcpServerAccountMcpServer"
           },
           {
-            "$ref": "#/components/schemas/AgentConnectionsItemSlack"
+            "description": "Always `hidden`",
+            "type": "string",
+            "const": "hidden"
           },
           {
-            "$ref": "#/components/schemas/AgentConnectionsItemDiscord"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemMcpServer"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemCustomMcpServer"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionOneOf"
+            "type": "null"
           }
         ]
       },
-      "AgentConnectionOneOf": {
+      "AgentConnectionMcpServerAccountMcpServer": {
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/AgentConnectionOneOfType"
+            "description": "Always `mcp_server`",
+            "type": "string",
+            "const": "mcp_server"
           },
+          "server_host": {
+            "description": "The MCP server host (never the full URL, which can carry credentials or private path components).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "server_host"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionMcpServerEnabledTools": {
+        "description": "The tools the agent may call, null when all tools are enabled (including any the server adds later), or \"hidden\" when the caller lacks edit access to the agent.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentConnectionMcpServerEnabledToolsOneOf"
+          },
+          {
+            "description": "Always `hidden`",
+            "type": "string",
+            "const": "hidden"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "AgentConnectionMcpServerEnabledToolsOneOf": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentConnectionMcpServerEnabledToolsOneOfItem"
+        }
+      },
+      "AgentConnectionMcpServerEnabledToolsOneOfItem": {
+        "type": "object",
+        "properties": {
           "name": {
             "type": "string"
           },
-          "account": {
-            "description": "The provider-side account identifier, null when none is linked, or \"hidden\" when the caller lacks edit access to the agent.",
+          "title": {
             "oneOf": [
               {
                 "type": "string"
@@ -5820,9 +5687,60 @@
                 "type": "null"
               }
             ]
+          }
+        },
+        "required": [
+          "name",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionCustomMcpServer": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `custom_mcp_server`",
+            "type": "string",
+            "const": "custom_mcp_server"
+          },
+          "name": {
+            "type": "string"
+          },
+          "account": {
+            "$ref": "#/components/schemas/AgentConnectionMcpServerAccount"
+          },
+          "enabled_tools": {
+            "$ref": "#/components/schemas/AgentConnectionMcpServerEnabledTools"
+          },
+          "run_tools_automatically": {
+            "$ref": "#/components/schemas/RunToolsAutomatically"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "account",
+          "enabled_tools",
+          "run_tools_automatically"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionDiscord": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `discord`",
+            "type": "string",
+            "const": "discord"
+          },
+          "name": {
+            "type": "string"
+          },
+          "account": {
+            "$ref": "#/components/schemas/AgentConnectionDiscordAccount"
           },
           "permissions": {
-            "$ref": "#/components/schemas/AgentConnectionOneOfPermissions"
+            "$ref": "#/components/schemas/AgentConnectionDiscordPermissions"
           }
         },
         "required": [
@@ -5833,11 +5751,355 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionOneOfPermission": {
+      "AgentConnectionDiscordAccount": {
+        "description": "The linked Discord server, null when none is linked, or \"hidden\" when the caller lacks edit access to the agent.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentConnectionDiscordAccountDiscordServer"
+          },
+          {
+            "description": "Always `hidden`",
+            "type": "string",
+            "const": "hidden"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "AgentConnectionDiscordAccountDiscordServer": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `discord_server`",
+            "type": "string",
+            "const": "discord_server"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionDiscordPermission": {
         "type": "object",
         "properties": {
           "target": {
-            "$ref": "#/components/schemas/AgentConnectionOneOfPermissionTarget"
+            "$ref": "#/components/schemas/AgentConnectionDiscordPermissionTarget"
+          },
+          "scopes": {
+            "description": "Discord verbs granted on this target (\"read\" | \"write\" | \"reply_in_thread\" | \"react\").",
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "target",
+          "scopes"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionDiscordPermissionTarget": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentConnectionDiscordPermissionsItemTargetDiscordChannel"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels"
+          }
+        ]
+      },
+      "AgentConnectionDiscordPermissions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentConnectionDiscordPermission"
+        }
+      },
+      "AgentConnectionDiscordPermissionsItemTargetDiscordAllChannels": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `discord_all_channels`",
+            "type": "string",
+            "const": "discord_all_channels"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionDiscordPermissionsItemTargetDiscordChannel": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `discord_channel`",
+            "type": "string",
+            "const": "discord_channel"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionMcpServer": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `mcp_server`",
+            "type": "string",
+            "const": "mcp_server"
+          },
+          "name": {
+            "type": "string"
+          },
+          "account": {
+            "$ref": "#/components/schemas/AgentConnectionMcpServerAccount"
+          },
+          "enabled_tools": {
+            "$ref": "#/components/schemas/AgentConnectionMcpServerEnabledTools"
+          },
+          "run_tools_automatically": {
+            "$ref": "#/components/schemas/RunToolsAutomatically"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "account",
+          "enabled_tools",
+          "run_tools_automatically"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionNotion": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `notion`",
+            "type": "string",
+            "const": "notion"
+          },
+          "name": {
+            "type": "string"
+          },
+          "account": {
+            "type": "null"
+          },
+          "permissions": {
+            "$ref": "#/components/schemas/AgentConnectionNotionPermissions"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "account",
+          "permissions"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionNotionPermission": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/AgentConnectionNotionPermissionTarget"
+          },
+          "scopes": {
+            "description": "Content roles (\"reader\" | \"comment_only\" | \"read_and_write\" | \"editor\") for scoped targets, or search verbs (\"allow\" | \"disallow\") for the search targets.",
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "target",
+          "scopes"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionNotionPermissionTarget": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentConnectionNotionPermissionsItemTargetPage"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionNotionPermissionsItemTargetDatabaseProperty"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionNotionPermissionsItemTargetAgent"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionNotionPermissionsItemTargetWorkspace"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionNotionPermissionsItemTargetWebSearch"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch"
+          }
+        ]
+      },
+      "AgentConnectionNotionPermissions": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentConnectionNotionPermission"
+        }
+      },
+      "AgentConnectionNotionPermissionsItemTargetAgent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `agent`",
+            "type": "string",
+            "const": "agent"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionNotionPermissionsItemTargetDatabaseProperty": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `database_property`",
+            "type": "string",
+            "const": "database_property"
+          },
+          "data_source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "property_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "data_source_id",
+          "property_id"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionNotionPermissionsItemTargetNotionHelpDocsSearch": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `notion_help_docs_search`",
+            "type": "string",
+            "const": "notion_help_docs_search"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionNotionPermissionsItemTargetOwnerPrivatePages": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `owner_private_pages`",
+            "type": "string",
+            "const": "owner_private_pages"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionNotionPermissionsItemTargetPage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `page`",
+            "type": "string",
+            "const": "page"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionNotionPermissionsItemTargetWebSearch": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `web_search`",
+            "type": "string",
+            "const": "web_search"
+          },
+          "allowed_domains": {
+            "description": "Domains web search is restricted to, or null when unrestricted.",
+            "oneOf": [
+              {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "allowed_domains"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionNotionPermissionsItemTargetWorkspace": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Always `workspace`",
+            "type": "string",
+            "const": "workspace"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "AgentConnectionOneOf5Permission": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/AgentConnectionOneOf5PermissionTarget"
           },
           "scopes": {
             "description": "The scopes granted on this target.",
@@ -5854,7 +6116,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionOneOfPermissionTarget": {
+      "AgentConnectionOneOf5PermissionTarget": {
         "type": "object",
         "properties": {
           "type": {
@@ -5870,14 +6132,14 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionOneOfPermissions": {
+      "AgentConnectionOneOf5Permissions": {
         "type": "array",
         "maxItems": 100,
         "items": {
-          "$ref": "#/components/schemas/AgentConnectionOneOfPermission"
+          "$ref": "#/components/schemas/AgentConnectionOneOf5Permission"
         }
       },
-      "AgentConnectionOneOfType": {
+      "AgentConnectionOneOf5Type": {
         "description": "The connector's machine name (e.g. \"github\", \"google_drive\").",
         "type": "string",
         "enum": [
@@ -5921,497 +6183,7 @@
           "workers"
         ]
       },
-      "AgentConnections": {
-        "description": "Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnection"
-        },
-        "x-flattened-from": "#/components/schemas/Agent/properties/connections"
-      },
-      "AgentConnectionsItemCustomMcpServer": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `custom_mcp_server`",
-            "type": "string",
-            "const": "custom_mcp_server"
-          },
-          "name": {
-            "type": "string"
-          },
-          "account": {
-            "$ref": "#/components/schemas/AgentConnectionsItemMcpServerAccount"
-          },
-          "enabled_tools": {
-            "$ref": "#/components/schemas/AgentConnectionsItemMcpServerEnabledTools"
-          },
-          "run_tools_automatically": {
-            "$ref": "#/components/schemas/RunToolsAutomatically"
-          }
-        },
-        "required": [
-          "type",
-          "name",
-          "account",
-          "enabled_tools",
-          "run_tools_automatically"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemDiscord": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `discord`",
-            "type": "string",
-            "const": "discord"
-          },
-          "name": {
-            "type": "string"
-          },
-          "account": {
-            "$ref": "#/components/schemas/AgentConnectionsItemDiscordAccount"
-          },
-          "permissions": {
-            "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermissions"
-          }
-        },
-        "required": [
-          "type",
-          "name",
-          "account",
-          "permissions"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemDiscordAccount": {
-        "description": "The linked Discord server, null when none is linked, or \"hidden\" when the caller lacks edit access to the agent.",
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemDiscordAccountDiscordServer"
-          },
-          {
-            "description": "Always `hidden`",
-            "type": "string",
-            "const": "hidden"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "AgentConnectionsItemDiscordAccountDiscordServer": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `discord_server`",
-            "type": "string",
-            "const": "discord_server"
-          },
-          "id": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemDiscordPermission": {
-        "type": "object",
-        "properties": {
-          "target": {
-            "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermissionTarget"
-          },
-          "scopes": {
-            "description": "Discord verbs granted on this target (\"read\" | \"write\" | \"reply_in_thread\" | \"react\").",
-            "type": "array",
-            "maxItems": 100,
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "target",
-          "scopes"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemDiscordPermissionTarget": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels"
-          }
-        ]
-      },
-      "AgentConnectionsItemDiscordPermissions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItemDiscordPermission"
-        }
-      },
-      "AgentConnectionsItemDiscordPermissionsItemTargetDiscordAllChannels": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `discord_all_channels`",
-            "type": "string",
-            "const": "discord_all_channels"
-          }
-        },
-        "required": [
-          "type"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemDiscordPermissionsItemTargetDiscordChannel": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `discord_channel`",
-            "type": "string",
-            "const": "discord_channel"
-          },
-          "id": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemMcpServer": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `mcp_server`",
-            "type": "string",
-            "const": "mcp_server"
-          },
-          "name": {
-            "type": "string"
-          },
-          "account": {
-            "$ref": "#/components/schemas/AgentConnectionsItemMcpServerAccount"
-          },
-          "enabled_tools": {
-            "$ref": "#/components/schemas/AgentConnectionsItemMcpServerEnabledTools"
-          },
-          "run_tools_automatically": {
-            "$ref": "#/components/schemas/RunToolsAutomatically"
-          }
-        },
-        "required": [
-          "type",
-          "name",
-          "account",
-          "enabled_tools",
-          "run_tools_automatically"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemMcpServerAccount": {
-        "description": "The MCP server host, null when none is linked, or \"hidden\" when the caller lacks edit access to the agent.",
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemMcpServerAccountMcpServer"
-          },
-          {
-            "description": "Always `hidden`",
-            "type": "string",
-            "const": "hidden"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "AgentConnectionsItemMcpServerAccountMcpServer": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `mcp_server`",
-            "type": "string",
-            "const": "mcp_server"
-          },
-          "server_host": {
-            "description": "The MCP server host (never the full URL, which can carry credentials or private path components).",
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "server_host"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemMcpServerEnabledTools": {
-        "description": "The tools the agent may call, null when all tools are enabled (including any the server adds later), or \"hidden\" when the caller lacks edit access to the agent.",
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemMcpServerEnabledToolsOneOf"
-          },
-          {
-            "description": "Always `hidden`",
-            "type": "string",
-            "const": "hidden"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "AgentConnectionsItemMcpServerEnabledToolsOneOf": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItemMcpServerEnabledToolsOneOfItem"
-        }
-      },
-      "AgentConnectionsItemMcpServerEnabledToolsOneOfItem": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "title": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "name",
-          "title"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemNotion": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `notion`",
-            "type": "string",
-            "const": "notion"
-          },
-          "name": {
-            "type": "string"
-          },
-          "account": {
-            "type": "null"
-          },
-          "permissions": {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissions"
-          }
-        },
-        "required": [
-          "type",
-          "name",
-          "account",
-          "permissions"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemNotionPermission": {
-        "type": "object",
-        "properties": {
-          "target": {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionTarget"
-          },
-          "scopes": {
-            "description": "Content roles (\"reader\" | \"comment_only\" | \"read_and_write\" | \"editor\") for scoped targets, or search verbs (\"allow\" | \"disallow\") for the search targets.",
-            "type": "array",
-            "maxItems": 100,
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "target",
-          "scopes"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemNotionPermissionTarget": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTargetPage"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTargetAgent"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTargetWorkspace"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTargetWebSearch"
-          },
-          {
-            "$ref": "#/components/schemas/AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch"
-          }
-        ]
-      },
-      "AgentConnectionsItemNotionPermissions": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItemNotionPermission"
-        }
-      },
-      "AgentConnectionsItemNotionPermissionsItemTargetAgent": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `agent`",
-            "type": "string",
-            "const": "agent"
-          },
-          "id": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemNotionPermissionsItemTargetDatabaseProperty": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `database_property`",
-            "type": "string",
-            "const": "database_property"
-          },
-          "data_source_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "property_id": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "data_source_id",
-          "property_id"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemNotionPermissionsItemTargetNotionHelpDocsSearch": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `notion_help_docs_search`",
-            "type": "string",
-            "const": "notion_help_docs_search"
-          }
-        },
-        "required": [
-          "type"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemNotionPermissionsItemTargetOwnerPrivatePages": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `owner_private_pages`",
-            "type": "string",
-            "const": "owner_private_pages"
-          }
-        },
-        "required": [
-          "type"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemNotionPermissionsItemTargetPage": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `page`",
-            "type": "string",
-            "const": "page"
-          },
-          "id": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemNotionPermissionsItemTargetWebSearch": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `web_search`",
-            "type": "string",
-            "const": "web_search"
-          },
-          "allowed_domains": {
-            "description": "Domains web search is restricted to, or null when unrestricted.",
-            "oneOf": [
-              {
-                "type": "array",
-                "maxItems": 100,
-                "items": {
-                  "type": "string"
-                }
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "allowed_domains"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemNotionPermissionsItemTargetWorkspace": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "description": "Always `workspace`",
-            "type": "string",
-            "const": "workspace"
-          }
-        },
-        "required": [
-          "type"
-        ],
-        "additionalProperties": false
-      },
-      "AgentConnectionsItemSlack": {
+      "AgentConnectionSlack": {
         "type": "object",
         "properties": {
           "type": {
@@ -6423,10 +6195,10 @@
             "type": "string"
           },
           "account": {
-            "$ref": "#/components/schemas/AgentConnectionsItemSlackAccount"
+            "$ref": "#/components/schemas/AgentConnectionSlackAccount"
           },
           "permissions": {
-            "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissions"
+            "$ref": "#/components/schemas/AgentConnectionSlackPermissions"
           }
         },
         "required": [
@@ -6437,11 +6209,11 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemSlackAccount": {
+      "AgentConnectionSlackAccount": {
         "description": "The linked Slack workspace, null when none is linked, or \"hidden\" when the caller lacks edit access to the agent.",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/AgentConnectionsItemSlackAccountSlackWorkspace"
+            "$ref": "#/components/schemas/AgentConnectionSlackAccountSlackWorkspace"
           },
           {
             "description": "Always `hidden`",
@@ -6453,7 +6225,7 @@
           }
         ]
       },
-      "AgentConnectionsItemSlackAccountSlackWorkspace": {
+      "AgentConnectionSlackAccountSlackWorkspace": {
         "type": "object",
         "properties": {
           "type": {
@@ -6471,11 +6243,11 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemSlackPermission": {
+      "AgentConnectionSlackPermission": {
         "type": "object",
         "properties": {
           "target": {
-            "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissionTarget"
+            "$ref": "#/components/schemas/AgentConnectionSlackPermissionTarget"
           },
           "scopes": {
             "description": "Slack verbs granted on this target (\"read\" | \"write\" | \"reply_in_thread\" | \"react\").",
@@ -6492,27 +6264,27 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemSlackPermissionTarget": {
+      "AgentConnectionSlackPermissionTarget": {
         "oneOf": [
           {
-            "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissionsItemTargetSlackChannel"
+            "$ref": "#/components/schemas/AgentConnectionSlackPermissionsItemTargetSlackChannel"
           },
           {
-            "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels"
+            "$ref": "#/components/schemas/AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels"
           },
           {
-            "$ref": "#/components/schemas/AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels"
+            "$ref": "#/components/schemas/AgentConnectionSlackPermissionsItemTargetSlackAllChannels"
           }
         ]
       },
-      "AgentConnectionsItemSlackPermissions": {
+      "AgentConnectionSlackPermissions": {
         "type": "array",
         "maxItems": 100,
         "items": {
-          "$ref": "#/components/schemas/AgentConnectionsItemSlackPermission"
+          "$ref": "#/components/schemas/AgentConnectionSlackPermission"
         }
       },
-      "AgentConnectionsItemSlackPermissionsItemTargetSlackAllChannels": {
+      "AgentConnectionSlackPermissionsItemTargetSlackAllChannels": {
         "type": "object",
         "properties": {
           "type": {
@@ -6526,7 +6298,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemSlackPermissionsItemTargetSlackAllPublicChannels": {
+      "AgentConnectionSlackPermissionsItemTargetSlackAllPublicChannels": {
         "type": "object",
         "properties": {
           "type": {
@@ -6540,7 +6312,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentConnectionsItemSlackPermissionsItemTargetSlackChannel": {
+      "AgentConnectionSlackPermissionsItemTargetSlackChannel": {
         "type": "object",
         "properties": {
           "type": {
@@ -6558,61 +6330,6 @@
         ],
         "additionalProperties": false
       },
-      "AgentCreatedByUser": {
-        "type": "object",
-        "properties": {
-          "object": {
-            "description": "Always `user`",
-            "type": "string",
-            "const": "user"
-          },
-          "type": {
-            "description": "Always `user`",
-            "type": "string",
-            "const": "user"
-          },
-          "id": {
-            "description": "The ID of the user that created this agent.",
-            "$ref": "#/components/schemas/ID"
-          }
-        },
-        "required": [
-          "object",
-          "type",
-          "id"
-        ],
-        "additionalProperties": false
-      },
-      "AgentCreditLimit": {
-        "description": "The per-agent credit limit that applies to this agent, null when uncapped, or \"hidden\" when the caller lacks full access to the agent. This is the effective limit computed at runtime, folding in both the agent's own limit and any workspace-admin default.",
-        "oneOf": [
-          {
-            "type": "integer",
-            "minimum": 0
-          },
-          {
-            "description": "Always `hidden`",
-            "type": "string",
-            "const": "hidden"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "AgentHasUnpublishedChanges": {
-        "description": "Whether the draft has edits not yet in the published version, or \"hidden\" when the caller lacks edit access to the agent.",
-        "oneOf": [
-          {
-            "type": "boolean"
-          },
-          {
-            "description": "Always `hidden`",
-            "type": "string",
-            "const": "hidden"
-          }
-        ]
-      },
       "AgentID": {
         "anyOf": [
           {
@@ -6622,19 +6339,6 @@
             "description": "Always `notion_ai`",
             "type": "string",
             "const": "notion_ai"
-          }
-        ]
-      },
-      "AgentIcon": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/pageIconResponse"
-          },
-          {
-            "$ref": "#/components/schemas/AgentIconCustomAgentAvatar"
-          },
-          {
-            "type": "null"
           }
         ]
       },
@@ -6676,7 +6380,7 @@
           },
           "status": {
             "description": "One of: `active`, `disabled`, `deleted`",
-            "$ref": "#/components/schemas/AgentStatus"
+            "$ref": "#/components/schemas/AgentInsightsStatus"
           },
           "pause_reason": {
             "oneOf": [
@@ -6760,22 +6464,12 @@
           }
         ]
       },
-      "AgentLastRunAt": {
-        "description": "ISO 8601 timestamp of the agent's most recent run, null if it has never run, or \"hidden\" when the caller lacks edit access to the agent.",
-        "oneOf": [
-          {
-            "type": "string",
-            "format": "date-time",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}T"
-          },
-          {
-            "description": "Always `hidden`",
-            "type": "string",
-            "const": "hidden"
-          },
-          {
-            "type": "null"
-          }
+      "AgentInsightsStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "disabled",
+          "deleted"
         ]
       },
       "AgentList": {
@@ -6870,7 +6564,14 @@
             ]
           },
           "icon": {
-            "$ref": "#/components/schemas/AgentIcon"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentIcon"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "model": {
             "description": "The model selection: automatic, or pinned to a public model ID.",
@@ -6878,11 +6579,11 @@
           },
           "connections": {
             "description": "Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.",
-            "$ref": "#/components/schemas/AgentConnections"
+            "$ref": "#/components/schemas/agentConnectionResponses"
           },
           "status": {
             "description": "\"active\" when the agent can run; \"disabled\" when it is paused (see pause_reason); \"deleted\" when it has been removed.",
-            "$ref": "#/components/schemas/AgentStatus"
+            "$ref": "#/components/schemas/AgentInsightsStatus"
           },
           "pause_reason": {
             "description": "Why the agent is paused when status is \"disabled\" (e.g. \"credit_limit\", \"disabled_from_workspace_settings\"); null when active.",
@@ -6908,7 +6609,7 @@
           "agent_version": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/AgentVersion"
+                "$ref": "#/components/schemas/agentVersionResponse"
               },
               {
                 "type": "null"
@@ -6926,14 +6627,14 @@
             "format": "date-time"
           },
           "last_run_at": {
-            "$ref": "#/components/schemas/AgentLastRunAt"
+            "$ref": "#/components/schemas/AgentObjectLastRunAt"
           },
           "credit_limit": {
-            "$ref": "#/components/schemas/AgentCreditLimit"
+            "$ref": "#/components/schemas/AgentObjectCreditLimit"
           },
           "triggers": {
             "description": "The agent's configured triggers, each with a machine type, an enabled flag, and a structured recurrence schedule when applicable.",
-            "$ref": "#/components/schemas/AgentTriggers"
+            "$ref": "#/components/schemas/agentTriggerResponses"
           },
           "instructions": {
             "description": "The agent's inline instructions when verbose=true, or null when its instructions are stored on a page.",
@@ -7030,13 +6731,13 @@
             "type": "null"
           },
           "icon": {
-            "$ref": "#/components/schemas/NotionAIAgentIcon"
+            "$ref": "#/components/schemas/AgentIcon"
           },
           "model": {
             "$ref": "#/components/schemas/AgentModel"
           },
           "connections": {
-            "$ref": "#/components/schemas/AgentConnections"
+            "$ref": "#/components/schemas/agentConnectionResponses"
           },
           "status": {
             "description": "Always `active`",
@@ -7065,7 +6766,7 @@
             "type": "null"
           },
           "triggers": {
-            "$ref": "#/components/schemas/AgentTriggers"
+            "$ref": "#/components/schemas/agentTriggerResponses"
           }
         },
         "required": [
@@ -7087,40 +6788,6 @@
           "last_run_at",
           "credit_limit",
           "triggers"
-        ],
-        "additionalProperties": false
-      },
-      "NotionAIAgentIcon": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/pageIconResponse"
-          },
-          {
-            "$ref": "#/components/schemas/AgentIconCustomAgentAvatar"
-          }
-        ]
-      },
-      "AgentModel": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AgentModelAuto"
-          },
-          {
-            "$ref": "#/components/schemas/AgentModelPinned"
-          }
-        ]
-      },
-      "AgentModelAuto": {
-        "type": "object",
-        "properties": {
-          "mode": {
-            "description": "Always `auto`",
-            "type": "string",
-            "const": "auto"
-          }
-        },
-        "required": [
-          "mode"
         ],
         "additionalProperties": false
       },
@@ -7150,39 +6817,361 @@
         ],
         "additionalProperties": false
       },
-      "AgentStatus": {
-        "type": "string",
-        "enum": [
-          "active",
-          "disabled",
-          "deleted"
-        ]
-      },
-      "AgentTrigger": {
+      "AgentNestedFilterAnd": {
         "type": "object",
         "properties": {
-          "type": {
-            "description": "Machine trigger type (e.g. \"notion.agent.mentioned\", \"recurrence\", \"slack.reaction.added\").",
-            "type": "string"
-          },
-          "enabled": {
-            "description": "Whether this trigger is currently enabled.",
-            "type": "boolean"
-          },
-          "schedule": {
-            "$ref": "#/components/schemas/AgentTriggerSchedule"
-          },
-          "config": {
-            "description": "Remaining per-type trigger configuration (e.g. watched channel ids, reaction config), keys in snake_case. Present only when the trigger carries such state.",
-            "type": "object",
-            "additionalProperties": {}
+          "and": {
+            "$ref": "#/components/schemas/agentPropertyFilters"
           }
         },
         "required": [
-          "type",
-          "enabled"
+          "and"
         ],
         "additionalProperties": false
+      },
+      "AgentNestedFilterOr": {
+        "type": "object",
+        "properties": {
+          "or": {
+            "$ref": "#/components/schemas/agentPropertyFilters"
+          }
+        },
+        "required": [
+          "or"
+        ],
+        "additionalProperties": false
+      },
+      "AgentObjectCreditLimit": {
+        "description": "The per-agent credit limit that applies to this agent, null when uncapped, or \"hidden\" when the caller lacks full access to the agent. This is the effective limit computed at runtime, folding in both the agent's own limit and any workspace-admin default.",
+        "oneOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "description": "Always `hidden`",
+            "type": "string",
+            "const": "hidden"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "AgentObjectLastRunAt": {
+        "description": "ISO 8601 timestamp of the agent's most recent run, null if it has never run, or \"hidden\" when the caller lacks edit access to the agent.",
+        "oneOf": [
+          {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T"
+          },
+          {
+            "description": "Always `hidden`",
+            "type": "string",
+            "const": "hidden"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "AgentCreatedByUser": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "description": "Always `user`",
+            "type": "string",
+            "const": "user"
+          },
+          "type": {
+            "description": "Always `user`",
+            "type": "string",
+            "const": "user"
+          },
+          "id": {
+            "description": "The ID of the user that created this agent.",
+            "$ref": "#/components/schemas/ID"
+          }
+        },
+        "required": [
+          "object",
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "AgentHasUnpublishedChanges": {
+        "description": "Whether the draft has edits not yet in the published version, or \"hidden\" when the caller lacks edit access to the agent.",
+        "oneOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "description": "Always `hidden`",
+            "type": "string",
+            "const": "hidden"
+          }
+        ]
+      },
+      "AgentPropertyFilterAgentType": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "agent_type"
+          },
+          "string": {
+            "$ref": "#/components/schemas/AgentPropertyFilterAgentTypeString"
+          }
+        },
+        "required": [
+          "property",
+          "string"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterAgentTypeString": {
+        "type": "object",
+        "properties": {
+          "equals": {
+            "$ref": "#/components/schemas/AgentInsightsAgentType"
+          }
+        },
+        "required": [
+          "equals"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterAgentVersion": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "agent_version"
+          },
+          "number": {
+            "$ref": "#/components/schemas/AgentPropertyFilterAgentVersionNumber"
+          }
+        },
+        "required": [
+          "property",
+          "number"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterAgentVersionNumber": {
+        "type": "object",
+        "properties": {
+          "equals": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "equals"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterConnections": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "connections"
+          },
+          "mcp_server": {
+            "$ref": "#/components/schemas/McpServer"
+          }
+        },
+        "required": [
+          "property",
+          "mcp_server"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterCreatedBy": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "created_by"
+          },
+          "people": {
+            "$ref": "#/components/schemas/McpServer"
+          }
+        },
+        "required": [
+          "property",
+          "people"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterCreatedTime": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "created_time"
+          },
+          "date": {
+            "$ref": "#/components/schemas/AgentPropertyFilterLastRunAtDate"
+          }
+        },
+        "required": [
+          "property",
+          "date"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterFavorited": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "favorited"
+          },
+          "checkbox": {
+            "$ref": "#/components/schemas/AgentPropertyFilterFavoritedCheckbox"
+          }
+        },
+        "required": [
+          "property",
+          "checkbox"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterFavoritedCheckbox": {
+        "type": "object",
+        "properties": {
+          "equals": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "equals"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterID": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "id"
+          },
+          "id": {
+            "$ref": "#/components/schemas/SessionIDFilterString"
+          }
+        },
+        "required": [
+          "property",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterLastRunAt": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "last_run_at"
+          },
+          "date": {
+            "$ref": "#/components/schemas/AgentPropertyFilterLastRunAtDate"
+          }
+        },
+        "required": [
+          "property",
+          "date"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterLastRunAtDate": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "before": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterModelMode": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "model_mode"
+          },
+          "select": {
+            "$ref": "#/components/schemas/AgentPropertyFilterModelModeSelect"
+          }
+        },
+        "required": [
+          "property",
+          "select"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterModelModeSelect": {
+        "type": "object",
+        "properties": {
+          "equals": {
+            "$ref": "#/components/schemas/AgentPropertyFilterModelModeSelectEquals"
+          }
+        },
+        "required": [
+          "equals"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterModelModeSelectEquals": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "pinned"
+        ]
+      },
+      "AgentPropertyFilterStatus": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "const": "status"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AgentStatusIn"
+          }
+        },
+        "required": [
+          "property",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "AgentStatusIn": {
+        "type": "object",
+        "properties": {
+          "in": {
+            "$ref": "#/components/schemas/AgentPropertyFilterStatusIn"
+          }
+        },
+        "required": [
+          "in"
+        ],
+        "additionalProperties": false
+      },
+      "AgentPropertyFilterStatusIn": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/components/schemas/AgentInsightsStatus"
+        }
       },
       "AgentTriggerSchedule": {
         "description": "Structured recurrence cadence. Present only for recurrence triggers.",
@@ -7254,21 +7243,14 @@
         "description": "When the schedule stops, when it is bounded.",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/AgentTriggersItemScheduleEndDate"
+            "$ref": "#/components/schemas/AgentTriggerScheduleEndDate"
           },
           {
-            "$ref": "#/components/schemas/AgentTriggersItemScheduleEndCount"
+            "$ref": "#/components/schemas/AgentTriggerScheduleEndCount"
           }
         ]
       },
-      "AgentTriggers": {
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentTrigger"
-        }
-      },
-      "AgentTriggersItemScheduleEndCount": {
+      "AgentTriggerScheduleEndCount": {
         "type": "object",
         "properties": {
           "type": {
@@ -7288,7 +7270,7 @@
         ],
         "additionalProperties": false
       },
-      "AgentTriggersItemScheduleEndDate": {
+      "AgentTriggerScheduleEndDate": {
         "type": "object",
         "properties": {
           "type": {
@@ -7321,16 +7303,15 @@
         "type": "object",
         "properties": {
           "id": {
-            "description": "The ID of the published artifact.",
-            "$ref": "#/components/schemas/ID"
+            "type": "string"
           },
           "number": {
-            "description": "The version number.",
-            "type": "number"
+            "type": "integer",
+            "minimum": 1
           },
           "published_at": {
-            "description": "The ISO 8601 timestamp when this version was published.",
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -9623,29 +9604,41 @@
         ]
       },
       "CalendarEvent": {
-        "description": "Calendar event metadata associated with this meeting note.",
         "type": "object",
         "properties": {
-          "start_time": {
-            "description": "ISO-8601 start time of the calendar event.",
-            "type": "string"
-          },
-          "end_time": {
-            "description": "ISO-8601 end time of the calendar event.",
-            "type": "string"
+          "calendar": {
+            "$ref": "#/components/schemas/CalendarEventCalendar"
           },
           "event_id": {
-            "description": "ID of the calendar event, as returned by the calendar tools.",
-            "type": "string"
-          },
-          "attendees": {
-            "description": "List of attendee user IDs.",
-            "$ref": "#/components/schemas/idResponses"
+            "description": "ID of the event, as returned in eventId by Notion MCP's notion-calendar-list-events.",
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
-          "start_time",
-          "end_time"
+          "calendar",
+          "event_id"
+        ],
+        "additionalProperties": false
+      },
+      "CalendarEventCalendar": {
+        "description": "The calendar the event belongs to.",
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "description": "ID of the calendar account.",
+            "type": "string",
+            "minLength": 1
+          },
+          "calendar_id": {
+            "description": "ID of the calendar.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "account_id",
+          "calendar_id"
         ],
         "additionalProperties": false
       },
@@ -9709,53 +9702,6 @@
             "type": "string"
           }
         },
-        "additionalProperties": false
-      },
-      "CancelSessionOk": {
-        "type": "object",
-        "properties": {
-          "object": {
-            "description": "Always `session`",
-            "type": "string",
-            "const": "session"
-          },
-          "id": {
-            "type": "string"
-          },
-          "agent_id": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "description": "One of: `queued`, `in_progress`, `requires_action`, `completed`, `failed`, `canceled`, `terminated`",
-            "$ref": "#/components/schemas/SessionStatus"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "required_actions": {
-            "$ref": "#/components/schemas/RequiredActions"
-          },
-          "error": {
-            "$ref": "#/components/schemas/SessionError"
-          }
-        },
-        "required": [
-          "object",
-          "id",
-          "agent_id",
-          "title",
-          "status",
-          "created_at",
-          "updated_at"
-        ],
         "additionalProperties": false
       },
       "CardLayout": {
@@ -11458,72 +11404,13 @@
           "pl"
         ]
       },
-      "CreateMeetingNoteMeetingNotes": {
-        "type": "object",
-        "properties": {
-          "object": {
-            "description": "Always \"block\".",
-            "type": "string",
-            "const": "block"
-          },
-          "id": {
-            "description": "The ID of the meeting note block.",
-            "$ref": "#/components/schemas/ID"
-          },
-          "type": {
-            "description": "Always \"meeting_notes\".",
-            "type": "string",
-            "const": "meeting_notes"
-          },
-          "meeting_notes": {
-            "$ref": "#/components/schemas/MeetingNotes"
-          },
-          "created_time": {
-            "description": "ISO-8601 timestamp when this meeting note was created.",
-            "type": "string"
-          },
-          "last_edited_time": {
-            "description": "ISO-8601 timestamp when this meeting note was last edited.",
-            "type": "string"
-          },
-          "created_by": {
-            "description": "User who created this meeting note.",
-            "$ref": "#/components/schemas/PartialUser"
-          },
-          "last_edited_by": {
-            "description": "User who last edited this meeting note.",
-            "$ref": "#/components/schemas/PartialUser"
-          },
-          "has_children": {
-            "description": "Whether this block has child blocks.",
-            "type": "boolean"
-          },
-          "in_trash": {
-            "description": "Whether this meeting note is in the trash.",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "object",
-          "id",
-          "type",
-          "meeting_notes",
-          "created_time",
-          "last_edited_time",
-          "created_by",
-          "last_edited_by",
-          "has_children",
-          "in_trash"
-        ],
-        "additionalProperties": false
-      },
       "CreateMeetingNoteOk": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/MeetingNoteBlock"
           },
           {
-            "$ref": "#/components/schemas/CreateMeetingNoteMeetingNotes"
+            "$ref": "#/components/schemas/MeetingNoteResult"
           }
         ]
       },
@@ -11574,51 +11461,12 @@
           },
           "calendar_event": {
             "description": "Calendar event to get or create the meeting note for. The meeting note is filed and titled like the event's other meeting notes. Add content to it afterwards.",
-            "$ref": "#/components/schemas/CreateMeetingNotePageCalendarEvent"
+            "$ref": "#/components/schemas/CalendarEvent"
           },
           "markdown_version": {
             "$ref": "#/components/schemas/MarkdownVersion"
           }
         },
-        "additionalProperties": false
-      },
-      "CreateMeetingNotePageCalendarEvent": {
-        "type": "object",
-        "properties": {
-          "calendar": {
-            "$ref": "#/components/schemas/CreateMeetingNotePageCalendarEventCalendar"
-          },
-          "event_id": {
-            "description": "ID of the event, as returned in eventId by Notion MCP's notion-calendar-list-events.",
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "calendar",
-          "event_id"
-        ],
-        "additionalProperties": false
-      },
-      "CreateMeetingNotePageCalendarEventCalendar": {
-        "description": "The calendar the event belongs to.",
-        "type": "object",
-        "properties": {
-          "account_id": {
-            "description": "ID of the calendar account.",
-            "type": "string",
-            "minLength": 1
-          },
-          "calendar_id": {
-            "description": "ID of the calendar.",
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "account_id",
-          "calendar_id"
-        ],
         "additionalProperties": false
       },
       "CreateMeetingNotePageParent": {
@@ -14511,7 +14359,7 @@
           },
           "meeting_note": {
             "description": "The full-page meeting note, as a meeting_notes block.",
-            "$ref": "#/components/schemas/CreateMeetingNoteMeetingNotes"
+            "$ref": "#/components/schemas/MeetingNoteResult"
           },
           "created": {
             "description": "Whether the meeting note was created, rather than an existing meeting note for the event returned.",
@@ -14545,7 +14393,7 @@
             "$ref": "#/components/schemas/MeetingNotesChildren"
           },
           "calendar_event": {
-            "$ref": "#/components/schemas/CalendarEvent"
+            "$ref": "#/components/schemas/MeetingNotesCalendarEvent"
           },
           "recording": {
             "$ref": "#/components/schemas/MeetingNotesRecording"
@@ -14553,6 +14401,33 @@
         },
         "required": [
           "is_full_page"
+        ],
+        "additionalProperties": false
+      },
+      "MeetingNotesCalendarEvent": {
+        "description": "Calendar event metadata associated with this meeting note.",
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "description": "ISO-8601 start time of the calendar event.",
+            "type": "string"
+          },
+          "end_time": {
+            "description": "ISO-8601 end time of the calendar event.",
+            "type": "string"
+          },
+          "event_id": {
+            "description": "ID of the calendar event, as returned by the calendar tools.",
+            "type": "string"
+          },
+          "attendees": {
+            "description": "List of attendee user IDs.",
+            "$ref": "#/components/schemas/UnknownBlockIds"
+          }
+        },
+        "required": [
+          "start_time",
+          "end_time"
         ],
         "additionalProperties": false
       },
@@ -15753,14 +15628,6 @@
           "approve",
           "reject"
         ]
-      },
-      "OtherMeetingNoteIds": {
-        "description": "IDs of other meeting notes you can read that are linked to the same event. For a meeting note inside a page, this is the page's ID. Only the first 50 meeting notes found are checked.",
-        "type": "array",
-        "maxItems": 50,
-        "items": {
-          "$ref": "#/components/schemas/ID"
-        }
       },
       "Page": {
         "type": "object",
@@ -18397,34 +18264,7 @@
         "description": "Filter agents by public properties, optionally combined with and/or.",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/QueryAgentsFilterID"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterAgentType"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterCreatedBy"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterCreatedTime"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterFavorited"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterConnections"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterStatus"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterModelMode"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterAgentVersion"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterLastRunAt"
+            "$ref": "#/components/schemas/agentPropertyFilter"
           },
           {
             "$ref": "#/components/schemas/QueryAgentsFilterAnd"
@@ -18433,65 +18273,6 @@
             "$ref": "#/components/schemas/QueryAgentsFilterOr"
           }
         ]
-      },
-      "QueryAgentsFilterAgentType": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "agent_type"
-          },
-          "string": {
-            "$ref": "#/components/schemas/QueryAgentsFilterAgentTypeString"
-          }
-        },
-        "required": [
-          "property",
-          "string"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterAgentTypeString": {
-        "type": "object",
-        "properties": {
-          "equals": {
-            "$ref": "#/components/schemas/AgentInsightsAgentType"
-          }
-        },
-        "required": [
-          "equals"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterAgentVersion": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "agent_version"
-          },
-          "number": {
-            "$ref": "#/components/schemas/QueryAgentsFilterAgentVersionNumber"
-          }
-        },
-        "required": [
-          "property",
-          "number"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterAgentVersionNumber": {
-        "type": "object",
-        "properties": {
-          "equals": {
-            "type": "integer",
-            "minimum": 1
-          }
-        },
-        "required": [
-          "equals"
-        ],
-        "additionalProperties": false
       },
       "QueryAgentsFilterAnd": {
         "type": "object",
@@ -18504,183 +18285,6 @@
           "and"
         ],
         "additionalProperties": false
-      },
-      "QueryAgentsFilterConnections": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "connections"
-          },
-          "mcp_server": {
-            "$ref": "#/components/schemas/McpServer"
-          }
-        },
-        "required": [
-          "property",
-          "mcp_server"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterCreatedBy": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "created_by"
-          },
-          "people": {
-            "$ref": "#/components/schemas/McpServer"
-          }
-        },
-        "required": [
-          "property",
-          "people"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterCreatedTime": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "created_time"
-          },
-          "date": {
-            "$ref": "#/components/schemas/QueryAgentsFilterLastRunAtDate"
-          }
-        },
-        "required": [
-          "property",
-          "date"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterFavorited": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "favorited"
-          },
-          "checkbox": {
-            "$ref": "#/components/schemas/QueryAgentsFilterFavoritedCheckbox"
-          }
-        },
-        "required": [
-          "property",
-          "checkbox"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterFavoritedCheckbox": {
-        "type": "object",
-        "properties": {
-          "equals": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "equals"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterID": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "id"
-          },
-          "id": {
-            "$ref": "#/components/schemas/StringEquals"
-          }
-        },
-        "required": [
-          "property",
-          "id"
-        ],
-        "additionalProperties": false
-      },
-      "StringEquals": {
-        "type": "object",
-        "properties": {
-          "equals": {
-            "description": "Return sessions with this exact value.",
-            "type": "string"
-          }
-        },
-        "required": [
-          "equals"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterLastRunAt": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "last_run_at"
-          },
-          "date": {
-            "$ref": "#/components/schemas/QueryAgentsFilterLastRunAtDate"
-          }
-        },
-        "required": [
-          "property",
-          "date"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterLastRunAtDate": {
-        "type": "object",
-        "properties": {
-          "after": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "before": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterModelMode": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "model_mode"
-          },
-          "select": {
-            "$ref": "#/components/schemas/QueryAgentsFilterModelModeSelect"
-          }
-        },
-        "required": [
-          "property",
-          "select"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterModelModeSelect": {
-        "type": "object",
-        "properties": {
-          "equals": {
-            "$ref": "#/components/schemas/QueryAgentsFilterModelModeSelectEquals"
-          }
-        },
-        "required": [
-          "equals"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterModelModeSelectEquals": {
-        "type": "string",
-        "enum": [
-          "auto",
-          "pinned"
-        ]
       },
       "QueryAgentsFilterOr": {
         "type": "object",
@@ -18697,108 +18301,12 @@
       "QueryAgentsFilterOrItem": {
         "oneOf": [
           {
-            "$ref": "#/components/schemas/QueryAgentsFilterID"
+            "$ref": "#/components/schemas/agentPropertyFilter"
           },
           {
-            "$ref": "#/components/schemas/QueryAgentsFilterAgentType"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterCreatedBy"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterCreatedTime"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterFavorited"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterConnections"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterStatus"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterModelMode"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterAgentVersion"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterLastRunAt"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterOrItemAnd"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterOrItemOr"
+            "$ref": "#/components/schemas/agentNestedFilter"
           }
         ]
-      },
-      "QueryAgentsFilterOrItemAnd": {
-        "type": "object",
-        "properties": {
-          "and": {
-            "$ref": "#/components/schemas/QueryAgentsFilterOrItemOrItems"
-          }
-        },
-        "required": [
-          "and"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterOrItemOr": {
-        "type": "object",
-        "properties": {
-          "or": {
-            "$ref": "#/components/schemas/QueryAgentsFilterOrItemOrItems"
-          }
-        },
-        "required": [
-          "or"
-        ],
-        "additionalProperties": false
-      },
-      "AgentCondition": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterID"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterAgentType"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterCreatedBy"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterCreatedTime"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterFavorited"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterConnections"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterStatus"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterModelMode"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterAgentVersion"
-          },
-          {
-            "$ref": "#/components/schemas/QueryAgentsFilterLastRunAt"
-          }
-        ]
-      },
-      "QueryAgentsFilterOrItemOrItems": {
-        "type": "array",
-        "minItems": 1,
-        "items": {
-          "$ref": "#/components/schemas/AgentCondition"
-        },
-        "x-flattened-from": "#/components/schemas/QueryAgentsFilterOrItemAnd/properties/and"
       },
       "QueryAgentsFilterOrItems": {
         "type": "array",
@@ -18807,42 +18315,6 @@
           "$ref": "#/components/schemas/QueryAgentsFilterOrItem"
         },
         "x-flattened-from": "#/components/schemas/QueryAgentsFilterAnd/properties/and"
-      },
-      "QueryAgentsFilterStatus": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "type": "string",
-            "const": "status"
-          },
-          "status": {
-            "$ref": "#/components/schemas/AgentStatusIn"
-          }
-        },
-        "required": [
-          "property",
-          "status"
-        ],
-        "additionalProperties": false
-      },
-      "QueryAgentsFilterStatusIn": {
-        "type": "array",
-        "minItems": 1,
-        "items": {
-          "$ref": "#/components/schemas/AgentStatus"
-        }
-      },
-      "AgentStatusIn": {
-        "type": "object",
-        "properties": {
-          "in": {
-            "$ref": "#/components/schemas/QueryAgentsFilterStatusIn"
-          }
-        },
-        "required": [
-          "in"
-        ],
-        "additionalProperties": false
       },
       "QueryAgentsSort": {
         "type": "object",
@@ -19011,7 +18483,7 @@
         "type": "object",
         "properties": {
           "results": {
-            "$ref": "#/components/schemas/QueryMeetingNotesOkResults"
+            "$ref": "#/components/schemas/meetingNoteResultResponses"
           },
           "has_more": {
             "description": "Whether additional results exist beyond the returned limit.",
@@ -19023,14 +18495,6 @@
           "has_more"
         ],
         "additionalProperties": false
-      },
-      "QueryMeetingNotesOkResults": {
-        "description": "Meeting note block objects.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/CreateMeetingNoteMeetingNotes"
-        }
       },
       "QueryMeetingNotesSort": {
         "description": "Optional sort order for the results. Each entry specifies a property name and direction.",
@@ -19094,16 +18558,16 @@
         "description": "A session event property filter, or an and/or compound filter nested up to three levels deep.",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/sessionIdFilter"
+            "$ref": "#/components/schemas/sessionEventIdFilter"
           },
           {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterType"
+            "$ref": "#/components/schemas/sessionEventTypeFilter"
           },
           {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterSequence"
+            "$ref": "#/components/schemas/sessionEventSequenceFilter"
           },
           {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterCreatedAt"
+            "$ref": "#/components/schemas/sessionEventTimestampFilter"
           },
           {
             "$ref": "#/components/schemas/QuerySessionEventsFilterAnd"
@@ -19117,264 +18581,25 @@
         "type": "object",
         "properties": {
           "and": {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterOrItems"
+            "$ref": "#/components/schemas/sessionEventNestedFilters"
           }
         },
         "required": [
           "and"
         ],
-        "additionalProperties": false
-      },
-      "QuerySessionEventsFilterCreatedAt": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterCreatedAtProperty"
-          },
-          "timestamp": {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterCreatedAtTimestamp"
-          }
-        },
-        "required": [
-          "property",
-          "timestamp"
-        ],
-        "additionalProperties": false
-      },
-      "QuerySessionEventsFilterCreatedAtProperty": {
-        "type": "string",
-        "enum": [
-          "created_at"
-        ]
-      },
-      "QuerySessionEventsFilterCreatedAtTimestamp": {
-        "type": "object",
-        "properties": {
-          "equals": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "before": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "after": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "on_or_before": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "on_or_after": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
         "additionalProperties": false
       },
       "QuerySessionEventsFilterOr": {
         "type": "object",
         "properties": {
           "or": {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterOrItems"
+            "$ref": "#/components/schemas/sessionEventNestedFilters"
           }
         },
         "required": [
           "or"
         ],
         "additionalProperties": false
-      },
-      "QuerySessionEventsFilterOrItem": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/sessionIdFilter"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterType"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterSequence"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterCreatedAt"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterOrItemAnd"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterOrItemOr"
-          }
-        ]
-      },
-      "QuerySessionEventsFilterOrItemAnd": {
-        "type": "object",
-        "properties": {
-          "and": {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterOrItemOrItems"
-          }
-        },
-        "required": [
-          "and"
-        ],
-        "additionalProperties": false
-      },
-      "QuerySessionEventsFilterOrItemOr": {
-        "type": "object",
-        "properties": {
-          "or": {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterOrItemOrItems"
-          }
-        },
-        "required": [
-          "or"
-        ],
-        "additionalProperties": false
-      },
-      "SessionEventFilterItem": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/sessionIdFilter"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterType"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterSequence"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterCreatedAt"
-          },
-          {
-            "$ref": "#/components/schemas/SessionEventFilterAnd"
-          },
-          {
-            "$ref": "#/components/schemas/SessionEventFilterOr"
-          }
-        ]
-      },
-      "SessionEventFilterAnd": {
-        "type": "object",
-        "properties": {
-          "and": {
-            "$ref": "#/components/schemas/SessionEventFilterOrItems"
-          }
-        },
-        "required": [
-          "and"
-        ],
-        "additionalProperties": false
-      },
-      "SessionEventFilterOr": {
-        "type": "object",
-        "properties": {
-          "or": {
-            "$ref": "#/components/schemas/SessionEventFilterOrItems"
-          }
-        },
-        "required": [
-          "or"
-        ],
-        "additionalProperties": false
-      },
-      "SessionEventCondition": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/sessionIdFilter"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterType"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterSequence"
-          },
-          {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterCreatedAt"
-          }
-        ]
-      },
-      "SessionEventFilterOrItems": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/SessionEventCondition"
-        },
-        "x-flattened-from": "#/components/schemas/QuerySessionEventsFilterOrItemOrItemAnd/properties/and"
-      },
-      "QuerySessionEventsFilterOrItemOrItems": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/SessionEventFilterItem"
-        },
-        "x-flattened-from": "#/components/schemas/QuerySessionEventsFilterOrItemAnd/properties/and"
-      },
-      "QuerySessionEventsFilterOrItems": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/QuerySessionEventsFilterOrItem"
-        },
-        "x-flattened-from": "#/components/schemas/QuerySessionEventsFilterAnd/properties/and"
-      },
-      "QuerySessionEventsFilterSequence": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterSequenceProperty"
-          },
-          "number": {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterSequenceNumber"
-          }
-        },
-        "required": [
-          "property",
-          "number"
-        ],
-        "additionalProperties": false
-      },
-      "QuerySessionEventsFilterSequenceNumber": {
-        "type": "object",
-        "properties": {
-          "greater_than": {
-            "type": "number"
-          },
-          "greater_than_or_equal_to": {
-            "type": "number"
-          },
-          "less_than": {
-            "type": "number"
-          },
-          "less_than_or_equal_to": {
-            "type": "number"
-          }
-        },
-        "additionalProperties": false
-      },
-      "QuerySessionEventsFilterSequenceProperty": {
-        "type": "string",
-        "enum": [
-          "sequence"
-        ]
-      },
-      "QuerySessionEventsFilterType": {
-        "type": "object",
-        "properties": {
-          "property": {
-            "$ref": "#/components/schemas/QuerySessionEventsFilterTypeProperty"
-          },
-          "event_type": {
-            "$ref": "#/components/schemas/EventType"
-          }
-        },
-        "required": [
-          "property",
-          "event_type"
-        ],
-        "additionalProperties": false
-      },
-      "QuerySessionEventsFilterTypeProperty": {
-        "type": "string",
-        "enum": [
-          "type"
-        ]
       },
       "QuerySessionEventsSort": {
         "type": "object",
@@ -19441,7 +18666,7 @@
         "description": "A session property filter, or an and/or compound filter nested up to two levels deep.",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/sessionIdFilter"
+            "$ref": "#/components/schemas/sessionEventIdFilter"
           },
           {
             "$ref": "#/components/schemas/sessionAgentIdFilter"
@@ -20151,26 +19376,6 @@
           "type"
         ]
       },
-      "RequiredAction": {
-        "type": "object",
-        "properties": {
-          "action_id": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "options": {
-            "$ref": "#/components/schemas/RequiredActionOptions"
-          }
-        },
-        "required": [
-          "action_id",
-          "title",
-          "options"
-        ],
-        "additionalProperties": false
-      },
       "RequiredActionOption": {
         "type": "object",
         "properties": {
@@ -20196,9 +19401,8 @@
       },
       "RequiredActions": {
         "type": "array",
-        "maxItems": 100,
         "items": {
-          "$ref": "#/components/schemas/RequiredAction"
+          "$ref": "#/components/schemas/sessionRequiredAction"
         }
       },
       "ResultType": {
@@ -21836,7 +21040,7 @@
       },
       "SelectPropertyConfigurationSelectOptions": {
         "type": "array",
-        "maxItems": 100,
+        "maxItems": 1000,
         "items": {
           "$ref": "#/components/schemas/SelectPropertyConfigurationSelectOption"
         }
@@ -21876,7 +21080,7 @@
           "agent_version": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/SessionAgentVersion"
+                "$ref": "#/components/schemas/AgentVersion"
               },
               {
                 "type": "null"
@@ -21887,7 +21091,7 @@
             "$ref": "#/components/schemas/SessionModels"
           },
           "required_actions": {
-            "$ref": "#/components/schemas/SessionRequiredActions"
+            "$ref": "#/components/schemas/RequiredActions"
           },
           "error": {
             "$ref": "#/components/schemas/SessionError"
@@ -22000,28 +21204,6 @@
           "agent_id"
         ]
       },
-      "SessionAgentVersion": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "number": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "published_at": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "id",
-          "number",
-          "published_at"
-        ],
-        "additionalProperties": false
-      },
       "SessionCreatedBy": {
         "type": "object",
         "properties": {
@@ -22065,6 +21247,53 @@
           "retryable"
         ],
         "additionalProperties": false
+      },
+      "SessionEventInnerNestedFilterAnd": {
+        "type": "object",
+        "properties": {
+          "and": {
+            "$ref": "#/components/schemas/SessionEventInnerNestedFilterOrItems"
+          }
+        },
+        "required": [
+          "and"
+        ],
+        "additionalProperties": false
+      },
+      "SessionEventInnerNestedFilterOr": {
+        "type": "object",
+        "properties": {
+          "or": {
+            "$ref": "#/components/schemas/SessionEventInnerNestedFilterOrItems"
+          }
+        },
+        "required": [
+          "or"
+        ],
+        "additionalProperties": false
+      },
+      "SessionEventInnerNestedFilterOrItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/sessionEventIdFilter"
+          },
+          {
+            "$ref": "#/components/schemas/sessionEventTypeFilter"
+          },
+          {
+            "$ref": "#/components/schemas/sessionEventSequenceFilter"
+          },
+          {
+            "$ref": "#/components/schemas/sessionEventTimestampFilter"
+          }
+        ]
+      },
+      "SessionEventInnerNestedFilterOrItems": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SessionEventInnerNestedFilterOrItem"
+        },
+        "x-flattened-from": "#/components/schemas/SessionEventInnerNestedFilterAnd/properties/and"
       },
       "SessionEventList": {
         "type": "object",
@@ -22387,7 +21616,7 @@
             "$ref": "#/components/schemas/SessionEventStatus"
           },
           "required_actions": {
-            "$ref": "#/components/schemas/SessionRequiredActions"
+            "$ref": "#/components/schemas/RequiredActions"
           },
           "error": {
             "$ref": "#/components/schemas/SessionError"
@@ -22546,11 +21775,110 @@
         },
         "x-flattened-from": "#/components/schemas/SessionEventListResultsItemUserMessage/properties/content"
       },
+      "SessionEventNestedFilterAnd": {
+        "type": "object",
+        "properties": {
+          "and": {
+            "$ref": "#/components/schemas/sessionEventInnerNestedFilters"
+          }
+        },
+        "required": [
+          "and"
+        ],
+        "additionalProperties": false
+      },
+      "SessionEventNestedFilterOr": {
+        "type": "object",
+        "properties": {
+          "or": {
+            "$ref": "#/components/schemas/sessionEventInnerNestedFilters"
+          }
+        },
+        "required": [
+          "or"
+        ],
+        "additionalProperties": false
+      },
+      "SessionEventSequenceFilterNumber": {
+        "type": "object",
+        "properties": {
+          "greater_than": {
+            "type": "number"
+          },
+          "greater_than_or_equal_to": {
+            "type": "number"
+          },
+          "less_than": {
+            "type": "number"
+          },
+          "less_than_or_equal_to": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SessionEventSequenceFilterProperty": {
+        "type": "string",
+        "enum": [
+          "sequence"
+        ]
+      },
+      "SessionEventTimestampFilterProperty": {
+        "type": "string",
+        "enum": [
+          "created_at"
+        ]
+      },
+      "SessionEventTimestampFilterTimestamp": {
+        "type": "object",
+        "properties": {
+          "equals": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "before": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "on_or_before": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "on_or_after": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SessionEventTypeFilterProperty": {
+        "type": "string",
+        "enum": [
+          "type"
+        ]
+      },
       "SessionIDFilterProperty": {
         "type": "string",
         "enum": [
           "id"
         ]
+      },
+      "SessionIDFilterString": {
+        "type": "object",
+        "properties": {
+          "equals": {
+            "description": "Return sessions with this exact value.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "equals"
+        ],
+        "additionalProperties": false
       },
       "SessionList": {
         "type": "object",
@@ -22629,7 +21957,7 @@
           "agent_version": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/SessionAgentVersion"
+                "$ref": "#/components/schemas/AgentVersion"
               },
               {
                 "type": "null"
@@ -22648,7 +21976,7 @@
             "format": "date-time"
           },
           "required_actions": {
-            "$ref": "#/components/schemas/SessionRequiredActions"
+            "$ref": "#/components/schemas/RequiredActions"
           },
           "error": {
             "$ref": "#/components/schemas/SessionError"
@@ -22843,7 +22171,7 @@
       "SessionNestedFilterOrItem": {
         "oneOf": [
           {
-            "$ref": "#/components/schemas/sessionIdFilter"
+            "$ref": "#/components/schemas/sessionEventIdFilter"
           },
           {
             "$ref": "#/components/schemas/sessionAgentIdFilter"
@@ -22864,12 +22192,6 @@
           "$ref": "#/components/schemas/SessionNestedFilterOrItem"
         },
         "x-flattened-from": "#/components/schemas/SessionNestedFilterAnd/properties/and"
-      },
-      "SessionRequiredActions": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/RequiredAction"
-        }
       },
       "SessionStatus": {
         "type": "string",
@@ -23050,7 +22372,6 @@
           "option_ids": {
             "description": "The IDs of the status options in this group.",
             "type": "array",
-            "maxItems": 100,
             "items": {
               "type": "string",
               "example": "t|{j"
@@ -24081,6 +23402,7 @@
         "type": "object",
         "properties": {
           "timestamp": {
+            "description": "The timestamp to sort by.",
             "$ref": "#/components/schemas/TimestampSortTimestamp"
           },
           "direction": {
@@ -24095,7 +23417,6 @@
         "additionalProperties": false
       },
       "TimestampSortTimestamp": {
-        "description": "The timestamp to sort by.",
         "type": "string",
         "enum": [
           "created_time",
@@ -24230,6 +23551,13 @@
           "prefix",
           "number"
         ]
+      },
+      "UnknownBlockIds": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/ID"
+        }
       },
       "UnsupportedBlockUnsupported": {
         "type": "object",
@@ -25336,7 +24664,7 @@
       },
       "UpdateADataSourcePropertiesValueOneOfAllOfSelectOptions": {
         "type": "array",
-        "maxItems": 100,
+        "maxItems": 1000,
         "items": {
           "$ref": "#/components/schemas/UpdateADataSourcePropertiesValueOneOfAllOfSelectOption"
         }
@@ -25419,12 +24747,26 @@
         "description": "The model selection. Use auto to let Notion choose, or pinned with an available public model ID.",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/AgentModelAuto"
+            "$ref": "#/components/schemas/UpdateAgentModelAuto"
           },
           {
             "$ref": "#/components/schemas/UpdateAgentModelPinned"
           }
         ]
+      },
+      "UpdateAgentModelAuto": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "description": "Let Notion select the model for each run.",
+            "type": "string",
+            "const": "auto"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false
       },
       "UpdateAgentModelPinned": {
         "type": "object",
@@ -25444,179 +24786,6 @@
           "id"
         ],
         "additionalProperties": false
-      },
-      "UpdateAgentOk": {
-        "type": "object",
-        "properties": {
-          "object": {
-            "description": "Always `agent`",
-            "type": "string",
-            "const": "agent"
-          },
-          "id": {
-            "$ref": "#/components/schemas/AgentID"
-          },
-          "agent_type": {
-            "$ref": "#/components/schemas/AgentType"
-          },
-          "name": {
-            "type": "string"
-          },
-          "description": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "instructions_page_id": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/ID"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "icon": {
-            "$ref": "#/components/schemas/AgentIcon"
-          },
-          "model": {
-            "description": "The model the agent runs on: auto (Notion selects) or a pinned model.",
-            "$ref": "#/components/schemas/AgentModel"
-          },
-          "connections": {
-            "$ref": "#/components/schemas/UpdateAgentOkConnections"
-          },
-          "status": {
-            "description": "\"active\" when the agent can run; \"disabled\" when it is paused (see pause_reason); \"deleted\" when it has been removed.",
-            "$ref": "#/components/schemas/AgentStatus"
-          },
-          "pause_reason": {
-            "description": "Why the agent is paused when status is \"disabled\" (e.g. \"credit_limit\", \"disabled_from_workspace_settings\"); null when active.",
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/PauseReason"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "created_by": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/AgentCreatedByUser"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "version": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/AgentVersion"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "agent_version": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/AgentVersion"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "has_unpublished_changes": {
-            "$ref": "#/components/schemas/AgentHasUnpublishedChanges"
-          },
-          "last_run_time": {
-            "$ref": "#/components/schemas/AgentLastRunAt"
-          },
-          "last_run_at": {
-            "$ref": "#/components/schemas/AgentLastRunAt"
-          },
-          "credit_limit": {
-            "$ref": "#/components/schemas/AgentCreditLimit"
-          },
-          "triggers": {
-            "description": "The agent's configured triggers, each with a machine type, an enabled flag, and (for recurrence triggers) a structured schedule.",
-            "$ref": "#/components/schemas/AgentTriggers"
-          },
-          "is_favorited": {
-            "description": "Whether this agent is in the caller's personal favorites, or null when the caller has no personal favorites scope.",
-            "oneOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "created_time": {
-            "description": "Date and time when this agent was created.",
-            "type": "string",
-            "format": "date-time"
-          },
-          "last_edited_time": {
-            "description": "Date and time when this agent was last edited.",
-            "type": "string",
-            "format": "date-time"
-          },
-          "instructions": {
-            "description": "The agent's inline instructions when verbose=true, or null when its instructions are stored on a page.",
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "object",
-          "id",
-          "agent_type",
-          "name",
-          "description",
-          "instructions_page_id",
-          "icon",
-          "model",
-          "connections",
-          "status",
-          "pause_reason",
-          "created_by",
-          "version",
-          "agent_version",
-          "has_unpublished_changes",
-          "last_run_time",
-          "last_run_at",
-          "credit_limit",
-          "triggers",
-          "is_favorited"
-        ],
-        "additionalProperties": false
-      },
-      "UpdateAgentOkConnections": {
-        "description": "Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.",
-        "type": "array",
-        "maxItems": 100,
-        "items": {
-          "$ref": "#/components/schemas/AgentConnection"
-        }
       },
       "UpdateAgentStatus": {
         "type": "string",
@@ -25646,7 +24815,7 @@
           },
           "status": {
             "description": "\"active\" when the agent can run; \"disabled\" when it is paused (see pause_reason); \"deleted\" when it has been removed.",
-            "$ref": "#/components/schemas/AgentStatus"
+            "$ref": "#/components/schemas/AgentInsightsStatus"
           },
           "pause_reason": {
             "description": "Why the agent is paused when status is \"disabled\" (e.g. \"disabled_from_api\", \"credit_limit\"); null when active or deleted.",
@@ -25864,7 +25033,7 @@
         "properties": {
           "calendar_event": {
             "description": "Calendar event to link the meeting note to. Replaces any event it is already linked to.",
-            "$ref": "#/components/schemas/CreateMeetingNotePageCalendarEvent"
+            "$ref": "#/components/schemas/CalendarEvent"
           },
           "allow_other_meeting_notes": {
             "description": "Link even when other meeting notes are linked to the same event. Defaults to false, which returns a 409 listing them instead.",
@@ -25886,10 +25055,10 @@
           },
           "meeting_note": {
             "description": "The full-page meeting note, as a meeting_notes block.",
-            "$ref": "#/components/schemas/CreateMeetingNoteMeetingNotes"
+            "$ref": "#/components/schemas/MeetingNoteResult"
           },
           "other_meeting_note_ids": {
-            "$ref": "#/components/schemas/OtherMeetingNoteIds"
+            "$ref": "#/components/schemas/idResponses"
           }
         },
         "required": [
@@ -26651,6 +25820,25 @@
         ],
         "additionalProperties": false
       },
+      "ViewNestedFilterOneOfOrItem": {
+        "description": "A property filter or timestamp filter.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ViewPropertyFilter"
+          },
+          {
+            "$ref": "#/components/schemas/ViewTimestampFilter"
+          }
+        ]
+      },
+      "ViewNestedFilterOneOfOrItems": {
+        "description": "Filters combined with OR logic.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ViewNestedFilterOneOfOrItem"
+        },
+        "x-flattened-from": "#/components/schemas/viewNestedFilterResponseOneOf2/properties/or"
+      },
       "ViewPosition": {
         "description": "Position of the new view in the database's view tab bar.",
         "oneOf": [
@@ -26905,6 +26093,78 @@
           "5_years"
         ]
       },
+      "AgentConnection": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentConnectionNotion"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionSlack"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionDiscord"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionMcpServer"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionCustomMcpServer"
+          },
+          {
+            "$ref": "#/components/schemas/AgentConnectionOneOf5"
+          }
+        ]
+      },
+      "AgentConnectionOneOf5": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/AgentConnectionOneOf5Type"
+          },
+          "name": {
+            "type": "string"
+          },
+          "account": {
+            "description": "The provider-side account identifier, null when none is linked, or \"hidden\" when the caller lacks edit access to the agent.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "permissions": {
+            "$ref": "#/components/schemas/AgentConnectionOneOf5Permissions"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "account",
+          "permissions"
+        ],
+        "additionalProperties": false
+      },
+      "agentConnectionResponses": {
+        "description": "Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentConnection"
+        }
+      },
+      "AgentIcon": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/pageIconResponse"
+          },
+          {
+            "$ref": "#/components/schemas/AgentIconCustomAgentAvatar"
+          }
+        ]
+      },
       "AgentIDParentForBlockBased": {
         "type": "object",
         "properties": {
@@ -26921,6 +26181,295 @@
         "required": [
           "type",
           "agent_id"
+        ],
+        "additionalProperties": false
+      },
+      "AgentModel": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateAgentModelAuto"
+          },
+          {
+            "$ref": "#/components/schemas/AgentModelPinned"
+          }
+        ]
+      },
+      "agentNestedFilter": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentNestedFilterAnd"
+          },
+          {
+            "$ref": "#/components/schemas/AgentNestedFilterOr"
+          }
+        ]
+      },
+      "Agent": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "description": "Always `agent`",
+            "type": "string",
+            "const": "agent"
+          },
+          "id": {
+            "$ref": "#/components/schemas/AgentID"
+          },
+          "agent_type": {
+            "$ref": "#/components/schemas/AgentType"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "instructions_page_id": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ID"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "icon": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentIcon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "description": "The model the agent runs on: auto (Notion selects) or a pinned model.",
+            "$ref": "#/components/schemas/AgentModel"
+          },
+          "connections": {
+            "$ref": "#/components/schemas/agentConnectionResponses"
+          },
+          "status": {
+            "description": "\"active\" when the agent can run; \"disabled\" when it is paused (see pause_reason); \"deleted\" when it has been removed.",
+            "$ref": "#/components/schemas/AgentInsightsStatus"
+          },
+          "pause_reason": {
+            "description": "Why the agent is paused when status is \"disabled\" (e.g. \"credit_limit\", \"disabled_from_workspace_settings\"); null when active.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PauseReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_by": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentCreatedByUser"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/agentVersionResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "agent_version": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/agentVersionResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_unpublished_changes": {
+            "$ref": "#/components/schemas/AgentHasUnpublishedChanges"
+          },
+          "last_run_time": {
+            "$ref": "#/components/schemas/AgentObjectLastRunAt"
+          },
+          "last_run_at": {
+            "$ref": "#/components/schemas/AgentObjectLastRunAt"
+          },
+          "credit_limit": {
+            "$ref": "#/components/schemas/AgentObjectCreditLimit"
+          },
+          "triggers": {
+            "$ref": "#/components/schemas/agentTriggerResponses"
+          },
+          "is_favorited": {
+            "description": "Whether this agent is in the caller's personal favorites, or null when the caller has no personal favorites scope.",
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_time": {
+            "description": "Date and time when this agent was created.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_edited_time": {
+            "description": "Date and time when this agent was last edited.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "instructions": {
+            "description": "The agent's inline instructions when verbose=true, or null when its instructions are stored on a page.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "object",
+          "id",
+          "agent_type",
+          "name",
+          "description",
+          "instructions_page_id",
+          "icon",
+          "model",
+          "connections",
+          "status",
+          "pause_reason",
+          "created_by",
+          "version",
+          "agent_version",
+          "has_unpublished_changes",
+          "last_run_time",
+          "last_run_at",
+          "credit_limit",
+          "triggers",
+          "is_favorited"
+        ],
+        "additionalProperties": false
+      },
+      "agentPropertyFilter": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterID"
+          },
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterAgentType"
+          },
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterCreatedBy"
+          },
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterCreatedTime"
+          },
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterFavorited"
+          },
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterConnections"
+          },
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterStatus"
+          },
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterModelMode"
+          },
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterAgentVersion"
+          },
+          {
+            "$ref": "#/components/schemas/AgentPropertyFilterLastRunAt"
+          }
+        ]
+      },
+      "agentPropertyFilters": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/components/schemas/agentPropertyFilter"
+        }
+      },
+      "AgentTrigger": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Machine trigger type (e.g. \"notion.agent.mentioned\", \"recurrence\", \"slack.reaction.added\").",
+            "type": "string"
+          },
+          "enabled": {
+            "description": "Whether this trigger is currently enabled.",
+            "type": "boolean"
+          },
+          "schedule": {
+            "$ref": "#/components/schemas/AgentTriggerSchedule"
+          },
+          "config": {
+            "description": "Remaining per-type trigger configuration (e.g. watched channel ids, reaction config), keys in snake_case. Present only when the trigger carries such state.",
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "type",
+          "enabled"
+        ],
+        "additionalProperties": false
+      },
+      "agentTriggerResponses": {
+        "description": "The agent's configured triggers, each with a machine type, an enabled flag, and (for recurrence triggers) a structured schedule.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/AgentTrigger"
+        }
+      },
+      "agentVersionResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The ID of the published artifact.",
+            "$ref": "#/components/schemas/ID"
+          },
+          "number": {
+            "description": "The version number.",
+            "type": "number"
+          },
+          "published_at": {
+            "description": "The ISO 8601 timestamp when this version was published.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "published_at"
         ],
         "additionalProperties": false
       },
@@ -31764,8 +31313,9 @@
         ]
       },
       "idResponses": {
+        "description": "IDs of other meeting notes you can read that are linked to the same event. For a meeting note inside a page, this is the page's ID. Only the first 50 meeting notes found are checked.",
         "type": "array",
-        "maxItems": 100,
+        "maxItems": 50,
         "items": {
           "$ref": "#/components/schemas/ID"
         }
@@ -32419,6 +31969,73 @@
           "url",
           "caption"
         ]
+      },
+      "MeetingNoteResult": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "description": "Always \"block\".",
+            "type": "string",
+            "const": "block"
+          },
+          "id": {
+            "description": "The ID of the meeting note block.",
+            "$ref": "#/components/schemas/ID"
+          },
+          "type": {
+            "description": "Always \"meeting_notes\".",
+            "type": "string",
+            "const": "meeting_notes"
+          },
+          "meeting_notes": {
+            "$ref": "#/components/schemas/MeetingNotes"
+          },
+          "created_time": {
+            "description": "ISO-8601 timestamp when this meeting note was created.",
+            "type": "string"
+          },
+          "last_edited_time": {
+            "description": "ISO-8601 timestamp when this meeting note was last edited.",
+            "type": "string"
+          },
+          "created_by": {
+            "description": "User who created this meeting note.",
+            "$ref": "#/components/schemas/PartialUser"
+          },
+          "last_edited_by": {
+            "description": "User who last edited this meeting note.",
+            "$ref": "#/components/schemas/PartialUser"
+          },
+          "has_children": {
+            "description": "Whether this block has child blocks.",
+            "type": "boolean"
+          },
+          "in_trash": {
+            "description": "Whether this meeting note is in the trash.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "object",
+          "id",
+          "type",
+          "meeting_notes",
+          "created_time",
+          "last_edited_time",
+          "created_by",
+          "last_edited_by",
+          "has_children",
+          "in_trash"
+        ],
+        "additionalProperties": false
+      },
+      "meetingNoteResultResponses": {
+        "description": "Meeting note block objects.",
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/MeetingNoteResult"
+        }
       },
       "MeetingNotesBlock": {
         "title": "Meeting Notes",
@@ -33118,7 +32735,7 @@
           },
           "unknown_block_ids": {
             "description": "Block IDs that could not be loaded (appeared as <unknown> tags in the markdown). Pass these IDs back to this endpoint to fetch their content separately.",
-            "$ref": "#/components/schemas/idResponses"
+            "$ref": "#/components/schemas/UnknownBlockIds"
           },
           "warnings": {
             "$ref": "#/components/schemas/PageMarkdownWarnings"
@@ -35051,7 +34668,6 @@
       },
       "selectPropertyResponses": {
         "type": "array",
-        "maxItems": 100,
         "items": {
           "$ref": "#/components/schemas/selectProperty"
         }
@@ -35090,7 +34706,7 @@
           },
           "string": {
             "description": "An exact string comparison.",
-            "$ref": "#/components/schemas/StringEquals"
+            "$ref": "#/components/schemas/SessionIDFilterString"
           }
         },
         "required": [
@@ -35099,7 +34715,7 @@
         ],
         "additionalProperties": false
       },
-      "sessionIdFilter": {
+      "sessionEventIdFilter": {
         "type": "object",
         "properties": {
           "property": {
@@ -35108,7 +34724,7 @@
           },
           "string": {
             "description": "An exact string comparison.",
-            "$ref": "#/components/schemas/StringEquals"
+            "$ref": "#/components/schemas/SessionIDFilterString"
           }
         },
         "required": [
@@ -35117,10 +34733,114 @@
         ],
         "additionalProperties": false
       },
+      "sessionEventInnerNestedFilter": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/sessionEventIdFilter"
+          },
+          {
+            "$ref": "#/components/schemas/sessionEventTypeFilter"
+          },
+          {
+            "$ref": "#/components/schemas/sessionEventSequenceFilter"
+          },
+          {
+            "$ref": "#/components/schemas/sessionEventTimestampFilter"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventInnerNestedFilterAnd"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventInnerNestedFilterOr"
+          }
+        ]
+      },
+      "sessionEventInnerNestedFilters": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/sessionEventInnerNestedFilter"
+        }
+      },
+      "sessionEventNestedFilter": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/sessionEventIdFilter"
+          },
+          {
+            "$ref": "#/components/schemas/sessionEventTypeFilter"
+          },
+          {
+            "$ref": "#/components/schemas/sessionEventSequenceFilter"
+          },
+          {
+            "$ref": "#/components/schemas/sessionEventTimestampFilter"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventNestedFilterAnd"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventNestedFilterOr"
+          }
+        ]
+      },
+      "sessionEventNestedFilters": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/sessionEventNestedFilter"
+        }
+      },
+      "sessionEventSequenceFilter": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "$ref": "#/components/schemas/SessionEventSequenceFilterProperty"
+          },
+          "number": {
+            "$ref": "#/components/schemas/SessionEventSequenceFilterNumber"
+          }
+        },
+        "required": [
+          "property",
+          "number"
+        ],
+        "additionalProperties": false
+      },
+      "sessionEventTimestampFilter": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "$ref": "#/components/schemas/SessionEventTimestampFilterProperty"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/SessionEventTimestampFilterTimestamp"
+          }
+        },
+        "required": [
+          "property",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      },
+      "sessionEventTypeFilter": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "$ref": "#/components/schemas/SessionEventTypeFilterProperty"
+          },
+          "event_type": {
+            "$ref": "#/components/schemas/EventType"
+          }
+        },
+        "required": [
+          "property",
+          "event_type"
+        ],
+        "additionalProperties": false
+      },
       "sessionNestedFilter": {
         "oneOf": [
           {
-            "$ref": "#/components/schemas/sessionIdFilter"
+            "$ref": "#/components/schemas/sessionEventIdFilter"
           },
           {
             "$ref": "#/components/schemas/sessionAgentIdFilter"
@@ -35145,6 +34865,80 @@
         "maxItems": 100,
         "items": {
           "$ref": "#/components/schemas/sessionNestedFilter"
+        }
+      },
+      "SessionObject": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "description": "Always `session`",
+            "type": "string",
+            "const": "session"
+          },
+          "id": {
+            "type": "string"
+          },
+          "agent_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "description": "One of: `queued`, `in_progress`, `requires_action`, `completed`, `failed`, `canceled`, `terminated`",
+            "$ref": "#/components/schemas/SessionStatus"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "required_actions": {
+            "$ref": "#/components/schemas/sessionRequiredActionResponses"
+          },
+          "error": {
+            "$ref": "#/components/schemas/SessionError"
+          }
+        },
+        "required": [
+          "object",
+          "id",
+          "agent_id",
+          "title",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      },
+      "sessionRequiredAction": {
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/RequiredActionOptions"
+          }
+        },
+        "required": [
+          "action_id",
+          "title",
+          "options"
+        ],
+        "additionalProperties": false
+      },
+      "sessionRequiredActionResponses": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/components/schemas/sessionRequiredAction"
         }
       },
       "sessionStatusFilter": {
@@ -35354,14 +35148,14 @@
       },
       "statusOptionRequestArray": {
         "type": "array",
-        "maxItems": 100,
+        "maxItems": 1000,
         "items": {
           "$ref": "#/components/schemas/StatusOption"
         }
       },
       "statusOptionUpdateRequestArray": {
         "type": "array",
-        "maxItems": 100,
+        "maxItems": 1000,
         "items": {
           "$ref": "#/components/schemas/StatusOptionUpdate"
         }
@@ -36654,7 +36448,7 @@
             "type": "string"
           },
           "attendees": {
-            "$ref": "#/components/schemas/idResponses"
+            "$ref": "#/components/schemas/UnknownBlockIds"
           }
         },
         "required": [
@@ -37351,6 +37145,33 @@
           "data"
         ]
       },
+      "ViewNestedFilter": {
+        "description": "A filter that can be a property filter, timestamp filter, or nested compound filter.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ViewPropertyFilter"
+          },
+          {
+            "$ref": "#/components/schemas/ViewTimestampFilter"
+          },
+          {
+            "$ref": "#/components/schemas/ViewNestedFilterOneOf2"
+          }
+        ]
+      },
+      "ViewNestedFilterOneOf2": {
+        "description": "A compound filter at the deepest nesting level. Can only contain property or timestamp filters (no further nesting).",
+        "type": "object",
+        "properties": {
+          "or": {
+            "$ref": "#/components/schemas/ViewNestedFilterOneOfOrItems"
+          },
+          "and": {
+            "description": "Filters combined with AND logic.",
+            "$ref": "#/components/schemas/ViewNestedFilterOneOfOrItems"
+          }
+        }
+      },
       "viewPropertyConfigResponse": {
         "type": "object",
         "properties": {
@@ -37406,6 +37227,20 @@
         "items": {
           "$ref": "#/components/schemas/viewPropertyConfigResponse"
         }
+      },
+      "ViewPropertyFilter": {
+        "description": "A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.).",
+        "type": "object",
+        "properties": {
+          "property": {
+            "description": "The name or ID of the property to filter on.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property"
+        ],
+        "additionalProperties": true
       },
       "ViewQuery": {
         "type": "object",
@@ -37466,6 +37301,20 @@
           "has_more"
         ],
         "additionalProperties": false
+      },
+      "ViewTimestampFilter": {
+        "description": "A filter condition on a timestamp (created_time or last_edited_time). The timestamp field specifies which timestamp, and a matching field contains the date filter condition.",
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "description": "The timestamp to filter on.",
+            "$ref": "#/components/schemas/TimestampSortTimestamp"
+          }
+        },
+        "required": [
+          "timestamp"
+        ],
+        "additionalProperties": true
       },
       "viewUpdatedWebhookPayload": {
         "type": "object",
@@ -37769,7 +37618,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/CancelSessionOk"
+              "$ref": "#/components/schemas/SessionObject"
             }
           }
         }
@@ -38379,7 +38228,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/UpdateAgentOk"
+              "$ref": "#/components/schemas/Agent"
             }
           }
         }
@@ -38449,7 +38298,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/CancelSessionOk"
+              "$ref": "#/components/schemas/SessionObject"
             }
           }
         }
