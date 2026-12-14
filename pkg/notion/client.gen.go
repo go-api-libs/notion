@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"io"
 	"iter"
+	"mime/multipart"
 	"net/http"
 	"net/url"
 	"os"
@@ -3426,12 +3427,13 @@ func (c *Client) UploadFile(ctx context.Context, fileUploadID ID, body UploadFil
 
 	u := c.baseURL.JoinPath("file_uploads", uuid.UUID(fileUploadID).String(), "send")
 	pr, pw := io.Pipe()
+	form := multipart.NewWriter(pw)
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
-			"Content-Type":   []string{"multipart/form-data"},
+			"Content-Type":   []string{form.FormDataContentType()},
 		},
 		Host:          u.Host,
 		Method:        http.MethodPost,
@@ -3443,7 +3445,7 @@ func (c *Client) UploadFile(ctx context.Context, fileUploadID ID, body UploadFil
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(writeUploadFileForm(form, body)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -3510,6 +3512,21 @@ func (c *Client) UploadFile(ctx context.Context, fileUploadID ID, body UploadFil
 	default:
 		return nil, c.failed(ia, api.NewErrUnknownStatusCode(rsp))
 	}
+}
+
+// writeUploadFileForm writes body, the form UploadFile sends, to form, each member set a part, and closes it.
+func writeUploadFileForm(form *multipart.Writer, body UploadFile) error {
+	if err := writeFormFile(form, "file", body.File); err != nil {
+		return err
+	}
+
+	if body.PartNumber != "" {
+		if err := form.WriteField("part_number", body.PartNumber); err != nil {
+			return err
+		}
+	}
+
+	return form.Close()
 }
 
 // Complete a multi-part file upload
@@ -7018,12 +7035,13 @@ func (c *Client) UploadSkill(ctx context.Context, id ID, body UploadSkill) (*Upl
 
 	u := c.baseURL.JoinPath("ai", "skills", uuid.UUID(id).String(), "upload")
 	pr, pw := io.Pipe()
+	form := multipart.NewWriter(pw)
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
-			"Content-Type":   []string{"multipart/form-data"},
+			"Content-Type":   []string{form.FormDataContentType()},
 		},
 		Host:          u.Host,
 		Method:        http.MethodPost,
@@ -7035,7 +7053,7 @@ func (c *Client) UploadSkill(ctx context.Context, id ID, body UploadSkill) (*Upl
 		ContentLength: -1,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
+	go func() { pw.CloseWithError(writeUploadSkillForm(form, body)) }()
 	defer pr.Close()
 
 	rsp, ia, err := c.do(req)
@@ -7095,6 +7113,28 @@ func (c *Client) UploadSkill(ctx context.Context, id ID, body UploadSkill) (*Upl
 	default:
 		return nil, c.failed(ia, api.NewErrUnknownStatusCode(rsp))
 	}
+}
+
+// writeUploadSkillForm writes body, the form UploadSkill sends, to form, each member set a part, and closes it.
+func writeUploadSkillForm(form *multipart.Writer, body UploadSkill) error {
+	if err := writeFormFile(form, "file", body.File); err != nil {
+		return err
+	}
+
+	return form.Close()
+}
+
+// writeFormFile writes what r reads to form as the file part name, named so too, as a server reading a part as a file
+// requires; an empty file if r is nil.
+func writeFormFile(form *multipart.Writer, name string, r io.Reader) error {
+	w, err := form.CreateFormFile(name, name)
+	if err != nil || r == nil {
+		return err
+	}
+
+	_, err = io.Copy(w, r)
+
+	return err
 }
 
 // escapePathSegment escapes s, a path parameter, as one segment of a path: all but the characters RFC 3986 leaves

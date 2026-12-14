@@ -1749,6 +1749,39 @@ func queryBody(doc *openapi.Document) (*openapi.Schema, error) {
 	return mt.Schema, nil
 }
 
+// binaryParts makes each part of a multipart body that Notion calls an object without properties what it is, a file
+// of binary content, as the file an upload sends and the archive a skill's upload does: no part of a form can be an
+// object. It fails where there is none, so that it goes once Notion describes them as files.
+func binaryParts(doc *openapi.Document) error {
+	found := false
+
+	for _, p := range doc.Paths {
+		for _, op := range p.Operations {
+			if op.RequestBody == nil || op.RequestBody.Value == nil {
+				continue
+			}
+
+			mt, ok := op.RequestBody.Value.Content["multipart/form-data"]
+			if !ok || mt.Schema == nil {
+				continue
+			}
+
+			for _, part := range mt.Schema.Properties {
+				if part.Type == openapi.TypeObject && len(part.Properties) == 0 {
+					part.Type, part.Format = openapi.TypeString, openapi.FormatBinary
+					found = true
+				}
+			}
+		}
+	}
+
+	if !found {
+		return errors.New("no part of a multipart body is an object without properties any more")
+	}
+
+	return nil
+}
+
 func fixOpenAPI() (*openapi.Document, error) {
 	doc, err := openapi.LoadFromFile(pathOpenAPI)
 	if err != nil {
@@ -1760,6 +1793,10 @@ func fixOpenAPI() (*openapi.Document, error) {
 	}
 
 	if err := markdownV2(doc); err != nil {
+		return nil, err
+	}
+
+	if err := binaryParts(doc); err != nil {
 		return nil, err
 	}
 

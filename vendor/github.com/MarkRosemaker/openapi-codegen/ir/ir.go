@@ -16,12 +16,16 @@ type Document struct {
 	Debug bool `json:"debug,omitzero"`
 	// enums tells what each type holds of an enum, see [Document.UnknownEnum].
 	enums       *enums
-	Title       string      `json:"title,omitzero"`
-	Production  bool        `json:"production,omitzero"`
-	PackageName string      `json:"packageName,omitzero"`
-	BaseURL     URLParts    `json:"baseURL,omitzero"`
-	UserAgent   string      `json:"userAgent,omitzero"`
-	Operations  []Operation `json:"operations,omitempty"`
+	Title       string   `json:"title,omitzero"`
+	Production  bool     `json:"production,omitzero"`
+	PackageName string   `json:"packageName,omitzero"`
+	BaseURL     URLParts `json:"baseURL,omitzero"`
+	UserAgent   string   `json:"userAgent,omitzero"`
+	// UserAgentParam is the required User-Agent header the operations declare, if any: the client then reads the agent
+	// from its environment variable, takes one by WithUserAgent, and requires it, as an API that refuses a request whose
+	// agent names no contact needs one from the caller.
+	UserAgentParam *Param      `json:"userAgentParam,omitzero"`
+	Operations     []Operation `json:"operations,omitempty"`
 	// Answers are the structs operations return whose success comes in more than one content type.
 	Answers                 []Answer `json:"answers,omitempty"`
 	GlobalParams            Params   `json:"globalParams,omitempty"`
@@ -276,6 +280,10 @@ type Schema struct {
 	// response leaves out.
 	ReadOnly  []string `json:"readOnly,omitempty"`
 	WriteOnly []string `json:"writeOnly,omitempty"`
+
+	// Scoped are the members this type writes and reads itself in an encoding of their own, as a time of unix seconds,
+	// as their names hold the same Go type in another form in other types: see [scopeAmbiguous].
+	Scoped []Scoped `json:"scoped,omitempty"`
 	// UnknownEnum is set in debug mode for a type that holds an enum: the body of its unknownEnum method, an
 	// expression of its receiver v, true if an enum it holds has a value the specification does not list.
 	UnknownEnum string `json:"unknownEnum,omitzero"`
@@ -513,6 +521,9 @@ type Param struct {
 	Props Params `json:"props,omitempty"`
 	// Pointer is set for a member of an object parameter whose field is a pointer, nil when the member is not sent.
 	Pointer bool `json:"pointer,omitzero"`
+	// File marks a member of a multipart/form-data body of format binary: an io.Reader, sent as a file part of what it
+	// reads.
+	File bool `json:"file,omitzero"`
 	// MapValue is one value of a map parameter, with v as its variable.
 	MapValue *Param `json:"mapValue,omitzero"`
 	// Delimiter joins the values of an array, or the names and values of an object, sent as the one value of a query
@@ -557,6 +568,24 @@ func (p Param) ZeroVal() string {
 // APIKey is the global parameter holding the API key, or nil if there is none.
 func (doc Document) APIKey() *Param {
 	return doc.getGlobal(GlobalAPIKey)
+}
+
+// UserAgentEnv is the environment variable the client reads its required User-Agent from, or "" where none is required.
+func (doc Document) UserAgentEnv() string {
+	if doc.UserAgentParam == nil {
+		return ""
+	}
+
+	return doc.UserAgentParam.EnvName
+}
+
+// UserAgentExample is the Go literal of an agent the generated tests send, the parameter's example where it has one.
+func (doc Document) UserAgentExample() string {
+	if doc.UserAgentParam == nil || doc.UserAgentParam.Example == "" {
+		return `"Test test@example.com"`
+	}
+
+	return doc.UserAgentParam.Example
 }
 
 // Client is the global parameter X-Client, or nil if there is none.
@@ -754,6 +783,9 @@ type ReqBody struct {
 	// Description is what the specification says beside the reference to the body's schema, of this operation's
 	// body alone, which the type's own description, shared by every operation, cannot say.
 	Description string `json:"description,omitzero"`
+	// Form is the members of a multipart/form-data body, each a part of its own, in the order the schema lists them,
+	// with the body's field as their variable; nil for any other body.
+	Form Params `json:"form,omitempty"`
 }
 
 // Auth is the credentials the document's security schemes ask for; a scheme it does not declare is the zero value.
@@ -820,6 +852,17 @@ func (doc Document) HasTagged() bool {
 // EncodesItself reports whether the type has a MarshalJSONTo method of its own.
 func (s Schema) EncodesItself() bool {
 	return s.Tagged != nil || s.AllOfUnion != nil || s.Unimplemented != ""
+}
+
+// Scoped is a member a type writes and reads itself, by jsonutil's Go expressions that do it.
+type Scoped struct {
+	Marshaler   string `json:"marshaler"`
+	Unmarshaler string `json:"unmarshaler"`
+}
+
+// HasScoped reports whether a type writes and reads a member itself, see [Schema.Scoped].
+func (doc Document) HasScoped() bool {
+	return slices.ContainsFunc(doc.Schemas, func(s Schema) bool { return len(s.Scoped) > 0 })
 }
 
 // HasReadOnly reports whether a type has fields a request leaves out.
