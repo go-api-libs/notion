@@ -8,10 +8,10 @@ require (
 	github.com/MarkRosemaker/errpath v0.0.0-20261214170252-2c7e12780323
 	github.com/MarkRosemaker/jsonutil v0.0.0-20261214170254-97b2b154f167
 	github.com/MarkRosemaker/openapi v0.0.0-20261214170447-7283767b98ee
-	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261215012752-709a170f9fb8
-	github.com/MarkRosemaker/openapi-compress v0.0.0-20261214180229-859002c36dd2
+	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261215021521-0aaaab94f49e
+	github.com/MarkRosemaker/openapi-compress v0.0.0-20261215021408-9d2a04be54e5
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261214170703-7aaa1718056e
-	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261214170943-286c902e7f8b
+	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261215021312-ae3cee512c82
 	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261214170703-71d6b279eb7b
 	github.com/ettle/strcase v0.2.0
 	github.com/go-api-libs/api v0.0.0-20261215012401-2bcf416e5c87
