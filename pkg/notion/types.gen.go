@@ -21675,8 +21675,9 @@ type PropertyValue struct {
 	RichText        RichTexts                                `json:"rich_text,omitzero"`
 	People          PeopleArrayBasedPropertyValuePeopleItems `json:"people,omitzero"`
 	Relation        RelationItemPropertyValueResponses       `json:"relation,omitzero"`
-	HasMore         *bool                                    `json:"has_more,omitzero"`
-	Rollup          *PartialRollupValue                      `json:"rollup,omitzero"`
+	// Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements.
+	HasMore *bool               `json:"has_more,omitzero"`
+	Rollup  *PartialRollupValue `json:"rollup,omitzero"`
 }
 
 // PropertyValueType is a value of PropertyValue's type, naming the members it holds.
@@ -28223,7 +28224,8 @@ type SimpleOrArrayPropertyValue struct {
 	RichText        RichTexts                                `json:"rich_text,omitzero"`
 	People          PeopleArrayBasedPropertyValuePeopleItems `json:"people,omitzero"`
 	Relation        RelationItemPropertyValueResponses       `json:"relation,omitzero"`
-	HasMore         *bool                                    `json:"has_more,omitzero"`
+	// Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements.
+	HasMore *bool `json:"has_more,omitzero"`
 }
 
 // SimpleOrArrayPropertyValueType is a value of SimpleOrArrayPropertyValue's type, naming the members it holds.
