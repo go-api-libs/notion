@@ -27,8 +27,8 @@
 - [Create and organize pages — technical reference](https://developers.notion.com/guides/mcp/tools-pages-reference.md): Find parameters and examples for creating, editing, moving, duplicating, and deleting Notion pages through MCP.
 - [Manage databases and views](https://developers.notion.com/guides/mcp/tools-databases.md): Create project trackers, manage tasks, and organize content calendars with database properties and views.
 - [Manage databases and views — technical reference](https://developers.notion.com/guides/mcp/tools-databases-reference.md): Find parameters for Notion MCP databases, data sources, views, and queries, including filters and access requirements.
-- [Work with files](https://developers.notion.com/guides/mcp/tools-files.md): Upload documents, attach files to project pages, organize folders, and get download links.
-- [Work with files — technical reference](https://developers.notion.com/guides/mcp/tools-files-reference.md): Find upload steps, file-size limits, attachment options, and download-link requirements for Notion MCP file tools.
+- [Work with files](https://developers.notion.com/guides/mcp/tools-files.md): Upload documents, attach files to project pages, organize folders, read files, and get download links.
+- [Work with files — technical reference](https://developers.notion.com/guides/mcp/tools-files-reference.md): Find upload steps, file-size limits, attachment options, file reading, and download-link requirements for Notion MCP file tools.
 - [Reuse instructions and delegate work](https://developers.notion.com/guides/mcp/tools-skills-agents.md): Use shared Skills to repeat tasks with your AI assistant, or delegate work to Custom Agents your team can access in Notion.
 - [Reuse instructions and delegate work — technical reference](https://developers.notion.com/guides/mcp/tools-skills-agents-reference.md): Find parameters for importing and enabling Notion Skills, searching memories, and starting and managing Custom Agent sessions.
 - [Manage your time](https://developers.notion.com/guides/mcp/tools-calendars.md): Plan your day, find time to meet, manage calendar events, and prepare for meetings.
