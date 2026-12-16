@@ -2078,7 +2078,7 @@ type AgentInsights struct {
 	// One of: `run_limit`, `credit_limit`, `runaway_credit_usage`, `workspace_credit_limit`, `owner_allowance_limit`, `failure_limit`, `mark_session_failed_autopause`, `disabled_from_workspace_settings`, `disabled_from_workspace_settings_but_resumable`, `disabled_from_api`, `disabled_from_agent_settings`, `disabled_due_to_no_members_with_access`, `disabled_due_to_lack_of_editors`, `disabled_by_notion`, `internal_error`, `needs_user_review`, `tool_unavailable`
 	PauseReason PauseReason      `json:"pause_reason"`
 	CreatedBy   SessionCreatedBy `json:"created_by"`
-	// Premium AI credits consumed by this agent within the window. Values of 1 or more are whole credits, and values below 1 have at most two significant figures. Both round down.
+	// Premium AI credits used by this agent. Without a window, this is the current billing period's usage, or the last 30 days if the workspace has no billing period. With a window, it's the total usage of each Custom Agent session last active in the window, matching the agent's Insights tab. Values of 1 or more are whole credits, and values below 1 have at most two significant figures. Both round down.
 	TotalCreditsUsed float64 `json:"total_credits_used"`
 	// Enforced per-agent credit limit; null when none is configured, and "hidden" when the caller lacks full access to the agent.
 	CreditLimit AgentInsightsCreditLimit `json:"credit_limit"`
