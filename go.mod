@@ -8,7 +8,7 @@ require (
 	github.com/MarkRosemaker/errpath v0.0.0-20261216170439-901398d85032
 	github.com/MarkRosemaker/jsonutil v0.0.0-20261216170441-1ddff98352bd
 	github.com/MarkRosemaker/openapi v0.0.0-20261216170610-eead11557201
-	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261216175736-44e2a793cc57
+	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261216194213-c1202f5b5027
 	github.com/MarkRosemaker/openapi-compress v0.0.0-20261216171046-1d26de42fac7
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261216170722-fa4f723eefd3
 	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261216170902-a94e9690aafc

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"testing"
@@ -50,8 +51,15 @@ func TestGenerate(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	generated, err := filepath.Glob("pkg/notion/*")
-	if err != nil {
+	// every file below pkg/notion, the fake's package notiontest included
+	var generated []string
+	if err := filepath.WalkDir("pkg/notion", func(path string, d fs.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			generated = append(generated, path)
+		}
+
+		return err
+	}); err != nil {
 		t.Fatal(err)
 	}
 

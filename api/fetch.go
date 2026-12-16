@@ -2019,10 +2019,9 @@ func generateCode(doc *openapi.Document) error {
 		Interactions: ias,
 		Spec:         doc,
 		PackageName:  "notion",
+		ImportPath:   "github.com/go-api-libs/notion/pkg/notion",
 		OutputDir:    "pkg/notion",
-		Types:        true,
-		Client:       true,
-		ClientTest:   true,
 		Debug:        true,
+		Types:        true, Client: true, ClientTest: true, Fake: true,
 	})
 }
