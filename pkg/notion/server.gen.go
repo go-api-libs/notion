@@ -96,7 +96,7 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 		path := fmt.Sprintf("%s%s", pathPrefix, "/users/me")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetSelf"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -115,14 +115,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/users/{user_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetUser"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -149,14 +151,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/users")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetUsers"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -183,14 +187,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/pages")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "PostPage"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -225,14 +231,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/pages/{page_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveAPage"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -259,14 +267,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/pages/{page_id}")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "PatchPage"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -301,14 +311,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/pages/{page_id}/move")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "MovePage"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -343,14 +355,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/pages/{page_id}/properties/{property_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveAPageProperty"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -377,14 +391,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/pages/{page_id}/markdown")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrievePageMarkdown"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -411,14 +427,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/pages/{page_id}/markdown")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdatePageMarkdown"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -453,14 +471,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/async_tasks/{task_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveAsyncTask"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -481,14 +501,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/blocks/{block_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveABlock"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -515,14 +537,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/blocks/{block_id}")
 		l := slog.Default().With(slog.String("method", "DELETE"), slog.String("path", path), slog.String("function", "DeleteABlock"))
 
-		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -549,14 +573,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/blocks/{block_id}")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateABlock"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -591,14 +617,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/blocks/{block_id}/children")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetBlockChildren"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -625,14 +653,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/blocks/{block_id}/children")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "PatchBlockChildren"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -667,14 +697,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/data_sources/{data_source_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveADataSource"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -701,14 +733,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/data_sources/{data_source_id}")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateADataSource"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -743,14 +777,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/data_sources/{data_source_id}/query")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "PostDatabaseQuery"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -785,14 +821,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/data_sources")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CreateADatabase"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -819,14 +857,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/data_sources/{data_source_id}/templates")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "ListDataSourceTemplates"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -853,14 +893,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/databases/{database_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveDatabase"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -887,14 +929,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/databases/{database_id}")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateDatabase"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -929,14 +973,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/databases")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CreateDatabase"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -963,14 +1009,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/search")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "PostSearch"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1005,14 +1053,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/comments")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "ListComments"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1039,14 +1089,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/comments")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CreateAComment"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1073,14 +1125,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/comments/{comment_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveComment"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1107,14 +1161,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/comments/{comment_id}")
 		l := slog.Default().With(slog.String("method", "DELETE"), slog.String("path", path), slog.String("function", "DeleteAComment"))
 
-		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1141,14 +1197,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/comments/{comment_id}")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateAComment"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1183,14 +1241,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/file_uploads")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "ListFileUploads"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1217,14 +1277,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/file_uploads")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CreateFile"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1251,14 +1313,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/file_uploads/{file_upload_id}/send")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "UploadFile"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1293,14 +1357,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/file_uploads/{file_upload_id}/complete")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CompleteFileUpload"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1327,14 +1393,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/file_uploads/{file_upload_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveFileUpload"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1361,14 +1429,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/custom_emojis")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "ListCustomEmojis"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1395,14 +1465,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/custom_block_definitions/{id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetCustomBlockDefinition"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1429,14 +1501,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/custom_block_definitions/{id}")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateCustomBlockDefinition"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1471,14 +1545,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/views")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "ListViews"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1505,14 +1581,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/views")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CreateView"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1539,14 +1617,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/views/{view_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveAView"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1573,14 +1653,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/views/{view_id}")
 		l := slog.Default().With(slog.String("method", "DELETE"), slog.String("path", path), slog.String("function", "DeleteView"))
 
-		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1607,14 +1689,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/views/{view_id}")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateAView"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1649,14 +1733,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/views/{view_id}/queries")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CreateViewQuery"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1691,14 +1777,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/views/{view_id}/queries/{query_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetViewQueryResults"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1725,14 +1813,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/views/{view_id}/queries/{query_id}")
 		l := slog.Default().With(slog.String("method", "DELETE"), slog.String("path", path), slog.String("function", "DeleteViewQuery"))
 
-		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1759,14 +1849,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/blocks/meeting_notes")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CreateMeetingNote"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1793,14 +1885,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/blocks/meeting_notes/query")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "QueryMeetingNotes"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1827,14 +1921,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/meeting_notes")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CreateMeetingNotePage"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1861,14 +1957,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/meeting_notes/{meeting_note_id}")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateMeetingNotePage"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1903,14 +2001,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/agents/query")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "QueryAgents"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1937,14 +2037,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/agents/{agent_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetAgent"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1971,14 +2073,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/agents/{agent_id}")
 		l := slog.Default().With(slog.String("method", "DELETE"), slog.String("path", path), slog.String("function", "DeleteAgent"))
 
-		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -1999,14 +2103,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("DELETE %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/agents/{agent_id}")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateAgent"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2035,14 +2141,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/agents/{agent_id}/insights")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetAgentInsights"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2069,14 +2177,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/agents/{agent_id}/status")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateAgentStatus"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2105,14 +2215,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/agents/{agent_id}/credit_limit")
 		l := slog.Default().With(slog.String("method", "PATCH"), slog.String("path", path), slog.String("function", "UpdateAgentCreditLimit"))
 
-		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2141,14 +2253,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("PATCH %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/agents/batch")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "AgentBatch"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2175,14 +2289,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/ai/plugins")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "ListSkillsPlugins"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2209,14 +2325,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/ai/plugins/{id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetPluginDirectory"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2237,14 +2355,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/ai/skills/{id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "GetSkillDirectory"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2271,14 +2391,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/sessions")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "UpdateSession"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2305,14 +2427,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/sessions/{session_id}")
 		l := slog.Default().With(slog.String("method", "GET"), slog.String("path", path), slog.String("function", "RetrieveSession"))
 
-		mux.HandleFunc(fmt.Sprintf("GET %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2339,14 +2463,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("GET %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/sessions/query")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "QuerySessions"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2373,14 +2499,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/sessions/{session_id}/events/query")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "QuerySessionEvents"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2415,14 +2543,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/sessions/{session_id}/cancel")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CancelSession"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2457,14 +2587,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/oauth/token")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "CreateAToken"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2491,14 +2623,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/oauth/revoke")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "RevokeToken"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2525,14 +2659,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/oauth/introspect")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "IntrospectToken"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2559,14 +2695,16 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 
 	{
 		path := fmt.Sprintf("%s%s", pathPrefix, "/ai/skills/{id}/upload")
 		l := slog.Default().With(slog.String("method", "POST"), slog.String("path", path), slog.String("function", "UploadSkill"))
 
-		mux.HandleFunc(fmt.Sprintf("POST %s", path), func(w http.ResponseWriter, r *http.Request) {
+		handle := func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			l.DebugContext(ctx, "called")
 
@@ -2601,7 +2739,9 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 			}
 
 			l.DebugContext(ctx, "success")
-		})
+		}
+
+		mux.HandleFunc(fmt.Sprintf("POST %s", path), handle)
 	}
 }
 

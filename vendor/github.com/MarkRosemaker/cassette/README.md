@@ -38,7 +38,9 @@ on it, and offer it to its users, at no cost.
   word such as `Token`, `Key` or `Secret`, as `X-Finnhub-Token`, whatever the API
   calls it. `AddInteraction` and
   `Interaction.Mask` also mask the headers `MaskHeaders` names and the keys
-  `MaskKeys` names, as the one an API names to carry its key.
+  `MaskKeys` names, as the one an API names to carry its key, and the values
+  `MaskValues` gives, in bodies and the URL's path, as a session an API
+  carries as a segment of its path.
 - **Once per call**: `AddInteraction` writes a call to a file only if it is not
   in it yet, so a failure that recurs is recorded once.
 - **Large bodies**: a body that is not text is never read or written, only
@@ -48,7 +50,8 @@ on it, and offer it to its users, at no cost.
   change with the order a client happens to send them in.
 - **Keys renamed**: a masked query value, `t=****`, matches any value of that
   parameter when replayed, whichever side holds it, so a recording may name its
-  key `t=TOKEN` by hand and a test send it masked.
+  key `t=TOKEN` by hand and a test send it masked. A masked segment of a path,
+  as a session `MaskValues` masked there, matches any value of that segment.
 
 ## Usage
 

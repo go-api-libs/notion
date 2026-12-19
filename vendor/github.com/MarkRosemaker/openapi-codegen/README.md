@@ -5,7 +5,7 @@
 
 # openapi-codegen
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/MarkRosemaker/openapi-codegen.svg)](https://pkg.go.dev/github.com/MarkRosemaker/openapi-codegen) ![Code Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Go Reference](https://pkg.go.dev/badge/github.com/MarkRosemaker/openapi-codegen.svg)](https://pkg.go.dev/github.com/MarkRosemaker/openapi-codegen) ![Code Coverage](https://img.shields.io/badge/coverage-92%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 <h3 align="center">From API spec to Go code you'd have written yourself.</h3>
 
@@ -58,6 +58,20 @@ rest of the family before generating anything:
   returns the real client calling it, with made-up credentials. Each test has
   its own server, so tests run in parallel. The package `<package>test` imports
   the generated one by the path `go.mod` gives it.
+  Its generated tests call every operation it can through the server, with a
+  sample of each parameter: against `UnimplementedService`, which must answer
+  501, and against a fake answering each with a value of its success, which the
+  server encodes and the client decodes. They send each parameter the server
+  parses a value it cannot read, which it must refuse with 400, and check how it
+  writes an error: a `server.Reply` as it is, a `server.Error` with its code,
+  and any other as 500. Routes an `http.ServeMux` refuses together, each with a
+  literal where the other has a parameter, and every route sharing a path with
+  them, are served through one pattern per method, the most specific route
+  first. A parameter beside literal text in its segment, as
+  `/quotes/{symbol}.json` or `/v{major}/items`, is matched as the whole segment
+  and read back from it: a segment without the text answers 404. Two parameters
+  in one segment fail generation. An optional request body the client leaves out reaches the
+  service as nil.
 - **tests** — round-trip and cassette-backed tests, generated from recorded traffic.
   The replay test plays every recorded call back with `cassette.Replay` from
   [cassette](https://github.com/MarkRosemaker/cassette), in order, with its method, URL (its query in any order),
@@ -149,7 +163,9 @@ How the specification maps onto Go:
 - **Debug mode** — with `-debug`, a client given `WithDebug` records each
   response it fails to decode to `api/interactions.json`, or `WithDebugFile`'s
   path, for `openapi-enrich` to learn from: masked, right away, and once,
-  however often the same call fails. It then decodes it again without rejecting
+  however often the same call fails. A path parameter named as a credential
+  cassette masks, such as `session_id`, is masked in the path too, where
+  cassette would not find it by itself. It then decodes it again without rejecting
   members the specification
   does not know. Only if that fails too does the call fail, so a response that
   merely holds more than the specification says still reaches the caller.

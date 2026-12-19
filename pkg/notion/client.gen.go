@@ -247,7 +247,7 @@ func (c *Client) GetUser(ctx context.Context, userID ID) (*User, error) {
 		URL:        u,
 	}).WithContext(ctx)
 
-	rsp, ia, err := c.do(req)
+	rsp, ia, err := c.do(req, uuid.UUID(userID).String())
 	if err != nil {
 		return nil, err
 	}
@@ -6378,7 +6378,7 @@ func (c *Client) RetrieveSession(ctx context.Context, sessionID ID) (*Session, e
 		URL:        u,
 	}).WithContext(ctx)
 
-	rsp, ia, err := c.do(req)
+	rsp, ia, err := c.do(req, uuid.UUID(sessionID).String())
 	if err != nil {
 		return nil, err
 	}
@@ -6590,7 +6590,7 @@ func (c *Client) QuerySessionEvents(ctx context.Context, sessionID ID, body Quer
 	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
 	defer pr.Close()
 
-	rsp, ia, err := c.do(req)
+	rsp, ia, err := c.do(req, uuid.UUID(sessionID).String())
 	if err != nil {
 		return nil, err
 	}
@@ -6706,7 +6706,7 @@ func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSes
 	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
 	defer pr.Close()
 
-	rsp, ia, err := c.do(req)
+	rsp, ia, err := c.do(req, uuid.UUID(sessionID).String())
 	if err != nil {
 		return nil, err
 	}
@@ -7151,7 +7151,8 @@ func escapePathSegment(s string) string {
 
 // do sends req and, in debug mode, records the call: to add it to the debug file right away with [WithRecording], or
 // for [Client.keep] to add should the client not decode the response.
-func (c *Client) do(req *http.Request) (*http.Response, *cassette.Interaction, error) {
+// credentials are the values of the path parameters named as a credential, which it masks in the path it records.
+func (c *Client) do(req *http.Request, credentials ...string) (*http.Response, *cassette.Interaction, error) {
 	if !c.debug {
 		rsp, err := c.cli.Do(req)
 		return rsp, nil, err
@@ -7174,6 +7175,9 @@ func (c *Client) do(req *http.Request) (*http.Response, *cassette.Interaction, e
 	}
 
 	ia := &cassette.Interaction{Request: recReq, Response: recRsp}
+
+	// masked now, as cassette finds no credential in a path by itself
+	ia.Mask(cassette.MaskValues(credentials...))
 	if c.record {
 		if err := c.keep(ia); err != nil {
 			rsp.Body.Close()
