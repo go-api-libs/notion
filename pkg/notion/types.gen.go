@@ -11140,18 +11140,18 @@ type EventType struct {
 type EventTypeEquals string
 
 const (
-	EventTypeEqualsUserDotMessage     EventTypeEquals = "user.message"
-	EventTypeEqualsAgentDotMessage    EventTypeEquals = "agent.message"
-	EventTypeEqualsAgentDotThinking   EventTypeEquals = "agent.thinking"
-	EventTypeEqualsAgentDotToolUse    EventTypeEquals = "agent.tool_use"
-	EventTypeEqualsAgentDotToolResult EventTypeEquals = "agent.tool_result"
-	EventTypeEqualsSessionDotStatus   EventTypeEquals = "session.status"
+	EventTypeEqualsUserMessage     EventTypeEquals = "user.message"
+	EventTypeEqualsAgentMessage    EventTypeEquals = "agent.message"
+	EventTypeEqualsAgentThinking   EventTypeEquals = "agent.thinking"
+	EventTypeEqualsAgentToolUse    EventTypeEquals = "agent.tool_use"
+	EventTypeEqualsAgentToolResult EventTypeEquals = "agent.tool_result"
+	EventTypeEqualsSessionStatus   EventTypeEquals = "session.status"
 )
 
 // Valid indicates whether the value is a known member of the EventTypeEquals enum.
 func (e EventTypeEquals) Valid() bool {
 	switch e {
-	case EventTypeEqualsUserDotMessage, EventTypeEqualsAgentDotMessage, EventTypeEqualsAgentDotThinking, EventTypeEqualsAgentDotToolUse, EventTypeEqualsAgentDotToolResult, EventTypeEqualsSessionDotStatus:
+	case EventTypeEqualsUserMessage, EventTypeEqualsAgentMessage, EventTypeEqualsAgentThinking, EventTypeEqualsAgentToolUse, EventTypeEqualsAgentToolResult, EventTypeEqualsSessionStatus:
 		return true
 	default:
 		return false
@@ -13869,7 +13869,7 @@ const (
 	LanguageSwift                Language = "swift"
 	LanguageToml                 Language = "toml"
 	LanguageTypescript           Language = "typescript"
-	LanguageVbDotNet             Language = "vb.net"
+	LanguageVbNet                Language = "vb.net"
 	LanguageVerilog              Language = "verilog"
 	LanguageVhdl                 Language = "vhdl"
 	LanguageVisualBasic          Language = "visual basic"
@@ -13882,7 +13882,7 @@ const (
 // Valid indicates whether the value is a known member of the Language enum.
 func (e Language) Valid() bool {
 	switch e {
-	case LanguageAbap, LanguageAbc, LanguageAgda, LanguageArduino, LanguageASCIIArt, LanguageAssembly, LanguageBash, LanguageBasic, LanguageBnf, LanguageC, LanguageCSharp, LanguageCPlusPlus, LanguageClojure, LanguageCoffeescript, LanguageCoq, LanguageCSS, LanguageDart, LanguageDhall, LanguageDiff, LanguageDocker, LanguageEbnf, LanguageElixir, LanguageElm, LanguageErlang, LanguageFSharp, LanguageFlow, LanguageFortran, LanguageGherkin, LanguageGlsl, LanguageGo, LanguageGraphql, LanguageGroovy, LanguageHaskell, LanguageHcl, LanguageHTML, LanguageIdris, LanguageJava, LanguageJavascript, LanguageJSON, LanguageJulia, LanguageKotlin, LanguageLatex, LanguageLess, LanguageLisp, LanguageLivescript, LanguageLlvmIr, LanguageLua, LanguageMakefile, LanguageMarkdown, LanguageMarkup, LanguageMatlab, LanguageMathematica, LanguageMermaid, LanguageNix, LanguageNotionFormula, LanguageObjectiveC, LanguageOcaml, LanguagePascal, LanguagePerl, LanguagePhp, LanguagePlainText, LanguagePowershell, LanguageProlog, LanguageProtobuf, LanguagePurescript, LanguagePython, LanguageR, LanguageRacket, LanguageReason, LanguageRuby, LanguageRust, LanguageSass, LanguageScala, LanguageScheme, LanguageScss, LanguageShell, LanguageSmalltalk, LanguageSolidity, LanguageSQL, LanguageSwift, LanguageToml, LanguageTypescript, LanguageVbDotNet, LanguageVerilog, LanguageVhdl, LanguageVisualBasic, LanguageWebassembly, LanguageXML, LanguageYaml, LanguageJavaCCPlusPlusCSharp:
+	case LanguageAbap, LanguageAbc, LanguageAgda, LanguageArduino, LanguageASCIIArt, LanguageAssembly, LanguageBash, LanguageBasic, LanguageBnf, LanguageC, LanguageCSharp, LanguageCPlusPlus, LanguageClojure, LanguageCoffeescript, LanguageCoq, LanguageCSS, LanguageDart, LanguageDhall, LanguageDiff, LanguageDocker, LanguageEbnf, LanguageElixir, LanguageElm, LanguageErlang, LanguageFSharp, LanguageFlow, LanguageFortran, LanguageGherkin, LanguageGlsl, LanguageGo, LanguageGraphql, LanguageGroovy, LanguageHaskell, LanguageHcl, LanguageHTML, LanguageIdris, LanguageJava, LanguageJavascript, LanguageJSON, LanguageJulia, LanguageKotlin, LanguageLatex, LanguageLess, LanguageLisp, LanguageLivescript, LanguageLlvmIr, LanguageLua, LanguageMakefile, LanguageMarkdown, LanguageMarkup, LanguageMatlab, LanguageMathematica, LanguageMermaid, LanguageNix, LanguageNotionFormula, LanguageObjectiveC, LanguageOcaml, LanguagePascal, LanguagePerl, LanguagePhp, LanguagePlainText, LanguagePowershell, LanguageProlog, LanguageProtobuf, LanguagePurescript, LanguagePython, LanguageR, LanguageRacket, LanguageReason, LanguageRuby, LanguageRust, LanguageSass, LanguageScala, LanguageScheme, LanguageScss, LanguageShell, LanguageSmalltalk, LanguageSolidity, LanguageSQL, LanguageSwift, LanguageToml, LanguageTypescript, LanguageVbNet, LanguageVerilog, LanguageVhdl, LanguageVisualBasic, LanguageWebassembly, LanguageXML, LanguageYaml, LanguageJavaCCPlusPlusCSharp:
 		return true
 	default:
 		return false
