@@ -163,7 +163,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -211,7 +211,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -259,7 +259,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -307,7 +307,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -355,7 +355,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -403,7 +403,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -451,7 +451,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -499,7 +499,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -547,7 +547,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -595,7 +595,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -643,7 +643,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -830,7 +830,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -878,7 +878,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -926,7 +926,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -974,7 +974,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1022,7 +1022,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1070,7 +1070,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1118,7 +1118,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1166,7 +1166,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1214,7 +1214,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1262,7 +1262,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1310,7 +1310,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1518,7 +1518,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1566,7 +1566,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1614,7 +1614,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1662,7 +1662,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1710,7 +1710,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1758,7 +1758,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1806,7 +1806,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1854,7 +1854,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1902,7 +1902,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1950,7 +1950,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1998,7 +1998,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2185,7 +2185,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2233,7 +2233,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2281,7 +2281,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2329,7 +2329,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2377,7 +2377,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2425,7 +2425,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2473,7 +2473,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2521,7 +2521,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2569,7 +2569,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2617,7 +2617,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2665,7 +2665,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2852,7 +2852,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2900,7 +2900,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2948,7 +2948,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -2996,7 +2996,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3044,7 +3044,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3092,7 +3092,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3140,7 +3140,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3188,7 +3188,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3236,7 +3236,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3284,7 +3284,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3332,7 +3332,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3519,7 +3519,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3567,7 +3567,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3615,7 +3615,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3663,7 +3663,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3711,7 +3711,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3759,7 +3759,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3807,7 +3807,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3855,7 +3855,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3903,7 +3903,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3951,7 +3951,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -3999,7 +3999,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4186,7 +4186,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4234,7 +4234,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4282,7 +4282,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4330,7 +4330,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4378,7 +4378,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4426,7 +4426,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4474,7 +4474,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4522,7 +4522,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4570,7 +4570,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4618,7 +4618,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4666,7 +4666,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4853,7 +4853,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4901,7 +4901,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4949,7 +4949,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -4997,7 +4997,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5045,7 +5045,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5093,7 +5093,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5141,7 +5141,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5189,7 +5189,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5237,7 +5237,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5285,7 +5285,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5333,7 +5333,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5541,7 +5541,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5589,7 +5589,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5637,7 +5637,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5685,7 +5685,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5733,7 +5733,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5781,7 +5781,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5829,7 +5829,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5877,7 +5877,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5925,7 +5925,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5973,7 +5973,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6021,7 +6021,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6229,7 +6229,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6277,7 +6277,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6325,7 +6325,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6373,7 +6373,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6421,7 +6421,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6469,7 +6469,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6517,7 +6517,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6565,7 +6565,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6613,7 +6613,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6661,7 +6661,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6709,7 +6709,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6896,7 +6896,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6944,7 +6944,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6992,7 +6992,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7040,7 +7040,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7088,7 +7088,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7136,7 +7136,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7184,7 +7184,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7232,7 +7232,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7280,7 +7280,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7328,7 +7328,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7376,7 +7376,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7563,7 +7563,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7611,7 +7611,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7659,7 +7659,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7707,7 +7707,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7755,7 +7755,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7803,7 +7803,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7851,7 +7851,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7899,7 +7899,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7947,7 +7947,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -7995,7 +7995,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8043,7 +8043,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8230,7 +8230,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8278,7 +8278,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8326,7 +8326,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8374,7 +8374,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8422,7 +8422,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8470,7 +8470,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8518,7 +8518,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8566,7 +8566,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8614,7 +8614,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8662,7 +8662,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8710,7 +8710,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8897,7 +8897,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8945,7 +8945,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -8993,7 +8993,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9041,7 +9041,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9089,7 +9089,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9137,7 +9137,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9185,7 +9185,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9233,7 +9233,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9281,7 +9281,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9329,7 +9329,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9377,7 +9377,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9585,7 +9585,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9633,7 +9633,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9681,7 +9681,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9729,7 +9729,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9777,7 +9777,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9825,7 +9825,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9873,7 +9873,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9921,7 +9921,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -9969,7 +9969,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10017,7 +10017,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10065,7 +10065,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10273,7 +10273,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10321,7 +10321,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10369,7 +10369,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10417,7 +10417,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10465,7 +10465,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10513,7 +10513,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10561,7 +10561,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10609,7 +10609,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10657,7 +10657,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10705,7 +10705,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10753,7 +10753,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10940,7 +10940,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -10988,7 +10988,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11036,7 +11036,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11084,7 +11084,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11132,7 +11132,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11180,7 +11180,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11228,7 +11228,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11276,7 +11276,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11324,7 +11324,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11372,7 +11372,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11420,7 +11420,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11607,7 +11607,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11655,7 +11655,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11703,7 +11703,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11751,7 +11751,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11799,7 +11799,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11847,7 +11847,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11895,7 +11895,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11943,7 +11943,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -11991,7 +11991,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12039,7 +12039,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12087,7 +12087,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12295,7 +12295,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12343,7 +12343,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12391,7 +12391,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12439,7 +12439,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12487,7 +12487,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12535,7 +12535,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12583,7 +12583,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12631,7 +12631,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12679,7 +12679,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12727,7 +12727,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12775,7 +12775,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -12962,7 +12962,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13010,7 +13010,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13058,7 +13058,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13106,7 +13106,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13154,7 +13154,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13202,7 +13202,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13250,7 +13250,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13298,7 +13298,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13346,7 +13346,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13394,7 +13394,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13442,7 +13442,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13650,7 +13650,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13698,7 +13698,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13746,7 +13746,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13794,7 +13794,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13842,7 +13842,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13890,7 +13890,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13938,7 +13938,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -13986,7 +13986,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14034,7 +14034,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14082,7 +14082,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14130,7 +14130,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14317,7 +14317,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14365,7 +14365,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14413,7 +14413,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14461,7 +14461,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14509,7 +14509,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14557,7 +14557,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14605,7 +14605,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14653,7 +14653,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14701,7 +14701,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14749,7 +14749,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14797,7 +14797,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -14984,7 +14984,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15032,7 +15032,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15080,7 +15080,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15128,7 +15128,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15176,7 +15176,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15224,7 +15224,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15272,7 +15272,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15320,7 +15320,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15368,7 +15368,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15416,7 +15416,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15464,7 +15464,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15651,7 +15651,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15699,7 +15699,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15747,7 +15747,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15795,7 +15795,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15843,7 +15843,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15891,7 +15891,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15939,7 +15939,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -15987,7 +15987,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16035,7 +16035,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16083,7 +16083,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16131,7 +16131,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16339,7 +16339,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16387,7 +16387,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16435,7 +16435,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16483,7 +16483,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16531,7 +16531,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16579,7 +16579,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16627,7 +16627,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16675,7 +16675,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16723,7 +16723,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16771,7 +16771,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -16819,7 +16819,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17027,7 +17027,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17075,7 +17075,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17123,7 +17123,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17171,7 +17171,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17219,7 +17219,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17267,7 +17267,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17315,7 +17315,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17363,7 +17363,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17411,7 +17411,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17459,7 +17459,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17507,7 +17507,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17694,7 +17694,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17742,7 +17742,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17790,7 +17790,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17838,7 +17838,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17886,7 +17886,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17934,7 +17934,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -17982,7 +17982,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18030,7 +18030,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18078,7 +18078,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18126,7 +18126,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18174,7 +18174,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18361,7 +18361,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18409,7 +18409,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18457,7 +18457,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18505,7 +18505,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18553,7 +18553,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18601,7 +18601,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18649,7 +18649,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18697,7 +18697,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18745,7 +18745,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18793,7 +18793,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -18841,7 +18841,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19028,7 +19028,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19076,7 +19076,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19124,7 +19124,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19172,7 +19172,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19220,7 +19220,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19268,7 +19268,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19316,7 +19316,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19364,7 +19364,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19412,7 +19412,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19460,7 +19460,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19508,7 +19508,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19695,7 +19695,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19743,7 +19743,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19791,7 +19791,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19839,7 +19839,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19887,7 +19887,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19935,7 +19935,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -19983,7 +19983,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20031,7 +20031,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20079,7 +20079,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20127,7 +20127,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20175,7 +20175,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20383,7 +20383,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20431,7 +20431,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20479,7 +20479,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20527,7 +20527,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20575,7 +20575,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20623,7 +20623,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20671,7 +20671,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20719,7 +20719,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20767,7 +20767,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20815,7 +20815,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -20863,7 +20863,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21010,7 +21010,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, FileUpload{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, FileUpload{CreatedBy: CreatedBy{Type: CreatedByTypePerson}, Status: StatusPending}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21071,7 +21071,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21119,7 +21119,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21167,7 +21167,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21215,7 +21215,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21263,7 +21263,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21311,7 +21311,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21359,7 +21359,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21407,7 +21407,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21455,7 +21455,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21503,7 +21503,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21551,7 +21551,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21698,7 +21698,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, FileUpload{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, FileUpload{CreatedBy: CreatedBy{Type: CreatedByTypePerson}, Status: StatusPending}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21759,7 +21759,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21807,7 +21807,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21855,7 +21855,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21903,7 +21903,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21951,7 +21951,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -21999,7 +21999,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22047,7 +22047,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22095,7 +22095,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22143,7 +22143,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22191,7 +22191,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22239,7 +22239,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22386,7 +22386,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, FileUpload{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, FileUpload{CreatedBy: CreatedBy{Type: CreatedByTypePerson}, Status: StatusPending}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22447,7 +22447,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22495,7 +22495,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22543,7 +22543,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22591,7 +22591,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22639,7 +22639,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22687,7 +22687,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22735,7 +22735,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22783,7 +22783,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22831,7 +22831,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22879,7 +22879,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -22927,7 +22927,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23074,7 +23074,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, FileUpload{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, FileUpload{CreatedBy: CreatedBy{Type: CreatedByTypePerson}, Status: StatusPending}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23135,7 +23135,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23183,7 +23183,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23231,7 +23231,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23279,7 +23279,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23327,7 +23327,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23375,7 +23375,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23423,7 +23423,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23471,7 +23471,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23519,7 +23519,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23567,7 +23567,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23615,7 +23615,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23823,7 +23823,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23871,7 +23871,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23919,7 +23919,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -23967,7 +23967,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24015,7 +24015,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24063,7 +24063,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24111,7 +24111,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24159,7 +24159,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24207,7 +24207,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24255,7 +24255,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24303,7 +24303,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24511,7 +24511,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24559,7 +24559,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24607,7 +24607,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24655,7 +24655,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24703,7 +24703,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24751,7 +24751,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24799,7 +24799,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24847,7 +24847,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24895,7 +24895,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24943,7 +24943,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -24991,7 +24991,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25178,7 +25178,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25226,7 +25226,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25274,7 +25274,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25322,7 +25322,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25370,7 +25370,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25418,7 +25418,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25466,7 +25466,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25514,7 +25514,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25562,7 +25562,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25610,7 +25610,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25658,7 +25658,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25866,7 +25866,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25914,7 +25914,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -25962,7 +25962,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26010,7 +26010,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26058,7 +26058,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26106,7 +26106,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26154,7 +26154,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26202,7 +26202,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26250,7 +26250,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26298,7 +26298,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26346,7 +26346,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26408,7 +26408,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -26428,7 +26428,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26456,7 +26456,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26481,7 +26481,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26498,7 +26498,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26523,7 +26523,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -26533,7 +26533,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26543,7 +26543,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26560,7 +26560,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26573,7 +26573,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26581,7 +26581,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26591,7 +26591,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26608,7 +26608,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26621,7 +26621,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26629,7 +26629,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26639,7 +26639,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26656,7 +26656,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26669,7 +26669,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26677,7 +26677,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26687,7 +26687,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26704,7 +26704,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26717,7 +26717,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26725,7 +26725,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26735,7 +26735,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26752,7 +26752,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26765,7 +26765,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26773,7 +26773,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26783,7 +26783,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26800,7 +26800,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26813,7 +26813,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26821,7 +26821,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26831,7 +26831,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26848,7 +26848,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26861,7 +26861,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26869,7 +26869,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26879,7 +26879,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26896,7 +26896,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26909,7 +26909,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26917,7 +26917,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26927,7 +26927,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26944,7 +26944,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -26957,7 +26957,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -26965,7 +26965,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -26975,7 +26975,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -26992,7 +26992,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27005,7 +27005,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -27013,7 +27013,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27023,7 +27023,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -27040,7 +27040,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -27053,7 +27053,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.CreateView(t.Context(), CreateView{}); err == nil {
+			if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -27200,7 +27200,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27248,7 +27248,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27296,7 +27296,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27344,7 +27344,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27392,7 +27392,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27440,7 +27440,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27488,7 +27488,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27536,7 +27536,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27584,7 +27584,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27632,7 +27632,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27680,7 +27680,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27827,7 +27827,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, PartialDataSourceView{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, PartialDataSourceView{Type: ViewTypeTable}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27888,7 +27888,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27936,7 +27936,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -27984,7 +27984,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28032,7 +28032,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28080,7 +28080,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28128,7 +28128,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28176,7 +28176,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28224,7 +28224,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28272,7 +28272,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28320,7 +28320,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28368,7 +28368,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28555,7 +28555,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28603,7 +28603,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28651,7 +28651,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28699,7 +28699,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28747,7 +28747,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28795,7 +28795,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28843,7 +28843,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28891,7 +28891,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28939,7 +28939,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -28987,7 +28987,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29035,7 +29035,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29243,7 +29243,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29291,7 +29291,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29339,7 +29339,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29387,7 +29387,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29435,7 +29435,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29483,7 +29483,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29531,7 +29531,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29579,7 +29579,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29627,7 +29627,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29675,7 +29675,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29723,7 +29723,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29931,7 +29931,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -29979,7 +29979,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30027,7 +30027,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30075,7 +30075,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30123,7 +30123,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30171,7 +30171,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30219,7 +30219,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30267,7 +30267,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30315,7 +30315,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30363,7 +30363,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30411,7 +30411,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30619,7 +30619,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30667,7 +30667,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30715,7 +30715,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30763,7 +30763,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30811,7 +30811,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30859,7 +30859,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30907,7 +30907,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -30955,7 +30955,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31003,7 +31003,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31051,7 +31051,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31099,7 +31099,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31286,7 +31286,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31334,7 +31334,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31382,7 +31382,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31430,7 +31430,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31478,7 +31478,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31526,7 +31526,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31574,7 +31574,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31622,7 +31622,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31670,7 +31670,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31718,7 +31718,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31766,7 +31766,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -31974,7 +31974,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32022,7 +32022,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32070,7 +32070,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32118,7 +32118,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32166,7 +32166,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32214,7 +32214,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32262,7 +32262,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32310,7 +32310,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32358,7 +32358,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32406,7 +32406,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32454,7 +32454,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32662,7 +32662,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32710,7 +32710,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32758,7 +32758,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32806,7 +32806,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32854,7 +32854,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32902,7 +32902,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32950,7 +32950,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -32998,7 +32998,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33046,7 +33046,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33094,7 +33094,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33142,7 +33142,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33350,7 +33350,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33398,7 +33398,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33446,7 +33446,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33494,7 +33494,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33542,7 +33542,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33590,7 +33590,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33638,7 +33638,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33686,7 +33686,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33734,7 +33734,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33782,7 +33782,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -33830,7 +33830,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34038,7 +34038,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34086,7 +34086,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34134,7 +34134,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34182,7 +34182,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34230,7 +34230,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34278,7 +34278,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34326,7 +34326,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34374,7 +34374,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34422,7 +34422,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34470,7 +34470,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34518,7 +34518,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34705,7 +34705,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34753,7 +34753,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34801,7 +34801,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34849,7 +34849,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34897,7 +34897,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34945,7 +34945,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34993,7 +34993,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35041,7 +35041,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35089,7 +35089,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35137,7 +35137,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35185,7 +35185,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35393,7 +35393,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35441,7 +35441,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35489,7 +35489,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35537,7 +35537,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35585,7 +35585,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35633,7 +35633,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35681,7 +35681,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35729,7 +35729,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35777,7 +35777,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35825,7 +35825,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -35873,7 +35873,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36060,7 +36060,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36108,7 +36108,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36156,7 +36156,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36204,7 +36204,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36252,7 +36252,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36300,7 +36300,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36348,7 +36348,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36396,7 +36396,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36444,7 +36444,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36492,7 +36492,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36540,7 +36540,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36727,7 +36727,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36775,7 +36775,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36823,7 +36823,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36871,7 +36871,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36919,7 +36919,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36967,7 +36967,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37015,7 +37015,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37063,7 +37063,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37111,7 +37111,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37159,7 +37159,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37207,7 +37207,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37269,7 +37269,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -37289,7 +37289,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37317,7 +37317,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37342,7 +37342,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37354,13 +37354,13 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, UpdateAgentStatusOk{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, UpdateAgentStatusOk{Status: AgentInsightsStatusActive, PauseReason: PauseReasonRunLimit}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
 
 			for range 2 {
-				if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err != nil {
+				if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -37380,7 +37380,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37405,7 +37405,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -37415,7 +37415,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37425,7 +37425,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37442,7 +37442,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37455,7 +37455,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37463,7 +37463,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37473,7 +37473,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37490,7 +37490,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37503,7 +37503,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37511,7 +37511,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37521,7 +37521,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37538,7 +37538,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37551,7 +37551,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37559,7 +37559,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37569,7 +37569,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37586,7 +37586,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37599,7 +37599,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37607,7 +37607,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37617,7 +37617,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37634,7 +37634,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37647,7 +37647,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37655,7 +37655,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37665,7 +37665,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37682,7 +37682,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37695,7 +37695,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37703,7 +37703,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37713,7 +37713,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37730,7 +37730,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37743,7 +37743,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37751,7 +37751,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37761,7 +37761,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37778,7 +37778,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37791,7 +37791,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37799,7 +37799,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37809,7 +37809,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37826,7 +37826,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37839,7 +37839,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37847,7 +37847,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37857,7 +37857,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37874,7 +37874,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37887,7 +37887,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -37895,7 +37895,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -37905,7 +37905,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -37922,7 +37922,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -37935,7 +37935,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{}); err == nil {
+			if _, err := c.UpdateAgentStatus(t.Context(), "", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -38103,7 +38103,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38151,7 +38151,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38199,7 +38199,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38247,7 +38247,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38295,7 +38295,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38343,7 +38343,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38391,7 +38391,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38439,7 +38439,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38487,7 +38487,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38535,7 +38535,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38583,7 +38583,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38730,7 +38730,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, AgentBatchOk{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, AgentBatchOk{Operation: AgentBatchOkOperation{Surface: AgentBatchOperationSurfaceRest}, Status: NonTerminalAsyncTaskStatusQueued}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38791,7 +38791,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38839,7 +38839,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38887,7 +38887,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38935,7 +38935,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -38983,7 +38983,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39031,7 +39031,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39079,7 +39079,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39127,7 +39127,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39175,7 +39175,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39223,7 +39223,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39271,7 +39271,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39479,7 +39479,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39527,7 +39527,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39575,7 +39575,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39623,7 +39623,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39671,7 +39671,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39719,7 +39719,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39767,7 +39767,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39815,7 +39815,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39863,7 +39863,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39911,7 +39911,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -39959,7 +39959,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40167,7 +40167,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40215,7 +40215,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40263,7 +40263,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40311,7 +40311,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40359,7 +40359,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40407,7 +40407,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40455,7 +40455,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40503,7 +40503,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40551,7 +40551,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40599,7 +40599,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40647,7 +40647,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40855,7 +40855,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40903,7 +40903,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40951,7 +40951,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -40999,7 +40999,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41047,7 +41047,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41095,7 +41095,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41143,7 +41143,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41191,7 +41191,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41239,7 +41239,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41287,7 +41287,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41335,7 +41335,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41482,7 +41482,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, SessionObject{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, SessionObject{Status: SessionStatusQueued}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41543,7 +41543,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41591,7 +41591,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41639,7 +41639,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41687,7 +41687,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41735,7 +41735,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41783,7 +41783,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41831,7 +41831,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41879,7 +41879,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41927,7 +41927,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -41975,7 +41975,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42023,7 +42023,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42210,7 +42210,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42258,7 +42258,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42306,7 +42306,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42354,7 +42354,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42402,7 +42402,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42450,7 +42450,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42498,7 +42498,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42546,7 +42546,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42594,7 +42594,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42642,7 +42642,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42690,7 +42690,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42898,7 +42898,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42946,7 +42946,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42994,7 +42994,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43042,7 +43042,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43090,7 +43090,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43138,7 +43138,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43186,7 +43186,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43234,7 +43234,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43282,7 +43282,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43330,7 +43330,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43378,7 +43378,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43586,7 +43586,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43634,7 +43634,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43682,7 +43682,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43730,7 +43730,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43778,7 +43778,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43826,7 +43826,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43874,7 +43874,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43922,7 +43922,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43970,7 +43970,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44018,7 +44018,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44066,7 +44066,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44213,7 +44213,7 @@ func TestClient_Error(t *testing.T) {
 		t.Run("debug mode keeps an unknown member", func(t *testing.T) {
 			file := filepath.Join(t.TempDir(), "interactions.json")
 
-			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, SessionObject{}, jsonOpts))), WithDebugFile(file))
+			c, err := NewClient(WithBaseURL(apitest.BodyServer(t, http.StatusOK, "application/json", apitest.WithUnknownMember(t, SessionObject{Status: SessionStatusQueued}, jsonOpts))), WithDebugFile(file))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44274,7 +44274,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44322,7 +44322,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44370,7 +44370,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44418,7 +44418,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44466,7 +44466,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44514,7 +44514,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44562,7 +44562,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44610,7 +44610,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44658,7 +44658,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44706,7 +44706,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44754,7 +44754,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44941,7 +44941,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -44989,7 +44989,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45037,7 +45037,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45085,7 +45085,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45293,7 +45293,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45341,7 +45341,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45389,7 +45389,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45437,7 +45437,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45645,7 +45645,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45693,7 +45693,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45741,7 +45741,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45789,7 +45789,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -45997,7 +45997,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("400 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46045,7 +46045,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("401 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46093,7 +46093,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("403 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46141,7 +46141,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("404 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46189,7 +46189,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("406 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46237,7 +46237,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("409 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46285,7 +46285,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("429 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46333,7 +46333,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("500 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46381,7 +46381,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("503 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46429,7 +46429,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("504 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -46477,7 +46477,7 @@ func TestClient_Error(t *testing.T) {
 		})
 
 		t.Run("529 response", func(t *testing.T) {
-			body, err := json.Marshal(Error{}, jsonOpts)
+			body, err := json.Marshal(Error{Code: ErrorCodeInvalidJSON}, jsonOpts)
 			if err != nil {
 				t.Fatal(err)
 			}

@@ -2745,7 +2745,7 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 	}
 }
 
-// parseGetUserArgs reads the path and query parameters of GetUser from req.
+// parseGetUserArgs reads the parameters of GetUser from req.
 func parseGetUserArgs(req *http.Request) (userID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("user_id"))
@@ -2759,7 +2759,7 @@ func parseGetUserArgs(req *http.Request) (userID ID, err error) {
 	return userID, nil
 }
 
-// parseGetUsersArgs reads the path and query parameters of GetUsers from req.
+// parseGetUsersArgs reads the parameters of GetUsers from req.
 func parseGetUsersArgs(req *http.Request) (params GetUsersParams, err error) {
 	query := req.URL.Query()
 
@@ -2783,7 +2783,7 @@ func parseGetUsersArgs(req *http.Request) (params GetUsersParams, err error) {
 	return params, nil
 }
 
-// parsePostPageArgs reads the path and query parameters of PostPage from req.
+// parsePostPageArgs reads the parameters of PostPage from req.
 func parsePostPageArgs(req *http.Request) (params PostPageParams, err error) {
 	query := req.URL.Query()
 
@@ -2791,7 +2791,7 @@ func parsePostPageArgs(req *http.Request) (params PostPageParams, err error) {
 	return params, nil
 }
 
-// parseRetrieveAPageArgs reads the path and query parameters of RetrieveAPage from req.
+// parseRetrieveAPageArgs reads the parameters of RetrieveAPage from req.
 func parseRetrieveAPageArgs(req *http.Request) (pageID ID, params RetrieveAPageParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("page_id"))
@@ -2808,7 +2808,7 @@ func parseRetrieveAPageArgs(req *http.Request) (pageID ID, params RetrieveAPageP
 	return pageID, params, nil
 }
 
-// parsePatchPageArgs reads the path and query parameters of PatchPage from req.
+// parsePatchPageArgs reads the parameters of PatchPage from req.
 func parsePatchPageArgs(req *http.Request) (pageID ID, params PatchPageParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("page_id"))
@@ -2825,7 +2825,7 @@ func parsePatchPageArgs(req *http.Request) (pageID ID, params PatchPageParams, e
 	return pageID, params, nil
 }
 
-// parseMovePageArgs reads the path and query parameters of MovePage from req.
+// parseMovePageArgs reads the parameters of MovePage from req.
 func parseMovePageArgs(req *http.Request) (pageID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("page_id"))
@@ -2839,7 +2839,7 @@ func parseMovePageArgs(req *http.Request) (pageID ID, err error) {
 	return pageID, nil
 }
 
-// parseRetrieveAPagePropertyArgs reads the path and query parameters of RetrieveAPageProperty from req.
+// parseRetrieveAPagePropertyArgs reads the parameters of RetrieveAPageProperty from req.
 func parseRetrieveAPagePropertyArgs(req *http.Request) (pageID ID, propertyID string, params RetrieveAPagePropertyParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("page_id"))
@@ -2874,7 +2874,7 @@ func parseRetrieveAPagePropertyArgs(req *http.Request) (pageID ID, propertyID st
 	return pageID, propertyID, params, nil
 }
 
-// parseRetrievePageMarkdownArgs reads the path and query parameters of RetrievePageMarkdown from req.
+// parseRetrievePageMarkdownArgs reads the parameters of RetrievePageMarkdown from req.
 func parseRetrievePageMarkdownArgs(req *http.Request) (pageID ID, params RetrievePageMarkdownParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("page_id"))
@@ -2902,7 +2902,7 @@ func parseRetrievePageMarkdownArgs(req *http.Request) (pageID ID, params Retriev
 	return pageID, params, nil
 }
 
-// parseUpdatePageMarkdownArgs reads the path and query parameters of UpdatePageMarkdown from req.
+// parseUpdatePageMarkdownArgs reads the parameters of UpdatePageMarkdown from req.
 func parseUpdatePageMarkdownArgs(req *http.Request) (pageID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("page_id"))
@@ -2916,7 +2916,7 @@ func parseUpdatePageMarkdownArgs(req *http.Request) (pageID ID, err error) {
 	return pageID, nil
 }
 
-// parseRetrieveABlockArgs reads the path and query parameters of RetrieveABlock from req.
+// parseRetrieveABlockArgs reads the parameters of RetrieveABlock from req.
 func parseRetrieveABlockArgs(req *http.Request) (blockID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("block_id"))
@@ -2930,7 +2930,7 @@ func parseRetrieveABlockArgs(req *http.Request) (blockID ID, err error) {
 	return blockID, nil
 }
 
-// parseDeleteABlockArgs reads the path and query parameters of DeleteABlock from req.
+// parseDeleteABlockArgs reads the parameters of DeleteABlock from req.
 func parseDeleteABlockArgs(req *http.Request) (blockID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("block_id"))
@@ -2944,7 +2944,7 @@ func parseDeleteABlockArgs(req *http.Request) (blockID ID, err error) {
 	return blockID, nil
 }
 
-// parseUpdateABlockArgs reads the path and query parameters of UpdateABlock from req.
+// parseUpdateABlockArgs reads the parameters of UpdateABlock from req.
 func parseUpdateABlockArgs(req *http.Request) (blockID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("block_id"))
@@ -2958,7 +2958,7 @@ func parseUpdateABlockArgs(req *http.Request) (blockID ID, err error) {
 	return blockID, nil
 }
 
-// parseGetBlockChildrenArgs reads the path and query parameters of GetBlockChildren from req.
+// parseGetBlockChildrenArgs reads the parameters of GetBlockChildren from req.
 func parseGetBlockChildrenArgs(req *http.Request) (blockID ID, params GetBlockChildrenParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("block_id"))
@@ -2991,7 +2991,7 @@ func parseGetBlockChildrenArgs(req *http.Request) (blockID ID, params GetBlockCh
 	return blockID, params, nil
 }
 
-// parsePatchBlockChildrenArgs reads the path and query parameters of PatchBlockChildren from req.
+// parsePatchBlockChildrenArgs reads the parameters of PatchBlockChildren from req.
 func parsePatchBlockChildrenArgs(req *http.Request) (blockID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("block_id"))
@@ -3005,7 +3005,7 @@ func parsePatchBlockChildrenArgs(req *http.Request) (blockID ID, err error) {
 	return blockID, nil
 }
 
-// parseRetrieveADataSourceArgs reads the path and query parameters of RetrieveADataSource from req.
+// parseRetrieveADataSourceArgs reads the parameters of RetrieveADataSource from req.
 func parseRetrieveADataSourceArgs(req *http.Request) (dataSourceID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("data_source_id"))
@@ -3019,7 +3019,7 @@ func parseRetrieveADataSourceArgs(req *http.Request) (dataSourceID ID, err error
 	return dataSourceID, nil
 }
 
-// parseUpdateADataSourceArgs reads the path and query parameters of UpdateADataSource from req.
+// parseUpdateADataSourceArgs reads the parameters of UpdateADataSource from req.
 func parseUpdateADataSourceArgs(req *http.Request) (dataSourceID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("data_source_id"))
@@ -3033,7 +3033,7 @@ func parseUpdateADataSourceArgs(req *http.Request) (dataSourceID ID, err error) 
 	return dataSourceID, nil
 }
 
-// parsePostDatabaseQueryArgs reads the path and query parameters of PostDatabaseQuery from req.
+// parsePostDatabaseQueryArgs reads the parameters of PostDatabaseQuery from req.
 func parsePostDatabaseQueryArgs(req *http.Request) (dataSourceID ID, params PostDatabaseQueryParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("data_source_id"))
@@ -3050,7 +3050,7 @@ func parsePostDatabaseQueryArgs(req *http.Request) (dataSourceID ID, params Post
 	return dataSourceID, params, nil
 }
 
-// parseListDataSourceTemplatesArgs reads the path and query parameters of ListDataSourceTemplates from req.
+// parseListDataSourceTemplatesArgs reads the parameters of ListDataSourceTemplates from req.
 func parseListDataSourceTemplatesArgs(req *http.Request) (dataSourceID ID, params ListDataSourceTemplatesParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("data_source_id"))
@@ -3087,7 +3087,7 @@ func parseListDataSourceTemplatesArgs(req *http.Request) (dataSourceID ID, param
 	return dataSourceID, params, nil
 }
 
-// parseRetrieveDatabaseArgs reads the path and query parameters of RetrieveDatabase from req.
+// parseRetrieveDatabaseArgs reads the parameters of RetrieveDatabase from req.
 func parseRetrieveDatabaseArgs(req *http.Request) (databaseID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("database_id"))
@@ -3101,7 +3101,7 @@ func parseRetrieveDatabaseArgs(req *http.Request) (databaseID ID, err error) {
 	return databaseID, nil
 }
 
-// parseUpdateDatabaseArgs reads the path and query parameters of UpdateDatabase from req.
+// parseUpdateDatabaseArgs reads the parameters of UpdateDatabase from req.
 func parseUpdateDatabaseArgs(req *http.Request) (databaseID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("database_id"))
@@ -3115,7 +3115,7 @@ func parseUpdateDatabaseArgs(req *http.Request) (databaseID ID, err error) {
 	return databaseID, nil
 }
 
-// parsePostSearchArgs reads the path and query parameters of PostSearch from req.
+// parsePostSearchArgs reads the parameters of PostSearch from req.
 func parsePostSearchArgs(req *http.Request) (params PostSearchParams, err error) {
 	query := req.URL.Query()
 
@@ -3123,7 +3123,7 @@ func parsePostSearchArgs(req *http.Request) (params PostSearchParams, err error)
 	return params, nil
 }
 
-// parseListCommentsArgs reads the path and query parameters of ListComments from req.
+// parseListCommentsArgs reads the parameters of ListComments from req.
 func parseListCommentsArgs(req *http.Request) (params ListCommentsParams, err error) {
 	query := req.URL.Query()
 
@@ -3156,7 +3156,7 @@ func parseListCommentsArgs(req *http.Request) (params ListCommentsParams, err er
 	return params, nil
 }
 
-// parseRetrieveCommentArgs reads the path and query parameters of RetrieveComment from req.
+// parseRetrieveCommentArgs reads the parameters of RetrieveComment from req.
 func parseRetrieveCommentArgs(req *http.Request) (commentID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("comment_id"))
@@ -3170,7 +3170,7 @@ func parseRetrieveCommentArgs(req *http.Request) (commentID ID, err error) {
 	return commentID, nil
 }
 
-// parseDeleteACommentArgs reads the path and query parameters of DeleteAComment from req.
+// parseDeleteACommentArgs reads the parameters of DeleteAComment from req.
 func parseDeleteACommentArgs(req *http.Request) (commentID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("comment_id"))
@@ -3184,7 +3184,7 @@ func parseDeleteACommentArgs(req *http.Request) (commentID ID, err error) {
 	return commentID, nil
 }
 
-// parseUpdateACommentArgs reads the path and query parameters of UpdateAComment from req.
+// parseUpdateACommentArgs reads the parameters of UpdateAComment from req.
 func parseUpdateACommentArgs(req *http.Request) (commentID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("comment_id"))
@@ -3198,7 +3198,7 @@ func parseUpdateACommentArgs(req *http.Request) (commentID ID, err error) {
 	return commentID, nil
 }
 
-// parseListFileUploadsArgs reads the path and query parameters of ListFileUploads from req.
+// parseListFileUploadsArgs reads the parameters of ListFileUploads from req.
 func parseListFileUploadsArgs(req *http.Request) (params ListFileUploadsParams, err error) {
 	query := req.URL.Query()
 
@@ -3226,7 +3226,7 @@ func parseListFileUploadsArgs(req *http.Request) (params ListFileUploadsParams, 
 	return params, nil
 }
 
-// parseUploadFileArgs reads the path and query parameters of UploadFile from req.
+// parseUploadFileArgs reads the parameters of UploadFile from req.
 func parseUploadFileArgs(req *http.Request) (fileUploadID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("file_upload_id"))
@@ -3240,7 +3240,7 @@ func parseUploadFileArgs(req *http.Request) (fileUploadID ID, err error) {
 	return fileUploadID, nil
 }
 
-// parseCompleteFileUploadArgs reads the path and query parameters of CompleteFileUpload from req.
+// parseCompleteFileUploadArgs reads the parameters of CompleteFileUpload from req.
 func parseCompleteFileUploadArgs(req *http.Request) (fileUploadID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("file_upload_id"))
@@ -3254,7 +3254,7 @@ func parseCompleteFileUploadArgs(req *http.Request) (fileUploadID ID, err error)
 	return fileUploadID, nil
 }
 
-// parseRetrieveFileUploadArgs reads the path and query parameters of RetrieveFileUpload from req.
+// parseRetrieveFileUploadArgs reads the parameters of RetrieveFileUpload from req.
 func parseRetrieveFileUploadArgs(req *http.Request) (fileUploadID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("file_upload_id"))
@@ -3268,7 +3268,7 @@ func parseRetrieveFileUploadArgs(req *http.Request) (fileUploadID ID, err error)
 	return fileUploadID, nil
 }
 
-// parseListCustomEmojisArgs reads the path and query parameters of ListCustomEmojis from req.
+// parseListCustomEmojisArgs reads the parameters of ListCustomEmojis from req.
 func parseListCustomEmojisArgs(req *http.Request) (params ListCustomEmojisParams, err error) {
 	query := req.URL.Query()
 
@@ -3296,7 +3296,7 @@ func parseListCustomEmojisArgs(req *http.Request) (params ListCustomEmojisParams
 	return params, nil
 }
 
-// parseGetCustomBlockDefinitionArgs reads the path and query parameters of GetCustomBlockDefinition from req.
+// parseGetCustomBlockDefinitionArgs reads the parameters of GetCustomBlockDefinition from req.
 func parseGetCustomBlockDefinitionArgs(req *http.Request) (id ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("id"))
@@ -3310,7 +3310,7 @@ func parseGetCustomBlockDefinitionArgs(req *http.Request) (id ID, err error) {
 	return id, nil
 }
 
-// parseUpdateCustomBlockDefinitionArgs reads the path and query parameters of UpdateCustomBlockDefinition from req.
+// parseUpdateCustomBlockDefinitionArgs reads the parameters of UpdateCustomBlockDefinition from req.
 func parseUpdateCustomBlockDefinitionArgs(req *http.Request) (id ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("id"))
@@ -3324,7 +3324,7 @@ func parseUpdateCustomBlockDefinitionArgs(req *http.Request) (id ID, err error) 
 	return id, nil
 }
 
-// parseListViewsArgs reads the path and query parameters of ListViews from req.
+// parseListViewsArgs reads the parameters of ListViews from req.
 func parseListViewsArgs(req *http.Request) (params ListViewsParams, err error) {
 	query := req.URL.Query()
 
@@ -3366,7 +3366,7 @@ func parseListViewsArgs(req *http.Request) (params ListViewsParams, err error) {
 	return params, nil
 }
 
-// parseRetrieveAViewArgs reads the path and query parameters of RetrieveAView from req.
+// parseRetrieveAViewArgs reads the parameters of RetrieveAView from req.
 func parseRetrieveAViewArgs(req *http.Request) (viewID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("view_id"))
@@ -3380,7 +3380,7 @@ func parseRetrieveAViewArgs(req *http.Request) (viewID ID, err error) {
 	return viewID, nil
 }
 
-// parseDeleteViewArgs reads the path and query parameters of DeleteView from req.
+// parseDeleteViewArgs reads the parameters of DeleteView from req.
 func parseDeleteViewArgs(req *http.Request) (viewID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("view_id"))
@@ -3394,7 +3394,7 @@ func parseDeleteViewArgs(req *http.Request) (viewID ID, err error) {
 	return viewID, nil
 }
 
-// parseUpdateAViewArgs reads the path and query parameters of UpdateAView from req.
+// parseUpdateAViewArgs reads the parameters of UpdateAView from req.
 func parseUpdateAViewArgs(req *http.Request) (viewID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("view_id"))
@@ -3408,7 +3408,7 @@ func parseUpdateAViewArgs(req *http.Request) (viewID ID, err error) {
 	return viewID, nil
 }
 
-// parseCreateViewQueryArgs reads the path and query parameters of CreateViewQuery from req.
+// parseCreateViewQueryArgs reads the parameters of CreateViewQuery from req.
 func parseCreateViewQueryArgs(req *http.Request) (viewID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("view_id"))
@@ -3422,7 +3422,7 @@ func parseCreateViewQueryArgs(req *http.Request) (viewID ID, err error) {
 	return viewID, nil
 }
 
-// parseGetViewQueryResultsArgs reads the path and query parameters of GetViewQueryResults from req.
+// parseGetViewQueryResultsArgs reads the parameters of GetViewQueryResults from req.
 func parseGetViewQueryResultsArgs(req *http.Request) (viewID ID, queryID ID, params GetViewQueryResultsParams, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("view_id"))
@@ -3464,7 +3464,7 @@ func parseGetViewQueryResultsArgs(req *http.Request) (viewID ID, queryID ID, par
 	return viewID, queryID, params, nil
 }
 
-// parseDeleteViewQueryArgs reads the path and query parameters of DeleteViewQuery from req.
+// parseDeleteViewQueryArgs reads the parameters of DeleteViewQuery from req.
 func parseDeleteViewQueryArgs(req *http.Request) (viewID ID, queryID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("view_id"))
@@ -3487,7 +3487,7 @@ func parseDeleteViewQueryArgs(req *http.Request) (viewID ID, queryID ID, err err
 	return viewID, queryID, nil
 }
 
-// parseUpdateMeetingNotePageArgs reads the path and query parameters of UpdateMeetingNotePage from req.
+// parseUpdateMeetingNotePageArgs reads the parameters of UpdateMeetingNotePage from req.
 func parseUpdateMeetingNotePageArgs(req *http.Request) (meetingNoteID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("meeting_note_id"))
@@ -3501,7 +3501,7 @@ func parseUpdateMeetingNotePageArgs(req *http.Request) (meetingNoteID ID, err er
 	return meetingNoteID, nil
 }
 
-// parseGetAgentArgs reads the path and query parameters of GetAgent from req.
+// parseGetAgentArgs reads the parameters of GetAgent from req.
 func parseGetAgentArgs(req *http.Request) (agentID string, params GetAgentParams, err error) {
 	agentID = req.PathValue("agent_id")
 
@@ -3518,7 +3518,7 @@ func parseGetAgentArgs(req *http.Request) (agentID string, params GetAgentParams
 	return agentID, params, nil
 }
 
-// parseGetAgentInsightsArgs reads the path and query parameters of GetAgentInsights from req.
+// parseGetAgentInsightsArgs reads the parameters of GetAgentInsights from req.
 func parseGetAgentInsightsArgs(req *http.Request) (agentID string, params GetAgentInsightsParams, err error) {
 	agentID = req.PathValue("agent_id")
 
@@ -3544,7 +3544,7 @@ func parseGetAgentInsightsArgs(req *http.Request) (agentID string, params GetAge
 	return agentID, params, nil
 }
 
-// parseListSkillsPluginsArgs reads the path and query parameters of ListSkillsPlugins from req.
+// parseListSkillsPluginsArgs reads the parameters of ListSkillsPlugins from req.
 func parseListSkillsPluginsArgs(req *http.Request) (params ListSkillsPluginsParams, err error) {
 	query := req.URL.Query()
 
@@ -3568,7 +3568,7 @@ func parseListSkillsPluginsArgs(req *http.Request) (params ListSkillsPluginsPara
 	return params, nil
 }
 
-// parseGetSkillDirectoryArgs reads the path and query parameters of GetSkillDirectory from req.
+// parseGetSkillDirectoryArgs reads the parameters of GetSkillDirectory from req.
 func parseGetSkillDirectoryArgs(req *http.Request) (id ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("id"))
@@ -3582,7 +3582,7 @@ func parseGetSkillDirectoryArgs(req *http.Request) (id ID, err error) {
 	return id, nil
 }
 
-// parseRetrieveSessionArgs reads the path and query parameters of RetrieveSession from req.
+// parseRetrieveSessionArgs reads the parameters of RetrieveSession from req.
 func parseRetrieveSessionArgs(req *http.Request) (sessionID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("session_id"))
@@ -3596,7 +3596,7 @@ func parseRetrieveSessionArgs(req *http.Request) (sessionID ID, err error) {
 	return sessionID, nil
 }
 
-// parseQuerySessionEventsArgs reads the path and query parameters of QuerySessionEvents from req.
+// parseQuerySessionEventsArgs reads the parameters of QuerySessionEvents from req.
 func parseQuerySessionEventsArgs(req *http.Request) (sessionID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("session_id"))
@@ -3610,7 +3610,7 @@ func parseQuerySessionEventsArgs(req *http.Request) (sessionID ID, err error) {
 	return sessionID, nil
 }
 
-// parseCancelSessionArgs reads the path and query parameters of CancelSession from req.
+// parseCancelSessionArgs reads the parameters of CancelSession from req.
 func parseCancelSessionArgs(req *http.Request) (sessionID ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("session_id"))
@@ -3624,7 +3624,7 @@ func parseCancelSessionArgs(req *http.Request) (sessionID ID, err error) {
 	return sessionID, nil
 }
 
-// parseUploadSkillArgs reads the path and query parameters of UploadSkill from req.
+// parseUploadSkillArgs reads the parameters of UploadSkill from req.
 func parseUploadSkillArgs(req *http.Request) (id ID, err error) {
 	{
 		v, err := uuid.Parse(req.PathValue("id"))

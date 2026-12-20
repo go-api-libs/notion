@@ -315,7 +315,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("CreateView", func(t *testing.T) {
-		_, err := c.CreateView(t.Context(), CreateView{})
+		_, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -427,7 +427,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("UpdateAgentStatus", func(t *testing.T) {
-		_, err := c.UpdateAgentStatus(t.Context(), "sample", AgentStatusUpdate{})
+		_, err := c.UpdateAgentStatus(t.Context(), "sample", AgentStatusUpdate{Status: UpdateAgentStatusActive})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1052,7 +1052,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("CreateView", func(t *testing.T) {
-		if _, err := c.CreateView(t.Context(), CreateView{}); err != nil {
+		if _, err := c.CreateView(t.Context(), CreateView{Type: ViewTypeTable}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1130,7 +1130,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("UpdateAgentStatus", func(t *testing.T) {
-		if _, err := c.UpdateAgentStatus(t.Context(), "sample", AgentStatusUpdate{}); err != nil {
+		if _, err := c.UpdateAgentStatus(t.Context(), "sample", AgentStatusUpdate{Status: UpdateAgentStatusActive}); err != nil {
 			t.Fatal(err)
 		}
 	})
