@@ -24,6 +24,7 @@ import (
 	"github.com/MarkRosemaker/cassette"
 	"github.com/go-api-libs/api"
 	"github.com/go-api-libs/api/paging"
+	"github.com/go-api-libs/api/send"
 )
 
 const defaultUserAgent = "Notion API"
@@ -459,7 +460,6 @@ func (c *Client) PostPage(ctx context.Context, params *PostPageParams, body Post
 		u.RawQuery = q.Encode()
 	}
 
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -467,18 +467,16 @@ func (c *Client) PostPage(ctx context.Context, params *PostPageParams, body Post
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -686,7 +684,6 @@ func (c *Client) PatchPage(ctx context.Context, pageID ID, params *PatchPagePara
 		u.RawQuery = q.Encode()
 	}
 
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -694,18 +691,16 @@ func (c *Client) PatchPage(ctx context.Context, pageID ID, params *PatchPagePara
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -782,7 +777,6 @@ func (c *Client) MovePage(ctx context.Context, pageID ID, body MovePage) (*PageO
 	}
 
 	u := c.baseURL.JoinPath("pages", uuid.UUID(pageID).String(), "move")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -790,18 +784,16 @@ func (c *Client) MovePage(ctx context.Context, pageID ID, body MovePage) (*PageO
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -1077,7 +1069,6 @@ func (c *Client) UpdatePageMarkdown(ctx context.Context, pageID ID, body UpdateP
 	}
 
 	u := c.baseURL.JoinPath("pages", uuid.UUID(pageID).String(), "markdown")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -1085,18 +1076,16 @@ func (c *Client) UpdatePageMarkdown(ctx context.Context, pageID ID, body UpdateP
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -1448,7 +1437,6 @@ func (c *Client) UpdateABlock(ctx context.Context, blockID ID, body UpdateABlock
 	}
 
 	u := c.baseURL.JoinPath("blocks", uuid.UUID(blockID).String())
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -1456,18 +1444,16 @@ func (c *Client) UpdateABlock(ctx context.Context, blockID ID, body UpdateABlock
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -1671,7 +1657,6 @@ func (c *Client) PatchBlockChildren(ctx context.Context, blockID ID, body PatchB
 	}
 
 	u := c.baseURL.JoinPath("blocks", uuid.UUID(blockID).String(), "children")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -1679,18 +1664,16 @@ func (c *Client) PatchBlockChildren(ctx context.Context, blockID ID, body PatchB
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -1856,7 +1839,6 @@ func (c *Client) UpdateADataSource(ctx context.Context, dataSourceID ID, body Up
 	}
 
 	u := c.baseURL.JoinPath("data_sources", uuid.UUID(dataSourceID).String())
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -1864,18 +1846,16 @@ func (c *Client) UpdateADataSource(ctx context.Context, dataSourceID ID, body Up
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -1962,7 +1942,6 @@ func (c *Client) PostDatabaseQuery(ctx context.Context, dataSourceID ID, params 
 		u.RawQuery = q.Encode()
 	}
 
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -1970,18 +1949,16 @@ func (c *Client) PostDatabaseQuery(ctx context.Context, dataSourceID ID, params 
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -2078,7 +2055,6 @@ func (c *Client) CreateADatabase(ctx context.Context, body CreateADatabase) (*Da
 	}
 
 	u := c.baseURL.JoinPath("data_sources")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -2086,18 +2062,16 @@ func (c *Client) CreateADatabase(ctx context.Context, body CreateADatabase) (*Da
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -2387,7 +2361,6 @@ func (c *Client) UpdateDatabase(ctx context.Context, databaseID ID, body UpdateD
 	}
 
 	u := c.baseURL.JoinPath("databases", uuid.UUID(databaseID).String())
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -2395,18 +2368,16 @@ func (c *Client) UpdateDatabase(ctx context.Context, databaseID ID, body UpdateD
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -2483,7 +2454,6 @@ func (c *Client) CreateDatabase(ctx context.Context, body CreateDatabase) (*Data
 	}
 
 	u := c.baseURL.JoinPath("databases")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -2491,18 +2461,16 @@ func (c *Client) CreateDatabase(ctx context.Context, body CreateDatabase) (*Data
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -2589,7 +2557,6 @@ func (c *Client) PostSearch(ctx context.Context, params *PostSearchParams, body 
 		u.RawQuery = q.Encode()
 	}
 
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -2597,18 +2564,16 @@ func (c *Client) PostSearch(ctx context.Context, params *PostSearchParams, body 
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -2829,7 +2794,6 @@ func (c *Client) CreateAComment(ctx context.Context, body CreateAComment) (*Comm
 	}
 
 	u := c.baseURL.JoinPath("comments")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -2837,18 +2801,16 @@ func (c *Client) CreateAComment(ctx context.Context, body CreateAComment) (*Comm
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -3103,7 +3065,6 @@ func (c *Client) UpdateAComment(ctx context.Context, commentID ID, body UpdateAC
 	}
 
 	u := c.baseURL.JoinPath("comments", uuid.UUID(commentID).String())
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -3111,18 +3072,16 @@ func (c *Client) UpdateAComment(ctx context.Context, commentID ID, body UpdateAC
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -3330,7 +3289,6 @@ func (c *Client) CreateFile(ctx context.Context, body CreateFile) (*FileUpload, 
 	}
 
 	u := c.baseURL.JoinPath("file_uploads")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -3338,18 +3296,16 @@ func (c *Client) CreateFile(ctx context.Context, body CreateFile) (*FileUpload, 
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -3426,27 +3382,24 @@ func (c *Client) UploadFile(ctx context.Context, fileUploadID ID, body UploadFil
 	}
 
 	u := c.baseURL.JoinPath("file_uploads", uuid.UUID(fileUploadID).String(), "send")
-	pr, pw := io.Pipe()
-	form := multipart.NewWriter(pw)
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
-			"Content-Type":   []string{form.FormDataContentType()},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(writeUploadFileForm(form, body)) }()
-	defer pr.Close()
+	send.Form(req, body, func(body *UploadFile) []*io.Reader {
+		return []*io.Reader{&body.File}
+	}, writeUploadFileForm)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -3922,7 +3875,6 @@ func (c *Client) UpdateCustomBlockDefinition(ctx context.Context, id ID, body Up
 	}
 
 	u := c.baseURL.JoinPath("custom_block_definitions", uuid.UUID(id).String())
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -3930,18 +3882,16 @@ func (c *Client) UpdateCustomBlockDefinition(ctx context.Context, id ID, body Up
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -4146,7 +4096,6 @@ func (c *Client) CreateView(ctx context.Context, body CreateView) (*DataSourceVi
 	}
 
 	u := c.baseURL.JoinPath("views")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -4154,18 +4103,16 @@ func (c *Client) CreateView(ctx context.Context, body CreateView) (*DataSourceVi
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -4420,7 +4367,6 @@ func (c *Client) UpdateAView(ctx context.Context, viewID ID, body UpdateView) (*
 	}
 
 	u := c.baseURL.JoinPath("views", uuid.UUID(viewID).String())
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -4428,18 +4374,16 @@ func (c *Client) UpdateAView(ctx context.Context, viewID ID, body UpdateView) (*
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -4516,7 +4460,6 @@ func (c *Client) CreateViewQuery(ctx context.Context, viewID ID, body CreateView
 	}
 
 	u := c.baseURL.JoinPath("views", uuid.UUID(viewID).String(), "queries")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -4524,18 +4467,16 @@ func (c *Client) CreateViewQuery(ctx context.Context, viewID ID, body CreateView
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -4821,7 +4762,6 @@ func (c *Client) CreateMeetingNote(ctx context.Context, body CreateMeetingNote) 
 	}
 
 	u := c.baseURL.JoinPath("blocks", "meeting_notes")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -4829,18 +4769,16 @@ func (c *Client) CreateMeetingNote(ctx context.Context, body CreateMeetingNote) 
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -4917,7 +4855,6 @@ func (c *Client) QueryMeetingNotes(ctx context.Context, body QueryMeetingNotes) 
 	}
 
 	u := c.baseURL.JoinPath("blocks", "meeting_notes", "query")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -4925,18 +4862,16 @@ func (c *Client) QueryMeetingNotes(ctx context.Context, body QueryMeetingNotes) 
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -5013,7 +4948,6 @@ func (c *Client) CreateMeetingNotePage(ctx context.Context, body CreateMeetingNo
 	}
 
 	u := c.baseURL.JoinPath("meeting_notes")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -5021,18 +4955,16 @@ func (c *Client) CreateMeetingNotePage(ctx context.Context, body CreateMeetingNo
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -5109,7 +5041,6 @@ func (c *Client) UpdateMeetingNotePage(ctx context.Context, meetingNoteID ID, bo
 	}
 
 	u := c.baseURL.JoinPath("meeting_notes", uuid.UUID(meetingNoteID).String())
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -5117,18 +5048,16 @@ func (c *Client) UpdateMeetingNotePage(ctx context.Context, meetingNoteID ID, bo
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -5205,7 +5134,6 @@ func (c *Client) QueryAgents(ctx context.Context, body QueryAgents) (*AgentList,
 	}
 
 	u := c.baseURL.JoinPath("agents", "query")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -5213,18 +5141,16 @@ func (c *Client) QueryAgents(ctx context.Context, body QueryAgents) (*AgentList,
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -5502,7 +5428,6 @@ func (c *Client) UpdateAgent(ctx context.Context, agentID string, body UpdateAge
 	}
 
 	u := c.baseURL.JoinPath("agents", escapePathSegment(agentID))
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -5510,18 +5435,16 @@ func (c *Client) UpdateAgent(ctx context.Context, agentID string, body UpdateAge
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -5703,7 +5626,6 @@ func (c *Client) UpdateAgentStatus(ctx context.Context, agentID string, body Age
 	}
 
 	u := c.baseURL.JoinPath("agents", escapePathSegment(agentID), "status")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -5711,18 +5633,16 @@ func (c *Client) UpdateAgentStatus(ctx context.Context, agentID string, body Age
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -5799,7 +5719,6 @@ func (c *Client) UpdateAgentCreditLimit(ctx context.Context, agentID string, bod
 	}
 
 	u := c.baseURL.JoinPath("agents", escapePathSegment(agentID), "credit_limit")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -5807,18 +5726,16 @@ func (c *Client) UpdateAgentCreditLimit(ctx context.Context, agentID string, bod
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPatch,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPatch,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -5888,7 +5805,6 @@ func (c *Client) AgentBatch(ctx context.Context, body AgentBatch) (*AgentBatchOk
 	}
 
 	u := c.baseURL.JoinPath("agents", "batch")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -5896,18 +5812,16 @@ func (c *Client) AgentBatch(ctx context.Context, body AgentBatch) (*AgentBatchOk
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -6268,7 +6182,6 @@ func (c *Client) UpdateSession(ctx context.Context, body UpdateSession) (*Sessio
 	}
 
 	u := c.baseURL.JoinPath("sessions")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -6276,18 +6189,16 @@ func (c *Client) UpdateSession(ctx context.Context, body UpdateSession) (*Sessio
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -6453,7 +6364,6 @@ func (c *Client) QuerySessions(ctx context.Context, body QuerySessions) (*Sessio
 	}
 
 	u := c.baseURL.JoinPath("sessions", "query")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -6461,18 +6371,16 @@ func (c *Client) QuerySessions(ctx context.Context, body QuerySessions) (*Sessio
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -6569,7 +6477,6 @@ func (c *Client) QuerySessionEvents(ctx context.Context, sessionID ID, body Quer
 	}
 
 	u := c.baseURL.JoinPath("sessions", uuid.UUID(sessionID).String(), "events", "query")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -6577,18 +6484,16 @@ func (c *Client) QuerySessionEvents(ctx context.Context, sessionID ID, body Quer
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req, uuid.UUID(sessionID).String())
 	if err != nil {
@@ -6685,7 +6590,6 @@ func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSes
 	}
 
 	u := c.baseURL.JoinPath("sessions", uuid.UUID(sessionID).String(), "cancel")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
@@ -6693,18 +6597,16 @@ func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSes
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req, uuid.UUID(sessionID).String())
 	if err != nil {
@@ -6781,7 +6683,6 @@ func (c *Client) CreateAToken(ctx context.Context, body CreateAToken) (*CreateAT
 	}
 
 	u := c.baseURL.JoinPath("oauth", "token")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.basic},
@@ -6789,18 +6690,16 @@ func (c *Client) CreateAToken(ctx context.Context, body CreateAToken) (*CreateAT
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -6870,7 +6769,6 @@ func (c *Client) RevokeToken(ctx context.Context, body RevokeToken) (*RevokeToke
 	}
 
 	u := c.baseURL.JoinPath("oauth", "revoke")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.basic},
@@ -6878,18 +6776,16 @@ func (c *Client) RevokeToken(ctx context.Context, body RevokeToken) (*RevokeToke
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -6952,7 +6848,6 @@ func (c *Client) IntrospectToken(ctx context.Context, body RevokeToken) (*Intros
 	}
 
 	u := c.baseURL.JoinPath("oauth", "introspect")
-	pr, pw := io.Pipe()
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.basic},
@@ -6960,18 +6855,16 @@ func (c *Client) IntrospectToken(ctx context.Context, body RevokeToken) (*Intros
 			"User-Agent":     []string{c.userAgent},
 			"Content-Type":   []string{"application/json"},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOptsRequest)) }()
-	defer pr.Close()
+	send.JSON(req, body, jsonOptsRequest)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
@@ -7034,27 +6927,24 @@ func (c *Client) UploadSkill(ctx context.Context, id ID, body UploadSkill) (*Upl
 	}
 
 	u := c.baseURL.JoinPath("ai", "skills", uuid.UUID(id).String(), "upload")
-	pr, pw := io.Pipe()
-	form := multipart.NewWriter(pw)
 	req := (&http.Request{
 		Header: http.Header{
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
-			"Content-Type":   []string{form.FormDataContentType()},
 		},
-		Host:          u.Host,
-		Method:        http.MethodPost,
-		Proto:         "HTTP/1.1",
-		ProtoMajor:    1,
-		ProtoMinor:    1,
-		URL:           u,
-		Body:          pr,
-		ContentLength: -1,
+		Host:       u.Host,
+		Method:     http.MethodPost,
+		Proto:      "HTTP/1.1",
+		ProtoMajor: 1,
+		ProtoMinor: 1,
+		URL:        u,
 	}).WithContext(ctx)
 
-	go func() { pw.CloseWithError(writeUploadSkillForm(form, body)) }()
-	defer pr.Close()
+	send.Form(req, body, func(body *UploadSkill) []*io.Reader {
+		return []*io.Reader{&body.File}
+	}, writeUploadSkillForm)
+	defer req.Body.Close()
 
 	rsp, ia, err := c.do(req)
 	if err != nil {
