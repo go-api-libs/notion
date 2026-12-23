@@ -4610,17 +4610,11 @@
         "description": "Webhook event for comment created in a workspace",
         "operationId": "webhook-comment-created",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/commentCreatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookCommentCreated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookCommentCreatedOk"
           }
         },
         "security": []
@@ -4635,17 +4629,11 @@
         "description": "Webhook event for comment deleted in a workspace",
         "operationId": "webhook-comment-deleted",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/commentDeletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookCommentDeleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookCommentDeletedOk"
           }
         },
         "security": []
@@ -4660,17 +4648,11 @@
         "description": "Webhook event for comment updated in a workspace",
         "operationId": "webhook-comment-updated",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/commentUpdatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookCommentUpdated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookCommentUpdatedOk"
           }
         },
         "security": []
@@ -4685,17 +4667,11 @@
         "description": "Webhook event for data source content updated in a workspace",
         "operationId": "webhook-data-source-content-updated",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/dataSourceContentUpdatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDataSourceContentUpdated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDataSourceContentUpdatedOk"
           }
         },
         "security": []
@@ -4710,17 +4686,11 @@
         "description": "Webhook event for data source created in a workspace",
         "operationId": "webhook-data-source-created",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/dataSourceCreatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDataSourceCreated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDataSourceCreatedOk"
           }
         },
         "security": []
@@ -4735,17 +4705,11 @@
         "description": "Webhook event for data source deleted in a workspace",
         "operationId": "webhook-data-source-deleted",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/dataSourceDeletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDataSourceDeleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDataSourceDeletedOk"
           }
         },
         "security": []
@@ -4760,17 +4724,11 @@
         "description": "Webhook event for data source moved in a workspace",
         "operationId": "webhook-data-source-moved",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/dataSourceMovedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDataSourceMoved"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDataSourceMovedOk"
           }
         },
         "security": []
@@ -4785,17 +4743,11 @@
         "description": "Webhook event for data source schema updated in a workspace",
         "operationId": "webhook-data-source-schema-updated",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/dataSourceSchemaUpdatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDataSourceSchemaUpdated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDataSourceSchemaUpdatedOk"
           }
         },
         "security": []
@@ -4810,17 +4762,11 @@
         "description": "Webhook event for data source undeleted in a workspace",
         "operationId": "webhook-data-source-undeleted",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/dataSourceUndeletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDataSourceUndeleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDataSourceUndeletedOk"
           }
         },
         "security": []
@@ -4835,17 +4781,11 @@
         "description": "Webhook event for database content updated in a workspace",
         "operationId": "webhook-database-content-updated",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/databaseContentUpdatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDatabaseContentUpdated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDatabaseContentUpdatedOk"
           }
         },
         "security": []
@@ -4860,17 +4800,11 @@
         "description": "Webhook event for database created in a workspace",
         "operationId": "webhook-database-created",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/databaseCreatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDatabaseCreated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDatabaseCreatedOk"
           }
         },
         "security": []
@@ -4885,17 +4819,11 @@
         "description": "Webhook event for database deleted in a workspace",
         "operationId": "webhook-database-deleted",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/databaseDeletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDatabaseDeleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDatabaseDeletedOk"
           }
         },
         "security": []
@@ -4910,17 +4838,11 @@
         "description": "Webhook event for database moved in a workspace",
         "operationId": "webhook-database-moved",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/databaseMovedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDatabaseMoved"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDatabaseMovedOk"
           }
         },
         "security": []
@@ -4935,17 +4857,11 @@
         "description": "Webhook event for database schema updated in a workspace",
         "operationId": "webhook-database-schema-updated",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/databaseSchemaUpdatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDatabaseSchemaUpdated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDatabaseSchemaUpdatedOk"
           }
         },
         "security": []
@@ -4960,17 +4876,11 @@
         "description": "Webhook event for database undeleted in a workspace",
         "operationId": "webhook-database-undeleted",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/databaseUndeletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookDatabaseUndeleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookDatabaseUndeletedOk"
           }
         },
         "security": []
@@ -4985,17 +4895,11 @@
         "description": "Webhook event for file upload completed in a workspace",
         "operationId": "webhook-file-upload-completed",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/fileUploadCompletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookFileUploadCompleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookFileUploadCompletedOk"
           }
         },
         "security": []
@@ -5010,17 +4914,11 @@
         "description": "Webhook event for file upload created in a workspace",
         "operationId": "webhook-file-upload-created",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/fileUploadCreatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookFileUploadCreated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookFileUploadCreatedOk"
           }
         },
         "security": []
@@ -5035,17 +4933,11 @@
         "description": "Webhook event for file upload expired in a workspace",
         "operationId": "webhook-file-upload-expired",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/fileUploadExpiredWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookFileUploadExpired"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookFileUploadExpiredOk"
           }
         },
         "security": []
@@ -5060,17 +4952,11 @@
         "description": "Webhook event for file upload upload failed in a workspace",
         "operationId": "webhook-file-upload-upload-failed",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/FileUploadFailedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookFileUploadUploadFailed"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookFileUploadUploadFailedOk"
           }
         },
         "security": []
@@ -5085,17 +4971,11 @@
         "description": "Webhook event for page content updated in a workspace",
         "operationId": "webhook-page-content-updated",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pageContentUpdatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPageContentUpdated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPageContentUpdatedOk"
           }
         },
         "security": []
@@ -5110,17 +4990,11 @@
         "description": "Webhook event for page created in a workspace",
         "operationId": "webhook-page-created",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pageCreatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPageCreated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPageCreatedOk"
           }
         },
         "security": []
@@ -5135,17 +5009,11 @@
         "description": "Webhook event for page deleted in a workspace",
         "operationId": "webhook-page-deleted",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pageDeletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPageDeleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPageDeletedOk"
           }
         },
         "security": []
@@ -5160,17 +5028,11 @@
         "description": "Webhook event for page locked in a workspace",
         "operationId": "webhook-page-locked",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pageLockedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPageLocked"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPageLockedOk"
           }
         },
         "security": []
@@ -5185,17 +5047,11 @@
         "description": "Webhook event for page moved in a workspace",
         "operationId": "webhook-page-moved",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pageMovedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPageMoved"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPageMovedOk"
           }
         },
         "security": []
@@ -5210,17 +5066,11 @@
         "description": "Webhook event sent when a page's sharing or access settings change, such as sharing it to the web. The payload does not say what changed. Fetch the page to see its current state.",
         "operationId": "webhook-page-permissions-updated",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pagePermissionsUpdatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPagePermissionsUpdated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPagePermissionsUpdatedOk"
           }
         },
         "security": []
@@ -5235,17 +5085,11 @@
         "description": "Webhook event for page properties updated in a workspace",
         "operationId": "webhook-page-properties-updated",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pagePropertiesUpdatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPagePropertiesUpdated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPagePropertiesUpdatedOk"
           }
         },
         "security": []
@@ -5260,17 +5104,11 @@
         "description": "Webhook event for transcript deletion in a page's transcription block",
         "operationId": "webhook-page-transcription-block-transcript-deleted",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pageTranscriptionBlockTranscriptDeletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPageTranscriptionBlockTranscriptDeleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPageTranscriptionBlockTranscriptDeletedOk"
           }
         },
         "security": []
@@ -5285,17 +5123,11 @@
         "description": "Webhook event for page undeleted in a workspace",
         "operationId": "webhook-page-undeleted",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pageUndeletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPageUndeleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPageUndeletedOk"
           }
         },
         "security": []
@@ -5310,17 +5142,11 @@
         "description": "Webhook event for page unlocked in a workspace",
         "operationId": "webhook-page-unlocked",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/pageUnlockedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookPageUnlocked"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookPageUnlockedOk"
           }
         },
         "security": []
@@ -5335,17 +5161,11 @@
         "description": "Webhook event for a database view created in a workspace",
         "operationId": "webhook-view-created",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/viewCreatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookViewCreated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookViewCreatedOk"
           }
         },
         "security": []
@@ -5360,17 +5180,11 @@
         "description": "Webhook event for a database view deleted in a workspace",
         "operationId": "webhook-view-deleted",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/viewDeletedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookViewDeleted"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookViewDeletedOk"
           }
         },
         "security": []
@@ -5385,17 +5199,11 @@
         "description": "Webhook event for a database view updated in a workspace",
         "operationId": "webhook-view-updated",
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/viewUpdatedWebhookPayload"
-              }
-            }
-          }
+          "$ref": "#/components/requestBodies/WebhookViewUpdated"
         },
         "responses": {
           "200": {
-            "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+            "$ref": "#/components/responses/WebhookViewUpdatedOk"
           }
         },
         "security": []
@@ -38326,6 +38134,102 @@
           }
         }
       },
+      "WebhookCommentCreatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookCommentDeletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookCommentUpdatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDataSourceContentUpdatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDataSourceCreatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDataSourceDeletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDataSourceMovedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDataSourceSchemaUpdatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDataSourceUndeletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDatabaseContentUpdatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDatabaseCreatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDatabaseDeletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDatabaseMovedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDatabaseSchemaUpdatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookDatabaseUndeletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookFileUploadCompletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookFileUploadCreatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookFileUploadExpiredOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookFileUploadUploadFailedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPageContentUpdatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPageCreatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPageDeletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPageLockedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPageMovedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPagePermissionsUpdatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPagePropertiesUpdatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPageTranscriptionBlockTranscriptDeletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPageUndeletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookPageUnlockedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookViewCreatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookViewDeletedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
+      "WebhookViewUpdatedOk": {
+        "description": "Return an HTTP 200 status code to indicate that the data was received successfully."
+      },
       "error_api_400": {
         "description": "Bad Request",
         "content": {
@@ -39383,6 +39287,294 @@
           "multipart/form-data": {
             "schema": {
               "$ref": "#/components/schemas/UploadSkill"
+            }
+          }
+        }
+      },
+      "WebhookCommentCreated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/commentCreatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookCommentDeleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/commentDeletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookCommentUpdated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/commentUpdatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDataSourceContentUpdated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/dataSourceContentUpdatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDataSourceCreated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/dataSourceCreatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDataSourceDeleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/dataSourceDeletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDataSourceMoved": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/dataSourceMovedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDataSourceSchemaUpdated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/dataSourceSchemaUpdatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDataSourceUndeleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/dataSourceUndeletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDatabaseContentUpdated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/databaseContentUpdatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDatabaseCreated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/databaseCreatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDatabaseDeleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/databaseDeletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDatabaseMoved": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/databaseMovedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDatabaseSchemaUpdated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/databaseSchemaUpdatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookDatabaseUndeleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/databaseUndeletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookFileUploadCompleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/fileUploadCompletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookFileUploadCreated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/fileUploadCreatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookFileUploadExpired": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/fileUploadExpiredWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookFileUploadUploadFailed": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/FileUploadFailedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPageContentUpdated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pageContentUpdatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPageCreated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pageCreatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPageDeleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pageDeletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPageLocked": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pageLockedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPageMoved": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pageMovedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPagePermissionsUpdated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pagePermissionsUpdatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPagePropertiesUpdated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pagePropertiesUpdatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPageTranscriptionBlockTranscriptDeleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pageTranscriptionBlockTranscriptDeletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPageUndeleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pageUndeletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookPageUnlocked": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/pageUnlockedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookViewCreated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/viewCreatedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookViewDeleted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/viewDeletedWebhookPayload"
+            }
+          }
+        }
+      },
+      "WebhookViewUpdated": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/viewUpdatedWebhookPayload"
             }
           }
         }
