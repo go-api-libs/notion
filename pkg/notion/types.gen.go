@@ -3172,7 +3172,7 @@ type AgentTrigger struct {
 	// Structured recurrence cadence. Present only for recurrence triggers.
 	Schedule AgentTriggerSchedule `json:"schedule,omitzero"`
 	// Remaining per-type trigger configuration (e.g. watched channel ids, reaction config), keys in snake_case. Present only when the trigger carries such state.
-	Config *struct{} `json:"config,omitzero"`
+	Config struct{} `json:"config,omitzero"`
 }
 
 // The agent's configured triggers, each with a machine type, an enabled flag, and (for recurrence triggers) a structured schedule.
@@ -3191,9 +3191,9 @@ type AgentTriggerSchedule struct {
 	// Week-of-month ordinals for a monthly weekday restriction (e.g. [2, 3] for the 2nd and 3rd occurrence); -1 means the last week.
 	WeekNumbers []int `json:"week_numbers,omitzero"`
 	// Hour of day (0–23) the schedule runs.
-	Hour *int `json:"hour,omitzero"`
+	Hour int `json:"hour,omitzero"`
 	// Minute of the hour (0–59) the schedule runs.
-	Minute *int `json:"minute,omitzero"`
+	Minute int `json:"minute,omitzero"`
 	// IANA timezone (e.g. "America/New_York").
 	Timezone string `json:"timezone,omitzero"`
 	// ISO 8601 timestamp the schedule starts from.
@@ -5597,7 +5597,7 @@ type CalendarViewConfigResponse struct {
 	// Calendar view range.
 	ViewRange ViewRange `json:"view_range,omitzero"`
 	// Whether to show weekend days.
-	ShowWeekends *bool `json:"show_weekends,omitzero"`
+	ShowWeekends bool `json:"show_weekends,omitzero"`
 }
 
 // unmarshalJSONMember decodes the value of the member name into its field, reporting whether CalendarViewConfigResponse declares it.
@@ -5964,31 +5964,31 @@ type ChartViewConfigResponse struct {
 	// Chart height.
 	Height MapViewConfigHeight `json:"height,omitzero"`
 	// Whether to hide groups with no data on the x-axis.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 	// Legend display position. "off" hides the legend.
 	LegendPosition LegendPosition `json:"legend_position,omitzero"`
 	// Whether to show data value labels on chart elements.
-	ShowDataLabels *bool `json:"show_data_labels,omitzero"`
+	ShowDataLabels bool `json:"show_data_labels,omitzero"`
 	// Which axis labels to display.
 	AxisLabels AxisLabels `json:"axis_labels,omitzero"`
 	// Which grid lines to display.
 	GridLines GridLines `json:"grid_lines,omitzero"`
 	// Whether to show cumulative values (line charts only).
-	Cumulative *bool `json:"cumulative,omitzero"`
+	Cumulative bool `json:"cumulative,omitzero"`
 	// Whether to use smooth curves (line charts only).
-	SmoothLine *bool `json:"smooth_line,omitzero"`
+	SmoothLine bool `json:"smooth_line,omitzero"`
 	// Whether to hide the shaded area under the line (line charts only).
-	HideLineFillArea *bool `json:"hide_line_fill_area,omitzero"`
+	HideLineFillArea bool `json:"hide_line_fill_area,omitzero"`
 	// How grouped/stacked bars are displayed. "normal" stacks values, "percent" normalizes to 100%, "side_by_side" places bars next to each other.
 	GroupStyle GroupStyle `json:"group_style,omitzero"`
 	// Custom minimum value for the y-axis. Null clears the override.
-	YAxisMin *float64 `json:"y_axis_min,omitzero"`
+	YAxisMin float64 `json:"y_axis_min,omitzero"`
 	// Custom maximum value for the y-axis. Null clears the override.
-	YAxisMax *float64 `json:"y_axis_max,omitzero"`
+	YAxisMax float64 `json:"y_axis_max,omitzero"`
 	// What to display on donut chart slices.
 	DonutLabels DonutLabels `json:"donut_labels,omitzero"`
 	// Whether to hide the title label (number charts only).
-	HideTitle *bool `json:"hide_title,omitzero"`
+	HideTitle bool `json:"hide_title,omitzero"`
 	// Stack-by grouping configuration for stacked/grouped bar charts (column/bar/line only). Null when not stacked.
 	StackBy GroupByConfigResponse `json:"stack_by,omitzero"`
 	// Reference lines drawn on the chart. Null when no reference lines are configured.
@@ -5996,7 +5996,7 @@ type ChartViewConfigResponse struct {
 	// Text caption displayed below the chart. Null when no caption is shown.
 	Caption string `json:"caption,omitzero"`
 	// Whether chart elements are colored by their numeric value (gradient coloring).
-	ColorByValue *bool `json:"color_by_value,omitzero"`
+	ColorByValue bool `json:"color_by_value,omitzero"`
 }
 
 // unmarshalJSONMember decodes the value of the member name into its field, reporting whether ChartViewConfigResponse declares it.
@@ -6124,7 +6124,7 @@ type CheckboxGroupByConfigResponse struct {
 	// Property name (convenience field).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -6309,7 +6309,7 @@ func (e ColorTheme) Valid() bool {
 // Column defines a model
 type Column struct {
 	// Ratio between 0 and 1 of the width of this column relative to all columns in the list. If not provided, uses an equal width.
-	WidthRatio *float64 `json:"width_ratio,omitzero"`
+	WidthRatio float64 `json:"width_ratio,omitzero"`
 }
 
 // ColumnBlockWithChildrenList defines a model
@@ -8719,7 +8719,7 @@ type CustomBlockDefinition struct {
 	// UUID of the custom block deploy currently served for this definition. Absent until a deploy is bound.
 	ActiveDeployID ID `json:"active_deploy_id,omitzero"`
 	// The author-declared block manifest (`{ version, dataSources }`). Absent for pre-manifest and one-off definitions, and for a definition whose worker no longer declares its block.
-	Manifest *struct{} `json:"manifest,omitzero"`
+	Manifest struct{} `json:"manifest,omitzero"`
 }
 
 // Resources bound to the keys declared in the manifest.
@@ -8835,7 +8835,7 @@ type DashboardRow struct {
 	// The widget modules within this row.
 	Widgets DashboardWidgetResponses `json:"widgets"`
 	// Fixed height of the row in pixels.
-	Height *int `json:"height,omitzero"`
+	Height int `json:"height,omitzero"`
 }
 
 // The rows that make up the dashboard layout. Each row contains one or more widget modules.
@@ -8868,9 +8868,9 @@ type DashboardWidget struct {
 	// The ID of the collection view rendered by this widget.
 	ViewID string `json:"view_id"`
 	// Width of the widget in a 12-column grid (1-12). 12 means full width.
-	Width *int `json:"width,omitzero"`
+	Width int `json:"width,omitzero"`
 	// The 0-based index of the row this widget belongs to. Widgets in the same row share the same row_index.
-	RowIndex *int `json:"row_index,omitzero"`
+	RowIndex int `json:"row_index,omitzero"`
 }
 
 // The widget modules within this row.
@@ -8915,8 +8915,8 @@ type DataSource struct {
 	// The public URL of the data source if it is publicly accessible.
 	PublicURL string `json:"public_url"`
 	// Sync identity and available health, included when listing or retrieving data sources.
-	SyncMetadata *SyncMetadata `json:"sync_metadata,omitzero"`
-	RequestID    uuid.UUID     `json:"request_id,omitzero"`
+	SyncMetadata SyncMetadata `json:"sync_metadata,omitzero"`
+	RequestID    uuid.UUID    `json:"request_id,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -8938,7 +8938,7 @@ func (v *DataSource) unknownEnum() bool {
 		}() ||
 		v.Icon.unknownEnum() ||
 		v.Cover.unknownEnum() ||
-		v.SyncMetadata != nil && v.SyncMetadata.unknownEnum()
+		v.SyncMetadata.unknownEnum()
 }
 
 // DataSourceContentUpdatedWebhookPayload defines a model
@@ -9078,13 +9078,13 @@ type DataSourceReference struct {
 	// The name of the data source.
 	Name string `json:"name"`
 	// Sync identity and available health, included when retrieving a database.
-	SyncMetadata *SyncMetadata `json:"sync_metadata,omitzero"`
+	SyncMetadata SyncMetadata `json:"sync_metadata,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v *DataSourceReference) unknownEnum() bool {
-	return v.SyncMetadata != nil && v.SyncMetadata.unknownEnum()
+	return v.SyncMetadata.unknownEnum()
 }
 
 // The data sources of the database.
@@ -9975,9 +9975,9 @@ type DateGroupByConfigResponse struct {
 	// Property name (convenience field).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 	// Start day of week for week grouping (0 = Sunday, 1 = Monday).
-	StartDayOfWeek *float64 `json:"start_day_of_week,omitzero"`
+	StartDayOfWeek float64 `json:"start_day_of_week,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -11938,9 +11938,9 @@ type FormViewConfigResponse struct {
 	// The view configuration type.
 	Type string `json:"type"`
 	// Whether the form is closed for submissions.
-	IsFormClosed *bool `json:"is_form_closed,omitzero"`
+	IsFormClosed bool `json:"is_form_closed,omitzero"`
 	// Whether anonymous (non-logged-in) submissions are allowed.
-	AnonymousSubmissions *bool `json:"anonymous_submissions,omitzero"`
+	AnonymousSubmissions bool `json:"anonymous_submissions,omitzero"`
 	// Permission level granted to the submitter on the created page after form submission.
 	SubmissionPermissions SubmissionPermissions `json:"submission_permissions,omitzero"`
 }
@@ -12050,7 +12050,7 @@ type FormulaDateSubGroupByResponse struct {
 	// Sort order for groups.
 	Sort GroupSortResponse `json:"sort"`
 	// Start day of week for week grouping (0 = Sunday, 1 = Monday).
-	StartDayOfWeek *float64 `json:"start_day_of_week,omitzero"`
+	StartDayOfWeek float64 `json:"start_day_of_week,omitzero"`
 }
 
 // unmarshalJSONMember decodes the value of the member name into its field, reporting whether FormulaDateSubGroupByResponse declares it.
@@ -12192,7 +12192,7 @@ type FormulaGroupByConfigResponse struct {
 	// Property name (convenience field).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -12242,9 +12242,9 @@ type FormulaNumberSubGroupByResponse struct {
 	// How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size.
 	GroupBy NumberGroupByConfigGroupBy `json:"group_by,omitzero"`
 	// Start of the range for number grouping buckets.
-	RangeStart *float64 `json:"range_start,omitzero"`
+	RangeStart float64 `json:"range_start,omitzero"`
 	// End of the range for number grouping buckets.
-	RangeEnd *float64 `json:"range_end,omitzero"`
+	RangeEnd float64 `json:"range_end,omitzero"`
 	// Size of each bucket in number grouping. Always greater than 0.
 	RangeSize float64 `json:"range_size,omitzero"`
 }
@@ -13779,7 +13779,7 @@ func (v InternalOrExternalFileWithNameResponses) unknownEnum() bool {
 type IntrospectTokenOk struct {
 	Active    bool      `json:"active"`
 	Scope     string    `json:"scope,omitzero"`
-	Iat       *int      `json:"iat,omitzero"`
+	Iat       int       `json:"iat,omitzero"`
 	RequestID uuid.UUID `json:"request_id,omitzero"`
 }
 
@@ -14028,11 +14028,11 @@ type LinkMention struct {
 	// The iframe URL of the link.
 	IframeURL string `json:"iframe_url,omitzero"`
 	// The height of the link preview iframe.
-	Height *int `json:"height,omitzero"`
+	Height int `json:"height,omitzero"`
 	// The padding of the link preview iframe.
-	Padding *int `json:"padding,omitzero"`
+	Padding int `json:"padding,omitzero"`
 	// The top padding of the link preview iframe.
-	PaddingTop *int `json:"padding_top,omitzero"`
+	PaddingTop int `json:"padding_top,omitzero"`
 }
 
 // LinkPreviewMention defines a model
@@ -15133,11 +15133,11 @@ type MeetingNotes struct {
 	// Current processing status of the meeting note transcription.
 	Status APITranscriptionStatus `json:"status,omitzero"`
 	// Block IDs for each tab (summary, notes, transcript).
-	Children *MeetingNotesChildren `json:"children,omitzero"`
+	Children MeetingNotesChildren `json:"children,omitzero"`
 	// Calendar event metadata associated with this meeting note.
 	CalendarEvent MeetingNotesCalendarEvent `json:"calendar_event,omitzero"`
 	// Start and end times of the actual recording.
-	Recording *MeetingNotesRecording `json:"recording,omitzero"`
+	Recording MeetingNotesRecording `json:"recording,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -16126,13 +16126,13 @@ type NumberGroupByConfigResponse struct {
 	// Property name (convenience field).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 	// How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size.
 	GroupBy NumberGroupByConfigGroupBy `json:"group_by,omitzero"`
 	// Start of the range for number grouping buckets.
-	RangeStart *float64 `json:"range_start,omitzero"`
+	RangeStart float64 `json:"range_start,omitzero"`
 	// End of the range for number grouping buckets.
-	RangeEnd *float64 `json:"range_end,omitzero"`
+	RangeEnd float64 `json:"range_end,omitzero"`
 	// Size of each bucket in number grouping. Always greater than 0.
 	RangeSize float64 `json:"range_size,omitzero"`
 }
@@ -19355,7 +19355,7 @@ func (v *PeoplePropertyItemPeople) unknownEnum() bool {
 // PersonEmail defines a model
 type PersonEmail struct {
 	Email         string `json:"email"`
-	EmailVerified *bool  `json:"email_verified,omitzero"`
+	EmailVerified bool   `json:"email_verified,omitzero"`
 }
 
 // PersonFilter defines a model
@@ -19531,7 +19531,7 @@ type PersonGroupByConfigResponse struct {
 	// Property name (convenience field).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -19626,7 +19626,7 @@ type PersonUserObjectPerson struct {
 	// The email of the person.
 	Email string `json:"email,omitzero"`
 	// Whether the person's email is verified.
-	EmailVerified *bool `json:"email_verified,omitzero"`
+	EmailVerified bool `json:"email_verified,omitzero"`
 }
 
 // PhoneNumberPropertyConfiguration defines a model
@@ -23430,7 +23430,7 @@ type RelationGroupByConfigResponse struct {
 	// Property name (convenience field).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -26169,7 +26169,7 @@ type SelectGroupByConfigResponse struct {
 	// Property name (convenience field).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -26474,11 +26474,11 @@ type Session struct {
 	TypeLabels      []string         `json:"type_labels,omitzero"`
 	ChatUserEmails  []string         `json:"chat_user_emails,omitzero"`
 	ToolTypes       []string         `json:"tool_types,omitzero"`
-	ToolCallCount   *int             `json:"tool_call_count,omitzero"`
+	ToolCallCount   int              `json:"tool_call_count,omitzero"`
 	// Premium AI credits this session consumed. Values of 0.01 or more have at most two decimal places, and values below 0.01 have at most two significant figures. Both round down.
-	CreditsUsed   *float64 `json:"credits_used,omitzero"`
-	RunsCompleted *int     `json:"runs_completed,omitzero"`
-	MessageCount  *int     `json:"message_count,omitzero"`
+	CreditsUsed   float64 `json:"credits_used,omitzero"`
+	RunsCompleted int     `json:"runs_completed,omitzero"`
+	MessageCount  int     `json:"message_count,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -27731,11 +27731,11 @@ type SessionListResult struct {
 	TypeLabels      []string         `json:"type_labels,omitzero"`
 	ChatUserEmails  []string         `json:"chat_user_emails,omitzero"`
 	ToolTypes       []string         `json:"tool_types,omitzero"`
-	ToolCallCount   *int             `json:"tool_call_count,omitzero"`
+	ToolCallCount   int              `json:"tool_call_count,omitzero"`
 	// Premium AI credits this session consumed. Values of 0.01 or more have at most two decimal places, and values below 0.01 have at most two significant figures. Both round down.
-	CreditsUsed   *float64 `json:"credits_used,omitzero"`
-	RunsCompleted *int     `json:"runs_completed,omitzero"`
-	MessageCount  *int     `json:"message_count,omitzero"`
+	CreditsUsed   float64 `json:"credits_used,omitzero"`
+	RunsCompleted int     `json:"runs_completed,omitzero"`
+	MessageCount  int     `json:"message_count,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -28790,7 +28790,7 @@ type StatusGroupByConfigResponse struct {
 	// Property name (convenience field).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -29943,13 +29943,13 @@ type TableViewConfigResponse struct {
 	// Vertical (row) grouping configuration.
 	GroupBy GroupByConfigResponse `json:"group_by,omitzero"`
 	// Sub-item (subtask) display configuration.
-	Subtasks *SubtaskConfigResponse `json:"subtasks,omitzero"`
+	Subtasks SubtaskConfigResponse `json:"subtasks,omitzero"`
 	// Whether to wrap cell content by default.
-	WrapCells *bool `json:"wrap_cells,omitzero"`
+	WrapCells bool `json:"wrap_cells,omitzero"`
 	// Index of the last frozen column. Columns up to and including this index are frozen. -1 means no columns are frozen.
-	FrozenColumnIndex *int `json:"frozen_column_index,omitzero"`
+	FrozenColumnIndex int `json:"frozen_column_index,omitzero"`
 	// Whether to show vertical lines between columns.
-	ShowVerticalLines *bool `json:"show_vertical_lines,omitzero"`
+	ShowVerticalLines bool `json:"show_vertical_lines,omitzero"`
 }
 
 // unmarshalJSONMember decodes the value of the member name into its field, reporting whether TableViewConfigResponse declares it.
@@ -29979,7 +29979,7 @@ func (v *TableViewConfigResponse) unmarshalJSONMember(dec *jsontext.Decoder, nam
 func (v *TableViewConfigResponse) unknownEnum() bool {
 	return v.Properties.unknownEnum() ||
 		v.GroupBy.unknownEnum() ||
-		v.Subtasks != nil && v.Subtasks.unknownEnum()
+		v.Subtasks.unknownEnum()
 }
 
 // Template defines a model
@@ -30342,7 +30342,7 @@ type TextGroupByConfigResponse struct {
 	// Property name (convenience field).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether to hide groups that have no items.
-	HideEmptyGroups *bool `json:"hide_empty_groups,omitzero"`
+	HideEmptyGroups bool `json:"hide_empty_groups,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -30619,7 +30619,7 @@ type TimelinePreferenceResponse struct {
 	// Zoom level for the timeline.
 	ZoomLevel ZoomLevel `json:"zoom_level"`
 	// Center timestamp for the timeline view (Unix timestamp in ms).
-	CenterTimestamp *int `json:"center_timestamp,omitzero"`
+	CenterTimestamp int `json:"center_timestamp,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -30693,15 +30693,15 @@ type TimelineViewConfigResponse struct {
 	// Grouping configuration.
 	GroupBy GroupByConfigResponse `json:"group_by,omitzero"`
 	// Whether to show the table panel alongside the timeline.
-	ShowTable *bool `json:"show_table,omitzero"`
+	ShowTable bool `json:"show_table,omitzero"`
 	// Properties to display in the table panel (when show_table is true).
 	TableProperties ViewPropertyConfigResponses `json:"table_properties,omitzero"`
 	// Timeline zoom/preference state.
 	Preference TimelinePreferenceResponse `json:"preference,omitzero"`
 	// Dependency arrows configuration.
-	ArrowsBy *TimelineArrowsByResponse `json:"arrows_by,omitzero"`
+	ArrowsBy TimelineArrowsByResponse `json:"arrows_by,omitzero"`
 	// Whether to color-code items by property.
-	ColorBy *bool `json:"color_by,omitzero"`
+	ColorBy bool `json:"color_by,omitzero"`
 }
 
 // unmarshalJSONMember decodes the value of the member name into its field, reporting whether TimelineViewConfigResponse declares it.
@@ -31019,7 +31019,7 @@ type TokenExchange struct {
 	Owner                CreateATokenOkOwner `json:"owner"`
 	DuplicatedTemplateID uuid.UUID           `json:"duplicated_template_id"`
 	RefreshToken         string              `json:"refresh_token,omitzero"`
-	ExpiresIn            *int                `json:"expires_in,omitzero"`
+	ExpiresIn            int                 `json:"expires_in,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -31102,9 +31102,9 @@ type TranscriptionBlock struct {
 	IsFullPage    bool                       `json:"is_full_page"`
 	Title         RichTexts                  `json:"title,omitzero"`
 	Status        APITranscriptionStatus     `json:"status,omitzero"`
-	Children      *TranscriptionChildren     `json:"children,omitzero"`
+	Children      TranscriptionChildren      `json:"children,omitzero"`
 	CalendarEvent TranscriptionCalendarEvent `json:"calendar_event,omitzero"`
-	Recording     *TranscriptionRecording    `json:"recording,omitzero"`
+	Recording     TranscriptionRecording     `json:"recording,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -34494,11 +34494,11 @@ type ViewPropertyConfigResponse struct {
 	// Property name (convenience field, not stable across renames).
 	PropertyName string `json:"property_name,omitzero"`
 	// Whether this property is visible in the view.
-	Visible *bool `json:"visible,omitzero"`
+	Visible bool `json:"visible,omitzero"`
 	// Width of the property column in pixels (table view only).
-	Width *int `json:"width,omitzero"`
+	Width int `json:"width,omitzero"`
 	// Whether to wrap content in this property cell/card.
-	Wrap *bool `json:"wrap,omitzero"`
+	Wrap bool `json:"wrap,omitzero"`
 	// How to display status properties (as select dropdown or checkbox).
 	StatusShowAs StatusShowAs `json:"status_show_as,omitzero"`
 	// Property width mode in compact card layouts (board/gallery).

@@ -2306,7 +2306,7 @@ func TestUnions_RoundTrip(t *testing.T) {
 	})
 
 	t.Run("FormulaSubGroupBy/FormulaDateSubGroupByResponse", func(t *testing.T) {
-		v := FormulaDateSubGroupByResponse{Type: "date", GroupBy: "relative", StartDayOfWeek: new(float64(0))}
+		v := FormulaDateSubGroupByResponse{Type: "date", GroupBy: "relative", StartDayOfWeek: 0}
 		apitest.RoundTrip(t, FormulaSubGroupBy{FormulaDateSubGroupByResponse: &v}, func(u FormulaSubGroupBy) bool { return u.FormulaDateSubGroupByResponse != nil }, jsonOpts)
 	})
 
@@ -2331,7 +2331,7 @@ func TestUnions_RoundTrip(t *testing.T) {
 	})
 
 	t.Run("GroupByConfigResponse/FormulaGroupByConfigResponse", func(t *testing.T) {
-		v := FormulaGroupByConfigResponse{Type: "formula", GroupBy: FormulaSubGroupBy{FormulaDateSubGroupByResponse: new(FormulaDateSubGroupByResponse{Type: "date", GroupBy: "relative", StartDayOfWeek: new(float64(0))})}}
+		v := FormulaGroupByConfigResponse{Type: "formula", GroupBy: FormulaSubGroupBy{FormulaDateSubGroupByResponse: new(FormulaDateSubGroupByResponse{Type: "date", GroupBy: "relative", StartDayOfWeek: 0})}}
 		apitest.RoundTrip(t, GroupByConfigResponse{FormulaGroupByConfigResponse: &v}, func(u GroupByConfigResponse) bool { return u.FormulaGroupByConfigResponse != nil }, jsonOpts)
 	})
 
@@ -3500,7 +3500,7 @@ func TestUnions_RoundTrip(t *testing.T) {
 	})
 
 	t.Run("ViewConfigResponse/BoardViewConfigResponse", func(t *testing.T) {
-		v := BoardViewConfigResponse{Type: "board", GroupBy: GroupByConfigResponse{FormulaGroupByConfigResponse: new(FormulaGroupByConfigResponse{Type: "formula", GroupBy: FormulaSubGroupBy{FormulaDateSubGroupByResponse: new(FormulaDateSubGroupByResponse{Type: "date", GroupBy: "relative", StartDayOfWeek: new(float64(0))})}})}, CoverSize: "small", CoverAspect: "contain", CardLayout: "list"}
+		v := BoardViewConfigResponse{Type: "board", GroupBy: GroupByConfigResponse{FormulaGroupByConfigResponse: new(FormulaGroupByConfigResponse{Type: "formula", GroupBy: FormulaSubGroupBy{FormulaDateSubGroupByResponse: new(FormulaDateSubGroupByResponse{Type: "date", GroupBy: "relative", StartDayOfWeek: 0})}})}, CoverSize: "small", CoverAspect: "contain", CardLayout: "list"}
 		apitest.RoundTrip(t, ViewConfigResponse{BoardViewConfigResponse: &v}, func(u ViewConfigResponse) bool { return u.BoardViewConfigResponse != nil }, jsonOpts)
 	})
 
