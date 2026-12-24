@@ -131,109 +131,145 @@ var jsonOptsRequest = json.JoinOptions(jsonOpts, json.WithMarshalers(json.JoinMa
 
 // GetUsersParams holds the query parameters for GetUsers.
 type GetUsersParams struct {
+	// If supplied, this endpoint will return a page of results starting after the cursor provided.
 	StartCursor uuid.UUID
-	PageSize    float64
+	// The number of users to return per page.
+	PageSize float64
 }
 
 // PostPageParams holds the query parameters for PostPage.
 type PostPageParams struct {
+	// Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`.
 	FilterProperties []string
 }
 
 // RetrieveAPageParams holds the query parameters for RetrieveAPage.
 type RetrieveAPageParams struct {
+	// Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`.
 	FilterProperties []string
 }
 
 // PatchPageParams holds the query parameters for PatchPage.
 type PatchPageParams struct {
+	// Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`.
 	FilterProperties []string
 }
 
 // RetrieveAPagePropertyParams holds the query parameters for RetrieveAPageProperty.
 type RetrieveAPagePropertyParams struct {
+	// If supplied, this endpoint will return a page of results starting after the cursor provided.
 	StartCursor uuid.UUID
-	PageSize    int
+	// The number of property items to return per page.
+	PageSize int
 }
 
 // RetrievePageMarkdownParams holds the query parameters for RetrievePageMarkdown.
 type RetrievePageMarkdownParams struct {
+	// Whether to include meeting note transcripts. Defaults to false. When true, full transcripts are included; when false, a placeholder with the meeting note URL is shown instead.
 	IncludeTranscript bool
-	MarkdownVersion   MarkdownVersion
+	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.
+	MarkdownVersion MarkdownVersion
 }
 
 // GetBlockChildrenParams holds the query parameters for GetBlockChildren.
 type GetBlockChildrenParams struct {
+	// If supplied, this endpoint will return a page of results starting after the cursor provided.
 	StartCursor uuid.UUID
-	PageSize    float64
+	// The number of blocks to return per page.
+	PageSize float64
 }
 
 // PostDatabaseQueryParams holds the query parameters for PostDatabaseQuery.
 type PostDatabaseQueryParams struct {
+	// Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property.
 	FilterProperties []string
 }
 
 // ListDataSourceTemplatesParams holds the query parameters for ListDataSourceTemplates.
 type ListDataSourceTemplatesParams struct {
-	Name        string
+	// Filter templates by name (case-insensitive substring match).
+	Name string
+	// If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results.
 	StartCursor uuid.UUID
-	PageSize    int
+	// The number of items from the full list desired in the response. Maximum: 100
+	PageSize int
 }
 
 // PostSearchParams holds the query parameters for PostSearch.
 type PostSearchParams struct {
+	// Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property. Search skips names or IDs that don't exist on a page.
 	FilterProperties []string
 }
 
 // ListCommentsParams holds the query parameters for ListComments.
 type ListCommentsParams struct {
-	BlockID     ID
+	// Identifier for a Notion block or page.
+	BlockID ID
+	// If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results.
 	StartCursor uuid.UUID
-	PageSize    int
+	// The number of items from the full list desired in the response. Maximum: 100
+	PageSize int
 }
 
 // ListFileUploadsParams holds the query parameters for ListFileUploads.
 type ListFileUploadsParams struct {
-	Status      Status
+	// If supplied, the endpoint will return file uploads with the specified status.
+	Status Status
+	// If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results.
 	StartCursor uuid.UUID
-	PageSize    int
+	// The number of items from the full list desired in the response. Maximum: 100
+	PageSize int
 }
 
 // ListCustomEmojisParams holds the query parameters for ListCustomEmojis.
 type ListCustomEmojisParams struct {
+	// If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results.
 	StartCursor uuid.UUID
-	PageSize    int
-	Name        string
+	// The number of items from the full list desired in the response. Maximum: 100
+	PageSize int
+	// If supplied, filters custom emojis by exact name match. Useful for resolving a custom emoji name to its ID.
+	Name string
 }
 
 // ListViewsParams holds the query parameters for ListViews.
 type ListViewsParams struct {
-	DatabaseID   ID
+	// ID of a Notion database (collection view block) to list views for. At least one of database_id or data_source_id is required.
+	DatabaseID ID
+	// ID of a data source (collection) to list all views for, including linked views across the workspace. At least one of database_id or data_source_id is required.
 	DataSourceID ID
-	StartCursor  uuid.UUID
-	PageSize     int
+	// If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results.
+	StartCursor uuid.UUID
+	// The number of items from the full list desired in the response. Maximum: 100
+	PageSize int
 }
 
 // GetViewQueryResultsParams holds the query parameters for GetViewQueryResults.
 type GetViewQueryResultsParams struct {
+	// If supplied, this endpoint will return a page of results starting after the cursor provided.
 	StartCursor uuid.UUID
-	PageSize    int
+	// The number of results to return per page. Maximum: 100
+	PageSize int
 }
 
 // GetAgentParams holds the query parameters for GetAgent.
 type GetAgentParams struct {
+	// Whether to include the agent's inline instructions. Defaults to false.
 	Verbose bool
 }
 
 // GetAgentInsightsParams holds the query parameters for GetAgentInsights.
 type GetAgentInsightsParams struct {
+	// Start of the insights window, as an epoch timestamp in seconds. Must be supplied together with `end_time`; if either is omitted the window defaults to the current billing period.
 	StartTime int
-	EndTime   int
+	// End of the insights window, as an epoch timestamp in seconds. Must be supplied together with `start_time`; if either is omitted the window defaults to the current billing period.
+	EndTime int
 }
 
 // ListSkillsPluginsParams holds the query parameters for ListSkillsPlugins.
 type ListSkillsPluginsParams struct {
-	PageSize    int
+	// The number of items to return. Maximum: 100.
+	PageSize int
+	// An opaque cursor returned by the previous page of results.
 	StartCursor uuid.UUID
 }
 

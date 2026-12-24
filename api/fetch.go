@@ -1131,6 +1131,72 @@ func markdownV2(doc *openapi.Document) error {
 	return errors.New("PATCH /v1/pages/{page_id}/markdown: no insert_content found")
 }
 
+// parameterDescriptions describes, by method and path and then by name, the parameters upstream describes neither in
+// themselves nor in their schema, from Notion's API reference and from what the recordings show. An entry that names
+// no parameter, or one upstream describes, fails the run.
+var parameterDescriptions = map[string]map[string]string{
+	"GET /v1/users": {
+		"start_cursor": "If supplied, this endpoint will return a page of results starting after the cursor provided.",
+		"page_size":    "The number of users to return per page.",
+	},
+	"PATCH /v1/pages/{page_id}": {"page_id": "The ID of the page to update."},
+	"GET /v1/pages/{page_id}/properties/{property_id}": {
+		"start_cursor": "If supplied, this endpoint will return a page of results starting after the cursor provided.",
+		"page_size":    "The number of property items to return per page.",
+	},
+	"GET /v1/blocks/{block_id}":    {"block_id": "The ID of the block to retrieve."},
+	"DELETE /v1/blocks/{block_id}": {"block_id": "The ID of the block to delete."},
+	"PATCH /v1/blocks/{block_id}":  {"block_id": "The ID of the block to update."},
+	"GET /v1/blocks/{block_id}/children": {
+		"block_id":     "The ID of the block or page whose children to retrieve.",
+		"start_cursor": "If supplied, this endpoint will return a page of results starting after the cursor provided.",
+		"page_size":    "The number of blocks to return per page.",
+	},
+	"PATCH /v1/blocks/{block_id}/children":         {"block_id": "The ID of the block or page to append the children to."},
+	"POST /v1/data_sources/{data_source_id}/query": {"data_source_id": "ID of a Notion data source."},
+	"GET /v1/ai/plugins/{id}":                      {"id": "The ID of the plugin, as listing the plugins gives it."},
+}
+
+// describeParameters gives each parameter of an operation the description upstream gives its schema, or else the one
+// parameterDescriptions does.
+func describeParameters(doc *openapi.Document) error {
+	unused := map[string]bool{}
+
+	for op, names := range parameterDescriptions {
+		for name := range names {
+			unused[op+" "+name] = true
+		}
+	}
+
+	for path, item := range doc.Paths.ByIndex() {
+		for method, op := range item.Operations {
+			for _, p := range op.Parameters {
+				if p.Value == nil {
+					continue
+				}
+
+				if p.Value.Schema != nil {
+					p.Value.Description = cmp.Or(p.Value.Description, p.Value.Schema.Description)
+				}
+
+				key := method + " " + string(path)
+				if d, ok := parameterDescriptions[key][p.Value.Name]; ok && p.Value.Description == "" {
+					delete(unused, key+" "+p.Value.Name)
+
+					p.Value.Description = d
+				}
+			}
+		}
+	}
+
+	if len(unused) > 0 {
+		return fmt.Errorf("parameterDescriptions describes parameters the specification no longer has or now describes: %s",
+			strings.Join(slices.Sorted(maps.Keys(unused)), ", "))
+	}
+
+	return nil
+}
+
 // overlapAlternatives makes an anyOf of each oneOf whose alternatives are objects of the same properties, which differ
 // only in those they require: an option by its name and one by its ID, of which one with both is either, as Notion
 // takes an option renamed by its ID. A oneOf of them would refuse what both match. One that finds none fails the run.
@@ -1788,6 +1854,10 @@ func fixOpenAPI() (*openapi.Document, error) {
 		return nil, err
 	}
 
+	if err := describeParameters(doc); err != nil {
+		return nil, err
+	}
+
 	if err := overlapAlternatives(doc); err != nil {
 		return nil, err
 	}
@@ -1958,7 +2028,7 @@ func fixOpenAPI() (*openapi.Document, error) {
 		return nil, err
 	}
 
-	if err := doc.Validate(); err != nil {
+	if err := doc.ValidateStrict(); err != nil {
 		return nil, fmt.Errorf("validating schema: %w", err)
 	}
 
