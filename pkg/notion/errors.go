@@ -25,7 +25,7 @@ func (e *Error) Error() string {
 		}
 
 		data := e.AdditionalData[key]
-		fmt.Fprintf(b, "%s: %s%s", key, data.String, strings.Join(data.String2, ", "))
+		fmt.Fprintf(b, "%s: %s%s", key, data.String, strings.Join(data.Strings, ", "))
 	}
 
 	b.WriteByte(')')

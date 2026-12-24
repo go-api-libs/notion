@@ -422,7 +422,7 @@ type AccessibleByItems []AccessibleByItem
 // AdditionalDataValue is an untagged oneOf union: exactly one field is set after unmarshaling.
 type AdditionalDataValue struct {
 	String  string
-	String2 []string
+	Strings []string
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -457,7 +457,7 @@ func (v *AdditionalDataValue) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	if strict || matched == 0 {
 		var vv []string
 		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String2 = vv
+			v.Strings = vv
 			matched++
 		}
 	}
@@ -475,8 +475,8 @@ func (v *AdditionalDataValue) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
 	case v.String != "":
 		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
-	case v.String2 != nil:
-		return json.MarshalEncode(enc, v.String2, jsonOptsTo(enc))
+	case v.Strings != nil:
+		return json.MarshalEncode(enc, v.Strings, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
@@ -29375,7 +29375,7 @@ type String string
 // StringOrStringArray is an untagged anyOf union: at least one field is set after unmarshaling.
 type StringOrStringArray struct {
 	String  string
-	String2 []string
+	Strings []string
 }
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom]. Null sets no alternative.
@@ -29407,7 +29407,7 @@ func (v *StringOrStringArray) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	{
 		var vv []string
 		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String2 = vv
+			v.Strings = vv
 			matched++
 		}
 	}
@@ -29425,8 +29425,8 @@ func (v *StringOrStringArray) MarshalJSONTo(enc *jsontext.Encoder) error {
 	switch {
 	case v.String != "":
 		return json.MarshalEncode(enc, v.String, jsonOptsTo(enc))
-	case v.String2 != nil:
-		return json.MarshalEncode(enc, v.String2, jsonOptsTo(enc))
+	case v.Strings != nil:
+		return json.MarshalEncode(enc, v.Strings, jsonOptsTo(enc))
 	}
 
 	return enc.WriteToken(jsontext.Null)
