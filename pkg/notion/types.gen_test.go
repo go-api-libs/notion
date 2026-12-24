@@ -1824,9 +1824,9 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, AdditionalDataValue{String: v}, func(u AdditionalDataValue) bool { return u.String != "" }, jsonOpts)
 	})
 
-	t.Run("AdditionalDataValue/String2", func(t *testing.T) {
+	t.Run("AdditionalDataValue/Strings", func(t *testing.T) {
 		v := []string{"sample"}
-		apitest.RoundTrip(t, AdditionalDataValue{String2: v}, func(u AdditionalDataValue) bool { return u.String2 != nil }, jsonOpts)
+		apitest.RoundTrip(t, AdditionalDataValue{Strings: v}, func(u AdditionalDataValue) bool { return u.Strings != nil }, jsonOpts)
 	})
 
 	t.Run("AgentConnection/AgentConnectionMcpServer", func(t *testing.T) {
@@ -3170,9 +3170,9 @@ func TestUnions_RoundTrip(t *testing.T) {
 		apitest.RoundTrip(t, StringOrStringArray{String: v}, func(u StringOrStringArray) bool { return u.String != "" }, jsonOpts)
 	})
 
-	t.Run("StringOrStringArray/String2", func(t *testing.T) {
+	t.Run("StringOrStringArray/Strings", func(t *testing.T) {
 		v := []string{"sample"}
-		apitest.RoundTrip(t, StringOrStringArray{String2: v}, func(u StringOrStringArray) bool { return u.String2 != nil }, jsonOpts)
+		apitest.RoundTrip(t, StringOrStringArray{Strings: v}, func(u StringOrStringArray) bool { return u.Strings != nil }, jsonOpts)
 	})
 
 	t.Run("SyncMetadataHealth/SyncHealthFailing", func(t *testing.T) {

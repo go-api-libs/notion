@@ -16,7 +16,7 @@ func TestErrorError(t *testing.T) {
 				Status: 403, Code: ErrorCodeAgentCreditLimitReached, Message: "Limit reached.",
 				AdditionalData: map[string]AdditionalDataValue{
 					"recovery_kind": {String: "none"},
-					"agents":        {String2: []string{"a", "b"}},
+					"agents":        {Strings: []string{"a", "b"}},
 				},
 			},
 			"notion: 403 agent_credit_limit_reached: Limit reached. (agents: a, b; recovery_kind: none)",
