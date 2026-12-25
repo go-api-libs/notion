@@ -844,7 +844,7 @@
         "operationId": "delete-a-block",
         "parameters": [
           {
-            "$ref": "#/components/parameters/block_id"
+            "$ref": "#/components/parameters/block_id2"
           }
         ],
         "responses": {
@@ -905,7 +905,7 @@
         "operationId": "update-a-block",
         "parameters": [
           {
-            "$ref": "#/components/parameters/block_id"
+            "$ref": "#/components/parameters/block_id3"
           }
         ],
         "requestBody": {
@@ -976,13 +976,13 @@
         "operationId": "get-block-children",
         "parameters": [
           {
-            "$ref": "#/components/parameters/block_id"
+            "$ref": "#/components/parameters/block_id4"
           },
           {
             "$ref": "#/components/parameters/start_cursor"
           },
           {
-            "$ref": "#/components/parameters/page_size"
+            "$ref": "#/components/parameters/page_size3"
           }
         ],
         "responses": {
@@ -1043,7 +1043,7 @@
         "operationId": "patch-block-children",
         "parameters": [
           {
-            "$ref": "#/components/parameters/block_id"
+            "$ref": "#/components/parameters/block_id5"
           }
         ],
         "requestBody": {
@@ -38385,6 +38385,7 @@
       "agent_id": {
         "name": "agent_id",
         "in": "path",
+        "description": "The agent ID (a UUID), or `notion_ai` for the personal agent. Endpoint-specific restrictions still apply.",
         "required": true,
         "schema": {
           "description": "The agent ID (a UUID), or `notion_ai` for the personal agent. Endpoint-specific restrictions still apply.",
@@ -38394,6 +38395,7 @@
       "agent_id2": {
         "name": "agent_id",
         "in": "path",
+        "description": "The agent ID (a UUID), or `notion_ai` for the personal agent. The personal agent cannot be deleted.",
         "required": true,
         "schema": {
           "description": "The agent ID (a UUID), or `notion_ai` for the personal agent. The personal agent cannot be deleted.",
@@ -38403,6 +38405,7 @@
       "agent_id6": {
         "name": "agent_id",
         "in": "path",
+        "description": "The ID of the custom agent (a UUID). The personal agent (Notion AI) is not supported by this endpoint.",
         "required": true,
         "schema": {
           "description": "The ID of the custom agent (a UUID). The personal agent (Notion AI) is not supported by this endpoint.",
@@ -38412,6 +38415,43 @@
       "block_id": {
         "name": "block_id",
         "in": "path",
+        "description": "The ID of the block to retrieve.",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/ID"
+        }
+      },
+      "block_id2": {
+        "name": "block_id",
+        "in": "path",
+        "description": "The ID of the block to delete.",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/ID"
+        }
+      },
+      "block_id3": {
+        "name": "block_id",
+        "in": "path",
+        "description": "The ID of the block to update.",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/ID"
+        }
+      },
+      "block_id4": {
+        "name": "block_id",
+        "in": "path",
+        "description": "The ID of the block or page whose children to retrieve.",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/ID"
+        }
+      },
+      "block_id5": {
+        "name": "block_id",
+        "in": "path",
+        "description": "The ID of the block or page to append the children to.",
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/ID"
@@ -38420,6 +38460,7 @@
       "block_id6": {
         "name": "block_id",
         "in": "query",
+        "description": "Identifier for a Notion block or page.",
         "required": true,
         "schema": {
           "description": "Identifier for a Notion block or page.",
@@ -38429,6 +38470,7 @@
       "comment_id": {
         "name": "comment_id",
         "in": "path",
+        "description": "The ID of the comment to retrieve.",
         "required": true,
         "schema": {
           "description": "The ID of the comment to retrieve.",
@@ -38438,6 +38480,7 @@
       "comment_id2": {
         "name": "comment_id",
         "in": "path",
+        "description": "The ID of the comment to delete.",
         "required": true,
         "schema": {
           "description": "The ID of the comment to delete.",
@@ -38447,6 +38490,7 @@
       "comment_id3": {
         "name": "comment_id",
         "in": "path",
+        "description": "The ID of the comment to update.",
         "required": true,
         "schema": {
           "description": "The ID of the comment to update.",
@@ -38456,6 +38500,7 @@
       "data_source_id": {
         "name": "data_source_id",
         "in": "path",
+        "description": "ID of a Notion data source.",
         "required": true,
         "schema": {
           "description": "ID of a Notion data source.",
@@ -38465,6 +38510,7 @@
       "data_source_id3": {
         "name": "data_source_id",
         "in": "path",
+        "description": "ID of a Notion data source.",
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/ID"
@@ -38473,6 +38519,7 @@
       "data_source_id5": {
         "name": "data_source_id",
         "in": "query",
+        "description": "ID of a data source (collection) to list all views for, including linked views across the workspace. At least one of database_id or data_source_id is required.",
         "schema": {
           "description": "ID of a data source (collection) to list all views for, including linked views across the workspace. At least one of database_id or data_source_id is required.",
           "$ref": "#/components/schemas/ID"
@@ -38481,6 +38528,7 @@
       "database_id": {
         "name": "database_id",
         "in": "path",
+        "description": "ID of a Notion database, a container for one or more data sources.",
         "required": true,
         "schema": {
           "description": "ID of a Notion database, a container for one or more data sources.",
@@ -38490,6 +38538,7 @@
       "database_id3": {
         "name": "database_id",
         "in": "query",
+        "description": "ID of a Notion database (collection view block) to list views for. At least one of database_id or data_source_id is required.",
         "schema": {
           "description": "ID of a Notion database (collection view block) to list views for. At least one of database_id or data_source_id is required.",
           "$ref": "#/components/schemas/ID"
@@ -38498,6 +38547,7 @@
       "end_time": {
         "name": "end_time",
         "in": "query",
+        "description": "End of the insights window, as an epoch timestamp in seconds. Must be supplied together with `start_time`; if either is omitted the window defaults to the current billing period.",
         "schema": {
           "description": "End of the insights window, as an epoch timestamp in seconds. Must be supplied together with `start_time`; if either is omitted the window defaults to the current billing period.",
           "type": "integer",
@@ -38507,6 +38557,7 @@
       "file_upload_id": {
         "name": "file_upload_id",
         "in": "path",
+        "description": "Identifier for a Notion file upload object.",
         "required": true,
         "schema": {
           "description": "Identifier for a Notion file upload object.",
@@ -38516,6 +38567,7 @@
       "filter_properties": {
         "name": "filter_properties",
         "in": "query",
+        "description": "Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`.",
         "style": "form",
         "explode": true,
         "schema": {
@@ -38529,6 +38581,7 @@
       "filter_properties2": {
         "name": "filter_properties",
         "in": "query",
+        "description": "Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`.",
         "style": "form",
         "explode": true,
         "schema": {
@@ -38543,6 +38596,7 @@
       "filter_properties4": {
         "name": "filter_properties",
         "in": "query",
+        "description": "Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property.",
         "style": "form",
         "explode": true,
         "schema": {
@@ -38556,6 +38610,7 @@
       "filter_properties5": {
         "name": "filter_properties",
         "in": "query",
+        "description": "Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property. Search skips names or IDs that don't exist on a page.",
         "style": "form",
         "explode": true,
         "schema": {
@@ -38569,6 +38624,7 @@
       "id": {
         "name": "id",
         "in": "path",
+        "description": "UUID of the custom block definition to retrieve.",
         "required": true,
         "schema": {
           "description": "UUID of the custom block definition to retrieve.",
@@ -38578,6 +38634,7 @@
       "id2": {
         "name": "id",
         "in": "path",
+        "description": "UUID of the custom block definition to update.",
         "required": true,
         "schema": {
           "description": "UUID of the custom block definition to update.",
@@ -38587,6 +38644,7 @@
       "id3": {
         "name": "id",
         "in": "path",
+        "description": "The ID of the plugin, as listing the plugins gives it.",
         "required": true,
         "schema": {
           "type": "string",
@@ -38601,6 +38659,7 @@
       "id4": {
         "name": "id",
         "in": "path",
+        "description": "Identifier for a Notion skill page.",
         "required": true,
         "schema": {
           "description": "Identifier for a Notion skill page.",
@@ -38610,6 +38669,7 @@
       "id5": {
         "name": "id",
         "in": "path",
+        "description": "Target page in a Skills database. Create a new page first to import a new skill.",
         "required": true,
         "schema": {
           "description": "Target page in a Skills database. Create a new page first to import a new skill.",
@@ -38619,6 +38679,7 @@
       "include_transcript": {
         "name": "include_transcript",
         "in": "query",
+        "description": "Whether to include meeting note transcripts. Defaults to false. When true, full transcripts are included; when false, a placeholder with the meeting note URL is shown instead.",
         "schema": {
           "description": "Whether to include meeting note transcripts. Defaults to false. When true, full transcripts are included; when false, a placeholder with the meeting note URL is shown instead.",
           "type": "boolean"
@@ -38627,6 +38688,7 @@
       "markdown_version": {
         "name": "markdown_version",
         "in": "query",
+        "description": "The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.",
         "schema": {
           "$ref": "#/components/schemas/MarkdownVersion"
         }
@@ -38634,6 +38696,7 @@
       "meeting_note_id": {
         "name": "meeting_note_id",
         "in": "path",
+        "description": "ID of the full-page meeting note.",
         "required": true,
         "schema": {
           "description": "ID of the full-page meeting note.",
@@ -38643,6 +38706,7 @@
       "name": {
         "name": "name",
         "in": "query",
+        "description": "Filter templates by name (case-insensitive substring match).",
         "schema": {
           "description": "Filter templates by name (case-insensitive substring match).",
           "type": "string"
@@ -38651,6 +38715,7 @@
       "name2": {
         "name": "name",
         "in": "query",
+        "description": "If supplied, filters custom emojis by exact name match. Useful for resolving a custom emoji name to its ID.",
         "schema": {
           "description": "If supplied, filters custom emojis by exact name match. Useful for resolving a custom emoji name to its ID.",
           "type": "string"
@@ -38668,6 +38733,7 @@
       "page_id": {
         "name": "page_id",
         "in": "path",
+        "description": "The ID of the page to retrieve.",
         "required": true,
         "schema": {
           "description": "The ID of the page to retrieve.",
@@ -38677,6 +38743,7 @@
       "page_id2": {
         "name": "page_id",
         "in": "path",
+        "description": "The ID of the page to update.",
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/ID"
@@ -38685,6 +38752,7 @@
       "page_id3": {
         "name": "page_id",
         "in": "path",
+        "description": "The ID of the page to move.",
         "required": true,
         "schema": {
           "description": "The ID of the page to move.",
@@ -38694,6 +38762,7 @@
       "page_id4": {
         "name": "page_id",
         "in": "path",
+        "description": "The ID of the page containing the property.",
         "required": true,
         "schema": {
           "description": "The ID of the page containing the property.",
@@ -38703,6 +38772,7 @@
       "page_id5": {
         "name": "page_id",
         "in": "path",
+        "description": "The ID of the page (or block) to retrieve as markdown. Non-navigable block IDs from truncated responses can be passed here to fetch their subtrees.",
         "required": true,
         "schema": {
           "description": "The ID of the page (or block) to retrieve as markdown. Non-navigable block IDs from truncated responses can be passed here to fetch their subtrees.",
@@ -38712,6 +38782,7 @@
       "page_id6": {
         "name": "page_id",
         "in": "path",
+        "description": "The ID of the page to update.",
         "required": true,
         "schema": {
           "description": "The ID of the page to update.",
@@ -38721,6 +38792,7 @@
       "page_size": {
         "name": "page_size",
         "in": "query",
+        "description": "The number of users to return per page.",
         "schema": {
           "type": "number"
         }
@@ -38728,6 +38800,7 @@
       "page_size10": {
         "name": "page_size",
         "in": "query",
+        "description": "The number of items to return. Maximum: 100.",
         "schema": {
           "description": "The number of items to return. Maximum: 100.",
           "type": "integer",
@@ -38738,13 +38811,23 @@
       "page_size2": {
         "name": "page_size",
         "in": "query",
+        "description": "The number of property items to return per page.",
         "schema": {
           "type": "integer"
+        }
+      },
+      "page_size3": {
+        "name": "page_size",
+        "in": "query",
+        "description": "The number of blocks to return per page.",
+        "schema": {
+          "type": "number"
         }
       },
       "page_size4": {
         "name": "page_size",
         "in": "query",
+        "description": "The number of items from the full list desired in the response. Maximum: 100",
         "schema": {
           "description": "The number of items from the full list desired in the response. Maximum: 100",
           "type": "integer",
@@ -38755,6 +38838,7 @@
       "page_size9": {
         "name": "page_size",
         "in": "query",
+        "description": "The number of results to return per page. Maximum: 100",
         "schema": {
           "description": "The number of results to return per page. Maximum: 100",
           "type": "integer",
@@ -38765,6 +38849,7 @@
       "property_id": {
         "name": "property_id",
         "in": "path",
+        "description": "The ID or name of the property to retrieve.",
         "required": true,
         "schema": {
           "description": "The ID or name of the property to retrieve.",
@@ -38774,6 +38859,7 @@
       "query_id": {
         "name": "query_id",
         "in": "path",
+        "description": "The ID of the query.",
         "required": true,
         "schema": {
           "description": "The ID of the query.",
@@ -38783,6 +38869,7 @@
       "session_id": {
         "name": "session_id",
         "in": "path",
+        "description": "The ID of the session to retrieve.",
         "required": true,
         "schema": {
           "description": "The ID of the session to retrieve.",
@@ -38792,6 +38879,7 @@
       "session_id2": {
         "name": "session_id",
         "in": "path",
+        "description": "The ID of the session whose events should be queried.",
         "required": true,
         "schema": {
           "description": "The ID of the session whose events should be queried.",
@@ -38801,6 +38889,7 @@
       "session_id3": {
         "name": "session_id",
         "in": "path",
+        "description": "The ID of the session to cancel.",
         "required": true,
         "schema": {
           "description": "The ID of the session to cancel.",
@@ -38810,6 +38899,7 @@
       "start_cursor": {
         "name": "start_cursor",
         "in": "query",
+        "description": "If supplied, this endpoint will return a page of results starting after the cursor provided.",
         "schema": {
           "type": "string",
           "format": "uuid"
@@ -38818,6 +38908,7 @@
       "start_cursor10": {
         "name": "start_cursor",
         "in": "query",
+        "description": "An opaque cursor returned by the previous page of results.",
         "schema": {
           "description": "An opaque cursor returned by the previous page of results.",
           "type": "string",
@@ -38830,6 +38921,7 @@
       "start_cursor4": {
         "name": "start_cursor",
         "in": "query",
+        "description": "If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results.",
         "schema": {
           "description": "If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results.",
           "type": "string",
@@ -38839,6 +38931,7 @@
       "start_cursor9": {
         "name": "start_cursor",
         "in": "query",
+        "description": "If supplied, this endpoint will return a page of results starting after the cursor provided.",
         "schema": {
           "description": "If supplied, this endpoint will return a page of results starting after the cursor provided.",
           "type": "string",
@@ -38848,6 +38941,7 @@
       "start_time": {
         "name": "start_time",
         "in": "query",
+        "description": "Start of the insights window, as an epoch timestamp in seconds. Must be supplied together with `end_time`; if either is omitted the window defaults to the current billing period.",
         "schema": {
           "description": "Start of the insights window, as an epoch timestamp in seconds. Must be supplied together with `end_time`; if either is omitted the window defaults to the current billing period.",
           "type": "integer",
@@ -38857,6 +38951,7 @@
       "status": {
         "name": "status",
         "in": "query",
+        "description": "If supplied, the endpoint will return file uploads with the specified status.",
         "schema": {
           "description": "If supplied, the endpoint will return file uploads with the specified status.",
           "$ref": "#/components/schemas/Status"
@@ -38865,6 +38960,7 @@
       "task_id": {
         "name": "task_id",
         "in": "path",
+        "description": "The ID of the async task to retrieve.",
         "required": true,
         "schema": {
           "description": "The ID of the async task to retrieve.",
@@ -38878,6 +38974,7 @@
       "user_id": {
         "name": "user_id",
         "in": "path",
+        "description": "The ID of the user or bot to retrieve.",
         "required": true,
         "schema": {
           "description": "The ID of the user or bot to retrieve.",
@@ -38887,6 +38984,7 @@
       "verbose": {
         "name": "verbose",
         "in": "query",
+        "description": "Whether to include the agent's inline instructions. Defaults to false.",
         "schema": {
           "description": "Whether to include the agent's inline instructions. Defaults to false.",
           "type": "boolean"
@@ -38895,6 +38993,7 @@
       "view_id": {
         "name": "view_id",
         "in": "path",
+        "description": "ID of a Notion view.",
         "required": true,
         "schema": {
           "description": "ID of a Notion view.",
@@ -38904,6 +39003,7 @@
       "view_id2": {
         "name": "view_id",
         "in": "path",
+        "description": "The ID of the view to delete.",
         "required": true,
         "schema": {
           "description": "The ID of the view to delete.",
@@ -38913,6 +39013,7 @@
       "view_id4": {
         "name": "view_id",
         "in": "path",
+        "description": "The ID of the view.",
         "required": true,
         "schema": {
           "description": "The ID of the view.",
