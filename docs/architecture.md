@@ -30,8 +30,3 @@ cannot say, such as `Page.Title` and `Filter.Flatten`.
 with the token in `NOTION_API_KEY`. `docs/roadmap.md` says what that page does
 not hold yet. The client sends the `Notion-Version` the recordings were made
 with, so it moves to another version when they do.
-
-## Files nothing reads
-
-`api/openapi-manual.json` and `api/openapi-legacy.yaml` are older
-specifications of the API, not the one Notion publishes.
