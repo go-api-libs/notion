@@ -1,6 +1,8 @@
 {
+	"description": "Go client for the Notion API, generated from Notion's OpenAPI specification and recorded calls, with a fake for tests.",
 	"coverage": 82.5,
 	"devtoolVersion": "v0.0.0-20261225215823-b794d4ecdbfb",
+	"reviewed": "2026-12-25T23:58:47Z",
 	"kind": "apilib",
 	"tools": {
 		"golangci-lint": "v2.16.0",

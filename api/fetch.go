@@ -66,27 +66,38 @@ func fetchLLMs(ctx context.Context) error {
 		return nil
 	}
 
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://developers.notion.com/llms.txt", nil)
+	rc, err := download(ctx, "https://developers.notion.com/llms.txt")
 	if err != nil {
 		return err
+	}
+	defer rc.Close()
+
+	b, err := io.ReadAll(rc)
+	if err != nil {
+		return err
+	}
+
+	return os.WriteFile("api/llms.txt", b, 0o644)
+}
+
+// download is the body of what url answers a GET with, which must be 200 OK.
+func download(ctx context.Context, url string) (io.ReadCloser, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
 	}
 
 	rsp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return err
-	}
-	defer rsp.Body.Close()
-
-	f, err := os.Create("api/llms.txt")
-	if err != nil {
-		return err
+		return nil, err
 	}
 
-	if _, err := io.Copy(f, rsp.Body); err != nil {
-		return err
+	if rsp.StatusCode != http.StatusOK {
+		rsp.Body.Close()
+		return nil, fmt.Errorf("GET %s: %s", url, rsp.Status)
 	}
 
-	return nil
+	return rsp.Body, nil
 }
 
 func readOfficial(ctx context.Context) (io.ReadCloser, error) {
@@ -94,17 +105,7 @@ func readOfficial(ctx context.Context) (io.ReadCloser, error) {
 		return os.Open("api/openapi-official.json")
 	}
 
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://developers.notion.com/openapi.json", nil)
-	if err != nil {
-		return nil, err
-	}
-
-	rsp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		return nil, err
-	}
-
-	return rsp.Body, nil
+	return download(ctx, "https://developers.notion.com/openapi.json")
 }
 
 func fetchOpenAPI(ctx context.Context) (*openapi.Document, error) {
@@ -1470,12 +1471,11 @@ func variants(doc *openapi.Document, name string) ([]string, error) {
 	var names []string
 
 	for _, alt := range alternatives(s) {
-		n, ok := strings.CutPrefix(alt.Ref.Identifier, schemaRefPrefix)
-		if alt.Ref == nil || !ok {
+		if alt.Ref == nil || !strings.HasPrefix(alt.Ref.Identifier, schemaRefPrefix) {
 			return nil, componentErr(name, errors.New("lists a variant that is not a component"))
 		}
 
-		names = append(names, n)
+		names = append(names, strings.TrimPrefix(alt.Ref.Identifier, schemaRefPrefix))
 	}
 
 	return names, nil

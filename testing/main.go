@@ -1,5 +1,6 @@
 // Command testing calls the Notion API on the example page, its subpages, databases, their templates and the page's
-// comments, and writes what it recorded to api/interactions.json in place of what was there.
+// comments, and writes what it recorded to api/interactions.json in place of what was there. Run it from the root with
+// NOTION_API_KEY set to the token of an integration that can read the example page.
 package main
 
 import (
