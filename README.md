@@ -3,11 +3,24 @@
 
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-blue)](./api/openapi.json) [![Go Reference](https://pkg.go.dev/badge/github.com/go-api-libs/notion.svg)](https://pkg.go.dev/github.com/go-api-libs/notion) ![Code Coverage](https://img.shields.io/badge/coverage-82%25-green) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-[Create an integration](https://www.notion.so/my-integrations) to retrieve an API token, add your database and page ID's as variables in the collection, and start making your requests!
+<h3 align="center">A Go client for the Notion API</h3>
 
-For our full documentation, including sample integrations and guides, visit [developers.notion.com](developers.notion.com)
+A client for the [Notion API](https://developers.notion.com), with a type for every kind of block, property and filter, generated from Notion's own OpenAPI specification and from recorded calls.
 
-Need more help? Join our [developer community on Slack](https://join.slack.com/t/notiondevs/shared_invite/zt-lkrnk74h-YmPRroySRFGiqgjI193AqA/)
+[Create an integration](https://www.notion.so/my-integrations) to retrieve an API token, share with it the pages and databases it should read, and start making your requests!
+
+For Notion's full documentation, including sample integrations and guides, visit [developers.notion.com](https://developers.notion.com).
+
+Need more help? Join Notion's [developer community on Slack](https://join.slack.com/t/notiondevs/shared_invite/zt-lkrnk74h-YmPRroySRFGiqgjI193AqA/).
+
+## Features
+
+- **Lists page by page**: calls that list something have one that ends in `All`, such as `GetBlockChildrenAll`, which
+  fetches the next page as the loop gets there.
+- **Text without the markup**: `Page.Title` and `RichTexts.PlainText`.
+- **A view's entries**: `Filter.Flatten` makes a view's filter one that a query takes, which may nest less deep.
+- **Errors**: an error Notion answers with is a `*notion.Error`, with its code, status and additional data.
+- **A fake for tests**: package `notiontest` starts a server that answers as your test says, and a client that calls it.
 
 ## Usage
 
@@ -17,7 +30,9 @@ To install the library, use the following command:
 go get github.com/go-api-libs/notion/pkg/notion
 ```
 
-The client reads the integration's token from `NOTION_API_TOKEN`, or takes it with `notion.WithBearer`.
+The client reads the integration's token from `NOTION_API_TOKEN`, or takes it with `notion.WithBearer`. The calls that
+create and revoke tokens for a public integration need its client ID and secret instead, from `NOTION_API_USERNAME` and
+`NOTION_API_PASSWORD` or with `notion.WithBasic`.
 
 ### Example 1: Retrieve a Page
 
@@ -27,6 +42,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"uuid"
 
 	"github.com/go-api-libs/notion/pkg/notion"
 )
@@ -37,7 +53,7 @@ func main() {
 		panic(err)
 	}
 
-	page, err := c.RetrieveAPage(context.Background(), "96245c8f-1784-44a4-82ad-1941127c3ec3", nil)
+	page, err := c.RetrieveAPage(context.Background(), uuid.MustParse("96245c8f-1784-44a4-82ad-1941127c3ec3"), nil)
 	if err != nil {
 		panic(err)
 	}
@@ -56,6 +72,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"uuid"
 
 	"github.com/go-api-libs/notion/pkg/notion"
 )
@@ -66,7 +83,7 @@ func main() {
 		panic(err)
 	}
 
-	for block, err := range c.GetBlockChildrenAll(context.Background(), "96245c8f-1784-44a4-82ad-1941127c3ec3") {
+	for block, err := range c.GetBlockChildrenAll(context.Background(), uuid.MustParse("96245c8f-1784-44a4-82ad-1941127c3ec3"), nil) {
 		if err != nil {
 			panic(err)
 		}
@@ -86,6 +103,7 @@ its views: it reads the view once, then passes its filter and sorts to a query o
 ## Additional Information
 
 - [**Go Reference**](https://pkg.go.dev/github.com/go-api-libs/notion): API documentation.
+- [**Architecture**](docs/architecture.md): how the parts fit together.
 - [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
 - [**OpenAPI Specification**](./api/openapi.json): The OpenAPI 3.1.0 specification.
 

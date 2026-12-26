@@ -2,11 +2,57 @@ package main
 
 import (
 	"bytes"
+	"io"
 	"io/fs"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+
+	"github.com/MarkRosemaker/openapi"
 )
+
+// Only an answer of 200 is what was asked for: an error page is not to replace a file committed.
+func TestDownload(t *testing.T) {
+	t.Parallel()
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/llms.txt" {
+			w.WriteHeader(http.StatusServiceUnavailable)
+		}
+
+		_, _ = w.Write([]byte("the body"))
+	}))
+	t.Cleanup(srv.Close)
+
+	rc, err := download(t.Context(), srv.URL+"/llms.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rc.Close()
+
+	if b, err := io.ReadAll(rc); err != nil || string(b) != "the body" {
+		t.Errorf("got %q, %v", b, err)
+	}
+
+	if _, err := download(t.Context(), srv.URL+"/down"); err == nil || !strings.Contains(err.Error(), "503") {
+		t.Errorf("got %v, want the status", err)
+	}
+}
+
+// A union that spells out an alternative fails, saying which union.
+func TestVariants_Inline(t *testing.T) {
+	t.Parallel()
+
+	doc := &openapi.Document{}
+	doc.Components.Schemas = openapi.Schemas{"Block": {OneOf: openapi.SchemaList{{Type: openapi.TypeObject}}}}
+
+	if _, err := variants(doc, "Block"); err == nil || !strings.Contains(err.Error(), "Block") {
+		t.Errorf("got %v, want an error of Block", err)
+	}
+}
 
 // TestGenerate makes the specification and the library from the official specification and the recordings
 // committed, offline, as go generate does, and finds them as committed: what the repository holds is what the
