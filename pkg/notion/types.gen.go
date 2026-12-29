@@ -134,7 +134,7 @@ type GetUsersParams struct {
 	// If supplied, this endpoint will return a page of results starting after the cursor provided.
 	StartCursor uuid.UUID
 	// The number of users to return per page.
-	PageSize float64
+	PageSize *float64
 }
 
 // PostPageParams holds the query parameters for PostPage.
@@ -160,13 +160,13 @@ type RetrieveAPagePropertyParams struct {
 	// If supplied, this endpoint will return a page of results starting after the cursor provided.
 	StartCursor uuid.UUID
 	// The number of property items to return per page.
-	PageSize int
+	PageSize *int
 }
 
 // RetrievePageMarkdownParams holds the query parameters for RetrievePageMarkdown.
 type RetrievePageMarkdownParams struct {
 	// Whether to include meeting note transcripts. Defaults to false. When true, full transcripts are included; when false, a placeholder with the meeting note URL is shown instead.
-	IncludeTranscript bool
+	IncludeTranscript *bool
 	// The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`.
 	MarkdownVersion MarkdownVersion
 }
@@ -176,7 +176,7 @@ type GetBlockChildrenParams struct {
 	// If supplied, this endpoint will return a page of results starting after the cursor provided.
 	StartCursor uuid.UUID
 	// The number of blocks to return per page.
-	PageSize float64
+	PageSize *float64
 }
 
 // PostDatabaseQueryParams holds the query parameters for PostDatabaseQuery.
@@ -254,15 +254,15 @@ type GetViewQueryResultsParams struct {
 // GetAgentParams holds the query parameters for GetAgent.
 type GetAgentParams struct {
 	// Whether to include the agent's inline instructions. Defaults to false.
-	Verbose bool
+	Verbose *bool
 }
 
 // GetAgentInsightsParams holds the query parameters for GetAgentInsights.
 type GetAgentInsightsParams struct {
 	// Start of the insights window, as an epoch timestamp in seconds. Must be supplied together with `end_time`; if either is omitted the window defaults to the current billing period.
-	StartTime int
+	StartTime *int
 	// End of the insights window, as an epoch timestamp in seconds. Must be supplied together with `start_time`; if either is omitted the window defaults to the current billing period.
-	EndTime int
+	EndTime *int
 }
 
 // ListSkillsPluginsParams holds the query parameters for ListSkillsPlugins.
@@ -551,7 +551,7 @@ type Agent struct {
 	// The agent's configured triggers, each with a machine type, an enabled flag, and (for recurrence triggers) a structured schedule.
 	Triggers AgentTriggerResponses `json:"triggers"`
 	// Whether this agent is in the caller's personal favorites, or null when the caller has no personal favorites scope.
-	IsFavorited bool `json:"is_favorited"`
+	IsFavorited *bool `json:"is_favorited"`
 	// Date and time when this agent was created.
 	CreatedTime time.Time `json:"created_time,omitzero"`
 	// Date and time when this agent was last edited.
@@ -6018,9 +6018,9 @@ type ChartViewConfigResponse struct {
 	// How grouped/stacked bars are displayed. "normal" stacks values, "percent" normalizes to 100%, "side_by_side" places bars next to each other.
 	GroupStyle GroupStyle `json:"group_style,omitzero"`
 	// Custom minimum value for the y-axis. Null clears the override.
-	YAxisMin float64 `json:"y_axis_min,omitzero"`
+	YAxisMin *float64 `json:"y_axis_min,omitzero"`
 	// Custom maximum value for the y-axis. Null clears the override.
-	YAxisMax float64 `json:"y_axis_max,omitzero"`
+	YAxisMax *float64 `json:"y_axis_max,omitzero"`
 	// What to display on donut chart slices.
 	DonutLabels DonutLabels `json:"donut_labels,omitzero"`
 	// Whether to hide the title label (number charts only).
@@ -11499,7 +11499,7 @@ type FileUpload struct {
 	Status           Status           `json:"status"`
 	Filename         string           `json:"filename"`
 	ContentType      string           `json:"content_type"`
-	ContentLength    int              `json:"content_length"`
+	ContentLength    *int             `json:"content_length"`
 	UploadURL        string           `json:"upload_url,omitzero"`
 	CompleteURL      string           `json:"complete_url,omitzero"`
 	FileImportResult FileImportResult `json:"file_import_result,omitzero"`
@@ -11706,7 +11706,7 @@ type FileUploadObjectFileImportResultAllOfError struct {
 	// The parameter related to the error, if applicable. Null if not applicable.
 	Parameter string `json:"parameter"`
 	// The HTTP status code associated with the error, if available. Null if not applicable.
-	StatusCode int `json:"status_code"`
+	StatusCode *int `json:"status_code"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -16371,7 +16371,7 @@ type NumberPropertyFilterLessThanOrEqualTo struct {
 // NumberPropertyItem defines a model
 type NumberPropertyItem struct {
 	Type      string    `json:"type"`
-	Number    float64   `json:"number"`
+	Number    *float64  `json:"number"`
 	Object    string    `json:"object"`
 	ID        string    `json:"id"`
 	RequestID uuid.UUID `json:"request_id,omitzero"`
@@ -16398,8 +16398,8 @@ func (v *NumberPropertyItem) unmarshalJSONMember(dec *jsontext.Decoder, name str
 // NumberSimplePropertyValue defines a model
 type NumberSimplePropertyValue struct {
 	// Always `number`
-	Type   string  `json:"type"`
-	Number float64 `json:"number"`
+	Type   string   `json:"type"`
+	Number *float64 `json:"number"`
 }
 
 // NumberedListFormat defines a model
@@ -26510,11 +26510,11 @@ type Session struct {
 	TypeLabels      []string         `json:"type_labels,omitzero"`
 	ChatUserEmails  []string         `json:"chat_user_emails,omitzero"`
 	ToolTypes       []string         `json:"tool_types,omitzero"`
-	ToolCallCount   int              `json:"tool_call_count,omitzero"`
+	ToolCallCount   *int             `json:"tool_call_count,omitzero"`
 	// Premium AI credits this session consumed. Values of 0.01 or more have at most two decimal places, and values below 0.01 have at most two significant figures. Both round down.
-	CreditsUsed   float64 `json:"credits_used,omitzero"`
-	RunsCompleted int     `json:"runs_completed,omitzero"`
-	MessageCount  int     `json:"message_count,omitzero"`
+	CreditsUsed   *float64 `json:"credits_used,omitzero"`
+	RunsCompleted *int     `json:"runs_completed,omitzero"`
+	MessageCount  *int     `json:"message_count,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -27767,11 +27767,11 @@ type SessionListResult struct {
 	TypeLabels      []string         `json:"type_labels,omitzero"`
 	ChatUserEmails  []string         `json:"chat_user_emails,omitzero"`
 	ToolTypes       []string         `json:"tool_types,omitzero"`
-	ToolCallCount   int              `json:"tool_call_count,omitzero"`
+	ToolCallCount   *int             `json:"tool_call_count,omitzero"`
 	// Premium AI credits this session consumed. Values of 0.01 or more have at most two decimal places, and values below 0.01 have at most two significant figures. Both round down.
-	CreditsUsed   float64 `json:"credits_used,omitzero"`
-	RunsCompleted int     `json:"runs_completed,omitzero"`
-	MessageCount  int     `json:"message_count,omitzero"`
+	CreditsUsed   *float64 `json:"credits_used,omitzero"`
+	RunsCompleted *int     `json:"runs_completed,omitzero"`
+	MessageCount  *int     `json:"message_count,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -31252,14 +31252,14 @@ func (v *UniqueIDPropertyItem) unmarshalJSONMember(dec *jsontext.Decoder, name s
 
 // UniqueIDPropertyItemUniqueID defines a model
 type UniqueIDPropertyItemUniqueID struct {
-	Prefix string  `json:"prefix"`
-	Number float64 `json:"number"`
+	Prefix string   `json:"prefix"`
+	Number *float64 `json:"number"`
 }
 
 // UniqueIDPropertyValue defines a model
 type UniqueIDPropertyValue struct {
-	Prefix string  `json:"prefix"`
-	Number float64 `json:"number"`
+	Prefix string   `json:"prefix"`
+	Number *float64 `json:"number"`
 }
 
 // UnknownBlockIds defines a model
@@ -32372,14 +32372,14 @@ type UpdateAgent struct {
 // UpdateAgentCreditLimit defines a model
 type UpdateAgentCreditLimit struct {
 	// The per-agent credit limit as a non-negative integer, or null to clear the limit.
-	CreditLimit int `json:"credit_limit"`
+	CreditLimit *int `json:"credit_limit"`
 }
 
 // UpdateAgentCreditLimitOk defines a model
 type UpdateAgentCreditLimitOk struct {
 	AgentID ID `json:"agent_id"`
 	// The agent's editor-set per-agent credit limit; null when no limit applies.
-	CreditLimit int `json:"credit_limit"`
+	CreditLimit *int `json:"credit_limit"`
 	// ISO 8601 timestamp of when the agent was last edited.
 	LastEditedTime string `json:"last_edited_time"`
 }

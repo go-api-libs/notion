@@ -46549,7 +46549,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetUsers(t.Context(), &GetUsersParams{
-			PageSize: 2.5,
+			PageSize: new(2.5),
 		})
 
 		if got == nil {
@@ -46673,7 +46673,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.RetrieveAPageProperty(t.Context(), uuid.Nil(), "", &RetrieveAPagePropertyParams{
-			PageSize: 2,
+			PageSize: new(2),
 		})
 
 		if got == nil {
@@ -46704,7 +46704,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.RetrievePageMarkdown(t.Context(), uuid.Nil(), &RetrievePageMarkdownParams{
-			IncludeTranscript: true,
+			IncludeTranscript: new(true),
 			MarkdownVersion:   MarkdownVersionV2,
 		})
 
@@ -46739,7 +46739,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetBlockChildren(t.Context(), uuid.Nil(), &GetBlockChildrenParams{
-			PageSize: 2.5,
+			PageSize: new(2.5),
 		})
 
 		if got == nil {
@@ -47030,7 +47030,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetAgent(t.Context(), "", &GetAgentParams{
-			Verbose: true,
+			Verbose: new(true),
 		})
 
 		if got == nil {
@@ -47061,8 +47061,8 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetAgentInsights(t.Context(), "", &GetAgentInsightsParams{
-			StartTime: 2,
-			EndTime:   3,
+			StartTime: new(2),
+			EndTime:   new(3),
 		})
 
 		if got == nil {
@@ -47134,7 +47134,7 @@ func TestClient_Interactions(t *testing.T) {
 	}
 
 	if out, err := c.GetUsers(ctx, &GetUsersParams{
-		PageSize: 3,
+		PageSize: new(3.0),
 	}); err != nil {
 		t.Fatalf("GetUsers: %v", err)
 	} else {
@@ -47192,7 +47192,7 @@ func TestClient_Interactions(t *testing.T) {
 	}
 
 	if out, err := c.GetBlockChildren(ctx, uuid.MustParse("96245c8f-1784-44a4-82ad-1941127c3ec3"), &GetBlockChildrenParams{
-		PageSize: 3,
+		PageSize: new(3.0),
 	}); err != nil {
 		t.Fatalf("GetBlockChildren: %v", err)
 	} else {

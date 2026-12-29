@@ -2778,7 +2778,7 @@ func parseGetUsersArgs(req *http.Request) (params GetUsersParams, err error) {
 			return params, fmt.Errorf("invalid page_size: %w", err)
 		}
 
-		params.PageSize = v
+		params.PageSize = new(v)
 	}
 	return params, nil
 }
@@ -2869,7 +2869,7 @@ func parseRetrieveAPagePropertyArgs(req *http.Request) (pageID ID, propertyID st
 			return pageID, propertyID, params, fmt.Errorf("invalid page_size: %w", err)
 		}
 
-		params.PageSize = v
+		params.PageSize = new(v)
 	}
 	return pageID, propertyID, params, nil
 }
@@ -2893,7 +2893,7 @@ func parseRetrievePageMarkdownArgs(req *http.Request) (pageID ID, params Retriev
 			return pageID, params, fmt.Errorf("invalid include_transcript: %w", err)
 		}
 
-		params.IncludeTranscript = v
+		params.IncludeTranscript = new(v)
 	}
 
 	if s := query.Get("markdown_version"); s != "" {
@@ -2986,7 +2986,7 @@ func parseGetBlockChildrenArgs(req *http.Request) (blockID ID, params GetBlockCh
 			return blockID, params, fmt.Errorf("invalid page_size: %w", err)
 		}
 
-		params.PageSize = v
+		params.PageSize = new(v)
 	}
 	return blockID, params, nil
 }
@@ -3513,7 +3513,7 @@ func parseGetAgentArgs(req *http.Request) (agentID string, params GetAgentParams
 			return agentID, params, fmt.Errorf("invalid verbose: %w", err)
 		}
 
-		params.Verbose = v
+		params.Verbose = new(v)
 	}
 	return agentID, params, nil
 }
@@ -3530,7 +3530,7 @@ func parseGetAgentInsightsArgs(req *http.Request) (agentID string, params GetAge
 			return agentID, params, fmt.Errorf("invalid start_time: %w", err)
 		}
 
-		params.StartTime = v
+		params.StartTime = new(v)
 	}
 
 	if s := query.Get("end_time"); s != "" {
@@ -3539,7 +3539,7 @@ func parseGetAgentInsightsArgs(req *http.Request) (agentID string, params GetAge
 			return agentID, params, fmt.Errorf("invalid end_time: %w", err)
 		}
 
-		params.EndTime = v
+		params.EndTime = new(v)
 	}
 	return agentID, params, nil
 }

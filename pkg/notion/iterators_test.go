@@ -125,7 +125,7 @@ func TestGetBlockChildrenAll(t *testing.T) {
 
 	var ids []uuid.UUID
 
-	for b, err := range testClient(t, srv).GetBlockChildrenAll(t.Context(), page, &GetBlockChildrenParams{PageSize: 2}) {
+	for b, err := range testClient(t, srv).GetBlockChildrenAll(t.Context(), page, &GetBlockChildrenParams{PageSize: new(2.0)}) {
 		if err != nil {
 			t.Fatal(err)
 		}

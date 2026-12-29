@@ -330,8 +330,8 @@ func (c *Client) GetUsers(ctx context.Context, params *GetUsersParams) (*UserLis
 			q["start_cursor"] = []string{params.StartCursor.String()}
 		}
 
-		if params.PageSize != 0 {
-			q["page_size"] = []string{strconv.FormatFloat(params.PageSize, 'f', -1, 64)}
+		if params.PageSize != nil {
+			q["page_size"] = []string{strconv.FormatFloat(*params.PageSize, 'f', -1, 64)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -877,8 +877,8 @@ func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyI
 			q["start_cursor"] = []string{params.StartCursor.String()}
 		}
 
-		if params.PageSize != 0 {
-			q["page_size"] = []string{strconv.Itoa(params.PageSize)}
+		if params.PageSize != nil {
+			q["page_size"] = []string{strconv.Itoa(*params.PageSize)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -976,8 +976,8 @@ func (c *Client) RetrievePageMarkdown(ctx context.Context, pageID ID, params *Re
 	if params != nil {
 		q := make(url.Values, 2)
 
-		if params.IncludeTranscript {
-			q["include_transcript"] = []string{strconv.FormatBool(params.IncludeTranscript)}
+		if params.IncludeTranscript != nil {
+			q["include_transcript"] = []string{strconv.FormatBool(*params.IncludeTranscript)}
 		}
 
 		if params.MarkdownVersion != "" {
@@ -1537,8 +1537,8 @@ func (c *Client) GetBlockChildren(ctx context.Context, blockID ID, params *GetBl
 			q["start_cursor"] = []string{params.StartCursor.String()}
 		}
 
-		if params.PageSize != 0 {
-			q["page_size"] = []string{strconv.FormatFloat(params.PageSize, 'f', -1, 64)}
+		if params.PageSize != nil {
+			q["page_size"] = []string{strconv.FormatFloat(*params.PageSize, 'f', -1, 64)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -5250,8 +5250,8 @@ func (c *Client) GetAgent(ctx context.Context, agentID string, params *GetAgentP
 	if params != nil {
 		q := make(url.Values, 1)
 
-		if params.Verbose {
-			q["verbose"] = []string{strconv.FormatBool(params.Verbose)}
+		if params.Verbose != nil {
+			q["verbose"] = []string{strconv.FormatBool(*params.Verbose)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -5524,12 +5524,12 @@ func (c *Client) GetAgentInsights(ctx context.Context, agentID string, params *G
 	if params != nil {
 		q := make(url.Values, 2)
 
-		if params.StartTime != 0 {
-			q["start_time"] = []string{strconv.Itoa(params.StartTime)}
+		if params.StartTime != nil {
+			q["start_time"] = []string{strconv.Itoa(*params.StartTime)}
 		}
 
-		if params.EndTime != 0 {
-			q["end_time"] = []string{strconv.Itoa(params.EndTime)}
+		if params.EndTime != nil {
+			q["end_time"] = []string{strconv.Itoa(*params.EndTime)}
 		}
 
 		u.RawQuery = q.Encode()

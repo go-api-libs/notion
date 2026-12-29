@@ -56,7 +56,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetUsers", func(t *testing.T) {
-		_, err := c.GetUsers(t.Context(), &GetUsersParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: 1.5})
+		_, err := c.GetUsers(t.Context(), &GetUsersParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: new(1.5)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -91,14 +91,14 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("RetrieveAPageProperty", func(t *testing.T) {
-		_, err := c.RetrieveAPageProperty(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), "sample", &RetrieveAPagePropertyParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: 1})
+		_, err := c.RetrieveAPageProperty(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), "sample", &RetrieveAPagePropertyParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: new(1)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("RetrievePageMarkdown", func(t *testing.T) {
-		_, err := c.RetrievePageMarkdown(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), &RetrievePageMarkdownParams{IncludeTranscript: true, MarkdownVersion: MarkdownVersionV2})
+		_, err := c.RetrievePageMarkdown(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), &RetrievePageMarkdownParams{IncludeTranscript: new(true), MarkdownVersion: MarkdownVersionV2})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -140,7 +140,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetBlockChildren", func(t *testing.T) {
-		_, err := c.GetBlockChildren(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), &GetBlockChildrenParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: 1.5})
+		_, err := c.GetBlockChildren(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), &GetBlockChildrenParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: new(1.5)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -399,7 +399,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetAgent", func(t *testing.T) {
-		_, err := c.GetAgent(t.Context(), "sample", &GetAgentParams{Verbose: true})
+		_, err := c.GetAgent(t.Context(), "sample", &GetAgentParams{Verbose: new(true)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -420,7 +420,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetAgentInsights", func(t *testing.T) {
-		_, err := c.GetAgentInsights(t.Context(), "sample", &GetAgentInsightsParams{StartTime: 1, EndTime: 1})
+		_, err := c.GetAgentInsights(t.Context(), "sample", &GetAgentInsightsParams{StartTime: new(1), EndTime: new(1)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -836,7 +836,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetUsers", func(t *testing.T) {
-		if _, err := c.GetUsers(t.Context(), &GetUsersParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: 1.5}); err != nil {
+		if _, err := c.GetUsers(t.Context(), &GetUsersParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: new(1.5)}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -866,7 +866,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("RetrievePageMarkdown", func(t *testing.T) {
-		if _, err := c.RetrievePageMarkdown(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), &RetrievePageMarkdownParams{IncludeTranscript: true, MarkdownVersion: MarkdownVersionV2}); err != nil {
+		if _, err := c.RetrievePageMarkdown(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), &RetrievePageMarkdownParams{IncludeTranscript: new(true), MarkdownVersion: MarkdownVersionV2}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -902,7 +902,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetBlockChildren", func(t *testing.T) {
-		if _, err := c.GetBlockChildren(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), &GetBlockChildrenParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: 1.5}); err != nil {
+		if _, err := c.GetBlockChildren(t.Context(), ID(uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351")), &GetBlockChildrenParams{StartCursor: uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), PageSize: new(1.5)}); err != nil {
 			t.Fatal(err)
 		}
 	})
