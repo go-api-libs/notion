@@ -53,6 +53,8 @@ type Client struct {
 	record bool
 	// The file debug mode adds the calls it cannot decode to, defaultDebugFile if empty
 	debugFile string
+	// Fail on a member the specification does not know, as the tests do to hold the recordings to it
+	strict bool
 }
 
 // ClientOption configures a [Client].
@@ -147,6 +149,7 @@ func (c *Client) GetSelf(ctx context.Context) (*User, error) {
 	u := c.baseURL.JoinPath("users", "me")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -171,7 +174,7 @@ func (c *Client) GetSelf(ctx context.Context) (*User, error) {
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out User
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -203,7 +206,7 @@ func (c *Client) GetSelf(ctx context.Context) (*User, error) {
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -236,6 +239,7 @@ func (c *Client) GetUser(ctx context.Context, userID ID) (*User, error) {
 	u := c.baseURL.JoinPath("users", uuid.UUID(userID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -260,7 +264,7 @@ func (c *Client) GetUser(ctx context.Context, userID ID) (*User, error) {
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out User
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -292,7 +296,7 @@ func (c *Client) GetUser(ctx context.Context, userID ID) (*User, error) {
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -339,6 +343,7 @@ func (c *Client) GetUsers(ctx context.Context, params *GetUsersParams) (*UserLis
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -363,7 +368,7 @@ func (c *Client) GetUsers(ctx context.Context, params *GetUsersParams) (*UserLis
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out UserList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -395,7 +400,7 @@ func (c *Client) GetUsers(ctx context.Context, params *GetUsersParams) (*UserLis
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -462,6 +467,7 @@ func (c *Client) PostPage(ctx context.Context, params *PostPageParams, body Post
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -490,7 +496,7 @@ func (c *Client) PostPage(ctx context.Context, params *PostPageParams, body Post
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -512,7 +518,7 @@ func (c *Client) PostPage(ctx context.Context, params *PostPageParams, body Post
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -544,7 +550,7 @@ func (c *Client) PostPage(ctx context.Context, params *PostPageParams, body Post
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -587,6 +593,7 @@ func (c *Client) RetrieveAPage(ctx context.Context, pageID ID, params *RetrieveA
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -611,7 +618,7 @@ func (c *Client) RetrieveAPage(ctx context.Context, pageID ID, params *RetrieveA
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -643,7 +650,7 @@ func (c *Client) RetrieveAPage(ctx context.Context, pageID ID, params *RetrieveA
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -686,6 +693,7 @@ func (c *Client) PatchPage(ctx context.Context, pageID ID, params *PatchPagePara
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -714,7 +722,7 @@ func (c *Client) PatchPage(ctx context.Context, pageID ID, params *PatchPagePara
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -746,7 +754,7 @@ func (c *Client) PatchPage(ctx context.Context, pageID ID, params *PatchPagePara
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -779,6 +787,7 @@ func (c *Client) MovePage(ctx context.Context, pageID ID, body MovePage) (*PageO
 	u := c.baseURL.JoinPath("pages", uuid.UUID(pageID).String(), "move")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -807,7 +816,7 @@ func (c *Client) MovePage(ctx context.Context, pageID ID, body MovePage) (*PageO
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -839,7 +848,7 @@ func (c *Client) MovePage(ctx context.Context, pageID ID, body MovePage) (*PageO
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -886,6 +895,7 @@ func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyI
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -910,7 +920,7 @@ func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyI
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageProperty
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -942,7 +952,7 @@ func (c *Client) RetrieveAPageProperty(ctx context.Context, pageID ID, propertyI
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -989,6 +999,7 @@ func (c *Client) RetrievePageMarkdown(ctx context.Context, pageID ID, params *Re
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1013,7 +1024,7 @@ func (c *Client) RetrievePageMarkdown(ctx context.Context, pageID ID, params *Re
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageMarkdown
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1038,7 +1049,7 @@ func (c *Client) RetrievePageMarkdown(ctx context.Context, pageID ID, params *Re
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1071,6 +1082,7 @@ func (c *Client) UpdatePageMarkdown(ctx context.Context, pageID ID, body UpdateP
 	u := c.baseURL.JoinPath("pages", uuid.UUID(pageID).String(), "markdown")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1099,7 +1111,7 @@ func (c *Client) UpdatePageMarkdown(ctx context.Context, pageID ID, body UpdateP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageMarkdown
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1114,7 +1126,7 @@ func (c *Client) UpdatePageMarkdown(ctx context.Context, pageID ID, body UpdateP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageMarkdown
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1139,7 +1151,7 @@ func (c *Client) UpdatePageMarkdown(ctx context.Context, pageID ID, body UpdateP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1172,6 +1184,7 @@ func (c *Client) RetrieveAsyncTask(ctx context.Context, taskID string) (*Retriev
 	u := c.baseURL.JoinPath("async_tasks", escapePathSegment(taskID))
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1196,7 +1209,7 @@ func (c *Client) RetrieveAsyncTask(ctx context.Context, taskID string) (*Retriev
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out RetrieveAsyncTaskOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1228,7 +1241,7 @@ func (c *Client) RetrieveAsyncTask(ctx context.Context, taskID string) (*Retriev
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1261,6 +1274,7 @@ func (c *Client) RetrieveABlock(ctx context.Context, blockID ID) (*BlockOrPartia
 	u := c.baseURL.JoinPath("blocks", uuid.UUID(blockID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1285,7 +1299,7 @@ func (c *Client) RetrieveABlock(ctx context.Context, blockID ID) (*BlockOrPartia
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out BlockOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1317,7 +1331,7 @@ func (c *Client) RetrieveABlock(ctx context.Context, blockID ID) (*BlockOrPartia
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1350,6 +1364,7 @@ func (c *Client) DeleteABlock(ctx context.Context, blockID ID) (*BlockOrPartial,
 	u := c.baseURL.JoinPath("blocks", uuid.UUID(blockID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1374,7 +1389,7 @@ func (c *Client) DeleteABlock(ctx context.Context, blockID ID) (*BlockOrPartial,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out BlockOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1406,7 +1421,7 @@ func (c *Client) DeleteABlock(ctx context.Context, blockID ID) (*BlockOrPartial,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1439,6 +1454,7 @@ func (c *Client) UpdateABlock(ctx context.Context, blockID ID, body UpdateABlock
 	u := c.baseURL.JoinPath("blocks", uuid.UUID(blockID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1467,7 +1483,7 @@ func (c *Client) UpdateABlock(ctx context.Context, blockID ID, body UpdateABlock
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out BlockOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1499,7 +1515,7 @@ func (c *Client) UpdateABlock(ctx context.Context, blockID ID, body UpdateABlock
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1546,6 +1562,7 @@ func (c *Client) GetBlockChildren(ctx context.Context, blockID ID, params *GetBl
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1570,7 +1587,7 @@ func (c *Client) GetBlockChildren(ctx context.Context, blockID ID, params *GetBl
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out BlockList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1602,7 +1619,7 @@ func (c *Client) GetBlockChildren(ctx context.Context, blockID ID, params *GetBl
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1659,6 +1676,7 @@ func (c *Client) PatchBlockChildren(ctx context.Context, blockID ID, body PatchB
 	u := c.baseURL.JoinPath("blocks", uuid.UUID(blockID).String(), "children")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1687,7 +1705,7 @@ func (c *Client) PatchBlockChildren(ctx context.Context, blockID ID, body PatchB
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out BlockList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1719,7 +1737,7 @@ func (c *Client) PatchBlockChildren(ctx context.Context, blockID ID, body PatchB
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1752,6 +1770,7 @@ func (c *Client) RetrieveADataSource(ctx context.Context, dataSourceID ID) (*Dat
 	u := c.baseURL.JoinPath("data_sources", uuid.UUID(dataSourceID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1776,7 +1795,7 @@ func (c *Client) RetrieveADataSource(ctx context.Context, dataSourceID ID) (*Dat
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DataSourceOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1808,7 +1827,7 @@ func (c *Client) RetrieveADataSource(ctx context.Context, dataSourceID ID) (*Dat
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1841,6 +1860,7 @@ func (c *Client) UpdateADataSource(ctx context.Context, dataSourceID ID, body Up
 	u := c.baseURL.JoinPath("data_sources", uuid.UUID(dataSourceID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1869,7 +1889,7 @@ func (c *Client) UpdateADataSource(ctx context.Context, dataSourceID ID, body Up
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DataSourceOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1901,7 +1921,7 @@ func (c *Client) UpdateADataSource(ctx context.Context, dataSourceID ID, body Up
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1944,6 +1964,7 @@ func (c *Client) PostDatabaseQuery(ctx context.Context, dataSourceID ID, params 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -1972,7 +1993,7 @@ func (c *Client) PostDatabaseQuery(ctx context.Context, dataSourceID ID, params 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out QueryList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2004,7 +2025,7 @@ func (c *Client) PostDatabaseQuery(ctx context.Context, dataSourceID ID, params 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2057,6 +2078,7 @@ func (c *Client) CreateADatabase(ctx context.Context, body CreateADatabase) (*Da
 	u := c.baseURL.JoinPath("data_sources")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -2085,7 +2107,7 @@ func (c *Client) CreateADatabase(ctx context.Context, body CreateADatabase) (*Da
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DataSourceOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2117,7 +2139,7 @@ func (c *Client) CreateADatabase(ctx context.Context, body CreateADatabase) (*Da
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2168,6 +2190,7 @@ func (c *Client) ListDataSourceTemplates(ctx context.Context, dataSourceID ID, p
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -2192,7 +2215,7 @@ func (c *Client) ListDataSourceTemplates(ctx context.Context, dataSourceID ID, p
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DataSourceTemplates
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2217,7 +2240,7 @@ func (c *Client) ListDataSourceTemplates(ctx context.Context, dataSourceID ID, p
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2274,6 +2297,7 @@ func (c *Client) RetrieveDatabase(ctx context.Context, databaseID ID) (*Database
 	u := c.baseURL.JoinPath("databases", uuid.UUID(databaseID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -2298,7 +2322,7 @@ func (c *Client) RetrieveDatabase(ctx context.Context, databaseID ID) (*Database
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DatabaseOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2330,7 +2354,7 @@ func (c *Client) RetrieveDatabase(ctx context.Context, databaseID ID) (*Database
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2363,6 +2387,7 @@ func (c *Client) UpdateDatabase(ctx context.Context, databaseID ID, body UpdateD
 	u := c.baseURL.JoinPath("databases", uuid.UUID(databaseID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -2391,7 +2416,7 @@ func (c *Client) UpdateDatabase(ctx context.Context, databaseID ID, body UpdateD
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DatabaseOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2423,7 +2448,7 @@ func (c *Client) UpdateDatabase(ctx context.Context, databaseID ID, body UpdateD
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2456,6 +2481,7 @@ func (c *Client) CreateDatabase(ctx context.Context, body CreateDatabase) (*Data
 	u := c.baseURL.JoinPath("databases")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -2484,7 +2510,7 @@ func (c *Client) CreateDatabase(ctx context.Context, body CreateDatabase) (*Data
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DatabaseOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2516,7 +2542,7 @@ func (c *Client) CreateDatabase(ctx context.Context, body CreateDatabase) (*Data
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2559,6 +2585,7 @@ func (c *Client) PostSearch(ctx context.Context, params *PostSearchParams, body 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -2587,7 +2614,7 @@ func (c *Client) PostSearch(ctx context.Context, params *PostSearchParams, body 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SearchList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2619,7 +2646,7 @@ func (c *Client) PostSearch(ctx context.Context, params *PostSearchParams, body 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2687,6 +2714,7 @@ func (c *Client) ListComments(ctx context.Context, params ListCommentsParams) (*
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -2711,7 +2739,7 @@ func (c *Client) ListComments(ctx context.Context, params ListCommentsParams) (*
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CommentList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2743,7 +2771,7 @@ func (c *Client) ListComments(ctx context.Context, params ListCommentsParams) (*
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2796,6 +2824,7 @@ func (c *Client) CreateAComment(ctx context.Context, body CreateAComment) (*Comm
 	u := c.baseURL.JoinPath("comments")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -2824,7 +2853,7 @@ func (c *Client) CreateAComment(ctx context.Context, body CreateAComment) (*Comm
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CommentOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2856,7 +2885,7 @@ func (c *Client) CreateAComment(ctx context.Context, body CreateAComment) (*Comm
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2889,6 +2918,7 @@ func (c *Client) RetrieveComment(ctx context.Context, commentID ID) (*CommentOrP
 	u := c.baseURL.JoinPath("comments", uuid.UUID(commentID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -2913,7 +2943,7 @@ func (c *Client) RetrieveComment(ctx context.Context, commentID ID) (*CommentOrP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CommentOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2945,7 +2975,7 @@ func (c *Client) RetrieveComment(ctx context.Context, commentID ID) (*CommentOrP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2978,6 +3008,7 @@ func (c *Client) DeleteAComment(ctx context.Context, commentID ID) (*CommentOrPa
 	u := c.baseURL.JoinPath("comments", uuid.UUID(commentID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3002,7 +3033,7 @@ func (c *Client) DeleteAComment(ctx context.Context, commentID ID) (*CommentOrPa
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CommentOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3034,7 +3065,7 @@ func (c *Client) DeleteAComment(ctx context.Context, commentID ID) (*CommentOrPa
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3067,6 +3098,7 @@ func (c *Client) UpdateAComment(ctx context.Context, commentID ID, body UpdateAC
 	u := c.baseURL.JoinPath("comments", uuid.UUID(commentID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3095,7 +3127,7 @@ func (c *Client) UpdateAComment(ctx context.Context, commentID ID, body UpdateAC
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CommentOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3127,7 +3159,7 @@ func (c *Client) UpdateAComment(ctx context.Context, commentID ID, body UpdateAC
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3178,6 +3210,7 @@ func (c *Client) ListFileUploads(ctx context.Context, params *ListFileUploadsPar
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3202,7 +3235,7 @@ func (c *Client) ListFileUploads(ctx context.Context, params *ListFileUploadsPar
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out FileUploadList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3234,7 +3267,7 @@ func (c *Client) ListFileUploads(ctx context.Context, params *ListFileUploadsPar
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3291,6 +3324,7 @@ func (c *Client) CreateFile(ctx context.Context, body CreateFile) (*FileUpload, 
 	u := c.baseURL.JoinPath("file_uploads")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3319,7 +3353,7 @@ func (c *Client) CreateFile(ctx context.Context, body CreateFile) (*FileUpload, 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out FileUpload
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3351,7 +3385,7 @@ func (c *Client) CreateFile(ctx context.Context, body CreateFile) (*FileUpload, 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3384,6 +3418,7 @@ func (c *Client) UploadFile(ctx context.Context, fileUploadID ID, body UploadFil
 	u := c.baseURL.JoinPath("file_uploads", uuid.UUID(fileUploadID).String(), "send")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3413,7 +3448,7 @@ func (c *Client) UploadFile(ctx context.Context, fileUploadID ID, body UploadFil
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out FileUpload
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3445,7 +3480,7 @@ func (c *Client) UploadFile(ctx context.Context, fileUploadID ID, body UploadFil
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3493,6 +3528,7 @@ func (c *Client) CompleteFileUpload(ctx context.Context, fileUploadID ID) (*File
 	u := c.baseURL.JoinPath("file_uploads", uuid.UUID(fileUploadID).String(), "complete")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3517,7 +3553,7 @@ func (c *Client) CompleteFileUpload(ctx context.Context, fileUploadID ID) (*File
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out FileUpload
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3549,7 +3585,7 @@ func (c *Client) CompleteFileUpload(ctx context.Context, fileUploadID ID) (*File
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3582,6 +3618,7 @@ func (c *Client) RetrieveFileUpload(ctx context.Context, fileUploadID ID) (*File
 	u := c.baseURL.JoinPath("file_uploads", uuid.UUID(fileUploadID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3606,7 +3643,7 @@ func (c *Client) RetrieveFileUpload(ctx context.Context, fileUploadID ID) (*File
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out FileUpload
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3638,7 +3675,7 @@ func (c *Client) RetrieveFileUpload(ctx context.Context, fileUploadID ID) (*File
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3689,6 +3726,7 @@ func (c *Client) ListCustomEmojis(ctx context.Context, params *ListCustomEmojisP
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3713,7 +3751,7 @@ func (c *Client) ListCustomEmojis(ctx context.Context, params *ListCustomEmojisP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CustomEmojiList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3738,7 +3776,7 @@ func (c *Client) ListCustomEmojis(ctx context.Context, params *ListCustomEmojisP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3795,6 +3833,7 @@ func (c *Client) GetCustomBlockDefinition(ctx context.Context, id ID) (*CustomBl
 	u := c.baseURL.JoinPath("custom_block_definitions", uuid.UUID(id).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3819,7 +3858,7 @@ func (c *Client) GetCustomBlockDefinition(ctx context.Context, id ID) (*CustomBl
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CustomBlockDefinition
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3844,7 +3883,7 @@ func (c *Client) GetCustomBlockDefinition(ctx context.Context, id ID) (*CustomBl
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3877,6 +3916,7 @@ func (c *Client) UpdateCustomBlockDefinition(ctx context.Context, id ID, body Up
 	u := c.baseURL.JoinPath("custom_block_definitions", uuid.UUID(id).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -3905,7 +3945,7 @@ func (c *Client) UpdateCustomBlockDefinition(ctx context.Context, id ID, body Up
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out UpdateCustomBlockDefinitionOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3930,7 +3970,7 @@ func (c *Client) UpdateCustomBlockDefinition(ctx context.Context, id ID, body Up
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3985,6 +4025,7 @@ func (c *Client) ListViews(ctx context.Context, params *ListViewsParams) (*ViewL
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4009,7 +4050,7 @@ func (c *Client) ListViews(ctx context.Context, params *ListViewsParams) (*ViewL
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ViewList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4041,7 +4082,7 @@ func (c *Client) ListViews(ctx context.Context, params *ListViewsParams) (*ViewL
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4098,6 +4139,7 @@ func (c *Client) CreateView(ctx context.Context, body CreateView) (*DataSourceVi
 	u := c.baseURL.JoinPath("views")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4126,7 +4168,7 @@ func (c *Client) CreateView(ctx context.Context, body CreateView) (*DataSourceVi
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DataSourceViewOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4158,7 +4200,7 @@ func (c *Client) CreateView(ctx context.Context, body CreateView) (*DataSourceVi
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4191,6 +4233,7 @@ func (c *Client) RetrieveAView(ctx context.Context, viewID ID) (*DataSourceViewO
 	u := c.baseURL.JoinPath("views", uuid.UUID(viewID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4215,7 +4258,7 @@ func (c *Client) RetrieveAView(ctx context.Context, viewID ID) (*DataSourceViewO
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DataSourceViewOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4247,7 +4290,7 @@ func (c *Client) RetrieveAView(ctx context.Context, viewID ID) (*DataSourceViewO
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4280,6 +4323,7 @@ func (c *Client) DeleteView(ctx context.Context, viewID ID) (*PartialDataSourceV
 	u := c.baseURL.JoinPath("views", uuid.UUID(viewID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4304,7 +4348,7 @@ func (c *Client) DeleteView(ctx context.Context, viewID ID) (*PartialDataSourceV
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PartialDataSourceView
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4336,7 +4380,7 @@ func (c *Client) DeleteView(ctx context.Context, viewID ID) (*PartialDataSourceV
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4369,6 +4413,7 @@ func (c *Client) UpdateAView(ctx context.Context, viewID ID, body UpdateView) (*
 	u := c.baseURL.JoinPath("views", uuid.UUID(viewID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4397,7 +4442,7 @@ func (c *Client) UpdateAView(ctx context.Context, viewID ID, body UpdateView) (*
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DataSourceViewOrPartial
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4429,7 +4474,7 @@ func (c *Client) UpdateAView(ctx context.Context, viewID ID, body UpdateView) (*
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4462,6 +4507,7 @@ func (c *Client) CreateViewQuery(ctx context.Context, viewID ID, body CreateView
 	u := c.baseURL.JoinPath("views", uuid.UUID(viewID).String(), "queries")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4490,7 +4536,7 @@ func (c *Client) CreateViewQuery(ctx context.Context, viewID ID, body CreateView
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ViewQuery
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4522,7 +4568,7 @@ func (c *Client) CreateViewQuery(ctx context.Context, viewID ID, body CreateView
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4569,6 +4615,7 @@ func (c *Client) GetViewQueryResults(ctx context.Context, viewID ID, queryID ID,
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4593,7 +4640,7 @@ func (c *Client) GetViewQueryResults(ctx context.Context, viewID ID, queryID ID,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PageList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4625,7 +4672,7 @@ func (c *Client) GetViewQueryResults(ctx context.Context, viewID ID, queryID ID,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4682,6 +4729,7 @@ func (c *Client) DeleteViewQuery(ctx context.Context, viewID ID, queryID ID) (*D
 	u := c.baseURL.JoinPath("views", uuid.UUID(viewID).String(), "queries", uuid.UUID(queryID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4706,7 +4754,7 @@ func (c *Client) DeleteViewQuery(ctx context.Context, viewID ID, queryID ID) (*D
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DeletedViewQuery
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4731,7 +4779,7 @@ func (c *Client) DeleteViewQuery(ctx context.Context, viewID ID, queryID ID) (*D
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4764,6 +4812,7 @@ func (c *Client) CreateMeetingNote(ctx context.Context, body CreateMeetingNote) 
 	u := c.baseURL.JoinPath("blocks", "meeting_notes")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4792,7 +4841,7 @@ func (c *Client) CreateMeetingNote(ctx context.Context, body CreateMeetingNote) 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CreateMeetingNoteOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4824,7 +4873,7 @@ func (c *Client) CreateMeetingNote(ctx context.Context, body CreateMeetingNote) 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4857,6 +4906,7 @@ func (c *Client) QueryMeetingNotes(ctx context.Context, body QueryMeetingNotes) 
 	u := c.baseURL.JoinPath("blocks", "meeting_notes", "query")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4885,7 +4935,7 @@ func (c *Client) QueryMeetingNotes(ctx context.Context, body QueryMeetingNotes) 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out QueryMeetingNotesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4917,7 +4967,7 @@ func (c *Client) QueryMeetingNotes(ctx context.Context, body QueryMeetingNotes) 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4950,6 +5000,7 @@ func (c *Client) CreateMeetingNotePage(ctx context.Context, body CreateMeetingNo
 	u := c.baseURL.JoinPath("meeting_notes")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -4978,7 +5029,7 @@ func (c *Client) CreateMeetingNotePage(ctx context.Context, body CreateMeetingNo
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MeetingNotePageResult
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5010,7 +5061,7 @@ func (c *Client) CreateMeetingNotePage(ctx context.Context, body CreateMeetingNo
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5043,6 +5094,7 @@ func (c *Client) UpdateMeetingNotePage(ctx context.Context, meetingNoteID ID, bo
 	u := c.baseURL.JoinPath("meeting_notes", uuid.UUID(meetingNoteID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5071,7 +5123,7 @@ func (c *Client) UpdateMeetingNotePage(ctx context.Context, meetingNoteID ID, bo
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out UpdateMeetingNotePageOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5103,7 +5155,7 @@ func (c *Client) UpdateMeetingNotePage(ctx context.Context, meetingNoteID ID, bo
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5136,6 +5188,7 @@ func (c *Client) QueryAgents(ctx context.Context, body QueryAgents) (*AgentList,
 	u := c.baseURL.JoinPath("agents", "query")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5164,7 +5217,7 @@ func (c *Client) QueryAgents(ctx context.Context, body QueryAgents) (*AgentList,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AgentList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5196,7 +5249,7 @@ func (c *Client) QueryAgents(ctx context.Context, body QueryAgents) (*AgentList,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5259,6 +5312,7 @@ func (c *Client) GetAgent(ctx context.Context, agentID string, params *GetAgentP
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5283,7 +5337,7 @@ func (c *Client) GetAgent(ctx context.Context, agentID string, params *GetAgentP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Agent
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5315,7 +5369,7 @@ func (c *Client) GetAgent(ctx context.Context, agentID string, params *GetAgentP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5348,6 +5402,7 @@ func (c *Client) DeleteAgent(ctx context.Context, agentID string) (*DeleteAgentO
 	u := c.baseURL.JoinPath("agents", escapePathSegment(agentID))
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5372,7 +5427,7 @@ func (c *Client) DeleteAgent(ctx context.Context, agentID string) (*DeleteAgentO
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DeleteAgentOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5397,7 +5452,7 @@ func (c *Client) DeleteAgent(ctx context.Context, agentID string) (*DeleteAgentO
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5430,6 +5485,7 @@ func (c *Client) UpdateAgent(ctx context.Context, agentID string, body UpdateAge
 	u := c.baseURL.JoinPath("agents", escapePathSegment(agentID))
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5458,7 +5514,7 @@ func (c *Client) UpdateAgent(ctx context.Context, agentID string, body UpdateAge
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Agent
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5490,7 +5546,7 @@ func (c *Client) UpdateAgent(ctx context.Context, agentID string, body UpdateAge
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5537,6 +5593,7 @@ func (c *Client) GetAgentInsights(ctx context.Context, agentID string, params *G
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5561,7 +5618,7 @@ func (c *Client) GetAgentInsights(ctx context.Context, agentID string, params *G
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AgentInsights
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5593,7 +5650,7 @@ func (c *Client) GetAgentInsights(ctx context.Context, agentID string, params *G
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5628,6 +5685,7 @@ func (c *Client) UpdateAgentStatus(ctx context.Context, agentID string, body Age
 	u := c.baseURL.JoinPath("agents", escapePathSegment(agentID), "status")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5656,7 +5714,7 @@ func (c *Client) UpdateAgentStatus(ctx context.Context, agentID string, body Age
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out UpdateAgentStatusOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5688,7 +5746,7 @@ func (c *Client) UpdateAgentStatus(ctx context.Context, agentID string, body Age
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5721,6 +5779,7 @@ func (c *Client) UpdateAgentCreditLimit(ctx context.Context, agentID string, bod
 	u := c.baseURL.JoinPath("agents", escapePathSegment(agentID), "credit_limit")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5749,7 +5808,7 @@ func (c *Client) UpdateAgentCreditLimit(ctx context.Context, agentID string, bod
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out UpdateAgentCreditLimitOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5774,7 +5833,7 @@ func (c *Client) UpdateAgentCreditLimit(ctx context.Context, agentID string, bod
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5807,6 +5866,7 @@ func (c *Client) AgentBatch(ctx context.Context, body AgentBatch) (*AgentBatchOk
 	u := c.baseURL.JoinPath("agents", "batch")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5835,7 +5895,7 @@ func (c *Client) AgentBatch(ctx context.Context, body AgentBatch) (*AgentBatchOk
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AgentBatchOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5867,7 +5927,7 @@ func (c *Client) AgentBatch(ctx context.Context, body AgentBatch) (*AgentBatchOk
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5914,6 +5974,7 @@ func (c *Client) ListSkillsPlugins(ctx context.Context, params *ListSkillsPlugin
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -5938,7 +5999,7 @@ func (c *Client) ListSkillsPlugins(ctx context.Context, params *ListSkillsPlugin
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PluginList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5963,7 +6024,7 @@ func (c *Client) ListSkillsPlugins(ctx context.Context, params *ListSkillsPlugin
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6020,6 +6081,7 @@ func (c *Client) GetPluginDirectory(ctx context.Context, id string) (*PluginDire
 	u := c.baseURL.JoinPath("ai", "plugins", escapePathSegment(id))
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6044,7 +6106,7 @@ func (c *Client) GetPluginDirectory(ctx context.Context, id string) (*PluginDire
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PluginDirectory
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6069,7 +6131,7 @@ func (c *Client) GetPluginDirectory(ctx context.Context, id string) (*PluginDire
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6102,6 +6164,7 @@ func (c *Client) GetSkillDirectory(ctx context.Context, id ID) (*SkillDirectory,
 	u := c.baseURL.JoinPath("ai", "skills", uuid.UUID(id).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6126,7 +6189,7 @@ func (c *Client) GetSkillDirectory(ctx context.Context, id ID) (*SkillDirectory,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SkillDirectory
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6151,7 +6214,7 @@ func (c *Client) GetSkillDirectory(ctx context.Context, id ID) (*SkillDirectory,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6184,6 +6247,7 @@ func (c *Client) UpdateSession(ctx context.Context, body UpdateSession) (*Sessio
 	u := c.baseURL.JoinPath("sessions")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6212,7 +6276,7 @@ func (c *Client) UpdateSession(ctx context.Context, body UpdateSession) (*Sessio
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SessionObject
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6244,7 +6308,7 @@ func (c *Client) UpdateSession(ctx context.Context, body UpdateSession) (*Sessio
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6277,6 +6341,7 @@ func (c *Client) RetrieveSession(ctx context.Context, sessionID ID) (*Session, e
 	u := c.baseURL.JoinPath("sessions", uuid.UUID(sessionID).String())
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6301,7 +6366,7 @@ func (c *Client) RetrieveSession(ctx context.Context, sessionID ID) (*Session, e
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Session
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6333,7 +6398,7 @@ func (c *Client) RetrieveSession(ctx context.Context, sessionID ID) (*Session, e
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6366,6 +6431,7 @@ func (c *Client) QuerySessions(ctx context.Context, body QuerySessions) (*Sessio
 	u := c.baseURL.JoinPath("sessions", "query")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6394,7 +6460,7 @@ func (c *Client) QuerySessions(ctx context.Context, body QuerySessions) (*Sessio
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SessionList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6426,7 +6492,7 @@ func (c *Client) QuerySessions(ctx context.Context, body QuerySessions) (*Sessio
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6479,6 +6545,7 @@ func (c *Client) QuerySessionEvents(ctx context.Context, sessionID ID, body Quer
 	u := c.baseURL.JoinPath("sessions", uuid.UUID(sessionID).String(), "events", "query")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6507,7 +6574,7 @@ func (c *Client) QuerySessionEvents(ctx context.Context, sessionID ID, body Quer
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SessionEventList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6539,7 +6606,7 @@ func (c *Client) QuerySessionEvents(ctx context.Context, sessionID ID, body Quer
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6592,6 +6659,7 @@ func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSes
 	u := c.baseURL.JoinPath("sessions", uuid.UUID(sessionID).String(), "cancel")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6620,7 +6688,7 @@ func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSes
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SessionObject
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6652,7 +6720,7 @@ func (c *Client) CancelSession(ctx context.Context, sessionID ID, body CancelSes
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6685,6 +6753,7 @@ func (c *Client) CreateAToken(ctx context.Context, body CreateAToken) (*CreateAT
 	u := c.baseURL.JoinPath("oauth", "token")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.basic},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6713,7 +6782,7 @@ func (c *Client) CreateAToken(ctx context.Context, body CreateAToken) (*CreateAT
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CreateATokenOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6738,7 +6807,7 @@ func (c *Client) CreateAToken(ctx context.Context, body CreateAToken) (*CreateAT
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6771,6 +6840,7 @@ func (c *Client) RevokeToken(ctx context.Context, body RevokeToken) (*RevokeToke
 	u := c.baseURL.JoinPath("oauth", "revoke")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.basic},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6799,7 +6869,7 @@ func (c *Client) RevokeToken(ctx context.Context, body RevokeToken) (*RevokeToke
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out RevokeTokenOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6817,7 +6887,7 @@ func (c *Client) RevokeToken(ctx context.Context, body RevokeToken) (*RevokeToke
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6850,6 +6920,7 @@ func (c *Client) IntrospectToken(ctx context.Context, body RevokeToken) (*Intros
 	u := c.baseURL.JoinPath("oauth", "introspect")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.basic},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6878,7 +6949,7 @@ func (c *Client) IntrospectToken(ctx context.Context, body RevokeToken) (*Intros
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out IntrospectTokenOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6896,7 +6967,7 @@ func (c *Client) IntrospectToken(ctx context.Context, body RevokeToken) (*Intros
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6929,6 +7000,7 @@ func (c *Client) UploadSkill(ctx context.Context, id ID, body UploadSkill) (*Upl
 	u := c.baseURL.JoinPath("ai", "skills", uuid.UUID(id).String(), "upload")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":         []string{"application/json"},
 			"Authorization":  []string{c.bearer},
 			"Notion-Version": []string{"2026-12-01"},
 			"User-Agent":     []string{c.userAgent},
@@ -6958,7 +7030,7 @@ func (c *Client) UploadSkill(ctx context.Context, id ID, body UploadSkill) (*Upl
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out UploadSkillOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6983,7 +7055,7 @@ func (c *Client) UploadSkill(ctx context.Context, id ID, body UploadSkill) (*Upl
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7037,6 +7109,16 @@ func escapePathSegment(s string) string {
 	default:
 		return strings.ReplaceAll(url.QueryEscape(s), "+", "%20")
 	}
+}
+
+// decodeOpts are the options a response is decoded with. In debug mode they are strict, as what the specification does
+// not know is recorded; otherwise a member it does not know is ignored.
+func (c *Client) decodeOpts() json.Options {
+	if c.debug || c.strict {
+		return jsonOpts
+	}
+
+	return jsonOptsIgnoring
 }
 
 // do sends req and, in debug mode, records the call: to add it to the debug file right away with [WithRecording], or

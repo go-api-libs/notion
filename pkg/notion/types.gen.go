@@ -39,6 +39,10 @@ var jsonOpts = json.JoinOptions(
 // decoding failed.
 var jsonOptsLenient = json.JoinOptions(jsonOpts, json.RejectUnknownMembers(false))
 
+// jsonOptsIgnoring is jsonOpts ignoring the members the specification does not know, and forgiving nothing else, as a
+// client not in debug mode decodes.
+var jsonOptsIgnoring = json.JoinOptions(jsonOpts, union.IgnoreUnknown())
+
 // JSONOptions are the options this package reads and writes its types with, in the forms the API uses, such as a URL
 // as a string. Pass them to json.Marshal and json.Unmarshal to read or write one of its types outside the client and
 // the server, as in a test.
@@ -475,8 +479,8 @@ func (v *AdditionalDataValue) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -485,21 +489,33 @@ func (v *AdditionalDataValue) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv []string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Strings = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv []string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Strings = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -803,8 +819,8 @@ func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -814,83 +830,95 @@ func (v *AgentConnection) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{"type": "\"notion\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionNotion
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionNotion = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"account": true, "name": true, "permissions": true, "type": true}, map[string]bool{"account": true, "name": true, "permissions": true, "type": true}, map[string]bool{"account": true, "name": true, "permissions": true, "type": true}, map[string]bool{"account": true, "enabled_tools": true, "name": true, "run_tools_automatically": true, "type": true}, map[string]bool{"account": true, "enabled_tools": true, "name": true, "run_tools_automatically": true, "type": true}, map[string]bool{"account": true, "name": true, "permissions": true, "type": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{"type": "\"notion\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv AgentConnectionNotion
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.AgentConnectionNotion = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{"type": "\"slack\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionSlack
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionSlack = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{"type": "\"slack\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv AgentConnectionSlack
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.AgentConnectionSlack = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{"type": "\"discord\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionDiscord
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionDiscord = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{"type": "\"discord\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv AgentConnectionDiscord
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.AgentConnectionDiscord = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"account", "enabled_tools", "name", "run_tools_automatically", "type"}, map[string]bool{"account": true, "enabled_tools": true}, map[string]string{"type": "\"mcp_server\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionMcpServer
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionMcpServer = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[3] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"account", "enabled_tools", "name", "run_tools_automatically", "type"}, map[string]bool{"account": true, "enabled_tools": true}, map[string]string{"type": "\"mcp_server\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv AgentConnectionMcpServer
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.AgentConnectionMcpServer = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"account", "enabled_tools", "name", "run_tools_automatically", "type"}, map[string]bool{"account": true, "enabled_tools": true}, map[string]string{"type": "\"custom_mcp_server\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv AgentConnectionCustomMcpServer
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionCustomMcpServer = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[4] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"account", "enabled_tools", "name", "run_tools_automatically", "type"}, map[string]bool{"account": true, "enabled_tools": true}, map[string]string{"type": "\"custom_mcp_server\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv AgentConnectionCustomMcpServer
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.AgentConnectionCustomMcpServer = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"asana\"", "\"box\"", "\"calendar\"", "\"computer\"", "\"confluence\"", "\"cursor\"", "\"feedback\"", "\"files\"", "\"fs\"", "\"github\"", "\"gmail\"", "\"google_calendar\"", "\"google_drive\"", "\"google_drive_oauth\"", "\"gtm\"", "\"helpdocs\"", "\"images\"", "\"jira\"", "\"linear\"", "\"mail\"", "\"marketplace\"", "\"memory\"", "\"microsoft_teams\"", "\"microsoft_teams_oauth\"", "\"outlook\"", "\"salesforce\"", "\"search\"", "\"security\"", "\"sharepoint\"", "\"sharepoint_oauth\"", "\"shopify\"", "\"skills\"", "\"system\"", "\"test\"", "\"web\"", "\"webhooks\"", "\"worker\"", "\"workers\""}})) {
-				var vv AgentConnectionOneOf5
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentConnectionOneOf5 = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[5] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"account", "name", "permissions", "type"}, map[string]bool{"account": true}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"asana\"", "\"box\"", "\"calendar\"", "\"computer\"", "\"confluence\"", "\"cursor\"", "\"feedback\"", "\"files\"", "\"fs\"", "\"github\"", "\"gmail\"", "\"google_calendar\"", "\"google_drive\"", "\"google_drive_oauth\"", "\"gtm\"", "\"helpdocs\"", "\"images\"", "\"jira\"", "\"linear\"", "\"mail\"", "\"marketplace\"", "\"memory\"", "\"microsoft_teams\"", "\"microsoft_teams_oauth\"", "\"outlook\"", "\"salesforce\"", "\"search\"", "\"security\"", "\"sharepoint\"", "\"sharepoint_oauth\"", "\"shopify\"", "\"skills\"", "\"system\"", "\"test\"", "\"web\"", "\"webhooks\"", "\"worker\"", "\"workers\""}})) {
+					var vv AgentConnectionOneOf5
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.AgentConnectionOneOf5 = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -972,8 +1000,8 @@ func (v *AgentConnectionDiscordAccount) UnmarshalJSONFrom(dec *jsontext.Decoder)
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -982,25 +1010,37 @@ func (v *AgentConnectionDiscordAccount) UnmarshalJSONFrom(dec *jsontext.Decoder)
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "type"}, map[string]bool{}, map[string]string{"type": "\"discord_server\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv AgentConnectionDiscordAccountDiscordServer
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"id": true, "type": true}, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "type"}, map[string]bool{}, map[string]string{"type": "\"discord_server\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv AgentConnectionDiscordAccountDiscordServer
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.AgentConnectionDiscordAccountDiscordServer = &vv
+					matched++
+				}
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AgentConnectionDiscordAccountDiscordServer = &vv
+				v.String = vv
 				matched++
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -1178,8 +1218,8 @@ func (v *AgentConnectionMcpServerAccount) UnmarshalJSONFrom(dec *jsontext.Decode
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -1188,25 +1228,37 @@ func (v *AgentConnectionMcpServerAccount) UnmarshalJSONFrom(dec *jsontext.Decode
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"server_host", "type"}, map[string]bool{}, map[string]string{"type": "\"mcp_server\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv AgentConnectionMcpServerAccountMcpServer
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"server_host": true, "type": true}, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"server_host", "type"}, map[string]bool{}, map[string]string{"type": "\"mcp_server\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv AgentConnectionMcpServerAccountMcpServer
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.AgentConnectionMcpServerAccountMcpServer = &vv
+					matched++
+				}
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AgentConnectionMcpServerAccountMcpServer = &vv
+				v.String = vv
 				matched++
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -1254,8 +1306,8 @@ func (v *AgentConnectionMcpServerEnabledTools) UnmarshalJSONFrom(dec *jsontext.D
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -1264,21 +1316,33 @@ func (v *AgentConnectionMcpServerEnabledTools) UnmarshalJSONFrom(dec *jsontext.D
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv AgentConnectionMcpServerEnabledToolsOneOf
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.AgentConnectionMcpServerEnabledToolsOneOf = vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv AgentConnectionMcpServerEnabledToolsOneOf
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.AgentConnectionMcpServerEnabledToolsOneOf = vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -1702,8 +1766,8 @@ func (v *AgentConnectionSlackAccount) UnmarshalJSONFrom(dec *jsontext.Decoder) e
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -1712,25 +1776,37 @@ func (v *AgentConnectionSlackAccount) UnmarshalJSONFrom(dec *jsontext.Decoder) e
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"team_id", "type"}, map[string]bool{}, map[string]string{"type": "\"slack_workspace\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv AgentConnectionSlackAccountSlackWorkspace
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"team_id": true, "type": true}, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"team_id", "type"}, map[string]bool{}, map[string]string{"type": "\"slack_workspace\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv AgentConnectionSlackAccountSlackWorkspace
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.AgentConnectionSlackAccountSlackWorkspace = &vv
+					matched++
+				}
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AgentConnectionSlackAccountSlackWorkspace = &vv
+				v.String = vv
 				matched++
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -1945,8 +2021,8 @@ func (v *AgentHasUnpublishedChanges) UnmarshalJSONFrom(dec *jsontext.Decoder) er
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -1955,21 +2031,33 @@ func (v *AgentHasUnpublishedChanges) UnmarshalJSONFrom(dec *jsontext.Decoder) er
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv bool
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Bool = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv bool
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Bool = &vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -2009,7 +2097,8 @@ func (v *AgentID) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -2018,19 +2107,31 @@ func (v *AgentID) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv ID
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ID = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		if pass.Try[0] {
+			var vv ID
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.ID = &vv
+				matched++
+			}
+		}
+
+		if pass.Try[1] {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -2262,8 +2363,8 @@ func (v *AgentInsightsCreditLimit) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -2272,21 +2373,33 @@ func (v *AgentInsightsCreditLimit) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv int
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Int = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv int
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Int = &vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -2326,8 +2439,8 @@ func (v *AgentInsightsID) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -2336,21 +2449,33 @@ func (v *AgentInsightsID) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv ID
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ID = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv ID
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.ID = &vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -2427,8 +2552,8 @@ func (v *AgentListResult) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -2438,31 +2563,43 @@ func (v *AgentListResult) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"agent_type", "agent_version", "connections", "created_by", "created_time", "credit_limit", "description", "icon", "id", "instructions_page_id", "last_edited_time", "last_run_at", "model", "name", "object", "pause_reason", "status", "triggers"}, map[string]bool{"agent_version": true, "created_by": true, "credit_limit": true, "description": true, "icon": true, "instructions_page_id": true, "last_run_at": true, "pause_reason": true}, map[string]string{"object": "\"agent\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"agent_type": {"\"custom_agent\"", "\"autofill_custom_agent\""}, "status": {"\"active\"", "\"disabled\"", "\"deleted\""}})) {
-				var vv CustomAgent
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.CustomAgent = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"agent_type": true, "agent_version": true, "connections": true, "created_by": true, "created_time": true, "credit_limit": true, "description": true, "icon": true, "id": true, "instructions": true, "instructions_page_id": true, "last_edited_time": true, "last_run_at": true, "model": true, "name": true, "object": true, "pause_reason": true, "status": true, "triggers": true}, map[string]bool{"agent_type": true, "agent_version": true, "connections": true, "created_by": true, "created_time": true, "credit_limit": true, "description": true, "icon": true, "id": true, "instructions_page_id": true, "last_edited_time": true, "last_run_at": true, "model": true, "name": true, "object": true, "pause_reason": true, "status": true, "triggers": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"agent_type", "agent_version", "connections", "created_by", "created_time", "credit_limit", "description", "icon", "id", "instructions_page_id", "last_edited_time", "last_run_at", "model", "name", "object", "pause_reason", "status", "triggers"}, map[string]bool{"agent_version": true, "created_by": true, "credit_limit": true, "description": true, "icon": true, "instructions_page_id": true, "last_run_at": true, "pause_reason": true}, map[string]string{"object": "\"agent\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"agent_type": {"\"custom_agent\"", "\"autofill_custom_agent\""}, "status": {"\"active\"", "\"disabled\"", "\"deleted\""}})) {
+					var vv CustomAgent
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.CustomAgent = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"agent_type", "agent_version", "connections", "created_by", "created_time", "credit_limit", "description", "icon", "id", "instructions_page_id", "last_edited_time", "last_run_at", "model", "name", "object", "pause_reason", "status", "triggers"}, map[string]bool{"agent_version": true, "created_by": true, "created_time": true, "credit_limit": true, "description": true, "instructions_page_id": true, "last_edited_time": true, "last_run_at": true, "pause_reason": true}, map[string]string{"object": "\"agent\"", "id": "\"notion_ai\"", "agent_type": "\"notion_ai\"", "status": "\"active\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv NotionAIAgent
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.NotionAIAgent = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"agent_type", "agent_version", "connections", "created_by", "created_time", "credit_limit", "description", "icon", "id", "instructions_page_id", "last_edited_time", "last_run_at", "model", "name", "object", "pause_reason", "status", "triggers"}, map[string]bool{"agent_version": true, "created_by": true, "created_time": true, "credit_limit": true, "description": true, "instructions_page_id": true, "last_edited_time": true, "last_run_at": true, "pause_reason": true}, map[string]string{"object": "\"agent\"", "id": "\"notion_ai\"", "agent_type": "\"notion_ai\"", "status": "\"active\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv NotionAIAgent
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.NotionAIAgent = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -2616,8 +2753,8 @@ func (v *AgentNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -2626,29 +2763,41 @@ func (v *AgentNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv AgentNestedFilterAnd
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AgentNestedFilterAnd = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"and": true}, map[string]bool{"or": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv AgentNestedFilterAnd
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.AgentNestedFilterAnd = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv AgentNestedFilterOr
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AgentNestedFilterOr = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv AgentNestedFilterOr
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.AgentNestedFilterOr = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -2698,8 +2847,8 @@ func (v *AgentObjectCreditLimit) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -2708,21 +2857,33 @@ func (v *AgentObjectCreditLimit) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv int
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Int = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv int
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Int = &vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -2762,8 +2923,8 @@ func (v *AgentObjectLastRunAt) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -2772,21 +2933,33 @@ func (v *AgentObjectLastRunAt) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv time.Time
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Time = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv time.Time
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Time = &vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -5077,7 +5250,8 @@ func (v *BlockOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -5086,27 +5260,39 @@ func (v *BlockOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"block\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PartialBlock
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PartialBlock = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"id": true, "object": true}, map[string]bool{"audio": true, "bookmark": true, "breadcrumb": true, "bulleted_list_item": true, "callout": true, "child_database": true, "child_page": true, "code": true, "column": true, "column_list": true, "created_by": true, "created_time": true, "custom_block": true, "custom_page": true, "divider": true, "embed": true, "equation": true, "file": true, "has_children": true, "heading_1": true, "heading_2": true, "heading_3": true, "heading_4": true, "id": true, "image": true, "in_trash": true, "last_edited_by": true, "last_edited_time": true, "link_preview": true, "link_to_page": true, "meeting_notes": true, "numbered_list_item": true, "object": true, "paragraph": true, "parent": true, "pdf": true, "quote": true, "request_id": true, "synced_block": true, "tab": true, "table": true, "table_of_contents": true, "table_row": true, "template": true, "to_do": true, "toggle": true, "type": true, "unsupported": true, "video": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"block\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PartialBlock
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PartialBlock = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"created_by", "created_time", "has_children", "id", "in_trash", "last_edited_by", "last_edited_time", "object", "parent", "type"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv Block
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.Block = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"created_by", "created_time", "has_children", "id", "in_trash", "last_edited_by", "last_edited_time", "object", "parent", "type"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv Block
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.Block = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -5414,8 +5600,8 @@ func (v *BotOwnerUser) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -5424,29 +5610,41 @@ func (v *BotOwnerUser) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"avatar_url", "id", "name", "object", "person", "type"}, map[string]bool{"avatar_url": true, "name": true}, map[string]string{"object": "\"user\"", "type": "\"person\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv BotInfoResponseOwnerUserPerson
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.BotInfoResponseOwnerUserPerson = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"avatar_url": true, "id": true, "name": true, "object": true, "person": true, "type": true}, map[string]bool{"avatar_url": true, "id": true, "name": true, "object": true, "person": true, "type": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"avatar_url", "id", "name", "object", "person", "type"}, map[string]bool{"avatar_url": true, "name": true}, map[string]string{"object": "\"user\"", "type": "\"person\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv BotInfoResponseOwnerUserPerson
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.BotInfoResponseOwnerUserPerson = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"user\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PartialUser
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PartialUser = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"user\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PartialUser
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PartialUser = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -5486,8 +5684,8 @@ func (v *BotUserBot) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -5496,25 +5694,37 @@ func (v *BotUserBot) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv EmptyObject
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.EmptyObject = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{}, map[string]bool{"owner": true, "workspace_id": true, "workspace_limits": true, "workspace_name": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"owner", "workspace_id", "workspace_limits", "workspace_name"}, map[string]bool{"workspace_name": true}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv BotInfo
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv EmptyObject
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.BotInfo = &vv
+				v.EmptyObject = &vv
 				matched++
 			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"owner", "workspace_id", "workspace_limits", "workspace_name"}, map[string]bool{"workspace_name": true}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv BotInfo
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.BotInfo = &vv
+					matched++
+				}
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -6197,7 +6407,8 @@ func (v *CheckboxPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -6206,27 +6417,39 @@ func (v *CheckboxPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv CheckboxPropertyFilterEquals
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.CheckboxPropertyFilterEquals = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"equals": true}, map[string]bool{"does_not_equal": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv CheckboxPropertyFilterEquals
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.CheckboxPropertyFilterEquals = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv CheckboxPropertyFilterDoesNotEqual
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.CheckboxPropertyFilterDoesNotEqual = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv CheckboxPropertyFilterDoesNotEqual
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.CheckboxPropertyFilterDoesNotEqual = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -6536,7 +6759,8 @@ func (v *CommentOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -6545,27 +6769,39 @@ func (v *CommentOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"comment\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PartialComment
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PartialComment = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"id": true, "object": true}, map[string]bool{"attachments": true, "created_by": true, "created_time": true, "discussion_id": true, "display_name": true, "has_pending_attachments": true, "id": true, "last_edited_time": true, "object": true, "original_content_deleted": true, "parent": true, "property_id": true, "rich_text": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"comment\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PartialComment
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PartialComment = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"created_by", "created_time", "discussion_id", "display_name", "has_pending_attachments", "id", "last_edited_time", "object", "original_content_deleted", "parent", "rich_text"}, map[string]bool{}, map[string]string{"object": "\"comment\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv Comment
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.Comment = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"created_by", "created_time", "discussion_id", "display_name", "has_pending_attachments", "id", "last_edited_time", "object", "original_content_deleted", "parent", "rich_text"}, map[string]bool{}, map[string]string{"object": "\"comment\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv Comment
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.Comment = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -6725,8 +6961,8 @@ func (v *CommentUpdate) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -6735,29 +6971,41 @@ func (v *CommentUpdate) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"rich_text"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv CommentUpdateRichText
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.CommentUpdateRichText = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"rich_text": true}, map[string]bool{"markdown": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"rich_text"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv CommentUpdateRichText
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.CommentUpdateRichText = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"markdown"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv CommentUpdateMarkdown
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.CommentUpdateMarkdown = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"markdown"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv CommentUpdateMarkdown
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.CommentUpdateMarkdown = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -7178,7 +7426,7 @@ func (v *CreateAComment) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	chosen, err := union.ChooseVariants(raw, "", variantsOfCreateAComment, membersOfCreateAComment, true, strict)
+	chosen, err := union.Choose(raw, "", variantsOfCreateAComment, membersOfCreateAComment, true, strict, union.Exact(dec))
 	if err != nil {
 		return err
 	}
@@ -7669,7 +7917,8 @@ func (v *CreateATokenOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -7678,27 +7927,39 @@ func (v *CreateATokenOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"access_token", "bot_id", "duplicated_template_id", "owner", "refresh_token", "token_type", "workspace_icon", "workspace_id", "workspace_name"}, map[string]bool{"duplicated_template_id": true, "refresh_token": true, "workspace_icon": true, "workspace_name": true}, map[string]string{"token_type": "\"bearer\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv AuthorizationCodeOrRefreshToken
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.AuthorizationCodeOrRefreshToken = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"access_token": true, "bot_id": true, "duplicated_template_id": true, "owner": true, "refresh_token": true, "token_type": true, "workspace_icon": true, "workspace_id": true, "workspace_name": true}, map[string]bool{"access_token": true, "bot_id": true, "duplicated_template_id": true, "expires_in": true, "issued_token_type": true, "owner": true, "refresh_token": true, "token_type": true, "workspace_icon": true, "workspace_id": true, "workspace_name": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"access_token", "bot_id", "duplicated_template_id", "owner", "refresh_token", "token_type", "workspace_icon", "workspace_id", "workspace_name"}, map[string]bool{"duplicated_template_id": true, "refresh_token": true, "workspace_icon": true, "workspace_name": true}, map[string]string{"token_type": "\"bearer\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv AuthorizationCodeOrRefreshToken
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.AuthorizationCodeOrRefreshToken = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"access_token", "bot_id", "duplicated_template_id", "issued_token_type", "owner", "token_type", "workspace_icon", "workspace_id", "workspace_name"}, map[string]bool{"duplicated_template_id": true, "workspace_icon": true, "workspace_name": true}, map[string]string{"token_type": "\"bearer\"", "issued_token_type": "\"urn:ietf:params:oauth:token-type:access_token\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv TokenExchange
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.TokenExchange = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"access_token", "bot_id", "duplicated_template_id", "issued_token_type", "owner", "token_type", "workspace_icon", "workspace_id", "workspace_name"}, map[string]bool{"duplicated_template_id": true, "workspace_icon": true, "workspace_name": true}, map[string]string{"token_type": "\"bearer\"", "issued_token_type": "\"urn:ietf:params:oauth:token-type:access_token\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv TokenExchange
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.TokenExchange = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -8166,7 +8427,7 @@ func (v *CreateMeetingNote) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	chosen, err := union.ChooseVariants(raw, "", variantsOfCreateMeetingNote, membersOfCreateMeetingNote, true, strict)
+	chosen, err := union.Choose(raw, "", variantsOfCreateMeetingNote, membersOfCreateMeetingNote, true, strict, union.Exact(dec))
 	if err != nil {
 		return err
 	}
@@ -8307,8 +8568,8 @@ func (v *CreateMeetingNoteOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -8317,29 +8578,41 @@ func (v *CreateMeetingNoteOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"block\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv MeetingNoteBlock
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.MeetingNoteBlock = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"id": true, "object": true}, map[string]bool{"created_by": true, "created_time": true, "has_children": true, "id": true, "in_trash": true, "last_edited_by": true, "last_edited_time": true, "meeting_notes": true, "object": true, "type": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"block\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv MeetingNoteBlock
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.MeetingNoteBlock = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"created_by", "created_time", "has_children", "id", "in_trash", "last_edited_by", "last_edited_time", "meeting_notes", "object", "type"}, map[string]bool{}, map[string]string{"object": "\"block\"", "type": "\"meeting_notes\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv MeetingNoteResult
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.MeetingNoteResult = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"created_by", "created_time", "has_children", "id", "in_trash", "last_edited_by", "last_edited_time", "meeting_notes", "object", "type"}, map[string]bool{}, map[string]string{"object": "\"block\"", "type": "\"meeting_notes\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv MeetingNoteResult
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.MeetingNoteResult = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -9042,7 +9315,8 @@ func (v *DataSourceOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -9051,27 +9325,39 @@ func (v *DataSourceOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object", "properties"}, map[string]bool{}, map[string]string{"object": "\"data_source\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PartialDataSource
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PartialDataSource = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"id": true, "object": true, "properties": true}, map[string]bool{"cover": true, "created_by": true, "created_time": true, "database_parent": true, "database_type": true, "description": true, "icon": true, "id": true, "in_trash": true, "is_inline": true, "last_edited_by": true, "last_edited_time": true, "object": true, "parent": true, "properties": true, "public_url": true, "request_id": true, "sync_metadata": true, "title": true, "url": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object", "properties"}, map[string]bool{}, map[string]string{"object": "\"data_source\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PartialDataSource
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PartialDataSource = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"cover", "created_by", "created_time", "database_parent", "database_type", "description", "icon", "id", "in_trash", "is_inline", "last_edited_by", "last_edited_time", "object", "parent", "properties", "public_url", "title", "url"}, map[string]bool{"cover": true, "database_type": true, "icon": true, "public_url": true}, map[string]string{"object": "\"data_source\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DataSource
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DataSource = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"cover", "created_by", "created_time", "database_parent", "database_type", "description", "icon", "id", "in_trash", "is_inline", "last_edited_by", "last_edited_time", "object", "parent", "properties", "public_url", "title", "url"}, map[string]bool{"cover": true, "database_type": true, "icon": true, "public_url": true}, map[string]string{"object": "\"data_source\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DataSource
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DataSource = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -9243,8 +9529,8 @@ func (v *DataSourceViewOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -9254,29 +9540,41 @@ func (v *DataSourceViewOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"id", "object", "parent", "type"}, map[string]bool{}, map[string]string{"object": "\"view\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"table\"", "\"board\"", "\"list\"", "\"calendar\"", "\"timeline\"", "\"gallery\"", "\"form\"", "\"chart\"", "\"map\"", "\"dashboard\""}})) {
-				var vv PartialDataSourceView
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PartialDataSourceView = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"id": true, "object": true, "parent": true, "type": true}, map[string]bool{"configuration": true, "created_by": true, "created_time": true, "dashboard_view_id": true, "data_source_id": true, "filter": true, "id": true, "last_edited_by": true, "last_edited_time": true, "name": true, "object": true, "parent": true, "quick_filters": true, "request_id": true, "sorts": true, "type": true, "url": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			if pass.Try[0] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"id", "object", "parent", "type"}, map[string]bool{}, map[string]string{"object": "\"view\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"table\"", "\"board\"", "\"list\"", "\"calendar\"", "\"timeline\"", "\"gallery\"", "\"form\"", "\"chart\"", "\"map\"", "\"dashboard\""}})) {
+					var vv PartialDataSourceView
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PartialDataSourceView = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"created_time", "id", "last_edited_time", "name", "object", "parent", "type", "url"}, map[string]bool{}, map[string]string{"object": "\"view\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"table\"", "\"board\"", "\"list\"", "\"calendar\"", "\"timeline\"", "\"gallery\"", "\"form\"", "\"chart\"", "\"map\"", "\"dashboard\""}})) {
-				var vv DataSourceView
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.DataSourceView = &vv
-					matched++
+			if pass.Try[1] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"created_time", "id", "last_edited_time", "name", "object", "parent", "type", "url"}, map[string]bool{}, map[string]string{"object": "\"view\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"table\"", "\"board\"", "\"list\"", "\"calendar\"", "\"timeline\"", "\"gallery\"", "\"form\"", "\"chart\"", "\"map\"", "\"dashboard\""}})) {
+					var vv DataSourceView
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.DataSourceView = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -9447,7 +9745,8 @@ func (v *DatabaseOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -9456,27 +9755,39 @@ func (v *DatabaseOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"database\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PartialDatabase
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PartialDatabase = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"id": true, "object": true}, map[string]bool{"cover": true, "created_time": true, "data_sources": true, "database_type": true, "description": true, "icon": true, "id": true, "in_trash": true, "is_inline": true, "is_locked": true, "last_edited_time": true, "object": true, "parent": true, "public_url": true, "request_id": true, "show_data_source_title": true, "title": true, "url": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"database\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PartialDatabase
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PartialDatabase = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"cover", "created_time", "data_sources", "database_type", "description", "icon", "id", "in_trash", "is_inline", "is_locked", "last_edited_time", "object", "parent", "public_url", "show_data_source_title", "title", "url"}, map[string]bool{"cover": true, "database_type": true, "icon": true, "public_url": true}, map[string]string{"object": "\"database\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv Database
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.Database = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"cover", "created_time", "data_sources", "database_type", "description", "icon", "id", "in_trash", "is_inline", "is_locked", "last_edited_time", "object", "parent", "public_url", "show_data_source_title", "title", "url"}, map[string]bool{"cover": true, "database_type": true, "icon": true, "public_url": true}, map[string]string{"object": "\"database\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv Database
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.Database = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -10064,7 +10375,8 @@ func (v *DateOrDateTime) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -10073,19 +10385,31 @@ func (v *DateOrDateTime) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv civil.Date
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Date = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		var vv time.Time
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Time = &vv
-			matched++
+		if pass.Try[0] {
+			var vv civil.Date
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Date = &vv
+				matched++
+			}
+		}
+
+		if pass.Try[1] {
+			var vv time.Time
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Time = &vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -10125,7 +10449,8 @@ func (v *DateOrRelativeDate) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -10134,19 +10459,31 @@ func (v *DateOrRelativeDate) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv civil.Date
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Date = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		var vv RelativeDateValue
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.RelativeDateValue = vv
-			matched++
+		if pass.Try[0] {
+			var vv civil.Date
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Date = &vv
+				matched++
+			}
+		}
+
+		if pass.Try[1] {
+			var vv RelativeDateValue
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.RelativeDateValue = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -10210,7 +10547,8 @@ func (v *DatePropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -10219,155 +10557,167 @@ func (v *DatePropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterEquals
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"equals": true}, map[string]bool{"before": true}, map[string]bool{"after": true}, map[string]bool{"on_or_before": true}, map[string]bool{"on_or_after": true}, map[string]bool{"this_week": true}, map[string]bool{"past_week": true}, map[string]bool{"past_month": true}, map[string]bool{"past_year": true}, map[string]bool{"next_week": true}, map[string]bool{"next_month": true}, map[string]bool{"next_year": true}, map[string]bool{"is_empty": true, "is_not_empty": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterEquals
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterEquals = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"before"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterBefore
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterBefore = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[2] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"after"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterAfter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterAfter = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[3] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"on_or_before"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterOnOrBefore
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterOnOrBefore = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[4] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"on_or_after"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterOnOrAfter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterOnOrAfter = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[5] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"this_week"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterThisWeek
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterThisWeek = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[6] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"past_week"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterPastWeek
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterPastWeek = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[7] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"past_month"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterPastMonth
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterPastMonth = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[8] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"past_year"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterPastYear
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterPastYear = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[9] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"next_week"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterNextWeek
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterNextWeek = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[10] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"next_month"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterNextMonth
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterNextMonth = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[11] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"next_year"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DatePropertyFilterNextYear
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DatePropertyFilterNextYear = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[12] {
+			var vv ExistencePropertyFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterEquals = &vv
+				v.ExistencePropertyFilter = &vv
 				matched++
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"before"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterBefore
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterBefore = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"after"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterAfter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterAfter = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"on_or_before"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterOnOrBefore
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterOnOrBefore = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"on_or_after"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterOnOrAfter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterOnOrAfter = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"this_week"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterThisWeek
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterThisWeek = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"past_week"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterPastWeek
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterPastWeek = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"past_month"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterPastMonth
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterPastMonth = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"past_year"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterPastYear
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterPastYear = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"next_week"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterNextWeek
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterNextWeek = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"next_month"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterNextMonth
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterNextMonth = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"next_year"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DatePropertyFilterNextYear
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DatePropertyFilterNextYear = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		var vv ExistencePropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ExistencePropertyFilter = &vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -10617,8 +10967,8 @@ func (v *DateRangeFilterValue) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -10628,57 +10978,69 @@ func (v *DateRangeFilterValue) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"count", "direction", "type", "unit", "value"}, map[string]bool{}, map[string]string{"type": "\"relative\"", "value": "\"custom\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"direction": {"\"past\"", "\"future\""}, "unit": {"\"year\"", "\"month\"", "\"week\"", "\"day\""}})) {
-				var vv DateRangeFilterValueCustom
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.DateRangeFilterValueCustom = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"count": true, "direction": true, "type": true, "unit": true, "value": true}, map[string]bool{"type": true, "unit": true, "value": true}, map[string]bool{"type": true, "value": true}, map[string]bool{"type": true, "value": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"count", "direction", "type", "unit", "value"}, map[string]bool{}, map[string]string{"type": "\"relative\"", "value": "\"custom\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"direction": {"\"past\"", "\"future\""}, "unit": {"\"year\"", "\"month\"", "\"week\"", "\"day\""}})) {
+					var vv DateRangeFilterValueCustom
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.DateRangeFilterValueCustom = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"type", "unit", "value"}, map[string]bool{}, map[string]string{"type": "\"relative\"", "value": "\"surrounding\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"unit": {"\"year\"", "\"month\"", "\"week\"", "\"day\""}})) {
-				var vv DateRangeFilterValueSurrounding
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.DateRangeFilterValueSurrounding = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"type", "unit", "value"}, map[string]bool{}, map[string]string{"type": "\"relative\"", "value": "\"surrounding\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"unit": {"\"year\"", "\"month\"", "\"week\"", "\"day\""}})) {
+					var vv DateRangeFilterValueSurrounding
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.DateRangeFilterValueSurrounding = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"type", "value"}, map[string]bool{}, map[string]string{"type": "\"relative\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"value": {"\"this_week\"", "\"the_past_week\"", "\"the_past_month\"", "\"the_past_year\"", "\"the_next_week\"", "\"the_next_month\"", "\"the_next_year\""}})) {
-				var vv DateRangeFilterRelative
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.DateRangeFilterRelative = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"type", "value"}, map[string]bool{}, map[string]string{"type": "\"relative\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"value": {"\"this_week\"", "\"the_past_week\"", "\"the_past_month\"", "\"the_past_year\"", "\"the_next_week\"", "\"the_next_month\"", "\"the_next_year\""}})) {
+					var vv DateRangeFilterRelative
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.DateRangeFilterRelative = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"type", "value"}, map[string]bool{}, map[string]string{"type": "\"exact\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv DateRangeFilterValueExact
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.DateRangeFilterValueExact = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[3] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"type", "value"}, map[string]bool{}, map[string]string{"type": "\"exact\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv DateRangeFilterValueExact
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.DateRangeFilterValueExact = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -10957,7 +11319,8 @@ func (v *Embed) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -10966,27 +11329,39 @@ func (v *Embed) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"url"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv MediaContentWithURLAndCaption
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.MediaContentWithURLAndCaption = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"caption": true, "url": true}, map[string]bool{"caption": true, "file_upload": true, "type": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"url"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv MediaContentWithURLAndCaption
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.MediaContentWithURLAndCaption = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"file_upload"}, map[string]bool{}, map[string]string{"type": "\"file_upload\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv EmbedFileUpload
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.EmbedFileUpload = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"file_upload"}, map[string]bool{}, map[string]string{"type": "\"file_upload\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv EmbedFileUpload
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.EmbedFileUpload = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -11034,7 +11409,8 @@ func (v *EmbedUpdate) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -11043,23 +11419,35 @@ func (v *EmbedUpdate) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv UpdateMediaContentWithURLAndCaption
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.UpdateMediaContentWithURLAndCaption = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"caption": true, "url": true}, map[string]bool{"caption": true, "file_upload": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"file_upload"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateEmbedFileUpload
+		if pass.Try[0] {
+			var vv UpdateMediaContentWithURLAndCaption
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateEmbedFileUpload = &vv
+				v.UpdateMediaContentWithURLAndCaption = &vv
 				matched++
 			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"file_upload"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateEmbedFileUpload
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateEmbedFileUpload = &vv
+					matched++
+				}
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -11218,7 +11606,8 @@ func (v *ExistencePropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -11227,27 +11616,39 @@ func (v *ExistencePropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"is_empty"}, map[string]bool{}, map[string]string{"is_empty": "true"}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv ExistencePropertyFilterIsEmpty
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.ExistencePropertyFilterIsEmpty = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"is_empty": true}, map[string]bool{"is_not_empty": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"is_empty"}, map[string]bool{}, map[string]string{"is_empty": "true"}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv ExistencePropertyFilterIsEmpty
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.ExistencePropertyFilterIsEmpty = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"is_not_empty"}, map[string]bool{}, map[string]string{"is_not_empty": "true"}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv ExistencePropertyFilterIsNotEmpty
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.ExistencePropertyFilterIsNotEmpty = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"is_not_empty"}, map[string]bool{}, map[string]string{"is_not_empty": "true"}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv ExistencePropertyFilterIsNotEmpty
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.ExistencePropertyFilterIsNotEmpty = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -11815,8 +12216,8 @@ func (v *Filter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -11825,51 +12226,63 @@ func (v *Filter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv FilterOr
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"or": true}, map[string]bool{"and": true}, map[string]bool{"checkbox": true, "created_by": true, "created_time": true, "date": true, "email": true, "files": true, "formula": true, "last_edited_by": true, "last_edited_time": true, "multi_select": true, "number": true, "people": true, "phone_number": true, "property": true, "relation": true, "rich_text": true, "rollup": true, "select": true, "status": true, "title": true, "type": true, "unique_id": true, "url": true, "verification": true}, map[string]bool{"created_time": true, "last_edited_time": true, "timestamp": true, "type": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv FilterOr
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.FilterOr = &vv
+					matched++
+				}
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv FilterAnd
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.FilterAnd = &vv
+					matched++
+				}
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[2] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PropertyFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PropertyFilter = &vv
+					matched++
+				}
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[3] && (exact || matched == 0) {
+			var vv TimestampFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.FilterOr = &vv
+				v.TimestampFilter = &vv
 				matched++
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv FilterAnd
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.FilterAnd = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PropertyFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PropertyFilter = &vv
-				matched++
-			}
-		}
-	}
-
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv TimestampFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.TimestampFilter = &vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -12477,7 +12890,8 @@ func (v *FormulaPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -12486,51 +12900,63 @@ func (v *FormulaPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"string"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv FormulaPropertyFilterString
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.FormulaPropertyFilterString = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"string": true}, map[string]bool{"checkbox": true}, map[string]bool{"number": true}, map[string]bool{"date": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"string"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv FormulaPropertyFilterString
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.FormulaPropertyFilterString = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"checkbox"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv FormulaPropertyFilterCheckbox
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.FormulaPropertyFilterCheckbox = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"checkbox"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv FormulaPropertyFilterCheckbox
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.FormulaPropertyFilterCheckbox = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupPropertyFilterNumber
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupPropertyFilterNumber = &vv
-				matched++
+		if pass.Try[2] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"number"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupPropertyFilterNumber
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupPropertyFilterNumber = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"date"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupPropertyFilterDate
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupPropertyFilterDate = &vv
-				matched++
+		if pass.Try[3] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"date"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupPropertyFilterDate
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupPropertyFilterDate = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -13055,8 +13481,8 @@ func (v *GroupByConfig) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -13066,122 +13492,134 @@ func (v *GroupByConfig) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"select\"", "\"multi_select\""}})) {
-				var vv SelectGroupByConfig
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SelectGroupByConfig = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"hide_empty_groups": true, "property_id": true, "sort": true, "type": true}, map[string]bool{"group_by": true, "hide_empty_groups": true, "property_id": true, "sort": true, "type": true}, map[string]bool{"hide_empty_groups": true, "property_id": true, "sort": true, "type": true}, map[string]bool{"hide_empty_groups": true, "property_id": true, "sort": true, "type": true}, map[string]bool{"group_by": true, "hide_empty_groups": true, "property_id": true, "sort": true, "start_day_of_week": true, "type": true}, map[string]bool{"group_by": true, "hide_empty_groups": true, "property_id": true, "sort": true, "type": true}, map[string]bool{"hide_empty_groups": true, "property_id": true, "range_end": true, "range_size": true, "range_start": true, "sort": true, "type": true}, map[string]bool{"hide_empty_groups": true, "property_id": true, "sort": true, "type": true}, map[string]bool{"group_by": true, "hide_empty_groups": true, "property_id": true, "type": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"select\"", "\"multi_select\""}})) {
+					var vv SelectGroupByConfig
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SelectGroupByConfig = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"status\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"group_by": {"\"group\"", "\"option\""}})) {
-				var vv StatusGroupByConfig
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.StatusGroupByConfig = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"status\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"group_by": {"\"group\"", "\"option\""}})) {
+					var vv StatusGroupByConfig
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.StatusGroupByConfig = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"person\"", "\"created_by\"", "\"last_edited_by\""}})) {
-				var vv PersonGroupByConfig
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PersonGroupByConfig = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"person\"", "\"created_by\"", "\"last_edited_by\""}})) {
+					var vv PersonGroupByConfig
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PersonGroupByConfig = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"relation\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv RelationGroupByConfig
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.RelationGroupByConfig = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[3] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"relation\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv RelationGroupByConfig
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.RelationGroupByConfig = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"date\"", "\"created_time\"", "\"last_edited_time\""}, "group_by": {"\"relative\"", "\"day\"", "\"week\"", "\"month\"", "\"year\""}, "start_day_of_week": {"0", "1"}})) {
-				var vv DateGroupByConfig
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.DateGroupByConfig = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[4] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"date\"", "\"created_time\"", "\"last_edited_time\""}, "group_by": {"\"relative\"", "\"day\"", "\"week\"", "\"month\"", "\"year\""}, "start_day_of_week": {"0", "1"}})) {
+					var vv DateGroupByConfig
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.DateGroupByConfig = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"text\"", "\"title\"", "\"url\"", "\"email\"", "\"phone_number\""}, "group_by": {"\"exact\"", "\"alphabet_prefix\""}})) {
-				var vv TextGroupByConfig
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.TextGroupByConfig = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[5] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"text\"", "\"title\"", "\"url\"", "\"email\"", "\"phone_number\""}, "group_by": {"\"exact\"", "\"alphabet_prefix\""}})) {
+					var vv TextGroupByConfig
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.TextGroupByConfig = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"number\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv NumberGroupByConfig
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.NumberGroupByConfig = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[6] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"number\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv NumberGroupByConfig
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.NumberGroupByConfig = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"checkbox\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv CheckboxGroupByConfig
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.CheckboxGroupByConfig = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[7] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"checkbox\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv CheckboxGroupByConfig
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.CheckboxGroupByConfig = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"group_by", "property_id", "type"}, map[string]bool{}, map[string]string{"type": "\"formula\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv FormulaGroupByConfig
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.FormulaGroupByConfig = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[8] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"group_by", "property_id", "type"}, map[string]bool{}, map[string]string{"type": "\"formula\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv FormulaGroupByConfig
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.FormulaGroupByConfig = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -13247,8 +13685,8 @@ func (v *GroupByConfigResponse) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -13258,122 +13696,134 @@ func (v *GroupByConfigResponse) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"select\"", "\"multi_select\""}})) {
-				var vv SelectGroupByConfigResponse
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SelectGroupByConfigResponse = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"hide_empty_groups": true, "property_id": true, "property_name": true, "sort": true, "type": true}, map[string]bool{"group_by": true, "hide_empty_groups": true, "property_id": true, "property_name": true, "sort": true, "type": true}, map[string]bool{"hide_empty_groups": true, "property_id": true, "property_name": true, "sort": true, "type": true}, map[string]bool{"hide_empty_groups": true, "property_id": true, "property_name": true, "sort": true, "type": true}, map[string]bool{"group_by": true, "hide_empty_groups": true, "property_id": true, "property_name": true, "sort": true, "start_day_of_week": true, "type": true}, map[string]bool{"group_by": true, "hide_empty_groups": true, "property_id": true, "property_name": true, "sort": true, "type": true}, map[string]bool{"group_by": true, "hide_empty_groups": true, "property_id": true, "property_name": true, "range_end": true, "range_size": true, "range_start": true, "sort": true, "type": true}, map[string]bool{"hide_empty_groups": true, "property_id": true, "property_name": true, "sort": true, "type": true}, map[string]bool{"group_by": true, "hide_empty_groups": true, "property_id": true, "property_name": true, "type": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"select\"", "\"multi_select\""}})) {
+					var vv SelectGroupByConfigResponse
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SelectGroupByConfigResponse = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"status\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"group_by": {"\"group\"", "\"option\""}})) {
-				var vv StatusGroupByConfigResponse
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.StatusGroupByConfigResponse = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"status\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"group_by": {"\"group\"", "\"option\""}})) {
+					var vv StatusGroupByConfigResponse
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.StatusGroupByConfigResponse = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"person\"", "\"created_by\"", "\"last_edited_by\""}})) {
-				var vv PersonGroupByConfigResponse
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PersonGroupByConfigResponse = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"person\"", "\"created_by\"", "\"last_edited_by\""}})) {
+					var vv PersonGroupByConfigResponse
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PersonGroupByConfigResponse = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"relation\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv RelationGroupByConfigResponse
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.RelationGroupByConfigResponse = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[3] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"relation\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv RelationGroupByConfigResponse
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.RelationGroupByConfigResponse = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"date\"", "\"created_time\"", "\"last_edited_time\""}, "group_by": {"\"relative\"", "\"day\"", "\"week\"", "\"month\"", "\"year\""}, "start_day_of_week": {"0", "1"}})) {
-				var vv DateGroupByConfigResponse
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.DateGroupByConfigResponse = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[4] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"date\"", "\"created_time\"", "\"last_edited_time\""}, "group_by": {"\"relative\"", "\"day\"", "\"week\"", "\"month\"", "\"year\""}, "start_day_of_week": {"0", "1"}})) {
+					var vv DateGroupByConfigResponse
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.DateGroupByConfigResponse = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"text\"", "\"title\"", "\"url\"", "\"email\"", "\"phone_number\""}, "group_by": {"\"exact\"", "\"alphabet_prefix\""}})) {
-				var vv TextGroupByConfigResponse
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.TextGroupByConfigResponse = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[5] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"group_by", "property_id", "sort", "type"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"type": {"\"text\"", "\"title\"", "\"url\"", "\"email\"", "\"phone_number\""}, "group_by": {"\"exact\"", "\"alphabet_prefix\""}})) {
+					var vv TextGroupByConfigResponse
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.TextGroupByConfigResponse = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"number\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"group_by": {"\"unique\"", "\"range\""}})) {
-				var vv NumberGroupByConfigResponse
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.NumberGroupByConfigResponse = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[6] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"number\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"group_by": {"\"unique\"", "\"range\""}})) {
+					var vv NumberGroupByConfigResponse
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.NumberGroupByConfigResponse = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"checkbox\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv CheckboxGroupByConfigResponse
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.CheckboxGroupByConfigResponse = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[7] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property_id", "sort", "type"}, map[string]bool{}, map[string]string{"type": "\"checkbox\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv CheckboxGroupByConfigResponse
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.CheckboxGroupByConfigResponse = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"group_by", "property_id", "type"}, map[string]bool{}, map[string]string{"type": "\"formula\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv FormulaGroupByConfigResponse
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.FormulaGroupByConfigResponse = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[8] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"group_by", "property_id", "type"}, map[string]bool{}, map[string]string{"type": "\"formula\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv FormulaGroupByConfigResponse
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.FormulaGroupByConfigResponse = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -15109,8 +15559,8 @@ func (v *MeetingNoteSource) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -15119,29 +15569,41 @@ func (v *MeetingNoteSource) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"parent", "source"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv MeetingNoteInPage
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.MeetingNoteInPage = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"parent": true, "source": true}, map[string]bool{"parent": true, "source": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"parent", "source"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv MeetingNoteInPage
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.MeetingNoteInPage = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"source"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv MeetingNoteFromBlock
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.MeetingNoteFromBlock = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"source"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv MeetingNoteFromBlock
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.MeetingNoteFromBlock = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -15229,8 +15691,8 @@ func (v *MeetingNotesCondition) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -15240,70 +15702,82 @@ func (v *MeetingNotesCondition) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"operator", "value"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"string_is\"", "\"string_is_not\"", "\"string_contains\"", "\"string_does_not_contain\"", "\"string_starts_with\"", "\"string_ends_with\""}})) {
-				var vv TextFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.TextFilter = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"operator": true, "value": true}, map[string]bool{"operator": true, "value": true}, map[string]bool{"operator": true, "use_end": true, "value": true}, map[string]bool{"operator": true, "use_end": true, "value": true}, map[string]bool{"operator": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"operator", "value"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"string_is\"", "\"string_is_not\"", "\"string_contains\"", "\"string_does_not_contain\"", "\"string_starts_with\"", "\"string_ends_with\""}})) {
+					var vv TextFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.TextFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"operator", "value"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"person_contains\"", "\"person_does_not_contain\""}})) {
-				var vv PersonFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PersonFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"operator", "value"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"person_contains\"", "\"person_does_not_contain\""}})) {
+					var vv PersonFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PersonFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"operator", "value"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"date_is\"", "\"date_is_before\"", "\"date_is_after\"", "\"date_is_on_or_before\"", "\"date_is_on_or_after\""}})) {
-				var vv DateFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.DateFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"operator", "value"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"date_is\"", "\"date_is_before\"", "\"date_is_after\"", "\"date_is_on_or_before\"", "\"date_is_on_or_after\""}})) {
+					var vv DateFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.DateFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"operator", "value"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"date_is_within\"", "\"date_is_relative_to\""}})) {
-				var vv DateRangeFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.DateRangeFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[3] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"operator", "value"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"date_is_within\"", "\"date_is_relative_to\""}})) {
+					var vv DateRangeFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.DateRangeFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"operator"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"is_empty\"", "\"is_not_empty\""}})) {
-				var vv MeetingNotesPropertyFilterOperator
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.MeetingNotesPropertyFilterOperator = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[4] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"operator"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"is_empty\"", "\"is_not_empty\""}})) {
+					var vv MeetingNotesPropertyFilterOperator
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.MeetingNotesPropertyFilterOperator = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -15903,8 +16377,8 @@ func (v *NewComment) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -15913,55 +16387,67 @@ func (v *NewComment) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"parent", "rich_text"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PageComment
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PageComment = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"parent": true, "rich_text": true}, map[string]bool{"markdown": true, "parent": true}, map[string]bool{"discussion_id": true, "rich_text": true}, map[string]bool{"discussion_id": true, "markdown": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"parent", "rich_text"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PageComment
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PageComment = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"markdown", "parent"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PageMarkdownComment
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PageMarkdownComment = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"markdown", "parent"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PageMarkdownComment
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PageMarkdownComment = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"discussion_id", "rich_text"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DiscussionComment
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DiscussionComment = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[2] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"discussion_id", "rich_text"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DiscussionComment
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DiscussionComment = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"discussion_id", "markdown"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv DiscussionMarkdownComment
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.DiscussionMarkdownComment = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[3] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"discussion_id", "markdown"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv DiscussionMarkdownComment
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.DiscussionMarkdownComment = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -16224,7 +16710,8 @@ func (v *NumberPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -16233,83 +16720,95 @@ func (v *NumberPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv NumberPropertyFilterEquals
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"equals": true}, map[string]bool{"does_not_equal": true}, map[string]bool{"greater_than": true}, map[string]bool{"less_than": true}, map[string]bool{"greater_than_or_equal_to": true}, map[string]bool{"less_than_or_equal_to": true}, map[string]bool{"is_empty": true, "is_not_empty": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv NumberPropertyFilterEquals
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.NumberPropertyFilterEquals = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv NumberPropertyFilterDoesNotEqual
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.NumberPropertyFilterDoesNotEqual = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[2] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"greater_than"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv NumberPropertyFilterGreaterThan
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.NumberPropertyFilterGreaterThan = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[3] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"less_than"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv NumberPropertyFilterLessThan
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.NumberPropertyFilterLessThan = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[4] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"greater_than_or_equal_to"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv NumberPropertyFilterGreaterThanOrEqualTo
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.NumberPropertyFilterGreaterThanOrEqualTo = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[5] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"less_than_or_equal_to"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv NumberPropertyFilterLessThanOrEqualTo
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.NumberPropertyFilterLessThanOrEqualTo = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[6] {
+			var vv ExistencePropertyFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.NumberPropertyFilterEquals = &vv
+				v.ExistencePropertyFilter = &vv
 				matched++
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv NumberPropertyFilterDoesNotEqual
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.NumberPropertyFilterDoesNotEqual = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"greater_than"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv NumberPropertyFilterGreaterThan
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.NumberPropertyFilterGreaterThan = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"less_than"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv NumberPropertyFilterLessThan
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.NumberPropertyFilterLessThan = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"greater_than_or_equal_to"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv NumberPropertyFilterGreaterThanOrEqualTo
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.NumberPropertyFilterGreaterThanOrEqualTo = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"less_than_or_equal_to"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv NumberPropertyFilterLessThanOrEqualTo
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.NumberPropertyFilterLessThanOrEqualTo = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		var vv ExistencePropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ExistencePropertyFilter = &vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -16460,8 +16959,8 @@ func (v *OptionRef) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -16471,29 +16970,41 @@ func (v *OptionRef) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"id"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"color": {"\"default\"", "\"gray\"", "\"brown\"", "\"orange\"", "\"yellow\"", "\"green\"", "\"blue\"", "\"purple\"", "\"pink\"", "\"red\""}})) {
-				var vv PagePropertiesValueSelectID
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PagePropertiesValueSelectID = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"color": true, "description": true, "id": true, "name": true}, map[string]bool{"color": true, "description": true, "id": true, "name": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			if pass.Try[0] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"id"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"color": {"\"default\"", "\"gray\"", "\"brown\"", "\"orange\"", "\"yellow\"", "\"green\"", "\"blue\"", "\"purple\"", "\"pink\"", "\"red\""}})) {
+					var vv PagePropertiesValueSelectID
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PagePropertiesValueSelectID = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"name"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"color": {"\"default\"", "\"gray\"", "\"brown\"", "\"orange\"", "\"yellow\"", "\"green\"", "\"blue\"", "\"purple\"", "\"pink\"", "\"red\""}})) {
-				var vv PagePropertiesValueSelectName
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PagePropertiesValueSelectName = &vv
-					matched++
+			if pass.Try[1] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"name"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"color": {"\"default\"", "\"gray\"", "\"brown\"", "\"orange\"", "\"yellow\"", "\"green\"", "\"blue\"", "\"purple\"", "\"pink\"", "\"red\""}})) {
+					var vv PagePropertiesValueSelectName
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PagePropertiesValueSelectName = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -17230,7 +17741,8 @@ func (v *PageOrDataSource) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -17239,19 +17751,31 @@ func (v *PageOrDataSource) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv PageOrPartial
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.PageOrPartial = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"cover": true, "created_by": true, "created_time": true, "custom_page": true, "icon": true, "id": true, "in_trash": true, "is_archived": true, "is_locked": true, "last_edited_by": true, "last_edited_time": true, "object": true, "parent": true, "properties": true, "public_url": true, "request_id": true, "url": true}, map[string]bool{"cover": true, "created_by": true, "created_time": true, "database_parent": true, "database_type": true, "description": true, "icon": true, "id": true, "in_trash": true, "is_inline": true, "last_edited_by": true, "last_edited_time": true, "object": true, "parent": true, "properties": true, "public_url": true, "request_id": true, "sync_metadata": true, "title": true, "url": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		var vv DataSourceOrPartial
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.DataSourceOrPartial = &vv
-			matched++
+		if pass.Try[0] {
+			var vv PageOrPartial
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.PageOrPartial = &vv
+				matched++
+			}
+		}
+
+		if pass.Try[1] {
+			var vv DataSourceOrPartial
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.DataSourceOrPartial = &vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -17307,7 +17831,8 @@ func (v *PageOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -17316,27 +17841,39 @@ func (v *PageOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"cover", "created_by", "created_time", "icon", "id", "in_trash", "is_archived", "is_locked", "last_edited_by", "last_edited_time", "object", "parent", "properties", "public_url", "url"}, map[string]bool{"cover": true, "icon": true, "public_url": true}, map[string]string{"object": "\"page\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv Page
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.Page = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"cover": true, "created_by": true, "created_time": true, "custom_page": true, "icon": true, "id": true, "in_trash": true, "is_archived": true, "is_locked": true, "last_edited_by": true, "last_edited_time": true, "object": true, "parent": true, "properties": true, "public_url": true, "request_id": true, "url": true}, map[string]bool{"id": true, "object": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"cover", "created_by", "created_time", "icon", "id", "in_trash", "is_archived", "is_locked", "last_edited_by", "last_edited_time", "object", "parent", "properties", "public_url", "url"}, map[string]bool{"cover": true, "icon": true, "public_url": true}, map[string]string{"object": "\"page\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv Page
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.Page = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"page\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PartialPage
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PartialPage = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"page\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PartialPage
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PartialPage = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -17855,8 +18392,8 @@ func (v *PagePropertiesValueMultiSelectItem) UnmarshalJSONFrom(dec *jsontext.Dec
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -17866,29 +18403,41 @@ func (v *PagePropertiesValueMultiSelectItem) UnmarshalJSONFrom(dec *jsontext.Dec
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"id"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"color": {"\"default\"", "\"gray\"", "\"brown\"", "\"orange\"", "\"yellow\"", "\"green\"", "\"blue\"", "\"purple\"", "\"pink\"", "\"red\""}})) {
-				var vv PagePropertiesValueSelectID
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PagePropertiesValueSelectID = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"color": true, "description": true, "id": true, "name": true}, map[string]bool{"color": true, "description": true, "id": true, "name": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			if pass.Try[0] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"id"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"color": {"\"default\"", "\"gray\"", "\"brown\"", "\"orange\"", "\"yellow\"", "\"green\"", "\"blue\"", "\"purple\"", "\"pink\"", "\"red\""}})) {
+					var vv PagePropertiesValueSelectID
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PagePropertiesValueSelectID = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"name"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"color": {"\"default\"", "\"gray\"", "\"brown\"", "\"orange\"", "\"yellow\"", "\"green\"", "\"blue\"", "\"purple\"", "\"pink\"", "\"red\""}})) {
-				var vv PagePropertiesValueSelectName
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PagePropertiesValueSelectName = &vv
-					matched++
+			if pass.Try[1] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"name"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"color": {"\"default\"", "\"gray\"", "\"brown\"", "\"orange\"", "\"yellow\"", "\"green\"", "\"blue\"", "\"purple\"", "\"pink\"", "\"red\""}})) {
+					var vv PagePropertiesValueSelectName
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PagePropertiesValueSelectName = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -18063,7 +18612,8 @@ func (v *PageProperty) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -18072,19 +18622,31 @@ func (v *PageProperty) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv PropertyItem
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.PropertyItem = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"button": true, "checkbox": true, "created_by": true, "created_time": true, "date": true, "email": true, "files": true, "formula": true, "id": true, "last_edited_by": true, "last_edited_time": true, "last_visited_time": true, "multi_select": true, "number": true, "object": true, "people": true, "phone_number": true, "place": true, "relation": true, "request_id": true, "rich_text": true, "rollup": true, "select": true, "status": true, "title": true, "type": true, "unique_id": true, "url": true, "verification": true}, map[string]bool{}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		var vv PropertyItemList
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.PropertyItemList = &vv
-			matched++
+		if pass.Try[0] {
+			var vv PropertyItem
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.PropertyItem = &vv
+				matched++
+			}
+		}
+
+		if pass.Try[1] {
+			var vv PropertyItemList
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.PropertyItemList = &vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -19128,8 +19690,8 @@ func (v *PeopleArrayBasedPropertyValuePeopleItem) UnmarshalJSONFrom(dec *jsontex
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -19138,25 +19700,37 @@ func (v *PeopleArrayBasedPropertyValuePeopleItem) UnmarshalJSONFrom(dec *jsontex
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv UserOrPartial
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.UserOrPartial = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"agent_id": true, "avatar_url": true, "bot": true, "id": true, "name": true, "object": true, "person": true, "request_id": true, "type": true}, map[string]bool{"id": true, "name": true, "object": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "name", "object"}, map[string]bool{"name": true}, map[string]string{"object": "\"group\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv Group
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv UserOrPartial
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.Group = &vv
+				v.UserOrPartial = &vv
 				matched++
 			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "name", "object"}, map[string]bool{"name": true}, map[string]string{"object": "\"group\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv Group
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.Group = &vv
+					matched++
+				}
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -19219,7 +19793,8 @@ func (v *PeoplePropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -19228,35 +19803,47 @@ func (v *PeoplePropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"contains"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PeoplePropertyFilterContains
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"contains": true}, map[string]bool{"does_not_contain": true}, map[string]bool{"is_empty": true, "is_not_empty": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"contains"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PeoplePropertyFilterContains
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PeoplePropertyFilterContains = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"does_not_contain"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PeoplePropertyFilterDoesNotContain
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PeoplePropertyFilterDoesNotContain = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[2] {
+			var vv ExistencePropertyFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PeoplePropertyFilterContains = &vv
+				v.ExistencePropertyFilter = &vv
 				matched++
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"does_not_contain"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PeoplePropertyFilterDoesNotContain
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PeoplePropertyFilterDoesNotContain = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		var vv ExistencePropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ExistencePropertyFilter = &vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -19338,7 +19925,8 @@ func (v *PeoplePropertyItemPeople) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -19347,23 +19935,35 @@ func (v *PeoplePropertyItemPeople) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 
 	var matched int
 
-	{
-		var vv UserOrPartial
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.UserOrPartial = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"agent_id": true, "avatar_url": true, "bot": true, "id": true, "name": true, "object": true, "person": true, "request_id": true, "type": true}, map[string]bool{"id": true, "name": true, "object": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "name", "object"}, map[string]bool{"name": true}, map[string]string{"object": "\"group\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv Group
+		if pass.Try[0] {
+			var vv UserOrPartial
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.Group = &vv
+				v.UserOrPartial = &vv
 				matched++
 			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "name", "object"}, map[string]bool{"name": true}, map[string]string{"object": "\"group\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv Group
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.Group = &vv
+					matched++
+				}
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -19617,7 +20217,8 @@ func (v *PersonIDOrMe) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -19626,19 +20227,31 @@ func (v *PersonIDOrMe) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv ID
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ID = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		if pass.Try[0] {
+			var vv ID
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.ID = &vv
+				matched++
+			}
+		}
+
+		if pass.Try[1] {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -20074,8 +20687,8 @@ func (v *PostSearchFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -20085,29 +20698,41 @@ func (v *PostSearchFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "value"}, map[string]bool{}, map[string]string{"property": "\"object\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"value": {"\"page\"", "\"data_source\""}})) {
-				var vv PostSearchFilterObject
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PostSearchFilterObject = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"in_trash": true, "property": true, "value": true}, map[string]bool{"in_trash": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			if pass.Try[0] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "value"}, map[string]bool{}, map[string]string{"property": "\"object\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"value": {"\"page\"", "\"data_source\""}})) {
+					var vv PostSearchFilterObject
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PostSearchFilterObject = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"in_trash"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv PostSearchFilterInTrash
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PostSearchFilterInTrash = &vv
-					matched++
+			if pass.Try[1] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"in_trash"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv PostSearchFilterInTrash
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PostSearchFilterInTrash = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -20181,8 +20806,8 @@ func (v *PostSearchSort) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -20192,29 +20817,41 @@ func (v *PostSearchSort) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"direction", "timestamp"}, map[string]bool{}, map[string]string{"timestamp": "\"last_edited_time\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"direction": {"\"ascending\"", "\"descending\""}})) {
-				var vv PostSearchSortLastEditedTime
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PostSearchSortLastEditedTime = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"direction": true, "timestamp": true}, map[string]bool{"property": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			if pass.Try[0] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"direction", "timestamp"}, map[string]bool{}, map[string]string{"timestamp": "\"last_edited_time\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"direction": {"\"ascending\"", "\"descending\""}})) {
+					var vv PostSearchSortLastEditedTime
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PostSearchSortLastEditedTime = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{"property": "\"relevance\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv PostSearchSortRelevance
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PostSearchSortRelevance = &vv
-					matched++
+			if pass.Try[1] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{"property": "\"relevance\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv PostSearchSortRelevance
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PostSearchSortRelevance = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -22066,8 +22703,8 @@ func (v *PublicAPIAsyncTaskStatusResultJSONValue) UnmarshalJSONFrom(dec *jsontex
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -22076,48 +22713,60 @@ func (v *PublicAPIAsyncTaskStatusResultJSONValue) UnmarshalJSONFrom(dec *jsontex
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil, nil, nil, map[string]bool{}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv float64
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Float64 = &vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv bool
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Bool = &vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv float64
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Float64 = &vv
+				matched++
+			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv PublicAPIAsyncTaskStatusResultJSONValues
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.PublicAPIAsyncTaskStatusResultJSONValues = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[2] && (exact || matched == 0) {
+			var vv bool
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Bool = &vv
+				matched++
+			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv map[string]PublicAPIAsyncTaskStatusResultJSONValue
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.MapOfPublicAPIAsyncTaskStatusResultJSONValue = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[3] && (exact || matched == 0) {
+			var vv PublicAPIAsyncTaskStatusResultJSONValues
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.PublicAPIAsyncTaskStatusResultJSONValues = vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[4] && (exact || matched == 0) {
+			var vv map[string]PublicAPIAsyncTaskStatusResultJSONValue
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.MapOfPublicAPIAsyncTaskStatusResultJSONValue = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -22185,8 +22834,8 @@ func (v *QueryAgentsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -22195,38 +22844,50 @@ func (v *QueryAgentsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv AgentPropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.AgentPropertyFilter = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"checkbox": true, "date": true, "id": true, "mcp_server": true, "number": true, "people": true, "property": true, "select": true, "status": true, "string": true}, map[string]bool{"and": true}, map[string]bool{"or": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterAnd
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv AgentPropertyFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterAnd = &vv
+				v.AgentPropertyFilter = &vv
 				matched++
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QueryAgentsFilterOr
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QueryAgentsFilterOr = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QueryAgentsFilterAnd
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QueryAgentsFilterAnd = &vv
+					matched++
+				}
 			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[2] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QueryAgentsFilterOr
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QueryAgentsFilterOr = &vv
+					matched++
+				}
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -22278,8 +22939,8 @@ func (v *QueryAgentsFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -22288,21 +22949,33 @@ func (v *QueryAgentsFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv AgentPropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.AgentPropertyFilter = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"checkbox": true, "date": true, "id": true, "mcp_server": true, "number": true, "people": true, "property": true, "select": true, "status": true, "string": true}, map[string]bool{"and": true, "or": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv AgentNestedFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.AgentNestedFilter = &vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv AgentPropertyFilter
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.AgentPropertyFilter = &vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv AgentNestedFilter
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.AgentNestedFilter = &vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -22415,8 +23088,8 @@ func (v *QueryMeetingNotesFilterFilter) UnmarshalJSONFrom(dec *jsontext.Decoder)
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -22426,31 +23099,43 @@ func (v *QueryMeetingNotesFilterFilter) UnmarshalJSONFrom(dec *jsontext.Decoder)
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"filter", "property"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"property": {"\"title\"", "\"attendees\"", "\"created_time\"", "\"created_by\"", "\"last_edited_time\"", "\"last_edited_by\"", "\"notion://meeting_notes/attendees\""}})) {
-				var vv MeetingNotesPropertyFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.MeetingNotesPropertyFilter = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"filter": true, "property": true}, map[string]bool{"filters": true, "operator": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"filter", "property"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"property": {"\"title\"", "\"attendees\"", "\"created_time\"", "\"created_by\"", "\"last_edited_time\"", "\"last_edited_by\"", "\"notion://meeting_notes/attendees\""}})) {
+					var vv MeetingNotesPropertyFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.MeetingNotesPropertyFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"filters", "operator"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"and\"", "\"or\""}})) {
-				var vv FilterGroup
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.FilterGroup = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"filters", "operator"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"operator": {"\"and\"", "\"or\""}})) {
+					var vv FilterGroup
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.FilterGroup = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -22579,8 +23264,8 @@ func (v *QuerySessionEventsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -22589,81 +23274,93 @@ func (v *QuerySessionEventsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventIDFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventIDFilter = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"property": true, "string": true}, map[string]bool{"event_type": true, "property": true}, map[string]bool{"number": true, "property": true}, map[string]bool{"property": true, "timestamp": true}, map[string]bool{"and": true}, map[string]bool{"or": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventIDFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventIDFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventTypeFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventTypeFilter = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventTypeFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventTypeFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventSequenceFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventSequenceFilter = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[2] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventSequenceFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventSequenceFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventTimestampFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventTimestampFilter = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[3] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventTimestampFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventTimestampFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterAnd
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterAnd = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[4] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuerySessionEventsFilterAnd
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuerySessionEventsFilterAnd = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuerySessionEventsFilterOr
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuerySessionEventsFilterOr = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[5] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuerySessionEventsFilterOr
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuerySessionEventsFilterOr = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -22768,8 +23465,8 @@ func (v *QuerySessionsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -22779,83 +23476,95 @@ func (v *QuerySessionsFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionEventIDFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionEventIDFilter = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"property": true, "string": true}, map[string]bool{"property": true, "string": true}, map[string]bool{"property": true, "status": true}, map[string]bool{"property": true, "timestamp": true}, map[string]bool{"and": true}, map[string]bool{"or": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionEventIDFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionEventIDFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"agent_id\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionAgentIDFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionAgentIDFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"agent_id\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionAgentIDFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionAgentIDFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "status"}, map[string]bool{}, map[string]string{"property": "\"status\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionStatusFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionStatusFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "status"}, map[string]bool{}, map[string]string{"property": "\"status\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionStatusFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionStatusFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"property": {"\"created_at\"", "\"updated_at\""}})) {
-				var vv SessionTimestampFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionTimestampFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[3] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"property": {"\"created_at\"", "\"updated_at\""}})) {
+					var vv SessionTimestampFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionTimestampFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv QuerySessionsFilterAnd
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.QuerySessionsFilterAnd = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[4] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv QuerySessionsFilterAnd
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.QuerySessionsFilterAnd = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv QuerySessionsFilterOr
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.QuerySessionsFilterOr = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[5] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv QuerySessionsFilterOr
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.QuerySessionsFilterOr = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -22970,7 +23679,8 @@ func (v *QuickFilterCondition) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -22979,275 +23689,287 @@ func (v *QuickFilterCondition) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv EmptyObject
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.EmptyObject = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{}, map[string]bool{"title": true, "type": true}, map[string]bool{"rich_text": true, "type": true}, map[string]bool{"number": true, "type": true}, map[string]bool{"checkbox": true, "type": true}, map[string]bool{"select": true, "type": true}, map[string]bool{"multi_select": true, "type": true}, map[string]bool{"status": true, "type": true}, map[string]bool{"date": true, "type": true}, map[string]bool{"people": true, "type": true}, map[string]bool{"files": true, "type": true}, map[string]bool{"type": true, "url": true}, map[string]bool{"email": true, "type": true}, map[string]bool{"phone_number": true, "type": true}, map[string]bool{"relation": true, "type": true}, map[string]bool{"created_by": true, "type": true}, map[string]bool{"created_time": true, "type": true}, map[string]bool{"last_edited_by": true, "type": true}, map[string]bool{"last_edited_time": true, "type": true}, map[string]bool{"formula": true, "type": true}, map[string]bool{"type": true, "unique_id": true}, map[string]bool{"rollup": true, "type": true}, map[string]bool{"type": true, "verification": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"title"}, map[string]bool{}, map[string]string{"type": "\"title\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionTitle
+		if pass.Try[0] {
+			var vv EmptyObject
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionTitle = &vv
+				v.EmptyObject = &vv
 				matched++
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"rich_text"}, map[string]bool{}, map[string]string{"type": "\"rich_text\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionRichText
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionRichText = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"title"}, map[string]bool{}, map[string]string{"type": "\"title\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionTitle
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionTitle = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number"}, map[string]bool{}, map[string]string{"type": "\"number\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionNumber
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionNumber = &vv
-				matched++
+		if pass.Try[2] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"rich_text"}, map[string]bool{}, map[string]string{"type": "\"rich_text\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionRichText
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionRichText = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"checkbox"}, map[string]bool{}, map[string]string{"type": "\"checkbox\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionCheckbox
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionCheckbox = &vv
-				matched++
+		if pass.Try[3] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"number"}, map[string]bool{}, map[string]string{"type": "\"number\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionNumber
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionNumber = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"select"}, map[string]bool{}, map[string]string{"type": "\"select\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionSelect
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionSelect = &vv
-				matched++
+		if pass.Try[4] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"checkbox"}, map[string]bool{}, map[string]string{"type": "\"checkbox\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionCheckbox
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionCheckbox = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"multi_select"}, map[string]bool{}, map[string]string{"type": "\"multi_select\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionMultiSelect
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionMultiSelect = &vv
-				matched++
+		if pass.Try[5] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"select"}, map[string]bool{}, map[string]string{"type": "\"select\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionSelect
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionSelect = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"status"}, map[string]bool{}, map[string]string{"type": "\"status\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionStatus
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionStatus = &vv
-				matched++
+		if pass.Try[6] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"multi_select"}, map[string]bool{}, map[string]string{"type": "\"multi_select\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionMultiSelect
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionMultiSelect = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"date"}, map[string]bool{}, map[string]string{"type": "\"date\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionDate
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionDate = &vv
-				matched++
+		if pass.Try[7] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"status"}, map[string]bool{}, map[string]string{"type": "\"status\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionStatus
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionStatus = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"people"}, map[string]bool{}, map[string]string{"type": "\"people\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionPeople
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionPeople = &vv
-				matched++
+		if pass.Try[8] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"date"}, map[string]bool{}, map[string]string{"type": "\"date\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionDate
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionDate = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"files"}, map[string]bool{}, map[string]string{"type": "\"files\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionFiles
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionFiles = &vv
-				matched++
+		if pass.Try[9] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"people"}, map[string]bool{}, map[string]string{"type": "\"people\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionPeople
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionPeople = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"url"}, map[string]bool{}, map[string]string{"type": "\"url\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionURL
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionURL = &vv
-				matched++
+		if pass.Try[10] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"files"}, map[string]bool{}, map[string]string{"type": "\"files\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionFiles
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionFiles = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"email"}, map[string]bool{}, map[string]string{"type": "\"email\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionEmail
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionEmail = &vv
-				matched++
+		if pass.Try[11] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"url"}, map[string]bool{}, map[string]string{"type": "\"url\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionURL
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionURL = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"phone_number"}, map[string]bool{}, map[string]string{"type": "\"phone_number\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionPhoneNumber
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionPhoneNumber = &vv
-				matched++
+		if pass.Try[12] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"email"}, map[string]bool{}, map[string]string{"type": "\"email\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionEmail
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionEmail = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"relation"}, map[string]bool{}, map[string]string{"type": "\"relation\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionRelation
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionRelation = &vv
-				matched++
+		if pass.Try[13] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"phone_number"}, map[string]bool{}, map[string]string{"type": "\"phone_number\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionPhoneNumber
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionPhoneNumber = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"created_by"}, map[string]bool{}, map[string]string{"type": "\"created_by\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionCreatedBy
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionCreatedBy = &vv
-				matched++
+		if pass.Try[14] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"relation"}, map[string]bool{}, map[string]string{"type": "\"relation\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionRelation
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionRelation = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"created_time"}, map[string]bool{}, map[string]string{"type": "\"created_time\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionCreatedTime
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionCreatedTime = &vv
-				matched++
+		if pass.Try[15] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"created_by"}, map[string]bool{}, map[string]string{"type": "\"created_by\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionCreatedBy
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionCreatedBy = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"last_edited_by"}, map[string]bool{}, map[string]string{"type": "\"last_edited_by\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionLastEditedBy
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionLastEditedBy = &vv
-				matched++
+		if pass.Try[16] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"created_time"}, map[string]bool{}, map[string]string{"type": "\"created_time\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionCreatedTime
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionCreatedTime = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"last_edited_time"}, map[string]bool{}, map[string]string{"type": "\"last_edited_time\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionLastEditedTime
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionLastEditedTime = &vv
-				matched++
+		if pass.Try[17] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"last_edited_by"}, map[string]bool{}, map[string]string{"type": "\"last_edited_by\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionLastEditedBy
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionLastEditedBy = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"formula"}, map[string]bool{}, map[string]string{"type": "\"formula\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionFormula
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionFormula = &vv
-				matched++
+		if pass.Try[18] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"last_edited_time"}, map[string]bool{}, map[string]string{"type": "\"last_edited_time\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionLastEditedTime
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionLastEditedTime = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"unique_id"}, map[string]bool{}, map[string]string{"type": "\"unique_id\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionUniqueID
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionUniqueID = &vv
-				matched++
+		if pass.Try[19] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"formula"}, map[string]bool{}, map[string]string{"type": "\"formula\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionFormula
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionFormula = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"rollup"}, map[string]bool{}, map[string]string{"type": "\"rollup\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionRollup
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionRollup = &vv
-				matched++
+		if pass.Try[20] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"unique_id"}, map[string]bool{}, map[string]string{"type": "\"unique_id\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionUniqueID
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionUniqueID = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"verification"}, map[string]bool{}, map[string]string{"type": "\"verification\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv QuickFilterConditionVerification
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.QuickFilterConditionVerification = &vv
-				matched++
+		if pass.Try[21] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"rollup"}, map[string]bool{}, map[string]string{"type": "\"rollup\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionRollup
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionRollup = &vv
+					matched++
+				}
 			}
+		}
+
+		if pass.Try[22] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"verification"}, map[string]bool{}, map[string]string{"type": "\"verification\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv QuickFilterConditionVerification
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.QuickFilterConditionVerification = &vv
+					matched++
+				}
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -23625,7 +24347,8 @@ func (v *RelationPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -23634,35 +24357,47 @@ func (v *RelationPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error 
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"contains"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RelationPropertyFilterContains
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"contains": true}, map[string]bool{"does_not_contain": true}, map[string]bool{"is_empty": true, "is_not_empty": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"contains"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RelationPropertyFilterContains
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RelationPropertyFilterContains = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"does_not_contain"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RelationPropertyFilterDoesNotContain
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RelationPropertyFilterDoesNotContain = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[2] {
+			var vv ExistencePropertyFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RelationPropertyFilterContains = &vv
+				v.ExistencePropertyFilter = &vv
 				matched++
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"does_not_contain"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RelationPropertyFilterDoesNotContain
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RelationPropertyFilterDoesNotContain = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		var vv ExistencePropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ExistencePropertyFilter = &vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -23851,8 +24586,8 @@ func (v *RetrieveAsyncTaskOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -23862,44 +24597,56 @@ func (v *RetrieveAsyncTaskOk) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"created_time", "id", "object", "operation", "poll_after_seconds", "status", "status_url"}, map[string]bool{}, map[string]string{"object": "\"async_task\""}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"status": {"\"queued\"", "\"running\"", "\"retrying\""}})) {
-				var vv AgentBatchOk
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.AgentBatchOk = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"created_time": true, "id": true, "object": true, "operation": true, "poll_after_seconds": true, "status": true, "status_url": true}, map[string]bool{"created_time": true, "id": true, "object": true, "operation": true, "result": true, "status": true, "status_url": true}, map[string]bool{"created_time": true, "error": true, "id": true, "object": true, "operation": true, "status": true, "status_url": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"created_time", "id", "object", "operation", "poll_after_seconds", "status", "status_url"}, map[string]bool{}, map[string]string{"object": "\"async_task\""}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"status": {"\"queued\"", "\"running\"", "\"retrying\""}})) {
+					var vv AgentBatchOk
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.AgentBatchOk = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"created_time", "id", "object", "operation", "result", "status", "status_url"}, map[string]bool{}, map[string]string{"object": "\"async_task\"", "status": "\"succeeded\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv RetrieveAsyncTaskOkSucceeded
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.RetrieveAsyncTaskOkSucceeded = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"created_time", "id", "object", "operation", "result", "status", "status_url"}, map[string]bool{}, map[string]string{"object": "\"async_task\"", "status": "\"succeeded\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv RetrieveAsyncTaskOkSucceeded
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.RetrieveAsyncTaskOkSucceeded = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"created_time", "error", "id", "object", "operation", "status", "status_url"}, map[string]bool{}, map[string]string{"object": "\"async_task\"", "status": "\"failed\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv RetrieveAsyncTaskOkFailed
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.RetrieveAsyncTaskOkFailed = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"created_time", "error", "id", "object", "operation", "status", "status_url"}, map[string]bool{}, map[string]string{"object": "\"async_task\"", "status": "\"failed\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv RetrieveAsyncTaskOkFailed
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.RetrieveAsyncTaskOkFailed = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -25338,7 +26085,7 @@ func (v *RollupPropertyConfigurationRollup) UnmarshalJSONFrom(dec *jsontext.Deco
 		return err
 	}
 
-	chosen, err := union.ChooseVariants(raw, "", variantsOfRollupPropertyConfigurationRollup, membersOfRollupPropertyConfigurationRollup, true, strict)
+	chosen, err := union.Choose(raw, "", variantsOfRollupPropertyConfigurationRollup, membersOfRollupPropertyConfigurationRollup, true, strict, union.Exact(dec))
 	if err != nil {
 		return err
 	}
@@ -25484,8 +26231,8 @@ func (v *RollupPropertyConfigurationRollupAllOf) UnmarshalJSONFrom(dec *jsontext
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -25494,55 +26241,67 @@ func (v *RollupPropertyConfigurationRollupAllOf) UnmarshalJSONFrom(dec *jsontext
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"relation_property_name", "rollup_property_name"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupByNames
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupByNames = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"relation_property_name": true, "rollup_property_name": true}, map[string]bool{"relation_property_id": true, "rollup_property_name": true}, map[string]bool{"relation_property_name": true, "rollup_property_id": true}, map[string]bool{"relation_property_id": true, "rollup_property_id": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"relation_property_name", "rollup_property_name"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupByNames
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupByNames = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"relation_property_id", "rollup_property_name"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupByRelationID
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupByRelationID = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"relation_property_id", "rollup_property_name"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupByRelationID
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupByRelationID = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"relation_property_name", "rollup_property_id"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupByRollupID
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupByRollupID = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[2] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"relation_property_name", "rollup_property_id"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupByRollupID
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupByRollupID = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"relation_property_id", "rollup_property_id"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupByIDs
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupByIDs = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[3] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"relation_property_id", "rollup_property_id"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupByIDs
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupByIDs = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -25589,7 +26348,8 @@ func (v *RollupPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -25598,63 +26358,75 @@ func (v *RollupPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"any"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupPropertyFilterAny
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupPropertyFilterAny = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"any": true}, map[string]bool{"none": true}, map[string]bool{"every": true}, map[string]bool{"date": true}, map[string]bool{"number": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"any"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupPropertyFilterAny
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupPropertyFilterAny = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"none"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupPropertyFilterNone
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupPropertyFilterNone = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"none"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupPropertyFilterNone
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupPropertyFilterNone = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"every"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupPropertyFilterEvery
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupPropertyFilterEvery = &vv
-				matched++
+		if pass.Try[2] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"every"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupPropertyFilterEvery
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupPropertyFilterEvery = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"date"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupPropertyFilterDate
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupPropertyFilterDate = &vv
-				matched++
+		if pass.Try[3] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"date"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupPropertyFilterDate
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupPropertyFilterDate = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupPropertyFilterNumber
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupPropertyFilterNumber = &vv
-				matched++
+		if pass.Try[4] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"number"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupPropertyFilterNumber
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupPropertyFilterNumber = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -25928,7 +26700,8 @@ func (v *RollupSubfilterPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder)
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -25937,123 +26710,135 @@ func (v *RollupSubfilterPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder)
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"rich_text"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupSubfilterPropertyFilterRichText
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupSubfilterPropertyFilterRichText = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"rich_text": true}, map[string]bool{"number": true}, map[string]bool{"checkbox": true}, map[string]bool{"select": true}, map[string]bool{"multi_select": true}, map[string]bool{"relation": true}, map[string]bool{"date": true}, map[string]bool{"people": true}, map[string]bool{"files": true}, map[string]bool{"status": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"rich_text"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupSubfilterPropertyFilterRichText
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupSubfilterPropertyFilterRichText = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupPropertyFilterNumber
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupPropertyFilterNumber = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"number"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupPropertyFilterNumber
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupPropertyFilterNumber = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"checkbox"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv FormulaPropertyFilterCheckbox
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.FormulaPropertyFilterCheckbox = &vv
-				matched++
+		if pass.Try[2] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"checkbox"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv FormulaPropertyFilterCheckbox
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.FormulaPropertyFilterCheckbox = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"select"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupSubfilterPropertyFilterSelect
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupSubfilterPropertyFilterSelect = &vv
-				matched++
+		if pass.Try[3] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"select"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupSubfilterPropertyFilterSelect
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupSubfilterPropertyFilterSelect = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"multi_select"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupSubfilterPropertyFilterMultiSelect
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupSubfilterPropertyFilterMultiSelect = &vv
-				matched++
+		if pass.Try[4] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"multi_select"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupSubfilterPropertyFilterMultiSelect
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupSubfilterPropertyFilterMultiSelect = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"relation"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupSubfilterPropertyFilterRelation
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupSubfilterPropertyFilterRelation = &vv
-				matched++
+		if pass.Try[5] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"relation"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupSubfilterPropertyFilterRelation
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupSubfilterPropertyFilterRelation = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"date"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupPropertyFilterDate
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupPropertyFilterDate = &vv
-				matched++
+		if pass.Try[6] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"date"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupPropertyFilterDate
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupPropertyFilterDate = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"people"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupSubfilterPropertyFilterPeople
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupSubfilterPropertyFilterPeople = &vv
-				matched++
+		if pass.Try[7] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"people"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupSubfilterPropertyFilterPeople
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupSubfilterPropertyFilterPeople = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"files"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupSubfilterPropertyFilterFiles
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupSubfilterPropertyFilterFiles = &vv
-				matched++
+		if pass.Try[8] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"files"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupSubfilterPropertyFilterFiles
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupSubfilterPropertyFilterFiles = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"status"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv RollupSubfilterPropertyFilterStatus
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.RollupSubfilterPropertyFilterStatus = &vv
-				matched++
+		if pass.Try[9] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"status"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv RollupSubfilterPropertyFilterStatus
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.RollupSubfilterPropertyFilterStatus = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -26266,7 +27051,8 @@ func (v *SelectOptionsPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) e
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -26275,35 +27061,47 @@ func (v *SelectOptionsPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) e
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"contains"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SelectOptionsPropertyFilterContains
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"contains": true}, map[string]bool{"does_not_contain": true}, map[string]bool{"is_empty": true, "is_not_empty": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"contains"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SelectOptionsPropertyFilterContains
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SelectOptionsPropertyFilterContains = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"does_not_contain"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SelectOptionsPropertyFilterDoesNotContain
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SelectOptionsPropertyFilterDoesNotContain = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[2] {
+			var vv ExistencePropertyFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SelectOptionsPropertyFilterContains = &vv
+				v.ExistencePropertyFilter = &vv
 				matched++
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"does_not_contain"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SelectOptionsPropertyFilterDoesNotContain
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SelectOptionsPropertyFilterDoesNotContain = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		var vv ExistencePropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ExistencePropertyFilter = &vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -26390,7 +27188,8 @@ func (v *SelectPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -26399,35 +27198,47 @@ func (v *SelectPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv StatusValueFilterEquals
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"equals": true}, map[string]bool{"does_not_equal": true}, map[string]bool{"is_empty": true, "is_not_empty": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv StatusValueFilterEquals
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.StatusValueFilterEquals = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv StatusValueFilterDoesNotEqual
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.StatusValueFilterDoesNotEqual = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[2] {
+			var vv ExistencePropertyFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.StatusValueFilterEquals = &vv
+				v.ExistencePropertyFilter = &vv
 				matched++
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv StatusValueFilterDoesNotEqual
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.StatusValueFilterDoesNotEqual = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		var vv ExistencePropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ExistencePropertyFilter = &vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -26656,8 +27467,8 @@ func (v *SessionEventInnerNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder)
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -26666,81 +27477,93 @@ func (v *SessionEventInnerNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder)
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventIDFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventIDFilter = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"property": true, "string": true}, map[string]bool{"event_type": true, "property": true}, map[string]bool{"number": true, "property": true}, map[string]bool{"property": true, "timestamp": true}, map[string]bool{"and": true}, map[string]bool{"or": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventIDFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventIDFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventTypeFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventTypeFilter = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventTypeFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventTypeFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventSequenceFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventSequenceFilter = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[2] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventSequenceFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventSequenceFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventTimestampFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventTimestampFilter = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[3] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventTimestampFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventTimestampFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventInnerNestedFilterAnd
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventInnerNestedFilterAnd = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[4] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventInnerNestedFilterAnd
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventInnerNestedFilterAnd = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventInnerNestedFilterOr
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventInnerNestedFilterOr = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[5] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventInnerNestedFilterOr
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventInnerNestedFilterOr = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -27435,8 +28258,8 @@ func (v *SessionEventNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -27445,81 +28268,93 @@ func (v *SessionEventNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) erro
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventIDFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventIDFilter = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"property": true, "string": true}, map[string]bool{"event_type": true, "property": true}, map[string]bool{"number": true, "property": true}, map[string]bool{"property": true, "timestamp": true}, map[string]bool{"and": true}, map[string]bool{"or": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventIDFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventIDFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventTypeFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventTypeFilter = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"event_type", "property"}, map[string]bool{}, map[string]string{"property": "\"type\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventTypeFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventTypeFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventSequenceFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventSequenceFilter = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[2] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"number", "property"}, map[string]bool{}, map[string]string{"property": "\"sequence\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventSequenceFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventSequenceFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventTimestampFilter
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventTimestampFilter = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[3] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{"property": "\"created_at\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventTimestampFilter
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventTimestampFilter = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventNestedFilterAnd
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventNestedFilterAnd = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[4] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventNestedFilterAnd
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventNestedFilterAnd = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionEventNestedFilterOr
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionEventNestedFilterOr = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[5] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionEventNestedFilterOr
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionEventNestedFilterOr = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -27952,8 +28787,8 @@ func (v *SessionNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -27963,83 +28798,95 @@ func (v *SessionNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionEventIDFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionEventIDFilter = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"property": true, "string": true}, map[string]bool{"property": true, "string": true}, map[string]bool{"property": true, "status": true}, map[string]bool{"property": true, "timestamp": true}, map[string]bool{"and": true}, map[string]bool{"or": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionEventIDFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionEventIDFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"agent_id\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionAgentIDFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionAgentIDFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"agent_id\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionAgentIDFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionAgentIDFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "status"}, map[string]bool{}, map[string]string{"property": "\"status\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionStatusFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionStatusFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "status"}, map[string]bool{}, map[string]string{"property": "\"status\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionStatusFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionStatusFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"property": {"\"created_at\"", "\"updated_at\""}})) {
-				var vv SessionTimestampFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionTimestampFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[3] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"property": {"\"created_at\"", "\"updated_at\""}})) {
+					var vv SessionTimestampFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionTimestampFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionNestedFilterAnd
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionNestedFilterAnd = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[4] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"and"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionNestedFilterAnd
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionNestedFilterAnd = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionNestedFilterOr
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionNestedFilterOr = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[5] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"or"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionNestedFilterOr
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionNestedFilterOr = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -28106,8 +28953,8 @@ func (v *SessionNestedFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) err
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -28117,57 +28964,69 @@ func (v *SessionNestedFilterOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) err
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionEventIDFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionEventIDFilter = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"property": true, "string": true}, map[string]bool{"property": true, "string": true}, map[string]bool{"property": true, "status": true}, map[string]bool{"property": true, "timestamp": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"id\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionEventIDFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionEventIDFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"agent_id\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionAgentIDFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionAgentIDFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "string"}, map[string]bool{}, map[string]string{"property": "\"agent_id\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionAgentIDFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionAgentIDFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "status"}, map[string]bool{}, map[string]string{"property": "\"status\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SessionStatusFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionStatusFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "status"}, map[string]bool{}, map[string]string{"property": "\"status\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SessionStatusFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionStatusFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"property": {"\"created_at\"", "\"updated_at\""}})) {
-				var vv SessionTimestampFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SessionTimestampFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[3] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property", "timestamp"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"property": {"\"created_at\"", "\"updated_at\""}})) {
+					var vv SessionTimestampFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SessionTimestampFilter = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -28624,8 +29483,8 @@ func (v *Sort) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -28635,31 +29494,43 @@ func (v *Sort) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"direction", "property"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"direction": {"\"ascending\"", "\"descending\""}})) {
-				var vv PropertySort
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.PropertySort = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"direction": true, "property": true}, map[string]bool{"direction": true, "timestamp": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"direction", "property"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"direction": {"\"ascending\"", "\"descending\""}})) {
+					var vv PropertySort
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.PropertySort = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"direction", "timestamp"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"timestamp": {"\"created_time\"", "\"last_edited_time\""}, "direction": {"\"ascending\"", "\"descending\""}})) {
-				var vv TimestampSort
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.TimestampSort = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"direction", "timestamp"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"timestamp": {"\"created_time\"", "\"last_edited_time\""}, "direction": {"\"ascending\"", "\"descending\""}})) {
+					var vv TimestampSort
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.TimestampSort = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -28857,7 +29728,8 @@ func (v *StatusGroupNames) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -28866,19 +29738,31 @@ func (v *StatusGroupNames) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv String
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		var vv Strings
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Strings = vv
-			matched++
+		if pass.Try[0] {
+			var vv String
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if pass.Try[1] {
+			var vv Strings
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Strings = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -28978,7 +29862,7 @@ func (v *StatusOptionUpdate) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	chosen, err := union.ChooseVariants(raw, "", variantsOfStatusOptionUpdate, membersOfStatusOptionUpdate, false, strict)
+	chosen, err := union.Choose(raw, "", variantsOfStatusOptionUpdate, membersOfStatusOptionUpdate, false, strict, union.Exact(dec))
 	if err != nil {
 		return err
 	}
@@ -29080,7 +29964,8 @@ func (v *StatusOptionUpdateAllOf) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -29089,27 +29974,39 @@ func (v *StatusOptionUpdateAllOf) UnmarshalJSONFrom(dec *jsontext.Decoder) error
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"name"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv StatusOptionUpdateAllOfName
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.StatusOptionUpdateAllOfName = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"id": true, "name": true}, map[string]bool{"id": true, "name": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"name"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv StatusOptionUpdateAllOfName
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.StatusOptionUpdateAllOfName = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv StatusOptionUpdateAllOfID
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.StatusOptionUpdateAllOfID = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv StatusOptionUpdateAllOfID
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.StatusOptionUpdateAllOfID = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -29176,7 +30073,8 @@ func (v *StatusPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -29185,19 +30083,31 @@ func (v *StatusPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv StatusValueFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.StatusValueFilter = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"does_not_equal": true, "equals": true, "group_does_not_equal": true, "group_equals": true}, map[string]bool{"is_empty": true, "is_not_empty": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		var vv ExistencePropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ExistencePropertyFilter = &vv
-			matched++
+		if pass.Try[0] {
+			var vv StatusValueFilter
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.StatusValueFilter = &vv
+				matched++
+			}
+		}
+
+		if pass.Try[1] {
+			var vv ExistencePropertyFilter
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.ExistencePropertyFilter = &vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -29308,7 +30218,8 @@ func (v *StatusValueFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -29317,51 +30228,63 @@ func (v *StatusValueFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv StatusValueFilterEquals
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.StatusValueFilterEquals = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"equals": true}, map[string]bool{"does_not_equal": true}, map[string]bool{"group_equals": true}, map[string]bool{"group_does_not_equal": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv StatusValueFilterEquals
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.StatusValueFilterEquals = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv StatusValueFilterDoesNotEqual
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.StatusValueFilterDoesNotEqual = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv StatusValueFilterDoesNotEqual
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.StatusValueFilterDoesNotEqual = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"group_equals"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv StatusValueFilterGroupEquals
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.StatusValueFilterGroupEquals = &vv
-				matched++
+		if pass.Try[2] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"group_equals"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv StatusValueFilterGroupEquals
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.StatusValueFilterGroupEquals = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"group_does_not_equal"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv StatusValueFilterGroupDoesNotEqual
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.StatusValueFilterGroupDoesNotEqual = &vv
-				matched++
+		if pass.Try[3] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"group_does_not_equal"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv StatusValueFilterGroupDoesNotEqual
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.StatusValueFilterGroupDoesNotEqual = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -29428,7 +30351,8 @@ func (v *StringOrStringArray) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -29437,19 +30361,31 @@ func (v *StringOrStringArray) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	{
-		var vv []string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Strings = vv
-			matched++
+		if pass.Try[0] {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if pass.Try[1] {
+			var vv []string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Strings = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -29665,8 +30601,8 @@ func (v *SyncMetadataHealth) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -29676,41 +30612,53 @@ func (v *SyncMetadataHealth) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"checks", "error", "ok", "paused", "stage"}, map[string]bool{}, map[string]string{"ok": "false"}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"stage": {"\"backfilling\"", "\"initializing\"", "\"steady\""}})) {
-				var vv SyncHealthFailing
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SyncHealthFailing = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"checks": true, "error": true, "ok": true, "paused": true, "stage": true}, map[string]bool{"checks": true, "ok": true, "paused": true, "stage": true}, map[string]bool{"paused": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			if pass.Try[0] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"checks", "error", "ok", "paused", "stage"}, map[string]bool{}, map[string]string{"ok": "false"}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"stage": {"\"backfilling\"", "\"initializing\"", "\"steady\""}})) {
+					var vv SyncHealthFailing
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SyncHealthFailing = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"checks", "ok", "paused", "stage"}, map[string]bool{}, map[string]string{"ok": "true"}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"stage": {"\"backfilling\"", "\"initializing\"", "\"steady\""}})) {
-				var vv SyncHealthOK
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SyncHealthOK = &vv
-					matched++
+			if pass.Try[1] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"checks", "ok", "paused", "stage"}, map[string]bool{}, map[string]string{"ok": "true"}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"stage": {"\"backfilling\"", "\"initializing\"", "\"steady\""}})) {
+					var vv SyncHealthOK
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SyncHealthOK = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"paused"}, map[string]bool{}, map[string]string{"paused": "true"}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv SyncHealthPaused
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.SyncHealthPaused = &vv
-					matched++
+			if pass.Try[2] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"paused"}, map[string]bool{}, map[string]string{"paused": "true"}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv SyncHealthPaused
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.SyncHealthPaused = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -29776,8 +30724,8 @@ func (v *SyncStateSyncing) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -29786,21 +30734,33 @@ func (v *SyncStateSyncing) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv bool
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.Bool = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, nil, nil) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv string
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.String = vv
-			matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv bool
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.Bool = &vv
+				matched++
+			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			var vv string
+			if err := json.Unmarshal(raw, &vv, opts); err == nil {
+				v.String = vv
+				matched++
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -30436,7 +31396,8 @@ func (v *TextPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -30445,83 +31406,95 @@ func (v *TextPropertyFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv TextPropertyFilterEquals
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"equals": true}, map[string]bool{"does_not_equal": true}, map[string]bool{"contains": true}, map[string]bool{"does_not_contain": true}, map[string]bool{"starts_with": true}, map[string]bool{"ends_with": true}, map[string]bool{"is_empty": true, "is_not_empty": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"equals"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv TextPropertyFilterEquals
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.TextPropertyFilterEquals = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv TextPropertyFilterDoesNotEqual
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.TextPropertyFilterDoesNotEqual = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[2] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"contains"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv TextPropertyFilterContains
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.TextPropertyFilterContains = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[3] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"does_not_contain"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv TextPropertyFilterDoesNotContain
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.TextPropertyFilterDoesNotContain = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[4] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"starts_with"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv TextPropertyFilterStartsWith
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.TextPropertyFilterStartsWith = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[5] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"ends_with"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv TextPropertyFilterEndsWith
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.TextPropertyFilterEndsWith = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[6] {
+			var vv ExistencePropertyFilter
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.TextPropertyFilterEquals = &vv
+				v.ExistencePropertyFilter = &vv
 				matched++
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv TextPropertyFilterDoesNotEqual
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.TextPropertyFilterDoesNotEqual = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"contains"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv TextPropertyFilterContains
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.TextPropertyFilterContains = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"does_not_contain"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv TextPropertyFilterDoesNotContain
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.TextPropertyFilterDoesNotContain = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"starts_with"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv TextPropertyFilterStartsWith
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.TextPropertyFilterStartsWith = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"ends_with"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv TextPropertyFilterEndsWith
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.TextPropertyFilterEndsWith = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		var vv ExistencePropertyFilter
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.ExistencePropertyFilter = &vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -31085,7 +32058,8 @@ func (v *TokenOwnerUser) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -31094,27 +32068,39 @@ func (v *TokenOwnerUser) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"avatar_url", "id", "name", "object", "person", "type"}, map[string]bool{"avatar_url": true, "name": true}, map[string]string{"type": "\"person\"", "object": "\"user\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv CreateATokenOkOwnerUserPerson
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.CreateATokenOkOwnerUserPerson = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"avatar_url": true, "id": true, "name": true, "object": true, "person": true, "type": true}, map[string]bool{"avatar_url": true, "id": true, "name": true, "object": true, "person": true, "type": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"avatar_url", "id", "name", "object", "person", "type"}, map[string]bool{"avatar_url": true, "name": true}, map[string]string{"type": "\"person\"", "object": "\"user\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv CreateATokenOkOwnerUserPerson
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.CreateATokenOkOwnerUserPerson = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"user\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PartialUser
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PartialUser = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"user\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PartialUser
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PartialUser = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -31329,7 +32315,8 @@ func (v *UpdateABlock) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -31338,383 +32325,395 @@ func (v *UpdateABlock) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"embed"}, map[string]bool{}, map[string]string{"type": "\"embed\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockEmbed
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"embed": true, "in_trash": true, "type": true}, map[string]bool{"bookmark": true, "in_trash": true, "type": true}, map[string]bool{"image": true, "in_trash": true, "type": true}, map[string]bool{"in_trash": true, "type": true, "video": true}, map[string]bool{"in_trash": true, "pdf": true, "type": true}, map[string]bool{"file": true, "in_trash": true, "type": true}, map[string]bool{"audio": true, "in_trash": true, "type": true}, map[string]bool{"code": true, "in_trash": true, "type": true}, map[string]bool{"equation": true, "in_trash": true, "type": true}, map[string]bool{"divider": true, "in_trash": true, "type": true}, map[string]bool{"breadcrumb": true, "in_trash": true, "type": true}, map[string]bool{"in_trash": true, "tab": true, "type": true}, map[string]bool{"in_trash": true, "table_of_contents": true, "type": true}, map[string]bool{"in_trash": true, "link_to_page": true, "type": true}, map[string]bool{"in_trash": true, "table_row": true, "type": true}, map[string]bool{"custom_block": true, "in_trash": true, "type": true}, map[string]bool{"heading_1": true, "in_trash": true, "type": true}, map[string]bool{"heading_2": true, "in_trash": true, "type": true}, map[string]bool{"heading_3": true, "in_trash": true, "type": true}, map[string]bool{"heading_4": true, "in_trash": true, "type": true}, map[string]bool{"in_trash": true, "paragraph": true, "type": true}, map[string]bool{"bulleted_list_item": true, "in_trash": true, "type": true}, map[string]bool{"in_trash": true, "numbered_list_item": true, "type": true}, map[string]bool{"in_trash": true, "quote": true, "type": true}, map[string]bool{"in_trash": true, "to_do": true, "type": true}, map[string]bool{"in_trash": true, "toggle": true, "type": true}, map[string]bool{"in_trash": true, "template": true, "type": true}, map[string]bool{"callout": true, "in_trash": true, "type": true}, map[string]bool{"in_trash": true, "synced_block": true, "type": true}, map[string]bool{"in_trash": true, "table": true, "type": true}, map[string]bool{"column": true, "in_trash": true, "type": true}, map[string]bool{"in_trash": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"embed"}, map[string]bool{}, map[string]string{"type": "\"embed\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockEmbed
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockEmbed = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"bookmark"}, map[string]bool{}, map[string]string{"type": "\"bookmark\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockBookmark
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockBookmark = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[2] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"image"}, map[string]bool{}, map[string]string{"type": "\"image\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockImage
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockImage = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[3] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"video"}, map[string]bool{}, map[string]string{"type": "\"video\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockVideo
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockVideo = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[4] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"pdf"}, map[string]bool{}, map[string]string{"type": "\"pdf\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockPdf
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockPdf = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[5] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"file"}, map[string]bool{}, map[string]string{"type": "\"file\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockFile
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockFile = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[6] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"audio"}, map[string]bool{}, map[string]string{"type": "\"audio\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockAudio
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockAudio = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[7] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"code"}, map[string]bool{}, map[string]string{"type": "\"code\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockCode
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockCode = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[8] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"equation"}, map[string]bool{}, map[string]string{"type": "\"equation\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockEquation
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockEquation = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[9] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"divider"}, map[string]bool{}, map[string]string{"type": "\"divider\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockDivider
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockDivider = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[10] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"breadcrumb"}, map[string]bool{}, map[string]string{"type": "\"breadcrumb\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockBreadcrumb
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockBreadcrumb = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[11] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"tab"}, map[string]bool{}, map[string]string{"type": "\"tab\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockTab
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockTab = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[12] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"table_of_contents"}, map[string]bool{}, map[string]string{"type": "\"table_of_contents\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockTableOfContents
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockTableOfContents = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[13] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"link_to_page"}, map[string]bool{}, map[string]string{"type": "\"link_to_page\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockLinkToPage
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockLinkToPage = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[14] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"table_row"}, map[string]bool{}, map[string]string{"type": "\"table_row\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockTableRow
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockTableRow = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[15] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"custom_block"}, map[string]bool{}, map[string]string{"type": "\"custom_block\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockCustomBlock
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockCustomBlock = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[16] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"heading_1"}, map[string]bool{}, map[string]string{"type": "\"heading_1\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockHeading1
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockHeading1 = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[17] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"heading_2"}, map[string]bool{}, map[string]string{"type": "\"heading_2\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockHeading2
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockHeading2 = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[18] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"heading_3"}, map[string]bool{}, map[string]string{"type": "\"heading_3\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockHeading3
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockHeading3 = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[19] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"heading_4"}, map[string]bool{}, map[string]string{"type": "\"heading_4\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockHeading4
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockHeading4 = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[20] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"paragraph"}, map[string]bool{}, map[string]string{"type": "\"paragraph\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockParagraph
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockParagraph = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[21] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"bulleted_list_item"}, map[string]bool{}, map[string]string{"type": "\"bulleted_list_item\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockBulletedListItem
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockBulletedListItem = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[22] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"numbered_list_item"}, map[string]bool{}, map[string]string{"type": "\"numbered_list_item\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockNumberedListItem
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockNumberedListItem = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[23] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"quote"}, map[string]bool{}, map[string]string{"type": "\"quote\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockQuote
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockQuote = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[24] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"to_do"}, map[string]bool{}, map[string]string{"type": "\"to_do\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockToDo
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockToDo = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[25] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"toggle"}, map[string]bool{}, map[string]string{"type": "\"toggle\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockToggle
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockToggle = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[26] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"template"}, map[string]bool{}, map[string]string{"type": "\"template\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockTemplate
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockTemplate = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[27] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"callout"}, map[string]bool{}, map[string]string{"type": "\"callout\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockCallout
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockCallout = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[28] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"synced_block"}, map[string]bool{}, map[string]string{"type": "\"synced_block\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockSyncedBlock
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockSyncedBlock = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[29] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"table"}, map[string]bool{}, map[string]string{"type": "\"table\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockTable
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockTable = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[30] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"column"}, map[string]bool{}, map[string]string{"type": "\"column\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv UpdateABlockColumn
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.UpdateABlockColumn = &vv
+					matched++
+				}
+			}
+		}
+
+		if pass.Try[31] {
+			var vv BlockTrashUpdate
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockEmbed = &vv
+				v.BlockTrashUpdate = &vv
 				matched++
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"bookmark"}, map[string]bool{}, map[string]string{"type": "\"bookmark\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockBookmark
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockBookmark = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"image"}, map[string]bool{}, map[string]string{"type": "\"image\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockImage
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockImage = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"video"}, map[string]bool{}, map[string]string{"type": "\"video\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockVideo
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockVideo = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"pdf"}, map[string]bool{}, map[string]string{"type": "\"pdf\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockPdf
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockPdf = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"file"}, map[string]bool{}, map[string]string{"type": "\"file\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockFile
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockFile = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"audio"}, map[string]bool{}, map[string]string{"type": "\"audio\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockAudio
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockAudio = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"code"}, map[string]bool{}, map[string]string{"type": "\"code\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockCode
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockCode = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"equation"}, map[string]bool{}, map[string]string{"type": "\"equation\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockEquation
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockEquation = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"divider"}, map[string]bool{}, map[string]string{"type": "\"divider\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockDivider
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockDivider = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"breadcrumb"}, map[string]bool{}, map[string]string{"type": "\"breadcrumb\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockBreadcrumb
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockBreadcrumb = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"tab"}, map[string]bool{}, map[string]string{"type": "\"tab\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockTab
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockTab = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"table_of_contents"}, map[string]bool{}, map[string]string{"type": "\"table_of_contents\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockTableOfContents
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockTableOfContents = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"link_to_page"}, map[string]bool{}, map[string]string{"type": "\"link_to_page\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockLinkToPage
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockLinkToPage = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"table_row"}, map[string]bool{}, map[string]string{"type": "\"table_row\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockTableRow
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockTableRow = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"custom_block"}, map[string]bool{}, map[string]string{"type": "\"custom_block\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockCustomBlock
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockCustomBlock = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"heading_1"}, map[string]bool{}, map[string]string{"type": "\"heading_1\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockHeading1
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockHeading1 = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"heading_2"}, map[string]bool{}, map[string]string{"type": "\"heading_2\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockHeading2
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockHeading2 = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"heading_3"}, map[string]bool{}, map[string]string{"type": "\"heading_3\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockHeading3
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockHeading3 = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"heading_4"}, map[string]bool{}, map[string]string{"type": "\"heading_4\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockHeading4
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockHeading4 = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"paragraph"}, map[string]bool{}, map[string]string{"type": "\"paragraph\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockParagraph
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockParagraph = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"bulleted_list_item"}, map[string]bool{}, map[string]string{"type": "\"bulleted_list_item\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockBulletedListItem
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockBulletedListItem = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"numbered_list_item"}, map[string]bool{}, map[string]string{"type": "\"numbered_list_item\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockNumberedListItem
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockNumberedListItem = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"quote"}, map[string]bool{}, map[string]string{"type": "\"quote\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockQuote
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockQuote = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"to_do"}, map[string]bool{}, map[string]string{"type": "\"to_do\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockToDo
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockToDo = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"toggle"}, map[string]bool{}, map[string]string{"type": "\"toggle\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockToggle
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockToggle = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"template"}, map[string]bool{}, map[string]string{"type": "\"template\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockTemplate
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockTemplate = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"callout"}, map[string]bool{}, map[string]string{"type": "\"callout\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockCallout
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockCallout = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"synced_block"}, map[string]bool{}, map[string]string{"type": "\"synced_block\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockSyncedBlock
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockSyncedBlock = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"table"}, map[string]bool{}, map[string]string{"type": "\"table\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockTable
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockTable = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"column"}, map[string]bool{}, map[string]string{"type": "\"column\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv UpdateABlockColumn
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.UpdateABlockColumn = &vv
-				matched++
-			}
-		}
-	}
-
-	{
-		var vv BlockTrashUpdate
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.BlockTrashUpdate = &vv
-			matched++
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -32056,7 +33055,7 @@ func (v *UpdateAComment) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	chosen, err := union.ChooseVariants(raw, "", variantsOfUpdateAComment, membersOfUpdateAComment, true, strict)
+	chosen, err := union.Choose(raw, "", variantsOfUpdateAComment, membersOfUpdateAComment, true, strict, union.Exact(dec))
 	if err != nil {
 		return err
 	}
@@ -32172,8 +33171,8 @@ func (v *UpdateADataSourcePropertiesValue) UnmarshalJSONFrom(dec *jsontext.Decod
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -32182,25 +33181,37 @@ func (v *UpdateADataSourcePropertiesValue) UnmarshalJSONFrom(dec *jsontext.Decod
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		var vv PropertyUpdate
-		if err := json.Unmarshal(raw, &vv, opts); err == nil {
-			v.PropertyUpdate = &vv
-			matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"checkbox": true, "created_by": true, "created_time": true, "date": true, "description": true, "email": true, "files": true, "formula": true, "last_edited_by": true, "last_edited_time": true, "multi_select": true, "name": true, "number": true, "people": true, "phone_number": true, "place": true, "relation": true, "rich_text": true, "rollup": true, "select": true, "status": true, "title": true, "type": true, "unique_id": true, "url": true}, map[string]bool{"name": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"name"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PropertyRename
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			var vv PropertyUpdate
 			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PropertyRename = &vv
+				v.PropertyUpdate = &vv
 				matched++
 			}
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"name"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PropertyRename
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PropertyRename = &vv
+					matched++
+				}
+			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -32271,7 +33282,7 @@ func (v *UpdateADataSourcePropertiesValueOneOfAllOfSelectOption) UnmarshalJSONFr
 		return err
 	}
 
-	chosen, err := union.ChooseVariants(raw, "", variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption, membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption, false, strict)
+	chosen, err := union.Choose(raw, "", variantsOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption, membersOfUpdateADataSourcePropertiesValueOneOfAllOfSelectOption, false, strict, union.Exact(dec))
 	if err != nil {
 		return err
 	}
@@ -32568,8 +33579,8 @@ func (v *UpdateCustomBlockDefinitionOk) UnmarshalJSONFrom(dec *jsontext.Decoder)
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -32578,29 +33589,41 @@ func (v *UpdateCustomBlockDefinitionOk) UnmarshalJSONFrom(dec *jsontext.Decoder)
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"custom_block_definition\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PartialCustomBlockDefinition
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PartialCustomBlockDefinition = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"id": true, "object": true}, map[string]bool{"active_deploy_id": true, "bindings": true, "block_declaration_key": true, "data_sources": true, "id": true, "is_public": true, "manifest": true, "object": true, "worker_id": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"custom_block_definition\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PartialCustomBlockDefinition
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PartialCustomBlockDefinition = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"bindings", "id", "is_public", "object"}, map[string]bool{}, map[string]string{"object": "\"custom_block_definition\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv CustomBlockDefinition
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.CustomBlockDefinition = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"bindings", "id", "is_public", "object"}, map[string]bool{}, map[string]string{"object": "\"custom_block_definition\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv CustomBlockDefinition
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.CustomBlockDefinition = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -33080,8 +34103,8 @@ func (v *UpdateSession) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -33090,42 +34113,54 @@ func (v *UpdateSession) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"message"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionMessage
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionMessage = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"agent_id": true, "attachments": true, "message": true, "metadata": true, "prompt_context": true, "session_id": true}, map[string]bool{"actions": true, "metadata": true, "session_id": true}, map[string]bool{"continue_from": true, "session_id": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		// leniently, more than one may match, and the first does
+		if pass.Try[0] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"message"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionMessage
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionMessage = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"actions", "session_id"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionAnswer
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionAnswer = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[1] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"actions", "session_id"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionAnswer
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionAnswer = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	// leniently, more than one may match, and the first does
-	if strict || matched == 0 {
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"continue_from", "session_id"}, map[string]bool{}, map[string]string{}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv SessionContinuation
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.SessionContinuation = &vv
-				matched++
+		// leniently, more than one may match, and the first does
+		if pass.Try[2] && (exact || matched == 0) {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"continue_from", "session_id"}, map[string]bool{}, map[string]string{}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv SessionContinuation
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.SessionContinuation = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -33415,7 +34450,8 @@ func (v *UserOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
+	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -33424,27 +34460,39 @@ func (v *UserOrPartial) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 
 	var matched int
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"user\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv PartialUser
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.PartialUser = &vv
-				matched++
+	// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+	for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"avatar_url": true, "id": true, "name": true, "object": true, "person": true, "type": true}, map[string]bool{"agent_id": true, "avatar_url": true, "bot": true, "id": true, "name": true, "object": true, "person": true, "request_id": true, "type": true}) {
+		opts := jsonOpts
+		if !pass.Strict {
+			opts = jsonOptsOf(dec)
+		}
+
+		if pass.Try[0] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"id", "object"}, map[string]bool{}, map[string]string{"object": "\"user\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv PartialUser
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.PartialUser = &vv
+					matched++
+				}
 			}
 		}
-	}
 
-	{
-		// decoding checks neither the members the alternative requires nor those it pins to one value
-		required, nullable, pinned := []string{"avatar_url", "id", "name", "object", "type"}, map[string]bool{"avatar_url": true, "name": true}, map[string]string{"object": "\"user\""}
-		if union.Fits(raw, required, nullable, pinned) {
-			var vv User
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.User = &vv
-				matched++
+		if pass.Try[1] {
+			// decoding checks neither the members the alternative requires nor those it pins to one value
+			required, nullable, pinned := []string{"avatar_url", "id", "name", "object", "type"}, map[string]bool{"avatar_url": true, "name": true}, map[string]string{"object": "\"user\""}
+			if union.Fits(raw, required, nullable, pinned) {
+				var vv User
+				if err := json.Unmarshal(raw, &vv, opts); err == nil {
+					v.User = &vv
+					matched++
+				}
 			}
+		}
+
+		if matched > 0 {
+			break
 		}
 	}
 
@@ -33490,8 +34538,8 @@ func (v *VerificationFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -33501,29 +34549,41 @@ func (v *VerificationFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"status"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"status": {"\"verified\"", "\"expired\"", "\"none\""}})) {
-				var vv VerificationPropertyStatusFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.VerificationPropertyStatusFilter = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"status": true}, map[string]bool{"does_not_equal": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			if pass.Try[0] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"status"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"status": {"\"verified\"", "\"expired\"", "\"none\""}})) {
+					var vv VerificationPropertyStatusFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.VerificationPropertyStatusFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		{
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"does_not_equal": {"\"verified\"", "\"expired\"", "\"none\""}})) {
-				var vv VerificationPropertyDoesNotEqualFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.VerificationPropertyDoesNotEqualFilter = &vv
-					matched++
+			if pass.Try[1] {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"does_not_equal"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"does_not_equal": {"\"verified\"", "\"expired\"", "\"none\""}})) {
+					var vv VerificationPropertyDoesNotEqualFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.VerificationPropertyDoesNotEqualFilter = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -33668,8 +34728,8 @@ func (v *VerificationPropertyValue) UnmarshalJSONFrom(dec *jsontext.Decoder) err
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -33679,31 +34739,43 @@ func (v *VerificationPropertyValue) UnmarshalJSONFrom(dec *jsontext.Decoder) err
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"date", "state", "verified_by"}, map[string]bool{"date": true, "verified_by": true}, map[string]string{"state": "\"unverified\""}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv VerificationPropertyUnverified
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.VerificationPropertyUnverified = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"date": true, "state": true, "verified_by": true}, map[string]bool{"date": true, "state": true, "verified_by": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"date", "state", "verified_by"}, map[string]bool{"date": true, "verified_by": true}, map[string]string{"state": "\"unverified\""}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv VerificationPropertyUnverified
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.VerificationPropertyUnverified = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"date", "state", "verified_by"}, map[string]bool{"date": true, "verified_by": true}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"state": {"\"verified\"", "\"expired\""}})) {
-				var vv VerificationProperty
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.VerificationProperty = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"date", "state", "verified_by"}, map[string]bool{"date": true, "verified_by": true}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"state": {"\"verified\"", "\"expired\""}})) {
+					var vv VerificationProperty
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.VerificationProperty = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -34207,8 +35279,8 @@ func (v *ViewNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -34218,40 +35290,52 @@ func (v *ViewNestedFilter) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv ViewPropertyFilter
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"property": true}, map[string]bool{"timestamp": true}, map[string]bool{"and": true, "or": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv ViewPropertyFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.ViewPropertyFilter = &vv
+						matched++
+					}
+				}
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"timestamp"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"timestamp": {"\"created_time\"", "\"last_edited_time\""}})) {
+					var vv ViewTimestampFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.ViewTimestampFilter = &vv
+						matched++
+					}
+				}
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[2] && (exact || matched == 0) {
+				var vv ViewNestedFilterOneOf2
 				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.ViewPropertyFilter = &vv
+					v.ViewNestedFilterOneOf2 = &vv
 					matched++
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"timestamp"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"timestamp": {"\"created_time\"", "\"last_edited_time\""}})) {
-				var vv ViewTimestampFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.ViewTimestampFilter = &vv
-					matched++
-				}
-			}
-		}
-
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			var vv ViewNestedFilterOneOf2
-			if err := json.Unmarshal(raw, &vv, opts); err == nil {
-				v.ViewNestedFilterOneOf2 = &vv
-				matched++
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -34306,8 +35390,8 @@ func (v *ViewNestedFilterOneOfOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) e
 		return err
 	}
 
-	opts := jsonOptsOf(dec)
 	strict := union.Strict(dec)
+	exact := union.Exact(dec) // forgiving unknown members at most
 
 	raw, err := dec.ReadValue()
 	if err != nil {
@@ -34317,31 +35401,43 @@ func (v *ViewNestedFilterOneOfOrItem) UnmarshalJSONFrom(dec *jsontext.Decoder) e
 	var matched int
 
 	// a member outside its enum rules an alternative out; leniently, only while another fits
-	for _, enums := range union.EnumPasses(strict) {
+	for _, enums := range union.EnumPasses(exact) {
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) {
-				var vv ViewPropertyFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.ViewPropertyFilter = &vv
-					matched++
+		// leniently, any object fits an alternative that requires nothing, so those that declare the most are tried first
+		for _, pass := range union.Passes(raw, strict, exact, map[string]bool{"property": true}, map[string]bool{"timestamp": true}) {
+			opts := jsonOpts
+			if !pass.Strict {
+				opts = jsonOptsOf(dec)
+			}
+
+			// leniently, more than one may match, and the first does
+			if pass.Try[0] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"property"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) {
+					var vv ViewPropertyFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.ViewPropertyFilter = &vv
+						matched++
+					}
 				}
 			}
-		}
 
-		// leniently, more than one may match, and the first does
-		if strict || matched == 0 {
-			// decoding checks neither the members the alternative requires nor those it pins to one value
-			required, nullable, pinned := []string{"timestamp"}, map[string]bool{}, map[string]string{}
-			if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"timestamp": {"\"created_time\"", "\"last_edited_time\""}})) {
-				var vv ViewTimestampFilter
-				if err := json.Unmarshal(raw, &vv, opts); err == nil {
-					v.ViewTimestampFilter = &vv
-					matched++
+			// leniently, more than one may match, and the first does
+			if pass.Try[1] && (exact || matched == 0) {
+				// decoding checks neither the members the alternative requires nor those it pins to one value
+				required, nullable, pinned := []string{"timestamp"}, map[string]bool{}, map[string]string{}
+				if union.Fits(raw, required, nullable, pinned) && (!enums || union.EnumsFit(raw, map[string][]string{"timestamp": {"\"created_time\"", "\"last_edited_time\""}})) {
+					var vv ViewTimestampFilter
+					if err := json.Unmarshal(raw, &vv, opts); err == nil {
+						v.ViewTimestampFilter = &vv
+						matched++
+					}
 				}
+			}
+
+			if matched > 0 {
+				break
 			}
 		}
 
@@ -34933,13 +36029,16 @@ func (e ZoomLevel) Valid() bool {
 	}
 }
 
-// jsonOptsOf is jsonOpts, or jsonOptsLenient where dec accepts members the specification does not know.
+// jsonOptsOf is jsonOpts, or jsonOptsIgnoring or jsonOptsLenient where dec accepts members the specification does not know.
 func jsonOptsOf(dec *jsontext.Decoder) json.Options {
-	if union.Strict(dec) {
+	switch {
+	case union.Strict(dec):
 		return jsonOpts
+	case union.Exact(dec):
+		return jsonOptsIgnoring
+	default:
+		return jsonOptsLenient
 	}
-
-	return jsonOptsLenient
 }
 
 // jsonOptsTo is jsonOpts with the options enc was given beside them, such as the marshalers that leave out what a
